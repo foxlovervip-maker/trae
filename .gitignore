@@ -1,3 +1,5 @@
 .uploads/
 .placeholder
 .DS_Store
+.trae/
+vm-setup/
