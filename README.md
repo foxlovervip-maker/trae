@@ -1,5 +1,18 @@
 # trae
 
-TRAE 云端任务工作区。
+TRAE 个人配置备份仓库。
 
-此仓库由 TRAE 工作区 `/workspace` 初始化并推送，用于验证提交与推送链路是否可用。
+## 目录
+
+- `skills/`：TRAE 自定义技能备份
+  - `eplan-electrical-schematic/`：EPLAN Electric P8 出图技能（来自 `D:\TRAE CN\Eplan_Work\.trae\skills`）
+  - `plc-watch-modify/`：TIA Portal 在线修改 DB 监视值技能（来自 `D:\TRAE CN\work\.trae\skills`）
+  - `s7-plcsim-verify/`：S7 协议 PLCSIM 程序验证技能（来自 `D:\TRAE CN\work\.trae\skills`）
+- `mcp/`：TRAE MCP 配置备份
+  - `trae-user-mcp.json`：用户全局 MCP 配置（`%APPDATA%\Trae CN\User\mcp.json`）
+  - `work-project-mcp.json`：work 项目 MCP 配置（`D:\TRAE CN\work\.trae\mcp.json`）
+
+## 恢复
+
+将 `skills/` 下对应技能目录复制回 `.trae/skills/` 或 `%USERPROFILE%\.trae-cn\skills\`，
+将 `mcp/*.json` 复制回对应的 `mcp.json` 路径即可。

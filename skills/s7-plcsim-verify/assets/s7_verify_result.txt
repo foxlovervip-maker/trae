@@ -1,0 +1,2 @@
+﻿S7 verify DB1 target=192.168.2.1 at 11:24:58
+FATAL: connection closed
