@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电气图设计知识库 · 02 通用设计规范</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#5b6675;
+    --line:#dfe4ea; --brand:#0b5cad; --brand-soft:#e8f1fb;
+    --ok:#0d7a45; --warn:#a35b00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font:14.5px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",Segoe UI,sans-serif}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .layout{display:flex;min-height:100vh}
+  aside{width:264px;flex:0 0 264px;background:var(--panel);border-right:1px solid var(--line);
+    padding:20px 16px 30px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{font-weight:700;font-size:16px;letter-spacing:.5px;color:var(--brand);
+    padding-bottom:12px;border-bottom:2px solid var(--brand);margin-bottom:10px}
+  .brand small{display:block;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .chaps{display:flex;flex-direction:column;gap:4px;margin:8px 0 12px}
+  .chaps a{font-size:12.5px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+  .chaps a.on{background:var(--brand-soft);border-color:#bcd6f2;color:var(--brand);font-weight:600}
+  .chaps a:hover{text-decoration:none;background:var(--brand-soft)}
+  .toc{list-style:none;margin:0;padding:0;font-size:13.5px}
+  .toc a{display:block;color:var(--ink);padding:5px 8px;border-radius:6px}
+  .toc a:hover{background:var(--brand-soft);text-decoration:none}
+  .toc .lvl{font-size:11px;color:#8a93a0;letter-spacing:1px;margin:14px 8px 4px}
+  .meta{margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--muted);line-height:1.8}
+  main{flex:1;min-width:0;padding:28px 40px 60px;max-width:1180px}
+  h1{font-size:25px;margin:0 0 4px;letter-spacing:.3px}
+  .crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  h2{font-size:19px;margin:38px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+  h3{font-size:15.5px;margin:22px 0 8px}
+  p{margin:8px 0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:6px 22px 20px;margin-top:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+  th{background:#f0f4f9;font-weight:600;white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbfd}
+  td.num,th.num{text-align:center;white-space:nowrap}
+  code{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;
+    background:#eef1f5;border-radius:4px;padding:1px 5px}
+  .badge{display:inline-block;font-size:11px;line-height:1;padding:4px 7px;border-radius:999px;
+    vertical-align:1px;white-space:nowrap;font-weight:600}
+  .b-ok{background:#e3f5ec;color:var(--ok);border:1px solid #b6e0c9}
+  .b-warn{background:#fdf0dd;color:var(--warn);border:1px solid #f0cf9b}
+  .b-info{background:var(--brand-soft);color:var(--brand);border:1px solid #bcd6f2}
+  .callout{border-left:4px solid var(--brand);background:var(--brand-soft);
+    border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:13.5px}
+  .callout.warn{border-color:var(--warn);background:#fdf6e9}
+  .callout.ok{border-color:var(--ok);background:#edf8f2}
+  ul,ol{margin:6px 0;padding-left:22px}
+  li{margin:3px 0}
+  .rule{display:grid;grid-template-columns:52px 1fr;gap:8px;margin:8px 0;
+    border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbfcfe}
+  .rule .rid{font-family:Consolas,monospace;font-weight:700;color:var(--brand)}
+  .formula{font-family:Consolas,"Cascadia Mono",monospace;font-size:14px;background:#eef1f5;
+    border-radius:8px;padding:12px 14px;margin:10px 0;line-height:1.9;overflow:auto}
+  .formula b{color:var(--brand)}
+  .formula i{font-style:normal;color:var(--muted)}
+  footer{color:var(--muted);font-size:12px;margin-top:30px;text-align:center}
+  @media print{
+    aside{display:none} main{padding:0;max-width:none}
+    section{box-shadow:none;break-inside:avoid}
+  }
+  @media (max-width:920px){
+    .layout{display:block} aside{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+    main{padding:18px 16px 40px}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">电气图设计知识库</a><small>EPLAN Electric P8 2022 · 内部规范与图纸标准</small></div>
+    <div class="chaps">
+      <a href="index.html">知识库总览</a>
+      <a href="01-端子定义标准.html">第 1 章 端子设计标准</a>
+      <a class="on" href="02-通用设计规范.html">第 2 章 通用设计规范</a>
+      <a href="03-参考项目拆解.html">第 3 章 参考框架与标准</a>
+      <a href="04-装配标识规范.html">第 4 章 装配标识规范</a>
+    </div>
+    <ul class="toc">
+      <li class="lvl">第 2 章 通用设计规范</li>
+      <li><a href="#origin">2.0 提纯说明</a></li>
+      <li><a href="#arch">2.1 图纸架构与工厂代号</a></li>
+      <li><a href="#plan">2.2 页号规划与页库</a></li>
+      <li><a href="#tag">2.3 设备标识规则</a></li>
+      <li><a href="#potential">2.4 电位命名与供电层级</a></li>
+      <li><a href="#wire">2.5 线色、截面与线缆标注</a></li>
+      <li><a href="#conn">2.6 连接点与端子标注约定</a></li>
+      <li><a href="#frame">2.7 图框与标题栏</a></li>
+      <li><a href="#text">2.8 功能文本与典型页表达</a></li>
+      <li><a href="#diff">2.9 与第 1 章标准的对照差异</a></li>
+      <li><a href="#check">2.10 出图自检清单</a></li>
+      <li><a href="#ref">2.11 参照来源</a></li>
+      <li><a href="#demo2">2.12 样本二：博西Demo v2</a></li>
+      <li><a href="#sample3">2.13 样本三：昆岭薄膜项目</a></li>
+    </ul>
+    <div class="meta">
+      提炼来源：《国兴农补苗项目1c.pdf》《博西Demov2.pdf》<br>
+      参照：《9187_S18GI_en_A.pdf》（DMG DMU 50）<br>
+      项目号 S-CN-25-197 · 图号 F20260714-01c · 52 页<br>
+      提纯日期：2026-12-28（只提炼规则，不摘录图纸内容）
+    </div>
+  </aside>
+
+  <main>
+    <div class="crumb">电气图设计知识库 / 第 2 章 / 通用设计规范</div>
+    <h1>02 通用设计规范</h1>
+    <p style="margin-top:2px;color:var(--muted)">电气原理图通用规范：页号规划、设备标识、电位命名、线缆标注、连接点约定、图纸结构。规则本身与具体项目无关，案例仅用于说明落地形态。</p>
+
+    <section id="origin">
+      <h2 style="margin-top:16px">2.0 提纯说明与通用化声明</h2>
+      <div class="callout"><b>通用化声明：</b>本章条款适用于任意单机设备/电柜项目的 EPLAN 原理图设计；页码、页名、型号、端子数量等来自样本的内容只作示例，换项目应替换为实际值，编码结构与命名规则保持不变。</div>
+      <table>
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>样本</td><td>《国兴农补苗项目1c.pdf》：52 页，A4 横向，EPLAN 导出（含目录、原理图、清单、端子图表、连接列表、盘布局）；作为中文落地例证</td></tr>
+          <tr><td>参照</td><td>《9187_S18GI_en_A.pdf》：DMG DMU 50（Siemens 840D SL）电柜文档，145 页，A3 横向；用于对照规则来源与裁剪差异，见 2.11 节</td></tr>
+          <tr><td>方法</td><td>逐页读取图面文字 + 目视核对版式，提取<b>跨页重复出现的规则</b>；单页的个别取值、型号、数量不作为规范</td></tr>
+          <tr><td>标注约定</td><td><span class="badge b-ok">图纸明示</span> 图面直接写出的规则；<span class="badge b-warn">推断</span> 从多个样例归纳；<span class="badge b-info">建议</span> 提纯时补充的工程约定</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="arch">
+      <h2 style="margin-top:16px">2.1 图纸架构与工厂代号</h2>
+      <p>整套图纸按 <b>项目级 → 功能级 → 柜级</b> 划分为 5 个工厂代号（较高层级），每个工厂代号对应一组连续页段，目录页也按此分组列示。</p>
+      <table>
+        <thead><tr><th>工厂代号</th><th>层级</th><th>承载内容</th><th>页号段</th></tr></thead>
+        <tbody>
+          <tr><td><code>EAA</code></td><td>项目级</td><td>标题页/封页、标识说明（编号规则示例）</td><td><code>AA-00</code>、<code>AA-02</code></td></tr>
+          <tr><td><code>EAB</code></td><td>项目级</td><td>目录（按工厂代号分册）</td><td><code>AB-01</code>…<code>AB-02</code></td></tr>
+          <tr><td><code>EFS</code></td><td>功能级</td><td>电气原理图（全部 EC 页）</td><td><code>A0-00</code>…<code>H5-02</code></td></tr>
+          <tr><td><code>EPA</code></td><td>柜级</td><td>柜内主要部件清单（BOM）</td><td><code>T4-01</code>…<code>T4-03</code></td></tr>
+          <tr><td><code>ETB</code></td><td>柜级</td><td>端子图表、单线连接列表、电缆连接列表、电气盘布局</td><td><code>T1-xx</code>、<code>T2-xx</code>、<code>T3-xx</code>、<code>T6-xx</code></td></tr>
+        </tbody>
+      </table>
+      <div class="rule"><div class="rid">A1</div><div>位置代号（结构位置）统一为 <code>EC</code>，出现在目录与标题栏；页号本身已携带功能段信息，不再另设位置代号区分。</div></div>
+      <div class="rule"><div class="rid">A2</div><div>页号（Page no.）＝ <b>功能段（字母+数字，2 位）＋ “-” ＋ 段内序号（2 位）</b>，如 <code>A0-01</code>、<code>C4-20</code>、<code>H5-02</code>。</div></div>
+      <div class="rule"><div class="rid">A3</div><div>顶层项目页占 <code>AA-xx</code>（封页/说明）、<code>AB-xx</code>（目录）；报表与布局统一用 <code>T</code> 前缀页段，与功能原理页（A/B/C/D/E/H 段）物理分开。</div></div>
+      <div class="rule"><div class="rid">A4</div><div>图纸版本：图号带版本后缀 <code>F20260714-01c</code>，封面另记「子版本 1c」「页数 52」。</div></div>
+      <div class="callout warn"><b>审查发现：</b>封面页图号印为 <code>F20260714-01b</code>，而子版本为 <code>1c</code>、其余 51 页页脚及文件名均为 <code>F20260714-01c</code>。出图前应重刷新封面属性，保证图号、子版本、文件名三处一致。</div>
+    </section>
+
+    <section id="plan">
+      <h2 style="margin-top:16px">2.2 页号规划与页库</h2>
+      <p>功能段首字母按<b>对象类型</b>分区，段内序号按<b>子系统/工位</b>编排，形成可预测的页库（下表即该项目实际落地的一套页规划，可直接作为同类单机设备的模板）。</p>
+      <table>
+        <thead><tr><th>功能段</th><th>对象类别</th><th>页清单（页号：页名）</th></tr></thead>
+        <tbody>
+          <tr><td><code>A0-xx</code></td><td>电源 / 供电</td><td><code>A0-00</code> 外部供电；<code>A0-01</code> 主电源及内部供电；<code>A0-04</code> DC控制电压</td></tr>
+          <tr><td><code>A2-xx</code></td><td>网络 / 通信</td><td><code>A2-01</code> 网络拓扑</td></tr>
+          <tr><td><code>A5-xx</code></td><td>PLC 控制器</td><td><code>A5-01</code> PLC供电；<code>A5-02</code> PLC IO</td></tr>
+          <tr><td><code>A6-xx</code></td><td>信号分配 / 转接</td><td><code>A6-01</code> 线体信号分配器</td></tr>
+          <tr><td><code>Bx-xx</code></td><td>传感器 / 检测</td><td><code>B1-01</code> 供苗线体传感器；<code>B2-01</code> 栽苗线体传感器；<code>B2-05</code> 对射投光器供电</td></tr>
+          <tr><td><code>Cx-xx</code></td><td>电机 / 驱动</td><td><code>C1-10/20/30</code> 供苗线体（输送/提升/六盘阻挡）电机；<code>C2-10/20</code> 栽苗线体（输送/提升）电机；<code>C3-10</code> 末端变距电机；<code>C4-10/20</code> 模组伺服电机 X / Y</td></tr>
+          <tr><td><code>Dx-xx</code></td><td>阀岛 / 气动输出</td><td><code>D1-01</code>…<code>D4-01</code> 阀岛控制 01…04</td></tr>
+          <tr><td><code>E1-xx</code></td><td>机器人</td><td><code>E1-01</code> 机器人控制</td></tr>
+          <tr><td><code>Hx-xx</code></td><td>人机 / 安全 / 辅助</td><td><code>H1-01</code> 操作面板；<code>H2-01</code> 报警灯；<code>H3-01</code> 安全门锁；<code>H4-01</code> 照明和外部供电控制；<code>H5-01</code> 备用信号分配器；<code>H5-02</code> 备用信号</td></tr>
+          <tr><td><code>T4-xx</code></td><td>报表 · 清单</td><td><code>T4-01</code>…<code>T4-03</code> 柜内主要部件清单</td></tr>
+          <tr><td><code>T1-xx</code></td><td>报表 · 端子</td><td><code>T1-01</code>…<code>T1-04</code> 端子图表</td></tr>
+          <tr><td><code>T2-xx</code></td><td>报表 · 连接</td><td><code>T2-01</code>…<code>T2-03</code> 单线连接列表</td></tr>
+          <tr><td><code>T3-xx</code></td><td>报表 · 电缆</td><td><code>T3-01</code>…<code>T3-03</code> 电缆连接列表</td></tr>
+          <tr><td><code>T6-xx</code></td><td>布局</td><td><code>T6-01</code> 电气盘布局-3D视图；<code>T6-02</code> 前视图；<code>T6-03</code> 尺寸标注；<code>T6-04/05/06</code> 配电盘_导轨 1/2/3</td></tr>
+        </tbody>
+      </table>
+      <div class="rule"><div class="rid">B1</div><div>电源族统一放 <code>A0</code>，且按<b>电压等级从高到低</b>排页：外部进线（A0-00）→ 230V 内部配电（A0-01）→ 24VDC（A0-04）。</div></div>
+      <div class="rule"><div class="rid">B2</div><div>同一机构/工位的同类设备用同一主编号、不同十位区分：如 <code>C1-10/20/30</code> 均为供苗线体电机驱动，<code>C4-10/20</code> 为 X/Y 双轴伺服。</div></div>
+      <div class="rule"><div class="rid">B3</div><div>预留统一放 <code>H5</code>（备用信号分配器 H5-01、备用信号 H5-02）；原理图页在前，报表页（T 段）与布局页殿后。</div></div>
+    </section>
+
+    <section id="tag">
+      <h2 style="margin-top:16px">2.3 设备标识规则（Equipment-specific ID）</h2>
+      <p>图纸第 2 页（AA-02 标识说明）用 <code>A0-01Q21</code> 一例给出完整拆解，是全套图纸的强制规则：</p>
+      <div class="formula">
+        <b>- A0 - 01 Q 2 1</b><br>
+        <i>A0</i>　Functions Group　功能组（2 位）<br>
+        <i>01</i>　sheet　　　　　 页序号（2 位）<br>
+        <i>Q</i> 　Code letter according to IEC　IEC 字母码（1 位）<br>
+        <i>2</i> 　Rung　　　　　　页内列位（1 位）<br>
+        <i>1</i> 　Counting number　同列计数（1 位）<br>
+        <i>A0-01</i>　Page no.　　　前 4 位即所在页号
+      </div>
+      <div class="rule"><div class="rid">C1</div><div>设备标识<b>不加前导连字符</b>（统一写法 <code>A0-01Q21</code>）；<b>标识前 4 位 = 所在页号</b>，即「设备归属页」可从标识直接读出，反向也可由页号推出器件前缀。</div></div>
+      <div class="rule"><div class="rid">C2</div><div>同页元件的标识前 4 位相同，靠「字母码 + Rung + Counting」区分；跨页引用直接写对方标识（如 <code>/H1-01.5</code>、<code>D2-01X21:13:B</code>）。</div></div>
+      <div class="rule"><div class="rid">C3</div><div>电缆同样按所在页前缀命名：<code>A0-00W31</code>（进线）、<code>A2-01W41</code>（网线）、<code>A6-01W21</code>（M8 传感器电缆）、<code>H1-01W31</code>（操作面板 10×0.34 电缆）。</div></div>
+      <table>
+        <thead><tr><th>IEC 字母码</th><th>对象</th><th>图纸实例</th></tr></thead>
+        <tbody>
+          <tr><td><code>X</code></td><td>端子排 / 分线盒（Terminal Strip）</td><td><code>A0-01X11</code>、<code>A0-01X21</code>、<code>A0-01X51</code>、<code>A6-01X21</code>、<code>B1-01X21</code></td></tr>
+          <tr><td><code>W</code></td><td>电缆 / 导线束</td><td><code>A0-00W31</code>、<code>A2-01W41</code>、<code>C1-10W21</code></td></tr>
+          <tr><td><code>F</code></td><td>断路器 / 熔断器保护</td><td><code>A0-01F11</code>（5SY6220-8CC D20）、<code>A0-01F31</code>（D4）、<code>A0-01F42</code>（D6）</td></tr>
+          <tr><td><code>K</code></td><td>控制 / 驱动类设备</td><td><code>A5-01K31</code>（CPU 1214C）、<code>A5-01K51</code>（SM1223）、<code>C1-10K11</code>（V90 伺服）</td></tr>
+          <tr><td><code>M</code></td><td>电机</td><td><code>C1-10M11</code> 等（连接点 M）</td></tr>
+          <tr><td><code>Q</code></td><td>阀岛 / 功率开关器件</td><td><code>D1-01Q11</code> 阀岛 01</td></tr>
+          <tr><td><code>S</code></td><td>开关 / 按钮（含安全）</td><td><code>A0-00S31</code> 负载开关；<code>H1-01S21</code> 等按钮</td></tr>
+          <tr><td><code>T</code></td><td>电源 / 变压器</td><td><code>A0-04T21</code>（V+/V- 24V 电源）</td></tr>
+          <tr><td><code>A</code></td><td>网络 / 组合设备</td><td><code>A2-01A21</code>（千兆 8 口交换机）</td></tr>
+          <tr><td><code>H</code></td><td>信号装置（灯/蜂鸣器/HMI）</td><td><code>H2-01H…</code> 报警灯、操作面板 <code>H1-01…</code></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px;color:var(--muted)">字母码取值以图纸实际出现为准 <span class="badge b-warn">推断</span>；新项目建库时应核对 EPLAN 符号库/项目属性里默认的 IEC 字母分配表，不在此另起一套。</p>
+    </section>
+
+    <section id="potential">
+      <h2 style="margin-top:16px">2.4 电位命名与供电层级</h2>
+      <div class="formula">
+        <b>{源序号}/{相别或极性}/{电压等级}</b>　→　强电：<code>0/L/230V</code>、<code>0/N/230V</code>、<code>1/L/230V</code>、<code>1/N/230V</code>、<code>3/L/230V</code>、<code>3/N/230V</code>、<code>DC/L/230V</code>、<code>DC/N/230V</code><br>
+        <b>{源序号}/DC+/24V　{源序号}/DC-/0V</b>　→　<code>1/DC+/24V</code>、<code>1/DC-/0V</code>、<code>2/DC+/24V</code>、<code>2/DC-/0V</code>
+      </div>
+      <table>
+        <thead><tr><th>层级</th><th>电位名</th><th>位置 / 去向</th></tr></thead>
+        <tbody>
+          <tr><td>市电进线</td><td><code>0/L/230V</code>、<code>0/N/230V</code></td><td>A0-00 外部供电 → 负载开关 A0-00S31 → 端子 A0-01X11</td></tr>
+          <tr><td>内部 230V 分支</td><td><code>1/L/230V</code>、<code>1/N/230V</code>；<code>3/L/230V</code>、<code>3/N/230V</code></td><td>A0-01 经断路器 A0-01F11 / F31 / F42 分配</td></tr>
+          <tr><td>控制柜电源</td><td><code>DC/L/230V</code>、<code>DC/N/230V</code></td><td>A0-01 → A0-04 DC 控制电压</td></tr>
+          <tr><td>24VDC 主路</td><td><code>1/DC+/24V</code>、<code>1/DC-/0V</code></td><td>A0-04 电源 A0-04T21 输出，经 X21 100-109（0V 分配）等端子</td></tr>
+          <tr><td>24VDC 分组</td><td><code>2/DC+/24V</code>、<code>2/DC-/0V</code></td><td>经 A0-04F31/F51 等保护后分组输出，供 PLC、伺服、HMI 等</td></tr>
+        </tbody>
+      </table>
+      <div class="rule"><div class="rid">D1</div><div>电位名中「源序号」区分不同电源/分组，相别或极性位只换 <code>L/N</code> 或 <code>DC+/DC-</code>，电压位写 <code>230V/24V/0V</code>。24V 统一写作 <code>{源号}/DC+/24V</code>、<code>{源号}/DC-/0V</code>（O1 决议）；参考标准图的 <code>1/L-/24V</code>、<code>1/L+/24V/A…F</code> 为历史/参考写法，不入新项目模板。</div></div>
+      <div class="rule"><div class="rid">D5</div><div>扩展写法（9145 参考实证）：三相 400V 电位的相别位写 <code>L1/L2/L3</code>（如 <code>1/L1/400V</code>、<code>2/L1/400V</code>）；PE 电位可写 <code>{源号}/PE</code> 省略电压（如 <code>0/PE</code>、<code>20/PE</code>）。</div></div>
+      <div class="rule"><div class="rid">D2</div><div>跨页电位传递一律带<b>来源页.列</b>：<code>A0-00.8</code>、<code>A0-04.1</code>、<code>A5-01.8</code>（页号.分区列号），电位箭头/中断点成对出现，两端名称必须逐字一致。</div></div>
+      <div class="rule"><div class="rid">D3</div><div>PE 从进线端直接到 <code>A0-01X11</code> 的 <code>PE:A/B</code>，与 N 分列、不共用端子；N 用紫色端子、PE 用黄绿端子。</div></div>
+      <div class="rule"><div class="rid">D4</div><div>不同电位的端子排内必须分段并用隔板/独立端子隔开；同电位组内才允许桥接（端子图表中的黑点连线即桥接链）。</div></div>
+    </section>
+
+    <section id="wire">
+      <h2 style="margin-top:16px">2.5 线色、截面与线缆标注</h2>
+      <table>
+        <thead><tr><th>场合</th><th>写法</th><th>图面实例</th></tr></thead>
+        <tbody>
+          <tr><td>柜内控制导线</td><td><code>颜色缩写 截面</code>（小数用逗号，单位 mm² 省略）</td><td><code>RD 2,5</code>、<code>VT 2,5</code>、<code>GNYE 2,5</code>、<code>BN 0,5</code>、<code>BU 0,5</code>、<code>BK 0,5</code></td></tr>
+          <tr><td>设备自带 / 成品电缆芯线</td><td>中文颜色名 ＋ 截面积</td><td><code>白 0,34</code>、<code>棕</code>、<code>绿</code>、<code>黑</code>、<code>蓝</code>、<code>红</code>、<code>黄</code>、<code>灰</code>、<code>粉红</code></td></tr>
+          <tr><td>多芯电缆规格</td><td><code>芯数×单芯截面</code></td><td><code>10x0,34</code>（操作面板）、<code>3x2,5</code>、<code>2x1</code></td></tr>
+          <tr><td>电缆列表行</td><td><code>线号 | 目标1（源） | 目标2（目标） | 颜色 | 截面积 | 页号</code></td><td><code>A0-00W31 | A0-01X11:PE:A | … | GNYE | 2,5 | A0-00</code></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px"><b>颜色缩写对照（IEC 60757 常用）</b>：BK 黑、BN 棕、RD 红、OG 橙、YE 黄、GN 绿、BU 蓝、VT 紫、GY 灰、WH 白、PK 粉红、TQ 青、GNYE 黄绿。</p>
+      <div class="callout ok"><b>企业用色条款（O3 定稿）：</b>24V+＝<code>BN</code> 棕；0V 及 24V 信号线（I/O）＝<code>BU</code> 蓝；PE＝<code>GNYE</code> 黄绿；230V 控制回路 L＝<code>RD</code> 红、N＝<code>VT</code> 紫（来源：装配说明 v3 ＋ 项目图纸实证）。注：DIN EN 60204-1 §13.2 规定直流控制回路用 <code>BU</code>，本企业把 <code>BN</code> 用于 +24V 属企业自定偏差。</div>
+      <div class="rule"><div class="rid">E1</div><div>每根导线必须同时可读出「颜色 + 截面」；控制回路 24V 与信号线以 <code>0,5</code> 为主，电源/动力线按载流选 <code>1,5 / 2,5 / 4</code> 等。</div></div>
+      <div class="rule"><div class="rid">E2</div><div>进线电缆在页面上标为 <code>A0-00W31</code>（页前缀＋W＋序号），并在芯线旁标出线色（BN/VT/GNYE）；电缆本身不在原理图展开，只在电缆连接列表逐芯列出。</div></div>
+      <div class="rule"><div class="rid">E3</div><div>网络电缆统一标「网线 + BK」，走单独拓扑页（<code>A2-01</code>），不占端子排。</div></div>
+    </section>
+
+    <section id="conn">
+      <h2 style="margin-top:16px">2.6 连接点与端子标注约定</h2>
+      <div class="rule"><div class="rid">F1</div><div>连接点引用格式：<b>设备标识 : 连接点 [: 端列]</b>，例 <code>A5-01K51:X11:1</code>、<code>A0-01X11:2:A</code>、<code>C1-10K11:M</code>、<code>A0-04T21:V+</code>。</div></div>
+      <div class="rule"><div class="rid">F2</div><div>端子排内部连接点写作 <b>端号 ＋ 列后缀</b>：<code>L1:A/B</code>、<code>N1:A/B</code>、<code>PE:A/B</code>、<code>10:A</code>、<code>100:B</code>。端子图表按「上连接点 a / 上连接点 b / 线号 / 端子片 / 线号 / 下连接点 a / 下连接点 b」七栏展开。</div></div>
+      <div class="rule"><div class="rid">F3</div><div>端子排内的端号分段规则（本项目 <code>A0-01X11</code> 实例）：<br>
+        强电：<code>L1、N1、PE、1、2、3</code>（进线/馈出），<code>20–24</code>（N 组，20 进线、21–24 分配，起始步进 5），<code>30–32</code>（L 相组 1），<code>35–37</code>（L 相组 2）；<br>
+        24V：<code>100</code>＝0V 进线端，<code>101–109…</code>＝0V 分配（1xx 段），<code>210–213</code>＝+24V 第 1 组（21x），<code>220–226</code>＝+24V 第 2 组（22x）。</div></div>
+      <div class="rule"><div class="rid">F4</div><div>24V 分组编码：百位 <code>1</code>=0V、<code>2</code>=+24V；十位为组号（1、2、3… 或对应 A/B/C… 组）；个位为组内顺序。与第 1 章《端子定义标准》同源，组起始按 5 或 10 进位预留空号。</div></div>
+      <div class="rule"><div class="rid">F5</div><div>端子图表每列还带：上/下连接点来源（如 <code>A0-00S31_13</code>、<code>C1-10K11_M</code>）、线号、桥接链黑点连线、端子实物图片与颜色条——评审时看「黑点连线是否只跨同电位」。</div></div>
+      <div class="rule"><div class="rid">F6</div><div>端子型号、截面积与附件（端板、固定件、标记条）统一在 T4 柜内部件清单逐项列出（型号｜部件编号｜制造商）；端子标准图/位置图可不标截面（O5 定稿）。</div></div>
+    </section>
+
+    <section id="frame">
+      <h2 style="margin-top:16px">2.7 图框与标题栏</h2>
+      <ul>
+        <li><b>图幅与分区</b>：A4 横向；图框上/下边 1–8 列、左边 A–D 行，供跨页引用「页.列」定位；每页左侧竖排固定的公司/标准/保密声明（Flexiv Robotics、DIN ISO 16016、版权声明）。</li>
+        <li><b>标题栏字段</b>：项目名称（国兴农补苗项目）、项目编号（S-CN-25-197）、图号（F20260714-01c）、页（x/52）、工厂代号与位置代号（EAA/EAB/EFS/EPA/ETB、EC）、页名（中文功能标题）、页号（A0-00/AB-01/T1-01…）、日期、图纸设计/校核/批准、最后编辑日期、子版本。</li>
+        <li><b>状态区</b>：修改、日期、修订者、项目编号、图号、页、页数等，标注「最后编辑」与「批准人」。</li>
+        <li><b>目录页（AB-01/AB-02）列</b>：工厂代号（较高层级）｜位置代号｜页｜页描述｜增补页字段｜日期｜编辑者；按工厂代号分组，EAA→EAB→EFS→EPA→ETB。</li>
+        <li><b>表格页</b>：右上角带表格模板代码（如 F06_002、T2-01 等），表头列固定、每页带页码；报表类页的“页号”列与原理图页号一致，可反向追溯。</li>
+      </ul>
+    </section>
+
+    <section id="text">
+      <h2 style="margin-top:16px">2.8 功能文本与典型页表达</h2>
+      <table>
+        <thead><tr><th>页类型</th><th>表达范式（提纯）</th></tr></thead>
+        <tbody>
+          <tr><td>供电页（A0-00/A0-01/A0-04）</td><td>外来电源用虚线框「+外部供电」＋电压说明；进线电缆单一标注（W 号 + 线色）；经端子（L1/N1/PE:A/B）→ 开关/断路器（F 号 + 型号整定值，如 <code>5SY6220-8CC D20</code>）→ 电位箭头指派到下游页；末端挂插座/负载（虚线框 + 用途文本）。</td></tr>
+          <tr><td>网络拓扑（A2-01）</td><td>交换机（A 号＋规格文本）逐口 P1–P8 画线；线缆标 W 号＋「网线」＋BK；设备端口写 <code>X150 P1/P2 PROFINET</code>、<code>X1 P1 R</code> 等；24V 供电用「电位箭头 + 端子号」从供电页引入。</td></tr>
+          <tr><td>PLC 供电 / PLC IO（A5-xx）</td><td>每个模块一个虚线框：上框 <code>设备标识 / 页码.列</code>，内写厂家+型号（如 <code>S7-1200 CPU 1214C DC/DC/RLY SIEMENS</code>、<code>6ES7 214-1HG40-0XB0</code>）；通道逐行列出「地址 I/Q ＋ 功能文本 ＋ 去向（/页.列 或 端子列）」，例 <code>I0.0 急停按钮 /H1-01.5</code>；未用通道写「备用」；模块接线端子用 X10/X12 等列标。</td></tr>
+          <tr><td>传感器 / 信号分配（A6/Bx-xx）</td><td>现场件用 M8 分线盒/公接头图形 + 插孔号 + 三线制 +24V/0V/信号；电缆标 W 号与各芯颜色截面；中间端子写端子排.端号.列（<code>B1-01X21 5:A/B</code>）并引到 PLC 输入（标 <code>X10 8 DI a.4</code>/<code>/A5-01.2</code>）。</td></tr>
+          <tr><td>电机 / 伺服（Cx-xx）</td><td>驱动器用设备框＋PROFINET 口，动力/编码器/抱闸/STO 按连接点展开（L1/L2/L3/PE/U/V/W/M/BR+/BR-/ENCODER）；柜外电机不画实体，以连接点 + 电缆页追溯。</td></tr>
+          <tr><td>阀岛（Dx-01）</td><td>阀岛输出画成 SUB-D 25 针/多针连接器，逐芯标芯线色与端子号，多芯电缆写规格（如 <code>25x0,34</code>）；每个阀位对应输出通道与功能文本。</td></tr>
+          <tr><td>操作面板 / 安全（H1/H3）</td><td>面板内按钮/指示灯逐一给 S/H 号 + 功能文本；安全回路（急停、安全门锁、安全继电器）单独页，并在连接点写 <code>SAFETY_IO</code> 类接口名。</td></tr>
+          <tr><td>清单（T4）</td><td>列：序号｜设备标识符｜型号｜部件编号｜制造商｜功能文本；<b>建议增列</b>「安装位置」（如 <code>+M+EC</code>、<code>+M+S</code>、<code>+M+CP</code>）与「页.列」（如 <code>/A0-01.4</code>）便于现场按图定位（吸收自 3.11 C13）；按设备标识排序，端子排本体、端板、固定件、标记条、附件逐项列出（端子在端子排标识下逐条）。</td></tr>
+          <tr><td>布局（T6）</td><td>3D 视图、前视图、尺寸标注、分层导轨图（配电盘_导轨 1/2/3）分开成页；尺寸以 mm 标注安装孔/导轨间距。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="diff">
+      <h2 style="margin-top:16px">2.9 与第 1 章标准的对照差异（审查发现）</h2>
+      <table>
+        <thead><tr><th>项</th><th>第 1 章《端子定义标准》图</th><th>国兴农补苗项目图纸</th><th>处理建议</th></tr></thead>
+        <tbody>
+          <tr><td>24V 电位名</td><td><code>1/L-/24V</code>、<code>1/L+/24V/A…F</code></td><td><code>1/DC-/0V</code>、<code>1/DC+/24V</code>、<code>2/DC+/24V</code></td><td><span class="badge b-ok">已决议</span> 统一采用 <code>1/DC-/0V</code>、<code>1/DC+/24V</code>（源号/极性/电压）；标准图与参考的 <code>1/L±/24V</code> 仅作历史/参考写法</td></tr>
+          <tr><td>强电端子段</td><td>PE 1–14；N 20–24；3L1 30–32；3L2 35–36；3L3 40–41</td><td>X11：L1、N1、PE、1、2、3；20–24；30–32；35–37（每相 3 只）</td><td>组起始步进 5 一致；段长按项目实际，段编号规则复用即可</td></tr>
+          <tr><td>0V 分配段</td><td>100（进线）＋101–116</td><td>100–109（进线 100 + 分配 101–109）</td><td>规则一致：100 为进线汇流端、1xx 顺排</td></tr>
+          <tr><td>+24V 分组</td><td>2xx，十位 1=A、2=B、3=C、4=E、5=F、6=RESERVE</td><td>210–213（第1组）、220–226（第2组）</td><td>百位/十位语义一致，分组字母与数字可映射</td></tr>
+          <tr><td>备用表达</td><td>排尾 260–274「RESERVE」段，不桥接</td><td>备用信号专页 H5-01/H5-02 + 通道标「备用」</td><td>两种预留机制并存：端子排预留 ＋ 页级预留，建议同时保留</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="check">
+      <h2 style="margin-top:16px">2.10 出图自检清单（提纯为可执行项）</h2>
+      <ol>
+        <li><b>页号</b>：新页先归功能段（A0 电源/A2 网络/A5 PLC/A6 分配/B 传感/C 驱动/D 阀岛/E 机器人/H 人机安全/T 报表布局），再取段内序号；同机构同类设备用同主号不同十位。</li>
+        <li><b>标识</b>：元件标识前 4 位＝所在页号；字母码按 IEC 默认；同页不重号；电缆以页前缀＋W＋序号。</li>
+        <li><b>电位</b>：跨页引用均带「页.列」；同电位名逐字一致；不同源/分组用不同源序号；PE、N、L 不混端。</li>
+        <li><b>端子</b>：X11 类强电排与 X21 类 24V 排分开；同电位才允许桥接；每组端子排两端有端板/固定件；端子图表里黑点桥接链不跨电位。</li>
+        <li><b>导线</b>：每行有颜色＋截面；柜内用缩写（RD 2,5），成品电缆用中文色名；小数统一逗号。</li>
+        <li><b>报表</b>：T4 清单包含端子/端板/附件；T4 每条带安装位置与页.列（C13）；T1 端子图表页数与端子排数一致；T2/T3 连接列表能反查到原理图页号。</li>
+        <li><b>版本</b>：封面图号、子版本、文件名、其余页页脚四处一致（本项目封面为 -01b、其余为 -01c，已发现不一致）。</li>
+        <li><b>目录</b>：AB-01/AB-02 覆盖全部 52 页，工厂代号分组正确、日期/编辑者已填。</li>
+      </ol>
+    </section>
+
+    <section id="ref">
+      <h2 style="margin-top:16px">2.11 参照来源</h2>
+      <p>本章规则的「上游」为 DMG DMU 50 参考项目《9187_S18GI_en_A.pdf》（Siemens 840D SL，145 页，A3 横向）。其设备标识（BMK）、页号/变体、安装位置结构标识、导线颜色标准（DIN EN 60204-1 §13.2 ＋ DESINA）、功能组体系以及与本项目的继承与裁剪对照，统一收录在 <a href="03-参考项目拆解.html">第 3 章 参考项目拆解</a>，本节不重复。</p>
+    </section>
+
+        <section id="demo2">
+      <h2 style="margin-top:16px">2.12 样本二：博西Demo v2（2026-05，23 页）</h2>
+      <p>作为第二份中文落地样本，用于验证 2.1–2.11 规则的可迁移性，并补充页库与端子排的实证。</p>
+      <table>
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>文档</td><td>《博西Demov2.pdf》：23 页，A4 横向，EPLAN 导出；项目号 4-26-167；图号 F20250826-02a（子版本 02）；图纸设计 冯樊篱 / 项目负责人 Feng.Fanli；创建 2026/4/13，最后编辑 2026/5/21</td></tr>
+          <tr><td>页架构</td><td>与 2.1 相同：EAA（AA-00 标题页/封页、AA-02 标识说明）→ EAB（AB-01 目录）→ EFS（12 页原理图，位置代号 EC）→ EPA（T4-01 柜内主要部件清单）→ ETB（T1-01 端子图表、T2-01 单线连接列表、T3-01 电缆连接列表、T6-01…04 电气盘布局）</td></tr>
+          <tr><td>目录</td><td>动态目录表（F06_002），列＝工厂代号(较高级别)｜位置代号｜页｜页描述｜增补页字段｜日期｜编辑者；范围写法 <code>目录 : =EAA/AA-00 - =ETB+EC/T6-04</code>（=结构标识/起始页 – =结构标识/结束页）</td></tr>
+          <tr><td>供电层级</td><td>外部 AC220V（<code>A0-00W31</code> 3x1,5 BN/BU/GNYE）→ <code>A0-01X21</code> → <code>A0-01T51</code>（AC220V→48V）/<code>A0-04T21</code>（AC220V→24V）→ <code>A0-04F31</code>（C4 微断）→ <code>1/DC+/24V</code>、<code>1/DC-/0V</code>；48V 支路 <code>100/DC+/48V</code>、<code>100/DC-/0V</code></td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>项</th><th>2.2 页库原写法（样本一）</th><th>博西Demo v2（样本二）</th><th>归纳规则</th></tr></thead>
+        <tbody>
+          <tr><td>PLC 页</td><td><code>A5-01</code> PLC供电；<code>A5-02</code> PLC IO</td><td><code>A5-01</code> PLC总览（I/O 分配内嵌，注释带 <code>/页.列</code> 引用）</td><td>PLC 类优先用 <code>A5-01</code> 总览内嵌 IO 分配；大型项目再拆 <code>A5-02</code></td></tr>
+          <tr><td>布局页</td><td>3D / 前视 / 尺寸 / 导轨 1-3</td><td><code>T6-01</code> 3D、<code>T6-02</code> 前视图、<code>T6-03</code> 配电盘_导轨、<code>T6-04</code> 配电盘_元件</td><td>布局按「3D → 前视 → 导轨 → 元件」递进</td></tr>
+          <tr><td>电位命名</td><td><code>0/L/230V</code>、<code>1/DC±/24V</code>、<code>2/DC+/24V</code></td><td>新增 <code>3/L/230V</code>、<code>3/N/230V</code>（内部 230V 第二路）、<code>0/PE/230V</code>、<code>100/DC+/48V</code>、<code>100/DC-/0V</code></td><td>源号可为序号或数字（100＝48V 支路），写法仍为 {源号}/{极性}/{电压}</td></tr>
+          <tr><td>端子排分段</td><td>（第 1 章标准排 <code>A0-02X1</code>）</td><td><code>A0-01X21</code>：PE 1–3｜N 20(进线)+21｜L 30(进线)+31｜0V 100(进线)+101–104｜+24V 210(进线)+211–214</td><td>与第 1 章编号哲学一致；<b>20→21、30→31 为进线→分配</b>，印证 4.7 变径跳线</td></tr>
+          <tr><td>部件清单</td><td>端子本体、端板、固定件、标记条逐条列出</td><td>端子 <code>ST 1,5-QUATTRO</code>(PXC.3031186)、<code>D-ST 2,5-QUATTRO</code>(PXC.3030514)、<code>ST 1,5-QUATTRO-PE</code>(PXC.3031209)；桥接件 <code>FBS 2-4</code>/<code>FBS 3-4</code>；端板 WAGO 249-116；部件编号带制造商前缀（PXC. / SIE. / WAGO. / MWP. / INO.）</td><td>印证 2.6 F6：型号/截面/附件由 T4 承载；部件编号前缀＝制造商缩写</td></tr>
+        </tbody>
+      </table>
+      <h3>对样本二的核查发现（已登记为待确认 O9–O13）</h3>
+      <table>
+        <thead><tr><th>编号</th><th>现象</th><th>与知识库冲突点</th><th>处理（以知识库为准）</th></tr></thead>
+        <tbody>
+          <tr><td>O9</td><td>图面仍有带前导 <code>-</code> 的标识：<code>-A0-00W31</code>（A0-00）、<code>-A5-01K31</code>（C1-20、H1-01）、<code>-A2-01A51</code>（E1-10）</td><td>与 O7 决议「统一不带前导 <code>-</code>」冲突</td><td>规范写法无前导；原图保留不改</td></tr>
+          <tr><td>O10</td><td>T2 单线连接列表中 B1-01 系列行写 <code>0.5</code>（点号），其余行写 <code>0,5</code>（逗号）</td><td>违反 2.5「小数用逗号」</td><td>规范为逗号写法 <code>0,5</code>；原图保留不改</td></tr>
+          <tr><td>O11</td><td>成品电缆芯线色中英混用：B1-01W11、C1-20W21 等用中文色名（棕/蓝/黑、红/黑/黄/白）；H1-01W22、H1-01W42 用字母（BN/BK/BU/WH/GN）</td><td>与 2.5「成品电缆芯线用中文色名」不一致</td><td>规范：成品缆芯用中文色名；原图保留不改</td></tr>
+          <tr><td>O12</td><td>B1-01X11 传感器电源：<code>101</code>(0V)→棕 <code>BN</code>、<code>211</code>(+24V)→蓝 <code>BU</code>；同页 <code>C1-10K11:M</code>→<code>BU</code>、<code>+24V</code>→<code>BN</code> 正确</td><td>与 O3 定稿「24V+＝BN 棕、0V＝BU 蓝」相反</td><td>规范：24V+＝BN、0V＝BU；原图保留不改</td></tr>
+          <tr><td>O13</td><td>E1-10 框注 <code>+EXT 机器人Safty_IO</code></td><td>2.8 / 国兴农图纸为 <code>Safe_IO</code>，拼写不一致</td><td>规范写法 <code>Safe_IO</code>；原图保留不改</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>处理原则：</b>O9–O13 仅作记录与对照，设计规范以本知识库为准；<b>原图不改</b>，保留作历史样本。</div>
+    </section>
+
+    <section id="sample3">
+      <h2 style="margin-top:16px">2.13 样本三：昆岭薄膜项目（28 页，2025-07~12）</h2>
+      <p>非夕科技（Flexiv Robotics）内部项目，A4 横向 28 页；用于把页库、端子/报表、部件清单与采购清单的规则再落一次实证。随附《昆岭项目-EL_partlist v01.xls》为采购清单。</p>
+      <table>
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>文档</td><td>《昆岭薄膜.pdf》：28 页，A4 横向（841×595），EPLAN 导出；图号 F20250710-01a（子版本 01a）；创建 2025/7/7，编辑 2025/12/31，多数页最后更改 2025/8/1；图纸设计 冯樊篱 / 项目负责人 Feng.Fanli，批准人 冯樊篱；客户、项目号栏空白</td></tr>
+          <tr><td>页架构</td><td>EAA（AA-00 标题页/封页、AA-02 标识说明）→ EAB（AB-01 目录）→ EFS（14 页原理图，位置代号 EC）→ EPA（T4-01…02 柜内主要部件清单）→ ETB（T1-01…03 端子/布局、T2-01…02 单线连接列表、T3-01…02 电缆连接列表、T6-02…03 布局）＝28 页</td></tr>
+          <tr><td>目录</td><td>同 2.12：列＝工厂代号(较高级别)｜位置代号｜页｜页描述｜增补页字段｜日期｜编辑者；范围写法 <code>目录 : =EAA/AA-00 - =ETB+EC/T6-03</code></td></tr>
+        </tbody>
+      </table>
+      <h3>页清单（28 页，可直接作小型单机项目模板）</h3>
+      <table>
+        <thead><tr><th>页号</th><th>页名</th><th>段</th><th>要点</th></tr></thead>
+        <tbody>
+          <tr><td>AA-00 / AA-02</td><td>标题页/封页、标识说明</td><td>EAA</td><td>封页字段：项目名称、客户、项目描述、项目号、制造商(公司)、类型、部件、增补说明、子版本、创建日期、编辑日期、页数；AA-02 含 <i>Equipment-specific ID example</i></td></tr>
+          <tr><td>AB-01</td><td>目录</td><td>EAB</td><td>动态目录 F06_002</td></tr>
+          <tr><td>A0-00</td><td>外部供电</td><td>EFS/EC</td><td>进线 <code>A0-00S41</code> 负载开关（LW26GS-20/03M2）→ <code>A0-00W31</code>；底部画接地系统：设备接地盘、设备门板、设备框架，接地螺钉 G1–G5</td></tr>
+          <tr><td>A0-01</td><td>主电源及内部供电</td><td>EFS/EC</td><td>总断路器 <code>A0-01F11</code>（5SY6216-8CC D16 2P）+ 变径跳线 <code>TS 2,5-4(1,5)</code>；插座支路 F31/F41/F51/F72；插座 X51 通用 220V、X71 机器人 220V（EA9XN310）</td></tr>
+          <tr><td>A0-04</td><td>DC 控制电压</td><td>EFS/EC</td><td>开关电源 <code>A0-04T21</code>（NDR-480-24）→ 直流微断 F31(4A)/F51(6A) → 端子 X21 210/220 路</td></tr>
+          <tr><td>A2-01</td><td>网络拓扑</td><td>EFS/EC</td><td>交换机 <code>A2-01A21</code>（TL-SG2008 工业级）；网线 <code>A2-01W31/W41/W51/W71/W81</code>（BK），<code>+EXT HPC_LAN</code></td></tr>
+          <tr><td>A5-01</td><td>PLC总览</td><td>EFS/EC</td><td>CPU 1214C DC/DC/DC（6ES7214-1AG40-0XB0），X10/X12 端子排，DI/DQ 注释带 <code>/页.列</code> 引用</td></tr>
+          <tr><td>A5-10</td><td>现场分配器</td><td>EFS/EC</td><td>SVLEC 12 端口 PNP 分线盒（981210），M8 分线系统，供电线 <code>A5-10W21</code>（14×0,34，多芯浅色线）</td></tr>
+          <tr><td>A6-01</td><td>机器人控制</td><td>EFS/EC</td><td>接触器 <code>A0-06K21</code>（3RT6018-1BB41）、安全继电器 <code>A6-01K31/K41</code>（RSL1PRBU）、<code>+EXT</code> 机器人 Safe_IO（<code>A2-01A51</code>）</td></tr>
+          <tr><td>B2-01</td><td>工具在位检测</td><td>EFS/EC</td><td>4 只光电 <code>B2-01B21/B31/B51/B71</code>（E3Z-R86），M8 4 芯电缆 XS3F-M8PVC4S5M，接 M8 分线系统</td></tr>
+          <tr><td>B2-05</td><td>机器人温度检测</td><td>EFS/EC</td><td>电子式温控器 <code>B2-05K21</code>（LU-920UY），K 型热电偶，继电器输出进 PLC DI</td></tr>
+          <tr><td>B3-01 / B3-02</td><td>安全光栅1_2 / 安全光栅3</td><td>EFS/EC</td><td>发射器自带线 2×0,5「棕 蓝」、传感器自带线 3×0,25「棕 蓝 黑」+ M8 延长线 3×0,34 + M8 对插接头，OSSD 进安全继电器</td></tr>
+          <tr><td>C1-10</td><td>地轨伺服控制</td><td>EFS/EC</td><td>V90 伺服 <code>C1-10K11</code>（6SL3210-5FB10-8UF0）+ 电机 <code>C1-10M21</code>（1FL6042-2AF21-1LA1）；供电 <code>3/L/230V</code>、<code>3/N/230V</code>；动力线 W21（BK/BN/GY/GNYE）、编码器线 W41</td></tr>
+          <tr><td>H1-01</td><td>操作面板</td><td>EFS/EC</td><td>触摸屏 <code>H1-01K21</code>（6AV2123-2MB03-0AX0）+ 按钮 <code>H1-01S21/S31/S41/S51/S52</code>（启动/停止/暂停/继续/急停，1 开 1 闭）经 X31；多芯线 <code>H1-01W31</code>（10×0,5）</td></tr>
+          <tr><td>H2-01</td><td>报警灯</td><td>EFS/EC</td><td>三色灯 <code>H2-01H51</code>（XVGB3SMA），原厂线 W31（绿黄红黑）+ 延长线 W32（棕白蓝灰，5×0,34），经快接插头 X53 与端子 X31</td></tr>
+          <tr><td>T4-01…02</td><td>柜内主要部件清单</td><td>EPA/EC</td><td>双栏（1–38 左｜39–76 右），逐只列出端子/桥接件/端板/终端固定；终端固定件用「终端固定H01–H13」标识</td></tr>
+          <tr><td>T1-01…02</td><td>端子图表</td><td>ETB/EC</td><td>按端子排分块：上连接点 a/b、线号、端子号、下连接点 c/d</td></tr>
+          <tr><td>T1-03</td><td>端子排布局</td><td>ETB/EC</td><td><b>独立布局页</b>：按物理顺序排出各端子排（含端板/隔板/终端固定位置），与 T1-01/02 配套</td></tr>
+          <tr><td>T2-01…02</td><td>单线连接列表</td><td>ETB/EC</td><td>列＝线号｜目标1｜目标2｜颜色｜截面积｜页号；连接点写法 <code>A0-01X11:30:A</code>、<code>A6-01K41:A2</code></td></tr>
+          <tr><td>T3-01…02</td><td>电缆连接列表</td><td>ETB/EC</td><td>同列；多芯电缆按芯逐行列出、每行重复电缆线号（如 <code>C2-01W41</code> 7 芯 BN/BNWH/GN/GNWH/BU/BUWH/YE）</td></tr>
+          <tr><td>T6-02…03</td><td>电气盘布局-前视图 / 配电盘_左右视角</td><td>ETB/EC</td><td>小型机箱只出 2 页布局：前视图带尺寸（750 mm 等）+ 左右视角</td></tr>
+        </tbody>
+      </table>
+      <h3>增量规则与实证（与知识库兼容）</h3>
+      <table>
+        <thead><tr><th>编号</th><th>规则 / 实证</th></tr></thead>
+        <tbody>
+          <tr><td>K1 供电路径</td><td>外部进线（A0-00）→ 主电源总断+插座支路（A0-01）→ DC 24V 电源+直流微断（A0-04）：开关电源 NDR-480-24 经 <code>A0-04F31/F51</code> 分两路 210/220 段进端子 <code>A0-01X21</code>；部品 <code>A0-01X11</code>（强电 N 21–23、PE 1–3、相 30–35、53）与 <code>A0-01X21</code>（0V 100/101–104、+24V 210/211–221、300/302）印证第 1 章与 2.4 编号体系</td></tr>
+          <tr><td>K2 接地系统</td><td>外部供电页固定画三处等电位：设备接地盘（G1–G4）、设备门板（G4）、设备框架（G5），线色 GNYE 1,5–2,5；结构标识写法 <code>=+-设备接地盘</code>、<code>=+-设备门板 1</code>、<code>=+-设备框架 1</code></td></tr>
+          <tr><td>K3 电位扩展</td><td>新增 <code>DC/L/230V</code>、<code>DC/N/230V</code>（给 DC 电源 AC 进线命名，源号用功能缩写）；同时印证 <code>0/L/230V</code>、<code>0/N/230V</code>、<code>0/PE/230V</code>、<code>3/L/230V</code>、<code>3/N/230V</code>、<code>20/PE/24V</code>、<code>1/DC+/24V</code>、<code>1/DC-/0V</code>、<code>2/DC+/24V</code>；源号允许序号（0/1/2/3/20）或功能缩写（DC）</td></tr>
+          <tr><td>K4 PROFINET 写法</td><td>端口写作 <code>A5-01K31:-X1 P1</code>（PLC X1 P1）、<code>C1-10K11:X150 P1</code>（V90 PROFINET 口）、<code>H1-01K21:LAN</code>（HMI）、<code>A2-01A51:LAN1</code>（安全 IO 模块）；网线线号 <code>A2-01W31/W41/W51/W71/W81</code></td></tr>
+          <tr><td>K5 变径跳线实证</td><td>图面直标 <code>变径跳线 TS 2,5-4(1,5)</code>（<code>A0-01X11</code> 端子跨 2,5→1,5 mm²），BOM 对应 <code>FBS RB_ST_2,5-1.5 PXC.3038943</code>，与 4.7 变径跳线规则一致</td></tr>
+          <tr><td>K6 T1-03 端子排布局</td><td>除端子图表 T1-01/02 外，另出一页「端子排布局」报表：按物理顺序列出全部端子排（含端板/隔板/终端固定件位置），可作为第 2 章 T1 页库的补充页型</td></tr>
+          <tr><td>K7 报表列</td><td>T2/T3 列固定为「线号｜目标1｜目标2｜颜色｜截面积｜页号」，线号列可空；颜色轴上缩写与中文并存；T2 页脚残留模板串 <code>MY_F27_004-V03_A3-sheet</code>（记录 O14）</td></tr>
+          <tr><td>K8 T4 写法</td><td>双栏 38 行/栏，跨页续号（1–76 / 77–108）；端子/桥接件/端板逐只（片）列出不合并；<b>附件类用简化标识</b>：终端固定件写作「终端固定H01–H13」，不套五段式（建议纳入 2.6/2.8 附件命名细则）；部件编号带制造商前缀（PXC./SIE./WAGO./MW./施耐德）</td></tr>
+          <tr><td>K9 采购清单</td><td>《昆岭项目-EL_partlist v01.xls》Sheet1 列＝序号｜名称｜型号｜品牌｜数量｜单位｜单价｜总价｜采购链接；按物料合并订货（端子按盒、桥接件/端板按袋、线缆按根 10m 定长、耗材按套）；与 T4 分工：T4 按设备标识逐只出图，采购清单按物料+数量+价格，不入图，作采购附件——<b>建议把 xls 列为项目 BOM 的采购侧配套表</b>（两表须保持型号一致）</td></tr>
+          <tr><td>K10 电缆号段扩展</td><td>除 C1-10/15/20、C2-01、C3-01 外，新见 <code>C3-10</code>（总线阀岛）、<code>C3-15/C3-16</code>、<code>D2-01</code>、<code>H3-01/02/03/10</code>、<code>C1-15</code> 分支；均按 <code>页前缀-W-序号</code>（W31 电源、W41 编码器/信号、W51 刹车、W61/W71/W81 传感器/通讯）</td></tr>
+        </tbody>
+      </table>
+      <h3>对样本三的核查发现（记录，原图与 xls 不改）</h3>
+      <table>
+        <thead><tr><th>编号</th><th>现象</th><th>冲突点</th><th>处理（以知识库为准）</th></tr></thead>
+        <tbody>
+          <tr><td>（同 O9 类）</td><td>仍有前导 <code>-</code>：<code>-A0-00W31</code>、<code>-A5-01K31</code>、<code>-A5-10X21</code>、<code>-X10</code>、<code>-A2-01A51</code>、<code>-H2-01H51</code></td><td>O7 决议「统一无前导」</td><td>规范写法去掉 <code>-</code>；原图不改</td></tr>
+          <tr><td>（同 O10 类）</td><td>T2/T3 中 <code>0.5</code> 与 <code>0,5</code> 混用（B2-01、B3-01 页段及 H2-01 行出现点号）</td><td>2.5「小数用逗号」</td><td>规范用 <code>0,5</code>；原图不改</td></tr>
+          <tr><td>（同 O13 类）</td><td>A6-01、H1-01 框注 <code>机器人Safty_IO</code></td><td>2.8 规范写法 <code>Safe_IO</code></td><td>规范 <code>Safe_IO</code>；原图不改</td></tr>
+          <tr><td>（同 O11 类）</td><td>T2/T3 成品缆芯色中英混用（H2-01W31 用中文「绿 黄 红 黑」，C1-15W21 用「蓝 黑」，其余用 GN/WH 等缩写）</td><td>2.5「成品电缆芯线用中文色名」</td><td>规范二选一固定中文色名；原图不改</td></tr>
+          <tr><td>O14</td><td>T2-01/T3-01 页脚残留模板串 <code>MY_F27_004-V03_A3-sheet</code></td><td>报表标题块不应带模板名</td><td>记录，规范为清空模板串；原图不改</td></tr>
+          <tr><td>O15</td><td>采购清单与 T4 型号不一致：开关电源 SDR-480-24 vs T4 <code>NDR-480-24</code>；断路器 <code>5SY6106-8CC</code> vs T4 <code>5SY6106-7CC</code>、<code>5SY5106-6CC</code> vs T4 <code>5SY5106-7CC</code>；继电器 2900299×3 vs T4 <code>RSL1PRBU</code>×2</td><td>两表须一致（K9）</td><td>以原理图/T4 为准待核对；记录，两表均不改</td></tr>
+          <tr><td>O16</td><td>采购清单含触摸屏 <code>6AV2123-2MB03-0AX0</code>（H1-01K21），T4 提取文本未见对应行</td><td>T4 完整性</td><td>⚠ 待核实 T4 是否漏项；记录</td></tr>
+          <tr><td>（同 O4 类）</td><td>封面/末页编辑日期 2025/12/31，其余页最后更改 2025/8/1；封面页数 28 与目录一致</td><td>属性刷新遗漏</td><td>记录；出图前须刷新项目属性</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>处理原则：</b>样本三全部核查项仅记录与对照，设计规范以本知识库为准；<b>原图与 xls 不改</b>，保留作历史样本。</div>
+    </section>
+
+<footer>电气图设计知识库 · 第 2 章 通用设计规范 · 生成日期 2026-12-28 · 本地离线文件</footer>
+  </main>
+</div>
+</body>
+</html>

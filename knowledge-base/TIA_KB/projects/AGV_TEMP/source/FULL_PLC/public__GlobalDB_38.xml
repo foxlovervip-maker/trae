@@ -1,0 +1,331 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T12:34:33.9955331Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="Timer" Datatype="Array[0..7] of IEC_TIMER" Version="1.0" />
+    <Member Name="ini" Datatype="Struct">
+      <Member Name="iniPro" Datatype="Bool" />
+      <Member Name="iniDone" Datatype="Bool" />
+      <Member Name="step" Datatype="Int" />
+      <Member Name="up" Datatype="Array[0..5] of Bool" />
+      <Member Name="time" Datatype="Array[0..5] of IEC_TIMER" Version="1.0" />
+    </Member>
+    <Member Name="status" Datatype="Struct">
+      <Member Name="busy" Datatype="Bool" />
+    </Member>
+    <Member Name="auto" Datatype="Struct">
+      <Member Name="1#取料过程中" Datatype="Bool" />
+      <Member Name="1#取料step" Datatype="Int" />
+      <Member Name="让agv到1#位置" Datatype="Bool" />
+      <Member Name="agv到1#位置" Datatype="Bool" />
+      <Member Name="1#robot抓取物料" Datatype="Bool" />
+      <Member Name="robot_plan_id" Datatype="Int" />
+      <Member Name="1#robot抓取物料完成" Datatype="Bool" />
+      <Member Name="up" Datatype="Bool" />
+      <Member Name="agv" Datatype="Struct">
+        <Member Name="agvError" Datatype="Bool" />
+        <Member Name="robotHomePos" Datatype="Bool" />
+        <Member Name="targetPos" Datatype="Int" />
+        <Member Name="startNavigation" Datatype="Bool" />
+        <Member Name="stopNavigation" Datatype="Bool" />
+        <Member Name="busy" Datatype="Bool" />
+        <Member Name="navi_done" Datatype="Bool" />
+        <Member Name="stop_Navi_done" Datatype="Bool" />
+        <Member Name="errorCode" Datatype="Word" />
+      </Member>
+      <Member Name="agv_robot" Datatype="Struct">
+        <Member Name="Navi_command" Datatype="Bool" />
+        <Member Name="Navi_station" Datatype="Int" />
+        <Member Name="robot_plan_id_in" Datatype="Int" />
+        <Member Name="robot_done_in" Datatype="Bool" />
+        <Member Name="agv_target_pos" Datatype="Int" />
+        <Member Name="robot_plan_id_out" Datatype="Int" />
+        <Member Name="start_Navi_" Datatype="Bool" />
+        <Member Name="busy" Datatype="Bool" />
+        <Member Name="done_out" Datatype="Bool" />
+      </Member>
+    </Member>
+    <Member Name="alarm" Datatype="Array[0..7] of Word" />
+    <Member Name="hmi" Datatype="Struct" Remanence="Retain">
+      <Member Name="主页" Datatype="Struct">
+        <Member Name="机器人状态" Datatype="Bool" />
+      </Member>
+      <Member Name="AMR" Datatype="Struct">
+        <Member Name="basicInfo" Datatype="Struct">
+          <Member Name="heartBeat" Datatype="Bool" />
+          <Member Name="emStop" Datatype="Bool" />
+          <Member Name="locationCredibilityDint" Datatype="DWord" />
+          <Member Name="locationCredibility" Datatype="Real" />
+          <Member Name="positioningConfirmSts" Datatype="Int" />
+          <Member Name="posXDWord" Datatype="DWord" />
+          <Member Name="posX" Datatype="Real" />
+          <Member Name="posYDword" Datatype="DWord" />
+          <Member Name="posY" Datatype="Real" />
+          <Member Name="posRZDword" Datatype="DWord" />
+          <Member Name="posRZ" Datatype="Real" />
+          <Member Name="ip" Datatype="Struct">
+            <Member Name="ip1" Datatype="Int" />
+            <Member Name="ip2" Datatype="Int" />
+            <Member Name="ip3" Datatype="Int" />
+            <Member Name="ip4" Datatype="Int" />
+            <Member Name="ip1Str" Datatype="String" />
+            <Member Name="ip2Str" Datatype="String" />
+            <Member Name="ip3Str" Datatype="String" />
+            <Member Name="ip4Str" Datatype="String" />
+            <Member Name="pointStr" Datatype="String" />
+          </Member>
+          <Member Name="ipAddr" Datatype="String">
+            <StartValue>'192.168.2.154'</StartValue>
+          </Member>
+          <Member Name="btn_reset" Datatype="Bool" />
+        </Member>
+        <Member Name="batteryInfo" Datatype="Struct">
+          <Member Name="voltageDword" Datatype="DWord" />
+          <Member Name="voltage" Datatype="Real" />
+          <Member Name="currentDword" Datatype="DWord" />
+          <Member Name="current" Datatype="Real" />
+          <Member Name="elecQuantity" Datatype="DInt" />
+          <Member Name="chargingSts" Datatype="Bool" />
+          <Member Name="chargeBtn" Datatype="Bool" />
+        </Member>
+        <Member Name="operation" Datatype="Struct">
+          <Member Name="reLocationBtn" Datatype="Bool" />
+          <Member Name="confirmLocation" Datatype="Bool" />
+          <Member Name="confirmLocation_auto" Datatype="Bool" />
+          <Member Name="occupyCtrolBtn" Datatype="Bool">
+            <Comment>
+              <MultiLanguageText Lang="zh-CN">抢占控制权</MultiLanguageText>
+            </Comment>
+          </Member>
+          <Member Name="releaseCtrolBtn" Datatype="Bool" />
+          <Member Name="navigationBtn" Datatype="Bool" />
+          <Member Name="navigationStation" Datatype="Int" />
+        </Member>
+        <Member Name="io" Datatype="Struct">
+          <Member Name="inputSts" Datatype="Struct">
+            <Member Name="DI_0" Datatype="Bool" />
+            <Member Name="DI_1" Datatype="Bool" />
+            <Member Name="DI_2" Datatype="Bool" />
+            <Member Name="DI_3" Datatype="Bool" />
+            <Member Name="DI_4" Datatype="Bool" />
+            <Member Name="DI_5" Datatype="Bool" />
+            <Member Name="DI_6" Datatype="Bool" />
+            <Member Name="DI_7" Datatype="Bool" />
+          </Member>
+          <Member Name="outputSts" Datatype="Struct">
+            <Member Name="DO_0" Datatype="Bool" />
+            <Member Name="DO_1" Datatype="Bool" />
+            <Member Name="DO_2" Datatype="Bool" />
+            <Member Name="DO_3" Datatype="Bool" />
+            <Member Name="DO_4" Datatype="Bool" />
+            <Member Name="DO_5" Datatype="Bool" />
+            <Member Name="DO_6" Datatype="Bool" />
+            <Member Name="DO_7" Datatype="Bool" />
+          </Member>
+          <Member Name="outputSwitch" Datatype="Struct">
+            <Member Name="DO_0_true" Datatype="Bool" />
+            <Member Name="DO_1_true" Datatype="Bool" />
+            <Member Name="DO_2_true" Datatype="Bool" />
+            <Member Name="DO_3_true" Datatype="Bool" />
+            <Member Name="DO_4_true" Datatype="Bool" />
+            <Member Name="DO_5_true" Datatype="Bool" />
+            <Member Name="DO_6_true" Datatype="Bool" />
+            <Member Name="DO_7_true" Datatype="Bool" />
+          </Member>
+        </Member>
+      </Member>
+      <Member Name="Robot" Datatype="Struct">
+        <Member Name="basicInfo" Datatype="Struct">
+          <Member Name="heartBeat" Datatype="Bool" />
+          <Member Name="emStop" Datatype="Bool" />
+          <Member Name="reset_btn" Datatype="Bool" />
+          <Member Name="jointAngle0_DWORD" Datatype="DWord" />
+          <Member Name="jointAngle0_real" Datatype="Real" />
+          <Member Name="pos_x" Datatype="Real" />
+          <Member Name="pos_y" Datatype="Real" />
+          <Member Name="pos_z" Datatype="Real" />
+          <Member Name="pos_rx" Datatype="Real" />
+          <Member Name="pos_ry" Datatype="Real" />
+          <Member Name="pos_rz" Datatype="Real" />
+          <Member Name="plan_id" Datatype="DInt" />
+          <Member Name="speed" Datatype="DInt" />
+          <Member Name="running" Datatype="Bool" />
+          <Member Name="paused" Datatype="Bool" />
+          <Member Name="remote" Datatype="Bool" />
+          <Member Name="programReq" Datatype="Bool" />
+          <Member Name="motorOn" Datatype="Bool" />
+          <Member Name="fault" Datatype="Bool" />
+          <Member Name="ip" Datatype="String">
+            <StartValue>'192.168.2.156'</StartValue>
+          </Member>
+        </Member>
+        <Member Name="operation" Datatype="Struct">
+          <Member Name="plan_id" Datatype="DInt" />
+          <Member Name="speed" Datatype="DInt">
+            <StartValue>60</StartValue>
+          </Member>
+          <Member Name="start" Datatype="Bool" />
+          <Member Name="enable" Datatype="Bool" />
+          <Member Name="pause" Datatype="Bool" />
+          <Member Name="validate" Datatype="Bool" />
+          <Member Name="stop" Datatype="Bool" />
+          <Member Name="reset" Datatype="Bool" />
+          <Member Name="motor_on" Datatype="Bool" />
+        </Member>
+        <Member Name="cam" Datatype="Struct">
+          <Member Name="heartBeat" Datatype="Bool" />
+          <Member Name="camResult" Datatype="Bool" />
+          <Member Name="data_x" Datatype="Real" />
+          <Member Name="data_y" Datatype="Real" />
+          <Member Name="data_z" Datatype="Real" />
+          <Member Name="data_rx" Datatype="Real" />
+          <Member Name="data_ry" Datatype="Real" />
+          <Member Name="data_rz" Datatype="Real" />
+          <Member Name="pro_id" Datatype="Int" />
+          <Member Name="light_btn" Datatype="Real" />
+        </Member>
+        <Member Name="io" Datatype="Struct">
+          <Member Name="input" Datatype="Struct">
+            <Member Name="DI_0" Datatype="Bool" />
+            <Member Name="DI_1" Datatype="Bool" />
+            <Member Name="DI_2" Datatype="Bool" />
+            <Member Name="DI_3" Datatype="Bool" />
+            <Member Name="DI_4" Datatype="Bool" />
+            <Member Name="DI_5" Datatype="Bool" />
+            <Member Name="DI_6" Datatype="Bool" />
+            <Member Name="DI_7" Datatype="Bool" />
+          </Member>
+          <Member Name="output" Datatype="Struct">
+            <Member Name="DO_0" Datatype="Bool" />
+            <Member Name="DO_1" Datatype="Bool" />
+            <Member Name="DO_2" Datatype="Bool" />
+            <Member Name="DO_3" Datatype="Bool" />
+            <Member Name="DO_4" Datatype="Bool" />
+            <Member Name="DO_5" Datatype="Bool" />
+            <Member Name="DO_6" Datatype="Bool" />
+            <Member Name="DO_7" Datatype="Bool" />
+          </Member>
+          <Member Name="outputSwitch" Datatype="Struct">
+            <Member Name="DO_0" Datatype="Bool" />
+            <Member Name="DO_1" Datatype="Bool" />
+            <Member Name="DO_2" Datatype="Bool" />
+            <Member Name="DO_3" Datatype="Bool" />
+            <Member Name="DO_4" Datatype="Bool" />
+            <Member Name="DO_5" Datatype="Bool" />
+            <Member Name="DO_6" Datatype="Bool" />
+            <Member Name="DO_7" Datatype="Bool" />
+          </Member>
+        </Member>
+      </Member>
+    </Member>
+    <Member Name="aDint" Datatype="DInt" />
+    <Member Name="aDint_shl" Datatype="DInt" />
+    <Member Name="bDint" Datatype="DInt" />
+    <Member Name="cReal" Datatype="Real" />
+    <Member Name="Plus" Datatype="Array[0..31] of Bool" />
+    <Member Name="Now_ActNum" Datatype="Int" />
+    <Member Name="Now_Step" Datatype="Int" />
+    <Member Name="autoTest" Datatype="Struct" Remanence="Retain">
+      <Member Name="autoPro" Datatype="Bool" />
+      <Member Name="step" Datatype="Int" />
+      <Member Name="start" Datatype="Bool" />
+      <Member Name="stop" Datatype="Bool" />
+      <Member Name="ini" Datatype="Bool" />
+      <Member Name="up" Datatype="Array[0..9] of Bool" />
+      <Member Name="agvStation" Datatype="Array[0..512] of Int" />
+      <Member Name="robotPlan" Datatype="Array[0..512] of Int" />
+      <Member Name="homePos" Datatype="Bool" />
+    </Member>
+    <Member Name="End_Check" Datatype="Int" />
+    <Member Name="1_Cycle" Datatype="Bool" Remanence="Retain" />
+    <Member Name="CmdIDX" Datatype="Int" />
+    <Member Name="CMD超时报警" Datatype="Bool" />
+    <Member Name="PLC_Ver" Datatype="Real">
+      <StartValue>4.55</StartValue>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>100</MemoryReserve>
+      <Name>public</Name>
+      <Namespace />
+      <Number>38</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

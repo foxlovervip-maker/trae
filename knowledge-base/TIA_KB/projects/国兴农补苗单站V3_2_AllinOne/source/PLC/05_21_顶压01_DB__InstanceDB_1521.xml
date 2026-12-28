@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T13:00:24.5103785Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.InstanceDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <HeaderAuthor>fengf</HeaderAuthor>
+      <InstanceOfName>05_01_Valve_Function_V1</InstanceOfName>
+      <InstanceOfType>FB</InstanceOfType>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="ManuMode" Datatype="Bool" />
+    <Member Name="AutoMode" Datatype="Bool" />
+    <Member Name="Auto_Home_i" Datatype="Bool" />
+    <Member Name="Auto_Work_i" Datatype="Bool" />
+    <Member Name="HMI_Home_i" Datatype="Bool" />
+    <Member Name="HMI_Work_i" Datatype="Bool" />
+    <Member Name="Home_Pos_OK_Delay0.1s" Datatype="Int" />
+    <Member Name="Work_Pos_OK_Delay0.1s" Datatype="Int" />
+    <Member Name="Mounted_Real_Home_SENS" Datatype="Bool" />
+    <Member Name="Mounted_Real_Work_SENS" Datatype="Bool" />
+    <Member Name="Home_iLockOK_i" Datatype="Bool" />
+    <Member Name="Work_iLockOK_i" Datatype="Bool" />
+    <Member Name="Reset_Alarm_i" Datatype="Bool" />
+    <Member Name="Safety_iLockOK_i" Datatype="Bool" />
+    <Member Name="Alarm_Delay0.1S" Datatype="Int" />
+    <Member Name="Q_Hold" Datatype="Bool" />
+  </Section>
+  <Section Name="Output">
+    <Member Name="Home_OutPut" Datatype="Bool" />
+    <Member Name="Work_OutPut" Datatype="Bool" />
+    <Member Name="Home_Pos_OK" Datatype="Bool" />
+    <Member Name="Work_Pos_OK" Datatype="Bool" />
+    <Member Name="Alarm" Datatype="Bool" />
+  </Section>
+  <Section Name="InOut">
+    <Member Name="Home_Pos_i" Datatype="Bool" />
+    <Member Name="Work_Pos_i" Datatype="Bool" />
+  </Section>
+  <Section Name="Static">
+    <Member Name="Plus" Datatype="Array[0..7] of Bool" />
+    <Member Name="Home_doing" Datatype="Bool" />
+    <Member Name="Work_doing" Datatype="Bool" />
+    <Member Name="HomePos_DelayTimer" Datatype="Int" />
+    <Member Name="WorkPos_DelayTimer" Datatype="Int" />
+    <Member Name="Not_HomePos_DelayTimer" Datatype="Int" />
+    <Member Name="Not_WorkPos_DelayTimer" Datatype="Int" />
+    <Member Name="Sensor_ERR_DeleyTimer" Datatype="Int" />
+    <Member Name="Alarm_Delay_temp" Datatype="Int" />
+    <Member Name="Alarmed" Datatype="Bool" />
+  </Section>
+</Sections></Interface>
+      <Name>05_21_顶压01_DB</Name>
+      <Namespace />
+      <Number>1521</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.InstanceDB>
+</Document>

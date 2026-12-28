@@ -1,0 +1,71 @@
+MultiLingualTexts:
+  - id: MLC_3y7
+    zh-CN: 人工拖拽，停止程序为人工复位按钮
+  - id: MLC_5BP
+    zh-CN: 一键启动，停止程序为自动
+  - id: MLC_46Q
+    zh-CN: 上电使能
+  - id: MLC_398
+    zh-CN: 预停止toRBT_BIT8
+  - id: MLC_4pq
+    zh-CN: 复位自动启动
+  - id: MLC_YR
+    zh-CN: 人工拖拽模式打开+回原模式
+  - id: MLC_vR
+    zh-CN: 浮动使能（拖拽模式下）
+  - id: MLC_3zu
+    zh-CN: 拖拽机器人到安全区域判断
+  - id: MLC_3RW
+    zh-CN: 倍率由HMI上输入，且断电保持
+  - id: MLC_4rC
+    zh-CN: 程序倍率设定错误判断，feedrade =>0
+  - id: MLC_3LK
+    zh-CN: 机器人上使能
+  - id: MLC_4DJ
+    zh-CN: 'Step1: PLC设置  “允许运动”、“打开电机” 信号为 1，并保持     _V2更新为脉冲发出使能信号'
+  - id: MLC_5Bq
+    zh-CN: 机器人停止信号（HMI 按钮可以无视工作模式）
+  - id: MLC_4Sc
+    zh-CN: 机器人启动信号（HMI 按钮可以无视工作模式）
+  - id: MLC_3kz
+    zh-CN: 机器人暂停信号（HMI 按钮可以无视工作模式）
+  - id: MLC_52g
+    zh-CN: 机器人继续（暂停恢复）
+  - id: MLC_gA
+    zh-CN: 循环启动和循环停止 信号处理
+  - id: MLC_4Cz
+    zh-CN: ' Step2: 机器人设置  “程序请求” 信号为 1，并保持>>Step3: PLC设置  “确认程序” 信号为 1，脉冲200ms'
+  - id: MLC_58v
+    zh-CN: ' Step4: 机器人设置  “程序请求” 信号为 0，并保持>>>>Step5: PLC设置  “启动程序” 信号为 1，脉冲200ms	'
+  - id: MLC_4NC
+    zh-CN: 复位继续
+  - id: MLC_4VE
+    zh-CN: ' 循环启动：（重复发出启动信号脉冲）'
+  - id: MLC_dR
+    zh-CN: ' 循环启动：程序启动后，复位循环启动脉冲和脉冲前置条件'
+  - id: MLC_3Wn
+    zh-CN: STEP30_程序结束_SET
+  - id: MLC_aZ
+    zh-CN: 程序结束_RESET
+  - id: MLC_49P
+    zh-CN: ' 复位机器人错误状态'
+  - id: MLC_3ZS
+    zh-CN: errorCode
+  - id: MLC_3zT
+    zh-CN: |+
+      0.急停被按下
+      1.robot  not in external mode
+      2.robot   fault
+      3.没有fault时，manual enable 后 motor on 无信号
+      4.启动时没有motor on
+      5.启动时  程序号为0
+      6. 启动时  plan id与设置的id不相等
+      7.启动时  速度为0
+      8.启动时  request 不为1
+      9.启动后 running没有为1
+      10.停止后 robot 仍在busy 状态
+      11.modbus client 没有连接上robot
+      12.busy 超时报警
+
+      外部client信号的报警
+

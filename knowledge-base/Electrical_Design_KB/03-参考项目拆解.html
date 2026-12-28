@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电气图设计知识库 · 03 参考项目拆解（9187_S18GI）</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#5b6675;
+    --line:#dfe4ea; --brand:#0b5cad; --brand-soft:#e8f1fb;
+    --ok:#0d7a45; --warn:#a35b00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font:14.5px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",Segoe UI,sans-serif}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .layout{display:flex;min-height:100vh}
+  aside{width:264px;flex:0 0 264px;background:var(--panel);border-right:1px solid var(--line);
+    padding:20px 16px 30px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{font-weight:700;font-size:16px;letter-spacing:.5px;color:var(--brand);
+    padding-bottom:12px;border-bottom:2px solid var(--brand);margin-bottom:10px}
+  .brand small{display:block;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .chaps{display:flex;flex-direction:column;gap:4px;margin:8px 0 12px}
+  .chaps a{font-size:12.5px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+  .chaps a.on{background:var(--brand-soft);border-color:#bcd6f2;color:var(--brand);font-weight:600}
+  .chaps a:hover{text-decoration:none;background:var(--brand-soft)}
+  .toc{list-style:none;margin:0;padding:0;font-size:13.5px}
+  .toc a{display:block;color:var(--ink);padding:5px 8px;border-radius:6px}
+  .toc a:hover{background:var(--brand-soft);text-decoration:none}
+  .toc .lvl{font-size:11px;color:#8a93a0;letter-spacing:1px;margin:14px 8px 4px}
+  .meta{margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--muted);line-height:1.8}
+  main{flex:1;min-width:0;padding:28px 40px 60px;max-width:1180px}
+  h1{font-size:25px;margin:0 0 4px;letter-spacing:.3px}
+  .crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  h2{font-size:19px;margin:38px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+  h3{font-size:15.5px;margin:22px 0 8px}
+  p{margin:8px 0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:6px 22px 20px;margin-top:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+  th{background:#f0f4f9;font-weight:600;white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbfd}
+  code{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;
+    background:#eef1f5;border-radius:4px;padding:1px 5px}
+  .badge{display:inline-block;font-size:11px;line-height:1;padding:4px 7px;border-radius:999px;
+    vertical-align:1px;white-space:nowrap;font-weight:600}
+  .b-ok{background:#e3f5ec;color:var(--ok);border:1px solid #b6e0c9}
+  .b-warn{background:#fdf0dd;color:var(--warn);border:1px solid #f0cf9b}
+  .b-info{background:var(--brand-soft);color:var(--brand);border:1px solid #bcd6f2}
+  .sw{display:inline-block;width:20px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.25);
+    vertical-align:middle;margin-right:6px}
+  .callout{border-left:4px solid var(--brand);background:var(--brand-soft);
+    border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:13.5px}
+  .callout.warn{border-color:var(--warn);background:#fdf6e9}
+  .callout.ok{border-color:var(--ok);background:#edf8f2}
+  .formula{font-family:Consolas,"Cascadia Mono",monospace;font-size:14px;background:#eef1f5;
+    border-radius:8px;padding:12px 14px;margin:10px 0;line-height:1.9;overflow:auto}
+  .formula b{color:var(--brand)}
+  .formula i{font-style:normal;color:var(--muted)}
+  ul,ol{margin:6px 0;padding-left:22px}
+  li{margin:3px 0}
+  footer{color:var(--muted);font-size:12px;margin-top:30px;text-align:center}
+  @media print{ aside{display:none} main{padding:0;max-width:none} section{box-shadow:none;break-inside:avoid} }
+  @media (max-width:920px){
+    .layout{display:block} aside{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+    main{padding:18px 16px 40px}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">电气图设计知识库</a><small>EPLAN Electric P8 2022 · 内部规范与图纸标准</small></div>
+    <div class="chaps">
+      <a href="index.html">知识库总览</a>
+      <a href="01-端子定义标准.html">第 1 章 端子设计标准</a>
+      <a href="02-通用设计规范.html">第 2 章 通用设计规范</a>
+      <a class="on" href="03-参考项目拆解.html">第 3 章 参考框架与标准</a>
+      <a href="04-装配标识规范.html">第 4 章 装配标识规范</a>
+    </div>
+    <ul class="toc">
+      <li class="lvl">第 3 章 参考项目拆解</li>
+      <li><a href="#overview">3.1 文档概况</a></li>
+      <li><a href="#order">3.2 页序结构与页号变体</a></li>
+      <li><a href="#bmk">3.3 设备标识（BMK）</a></li>
+      <li><a href="#site">3.4 安装位置结构标识</a></li>
+      <li><a href="#color">3.5 导线颜色标准</a></li>
+      <li><a href="#groups">3.6 功能组体系</a></li>
+      <li><a href="#iotable">3.7 功能总览与 I/O 分配表</a></li>
+      <li><a href="#layout">3.8 LU 布局页与端子位置图</a></li>
+      <li><a href="#inherit">3.9 与本项目的继承 / 裁剪</a></li>
+      <li><a href="#todo">3.10 可借鉴清单</a></li>
+      <li><a href="#ref2">3.11 参考样本二：ecoMill 50（9145）</a></li>
+    </ul>
+    <div class="meta">
+      样本：《9187_S18GI_en_A.pdf》<br>
+      DMG Machine Tools (Shanghai) · DMU 50<br>
+      CNC: Siemens 840D SL · 项目 9187<br>
+      145 页 · A3 横向 · 拆解日期 2026-12-28
+    </div>
+  </aside>
+
+  <main>
+    <div class="crumb">电气图设计知识库 / 第 3 章 / 参考项目拆解</div>
+    <h1>03 参考项目拆解（9187_S18GI）</h1>
+    <p style="margin-top:2px;color:var(--muted)">作为通用知识：本章提炼一套成熟参考框架（BMK 标识、页号与变体、安装位置前缀、导线颜色标准、功能组体系、I/O 分配表、布局页），可直接迁移到其它项目；DMU 50 的具体参数只作例证。继承关系与裁剪差异见 3.9。</p>
+
+    <section id="overview">
+      <h2 style="margin-top:16px">3.1 文档概况</h2>
+      <table>
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>文档</td><td>《9187_S18GI_en_A.pdf》——DMU 50 机床完整电柜文档（英文版，A 版）</td></tr>
+          <tr><td>规模</td><td>145 页，A3 横向，EPLAN 导出；有完整封面、目录、说明页、原理图、清单、布局、I/O 表</td></tr>
+          <tr><td>项目/单位</td><td>项目号 <code>9187</code>；图号 <code>9187_S18GI EN</code>；DMG Machine Tools (Shanghai) Ltd.；创建 28.04.2015，打印 26.01.2016</td></tr>
+          <tr><td>设备</td><td>DMU 50 五轴加工中心，CNC 单元 Siemens SINUMERIK 840D SL，带手轮、30 刀位刀库、激光/测头刀具检测</td></tr>
+        </tbody>
+      </table>
+      <p><b>封面电气参数块（提纯为封面要素清单）</b>：电源接法 <code>400V 3/N,PE 50/60Hz</code>｜总功率 34 kVA｜主驱动转速 18 000 rpm｜最大电流 In max 55 A｜最大熔断 63 A｜额定短路分断能力 1.5 kA｜NC 回转工作台｜刀库 30 把｜测量系统 X-Y-Z 轴｜操作模式 2/3/4｜手轮｜激光刀具测量｜刀具破损检测 TT160｜指示灯。</p>
+    </section>
+
+    <section id="order">
+      <h2 style="margin-top:16px">3.2 页序结构与页号变体</h2>
+      <table>
+        <thead><tr><th>页序</th><th>内容</th><th>页号示例</th></tr></thead>
+        <tbody>
+          <tr><td>1–2</td><td>完整文档封面（含封面电气参数块、修订/责任栏）</td><td>—</td></tr>
+          <tr><td>3–6</td><td>图纸目录（四页，逐页列「序号 / 类别 / 页名 / 页号」）</td><td>—</td></tr>
+          <tr><td>7</td><td>设备封面</td><td><code>00-DB/012</code></td></tr>
+          <tr><td>8–10</td><td>说明页：设备标识、安装位置结构标识、导线颜色识别标准</td><td><code>01-DB/001</code>、<code>02-DB/001</code>、<code>04-DB/001</code></td></tr>
+          <tr><td>11</td><td>功能总览（总线拓扑）</td><td><code>01-FA/002</code></td></tr>
+          <tr><td>12–122</td><td>原理图（按功能组 A0…G9 分段）</td><td><code>A0-00/001</code>、<code>A1-06/001</code>、<code>C1-01/002</code>、<code>D1-21/001</code></td></tr>
+          <tr><td>123–124</td><td>设备清单 / 部件清单</td><td>Parts list 1–2</td></tr>
+          <tr><td>125–139</td><td>布局图：电柜端子位置、安装板、侧视图、面板、机床各视图、介质供给、刀库、排屑器</td><td><code>01-LU01/1</code>、<code>05-LU03/1</code>、<code>15-LU01/1</code></td></tr>
+          <tr><td>140–144</td><td>I/O 分配表（Allocation list inputs/outputs 1–5）</td><td>—</td></tr>
+          <tr><td>145</td><td>总线连接表（Allocation list bus connection Control）</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <h3>页号 / 变体 规则（提纯）</h3>
+      <ul>
+        <li><b>两段式页号</b>：<code>功能段字母+数字 - 段内两位序号</code>，如 <code>A0-00</code>、<code>C1-02</code>、<code>F8-19</code>；参考项目原理图统一「页号/变体」写法，如 <code>A0-00/001</code>、<code>A0-00/002</code>（O6 决议：本企业不启用变体后缀）。</li>
+        <li><b>同一页号多变体</b>：用于同一主题的不同制式/配置。例：<code>A0-00/001…004</code> 分别对应 TN-S、TN-C、TT、IT 四种供电制式；<code>B2-01/001…004</code> 对应冷却/回流泵组合；<code>D1-01/001</code> 与 <code>D1-21/001</code> 按轴分页。</li>
+        <li><b>三种页号前缀体系</b>：<code>DB</code> 说明类（<code>01-DB/001</code>）、<code>FA</code> 功能总览类（<code>01-FA/002</code>）、<code>LU</code> 布局类（<code>05-LU03/1</code>），各自独立编号。</li>
+        <li><b>同组内十位＝工位/轴号、个位段＝功能</b>：<code>D1-01/11/21</code> 分别为 X/Y/Z 轴进给驱动；<code>D1-02/12/22</code> 编码器接口；<code>D1-06/16/26</code> 测量系统；<code>D2</code>＝C 轴、<code>D3</code>＝B 轴。</li>
+      </ul>
+    </section>
+
+    <section id="bmk">
+      <h2 style="margin-top:16px">3.3 设备标识（BMK，Betriebsmittelkennzeichnung）</h2>
+      <div class="formula">
+        <b>A0-01Q21</b>　（参考原文亦写作 <b>A0-01-Q21</b> 带连字符形式；本库统一写法：<b>不带前导连字符</b>）<br>
+        <i>A0</i>　Funktionsgruppe　　　　　　功能组（2 位）<br>
+        <i>01</i>　sheet　　　　　　　　　　　页序号（2 位）<br>
+        <i>Q</i> 　Kennbuchstabe nach DIN　　　按 DIN 的字母代号（1 位）<br>
+        <i>2</i> 　Strompfad　　　　　　　　　电流路径 / 列位（1 位）<br>
+        <i>1</i> 　Zählnummer　　　　　　　　　同列计数号（1 位）<br>
+        <i>A0-01</i>　page no.　　　　　　　　前 4 位＝所在页号<br>
+        <i>A0-01/001</i>　page no. / variant　　含变体时加 /001
+      </div>
+      <p>规则与本人图纸 <a href="02-通用设计规范.html#tag">2.3 节</a> 完全一致（第 2 章 AA-02 页即该示例的英译简化版）。</p>
+    </section>
+
+    <section id="site">
+      <h2 style="margin-top:16px">3.4 安装位置结构标识（Overview Installation site）</h2>
+      <p>以 <code>+</code> 前缀表示安装位置/结构层级，用树形展开：</p>
+      <table>
+        <thead><tr><th>结构标识</th><th>含义</th><th>下级</th></tr></thead>
+        <tbody>
+          <tr><td><code>+M</code></td><td>Machine 机床（整机）</td><td>—</td></tr>
+          <tr><td><code>+CP</code></td><td>Control Panel 操作面板</td><td>—</td></tr>
+          <tr><td><code>+FB</code></td><td>Fluidbox 液箱</td><td>—</td></tr>
+          <tr><td><code>+EC</code></td><td>Electrical Cabinet 电柜</td><td>—</td></tr>
+          <tr><td><code>+CA</code></td><td>cooling aggregate 制冷机组</td><td>—</td></tr>
+          <tr><td><code>+TM</code></td><td>tool magazine 刀库</td><td>—</td></tr>
+          <tr><td><code>+MS</code></td><td>mist and smoke separator 油雾烟尘分离器</td><td>—</td></tr>
+          <tr><td><code>+CC</code></td><td>Chip conveyor 排屑器</td><td>—</td></tr>
+          <tr><td><code>+CU</code></td><td>Coolant Unit 冷却液单元</td><td><code>+EC</code>（独立的电柜 Coolant Unit）</td></tr>
+          <tr><td><code>+CD</code></td><td>Clamping hydraulics 夹紧液压</td><td><code>+EC</code>（独立的电柜 Clamping hydraulics）</td></tr>
+          <tr><td><code>+EXT</code></td><td>external device 外部设备</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>图面以路径串表示页面所在结构，例功能总览页左上角标注 <code>&gt; +M+CU+EC</code>（机床→冷却液单元→电柜）。</li>
+        <li>本人图纸已沿用：<code>+外部供电</code>（外部引入电源虚线框）、<code>+EXT 机器人Safe_IO</code>、<code>+EXT 机器人LAN</code>。</li>
+      </ul>
+    </section>
+
+    <section id="color">
+      <h2 style="margin-top:16px">3.5 导线颜色标准（说明页 04-DB/001）</h2>
+      <p>参考项目把导线颜色标准单独作为一页说明（<code>04-DB/001 identification from conductors on DMG</code>），分两张表：DIN EN 60204-1 §13.2 回路颜色，以及 DESINA 颜色代码。做法值得照搬到企业规范。</p>
+      <h3>A. DIN EN 60204-1 §13.2 回路颜色</h3>
+      <table>
+        <thead><tr><th>回路 / 用途</th><th>颜色</th><th>适用条件</th></tr></thead>
+        <tbody>
+          <tr><td>控制回路（AC）无接地 → 电源电压级</td><td><span class="sw" style="background:#d22"></span><code>RD</code> 红</td><td>电源电压回路</td></tr>
+          <tr><td>控制回路（AC）无接地 → 电压 &lt; 电源电压</td><td><span class="sw" style="background:#d22"></span><code>RD</code> 红</td><td>控制线</td></tr>
+          <tr><td>控制回路（AC）带接地 → 带电电压值；主开关断开仍带电</td><td><span class="sw" style="background:#d22"></span><code>RD</code> 红</td><td>—</td></tr>
+          <tr><td>控制回路（DC）带接地 / 不带接地</td><td><span class="sw" style="background:#2a6fdb"></span><code>BU</code> 蓝</td><td>24VDC 控制</td></tr>
+          <tr><td>控制回路（AC/DC）无接地，或其它回路（主开关断开仍带电，例：柜内照明）</td><td><span class="sw" style="background:#f07a1a"></span><code>OR</code> 橙</td><td>—</td></tr>
+          <tr><td>动力回路（AC）无接地</td><td><span class="sw" style="background:#111"></span><code>BK</code> 黑</td><td>按电压值</td></tr>
+          <tr><td>动力回路（AC）带接地</td><td><span class="sw" style="background:#7fc4f0"></span><code>LBU</code> 浅蓝</td><td>按电压值</td></tr>
+          <tr><td>接地 / PE</td><td><span class="sw" style="background:linear-gradient(90deg,#f2e318 50%,#19c050 50%)"></span><code>GN-YE</code> 绿黄</td><td>—</td></tr>
+          <tr><td>外围设备：经电柜进线的外部电缆</td><td><span class="sw" style="background:#f07a1a"></span><code>OR</code> 橙</td><td>Periphery</td></tr>
+        </tbody>
+      </table>
+      <h3>B. DESINA 颜色代码</h3>
+      <table>
+        <thead><tr><th>电缆类型</th><th>颜色</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>伺服电机电缆（Servo drives）</td><td><span class="sw" style="background:#f07a1a"></span><code>OR</code> 橙</td><td>动力＋反馈分开</td></tr>
+          <tr><td>编码器线（Motorfeedback、测量系统、传感器）</td><td><span class="sw" style="background:#2fae4a"></span><code>GN</code> 绿</td><td>—</td></tr>
+          <tr><td>总线（PROFIBUS）</td><td><span class="sw" style="background:#8a3fd1"></span><code>VT</code> 紫</td><td>—</td></tr>
+          <tr><td>ASI 总线</td><td><span class="sw" style="background:#f2d81c"></span><code>YE</code> 黄</td><td>—</td></tr>
+          <tr><td>三相异步电机电缆（3-phase induction motor）</td><td><span class="sw" style="background:#111"></span><code>BK</code> 黑</td><td>—</td></tr>
+          <tr><td>控制线（信号 / 电源）</td><td><span class="sw" style="background:#9aa3ad"></span><code>GY</code> 灰</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><b>本人项目对照：</b>实际用色 <code>RD 2,5</code>（230V L）、<code>VT 2,5</code>（N）、<code>GNYE 2,5</code>（PE）、<code>BU 0,5</code>（24V 0V/信号）、<code>BN 0,5 / BK 0,5</code>（24V+/信号），成品电缆芯线用中文色名（白/棕/绿/蓝/红/黄/黑/灰/粉红）。与参考差异：N 用 <code>VT</code> 紫（标准中 N 属浅蓝系）、24V 正极用 <code>BN/BK</code> 而非蓝系，。</div>
+      <div class="callout ok"><b>企业用色条款（O3 定稿，已回写第 2 章 2.5）：</b>24V+＝<code>BN</code> 棕、0V 与 24V 信号＝<code>BU</code> 蓝、PE＝<code>GNYE</code>；230V 控制回路 L＝<code>RD</code> 红、N＝<code>VT</code> 紫。与参考标准差异：N 用 <code>VT</code>（标准为浅蓝系）、+24V 用 <code>BN</code>（标准 DC 控制回路为 <code>BU</code>）属企业自定，已注明。</div>
+    </section>
+
+    <section id="groups">
+      <h2 style="margin-top:16px">3.6 功能组体系（参考项目）</h2>
+      <p>提纯规则：<b>字母＝对象类别，字母后数字＝功能组序号，组内 “-两位序号” 为页序号；“/001…” 为变体</b>。同组内十位可再分工位/轴。</p>
+      <table>
+        <thead><tr><th>段</th><th>功能组主题</th><th>页号示例</th></tr></thead>
+        <tbody>
+          <tr><td><code>A0</code></td><td>电源接入与主开关：供电制式（TN-S/TN-C/TT/IT）、主开关、保护导体、设备插头接口、机床灯</td><td><code>A0-00/001–004</code>、<code>A0-01/001</code>、<code>A0-02/001</code>、<code>A0-05/001</code>、<code>A0-09/001</code></td></tr>
+          <tr><td><code>A1</code></td><td>DC 控制电压、24V 熔断保护、冷却液装置供电</td><td><code>A1-06/001</code>、<code>A1-07/001</code>、<code>A1-10/001</code></td></tr>
+          <tr><td><code>A2</code></td><td>供电电压分配器</td><td><code>A2-20/001</code>…<code>A2-24/002</code></td></tr>
+          <tr><td><code>A4</code></td><td>CNC 单元 840D SL：PCU 以太网口、控制面板显示、轴驱动、回读信号、24V 供电、以太网/USB/DRIVE-CLiQ 总览</td><td><code>A4-00/003</code>、<code>A4-01/001</code>、<code>A4-05/003</code>、<code>A4-10/002</code>、<code>A4-20/003</code></td></tr>
+          <tr><td><code>A5</code></td><td>Profibus 输入/输出</td><td><code>A5-03/002</code>…<code>A5-07/001</code></td></tr>
+          <tr><td><code>A7</code></td><td>急停（EMERGENCY STOP）与机床启动控制回路</td><td><code>A7-00/001</code>、<code>A7-01/001</code>、<code>A7-02/002</code></td></tr>
+          <tr><td><code>A8</code></td><td>选择开关、操作模式、指示灯、灯带、确认按钮</td><td><code>A8-01/001</code>…<code>A8-13/001</code></td></tr>
+          <tr><td><code>A9</code></td><td>工作时间计数器</td><td><code>A9-11/001</code></td></tr>
+          <tr><td><code>B0–B8</code></td><td>液压（B0）、润滑泵（B1）、冷却液驱动/回流泵/冲洗枪（B2）、油雾烟尘分离（B4）、电柜与主驱动冷却（B5）、排屑器与液位监测（B6）、门安全开关/门锁（B7）、旋转观察窗（B8）</td><td><code>B0-01/001</code>…<code>B8-01/001</code></td></tr>
+          <tr><td><code>C0–C2</code></td><td>主驱动/主轴（C0、C1，含星三角启动）、刀具夹紧单元与气动阀（C2）</td><td><code>C0-01/002</code>、<code>C1-01/002</code>、<code>C2-01/001</code></td></tr>
+          <tr><td><code>D1–D3</code></td><td>进给轴（D1：X/Y/Z，十位 1/2/3）、C 轴（D2）、B 轴（D3）：驱动、编码器接口、测量系统</td><td><code>D1-01/001</code>、<code>D1-11/001</code>、<code>D1-21/001</code>、<code>D2-01/001</code>、<code>D3-01/001</code></td></tr>
+          <tr><td><code>E5</code></td><td>温度监控</td><td><code>E5-01/001</code></td></tr>
+          <tr><td><code>F8</code></td><td>换刀/刀库/机械手/料仓门</td><td><code>F8-01/002</code>…<code>F8-19/001</code></td></tr>
+          <tr><td><code>G5 / G7 / G9</code></td><td>刀具破损监控（G5）、测量传感器驱动与监控（G7）、手轮（G9）</td><td><code>G5-17/001</code>、<code>G7-01/001</code>、<code>G9-01/001</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="iotable">
+      <h2 style="margin-top:16px">3.7 功能总览与 I/O 分配表</h2>
+      <h3>功能总览（Functional survey，01-FA/002）</h3>
+      <ul>
+        <li>虚线框标注当前结构路径（<code>&gt; +M+CU+EC</code>）；</li>
+        <li>设备框内写设备标识（如 <code>=A0-03K21</code>）、总线名（<code>Profibus</code>）、<code>Profibus Address</code>（如 <code>NCU720.3 / 4</code>）、页码引用（<code>/A0-03.2</code>）；</li>
+        <li>总线设备之间以连线表示主从/级联，框边标注主站/从站及输入输出类型（<code>IN/OUT</code>、<code>ON/OFF</code>）。</li>
+      </ul>
+      <h3>I/O 分配表（Allocation list，140–144 页）</h3>
+      <table>
+        <thead><tr><th>列</th><th>含义</th><th>示例</th></tr></thead>
+        <tbody>
+          <tr><td>sym. operand</td><td>符号操作数（信号名）</td><td><code>DBX38.0</code>、<code>IPX_EMGSTP_CH_N</code></td></tr>
+          <tr><td>abs. operand</td><td>绝对操作数（地址）</td><td><code>DBX46.0</code>、<code>A31.0</code>、<code>E32.0</code></td></tr>
+          <tr><td>comment</td><td>功能注释</td><td><code>EMERGENCY STOP Control Panel Channel 1</code></td></tr>
+          <tr><td>Profibus Address</td><td>总线地址</td><td><code>4</code></td></tr>
+          <tr><td>plug-in position</td><td>插槽位置</td><td><code>1 … 6</code></td></tr>
+          <tr><td>ASI Address</td><td>ASI 地址（本图未用）</td><td>—</td></tr>
+          <tr><td>EA</td><td>输入/输出标识（E 输入 / A 输出）</td><td><code>A0</code>、<code>E3</code>、<code>A2</code></td></tr>
+          <tr><td>BMK</td><td>设备标识（带 <code>=</code> 前缀表示上级功能结构/主设备 <span class="badge b-warn">推断</span>）</td><td><code>=A5-03K21</code>、<code>=A0-07E41</code></td></tr>
+          <tr><td>Cross-ref.</td><td>交叉引用「页.列」</td><td><code>/B7-01.1</code>、<code>/A7-00.6</code>、<code>/C1-04.2</code></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px;color:var(--muted)">交叉引用格式 <code>/页.列</code> 与本人图纸一致；本人项目把该表内嵌进 A5-02 PLC IO 页（见 <a href="02-通用设计规范.html#text">2.8 节</a>）。</p>
+    </section>
+
+    <section id="layout">
+      <h2 style="margin-top:16px">3.8 LU 布局页与端子位置图</h2>
+      <table>
+        <thead><tr><th>页号</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><code>01-LU01/1</code></td><td>Electrical Cabinet terminal location 电柜端子位置图（1:5，单位 mm，含端子排实物、端号、电位分区、桥接件、两端标记牌 <code>A0-02X1</code>）</td></tr>
+          <tr><td><code>05-LU01/6</code>、<code>05-LU03/1</code>…<code>05-LU07/1</code></td><td>电柜整体视图、安装板（Mounting plate）1–2、侧视图、前指示牌</td></tr>
+          <tr><td><code>10-LU01/1</code>、<code>10-LU02/1</code></td><td>操作面板（Control Panel）、手轮（Handwheel）</td></tr>
+          <tr><td><code>15-LU01/1</code>…<code>15-LU03/1</code></td><td>机床前视图、侧视图 1–2</td></tr>
+          <tr><td><code>20-LU01/1</code>、<code>35-LU01/2</code>、<code>50-LU01/2</code></td><td>介质供给（Media supply）、刀库、排屑器</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>布局页编号规则：<code>结构序号-LU图号/页内序号</code>；端子位置图为 <code>01-LU01/1</code>，与第 1 章《端子定义标准》图同源。</li>
+        <li>端子位置图要素：顶部毫米标尺、比例与单位（<code>Massstab 1:5</code>、<code>Einheit mm</code>）、端子排实物排列、端号、下方电位竖排标注、红色桥接件、两端标记牌。</li>
+      </ul>
+    </section>
+
+    <section id="inherit">
+      <h2 style="margin-top:16px">3.9 与本项目的继承 / 裁剪</h2>
+      <table>
+        <thead><tr><th>继承项</th><th>参考项目 9187_S18GI</th><th>本人项目（第 2 章）</th></tr></thead>
+        <tbody>
+          <tr><td>设备标识五段结构</td><td><code>A0-01Q21</code>（功能组｜页｜IEC 字母码｜Rung｜Counting），页号 <code>A0-01</code></td><td>AA-02 页同款示例（2.3 节）</td></tr>
+          <tr><td>页号与标识绑定</td><td>设备前 4 位＝所在页号</td><td>同（2.3 节）</td></tr>
+          <tr><td>端子位置图</td><td><code>01-LU01/1</code>，1:5、mm、<code>A0-02X1</code></td><td>第 1 章标准图与其同源</td></tr>
+          <tr><td>安装位置前缀</td><td><code>+M / +CP / +EC / +EXT</code> 等</td><td>「+外部供电」「+EXT 机器人Safe_IO / 机器人LAN」</td></tr>
+          <tr><td>导线颜色标准</td><td>DIN EN 60204-1 §13.2 ＋ DESINA（专页固化）</td><td>大体沿用 RD / GNYE / BU / BN / BK / VT（2.5 节）</td></tr>
+          <tr><td>功能总览 / I/O 表</td><td>Functional survey；Allocation list</td><td>A2-01 网络拓扑；A5-02 PLC IO 内嵌</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>差异 / 裁剪项</th><th>参考项目</th><th>本人项目</th></tr></thead>
+        <tbody>
+          <tr><td>图幅</td><td>A3 横向（145 页）</td><td>A4 横向（52 页）</td></tr>
+          <tr><td>页号变体</td><td><code>A0-00/001</code>、<code>01-DB/001</code></td><td>无变体，版本由图号 <code>-01c</code> 承担</td></tr>
+          <tr><td>文档组织</td><td>封面→目录→说明→总览→原理图→清单→布局→I/O 表</td><td>工厂代号 EAA/EAB/EFS/EPA/ETB ＋ T 段报表布局</td></tr>
+          <tr><td>功能组定义</td><td>A0 电源…A9 计数、B0–B8 液压/冷却/排屑/门、C 主轴、D 轴、E 温度、F 刀库、G 测量</td><td>A0 电源、A2 网络、A5 PLC、A6 分配、B 传感、C 驱动、D 阀岛、E 机器人、H 人机安全</td></tr>
+          <tr><td>端子与布局</td><td>物理端子位置图 LU ＋ 端子图表；安装板/侧视/机床视图</td><td>端子图表内置实物缩略图；T6 3D/前视/尺寸 ＋ 导轨 1–3</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="todo">
+      <h2 style="margin-top:16px">3.10 可借鉴清单（参考项目有、本人图纸尚未固化）</h2>
+      <ol>
+        <li><b>页号变体后缀（O6 已定：永不启用）</b>：参考项目的 <code>A0-00/001</code> 写法仅作历史对照；同页需多发不同制式/配置时另开新页号，不使用 /001 后缀。</li>
+        <li><b>导线颜色表入规范</b>：把 DIN EN 60204-1 §13.2 与 DESINA 的完整对应（RD / BU / OR / BK / LBU / GN-YE / OR / GN / VT / YE / GY）列为企业规范附录（本节 3.5 已收录，待转为正式条款）。</li>
+        <li><b>安装位置结构标识前缀</b>：跨区域/跨柜引用统一用 <code>+M / +CP / +EC / +EXT</code>（本图已用 +EXT 与 +外部供电）。</li>
+        <li><b>物理端子位置图</b>：客户需要现场施工图时，补一张 1:5、单位 mm 的端子位置图（对应参考 <code>01-LU01/1</code>，样式同第 1 章图 1-1）。</li>
+      </ol>
+    </section>
+
+        <section id="ref2">
+      <h2 style="margin-top:16px">3.11 参考样本二：ecoMill 50（9145_S8_eco32_EN.pdf，131 页）</h2>
+      <p>同为 DMG 系模板的另一份完整电柜文档（FAMOT Pleszew，波兰），用于交叉验证本章框架；不摘录图纸内容，只提纯规则与差异。</p>
+      <table>
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>概况</td><td>《9145_S8_eco32_EN.pdf》131 页，A3 横向；FAMOT Pleszew Sp. z o.o.；Machine ecoMill 50，series 9145，project number MONTAGE，CNC unit SIEMENS 840D SL；日期 13.01.2014（个别页 25.06.2013 / 10.10.2013）</td></tr>
+          <tr><td>封面电气参数块</td><td>Power connection 400V 3/N,PE 50/60Hz｜total power 17 kVA｜In max 28 A｜max fuse 35 A｜Main drive 8.000 U/min｜tool magazine 32 tools｜measuring systems X-Y-Z-axis｜DC-control voltage 24 VDC｜AC power supply 230 VAC｜选项：chip conveyor / flush gun / pilot lamp / sensor roof opening / Cooling / Energy Save / CSA Model</td></tr>
+          <tr><td>页架构</td><td>封面(1) → <code>01-DB/001</code> 标识说明(2) → 原理图 <code>A0-00/001</code>…<code>J1-01/001</code>（3–113）→ 电缆清单 4 页(114–117) → Equipment list 4 页(118–121) → 端子位置/布局 10 页(122–131，对象代号 <code>ELU</code>)</td></tr>
+          <tr><td>功能组页段</td><td>A0 电源接入/主开关/保护导体/设备插头/机床灯｜A1 DC 控制电压(06/07/08)｜A2 供电分配(20/21/22)｜A4 CNC/操作台/轴驱动/24V/总线总览(00…20)｜A5 Profibus I/O(03–08)｜A7 急停/控制回路｜A8 选择开关/指示灯/灯带/加工显示(01–14)｜A9 工时计(11)｜B0/B1/B2/B4–B8 液压/润滑/冷却/排屑/门/观察窗｜B9 控制回路｜C0/C1 主驱动｜C2 刀具夹紧/阀｜D1 进给轴 X/Y/Z｜D2 C 轴｜D3 B 轴｜E5 温度｜F8 换刀/刀库｜G7 行程/破损监控/测量｜G9 手轮｜H0 机器专用功能(01–03)｜J1 节能选项</td></tr>
+          <tr><td>标识</td><td>与 3.3 相同：<code>-A0-01Q21</code>（功能组 A0｜页 01｜字母码 Q｜电流路径 2｜连续号 1）；<code>A0-01</code> 页号、<code>A0-01/001</code> 页号/变体；主开关旁另注力矩 <code>Mmax=3 Nm</code></td></tr>
+          <tr><td>电位</td><td>400V 三相：<code>1/L1/400V</code>、<code>1/L2/400V</code>、<code>1/L3/400V</code> … <code>4/L1/400V</code>；230V：<code>1/N/230V</code>、<code>1/L1/230V</code>；PE：<code>0/PE</code>、<code>20/PE</code>（不带电压）；24V：<code>1/L-/24V</code>、<code>1/L+/24V</code></td></tr>
+          <tr><td>导线标注</td><td>「颜色-截面」连字符写法：<code>BK-16</code>、<code>BK-6</code>、<code>LBU-2,5</code>、<code>GN/YE-16</code>、<code>GNYE-16</code>；多芯电缆规格：<code>20*0,34+3*0,75*5M</code>、<code>PUR*2x(2x0,15)+2x0,34</code>、<code>KABEL*DRIVECLIQ*2x2x0,15</code>（芯数*截面[*长度]）</td></tr>
+          <tr><td>电缆清单列</td><td>No.｜Cable-Identification｜ident.no.｜componentry no.｜type designation｜target 1｜target 2；目标点带结构前缀：<code>+M+EC-A0-09X21</code>、<code>+M+FB-A2-22X22</code></td></tr>
+          <tr><td>部件清单列</td><td>No.｜BMK｜Place（<code>+M+EC</code> / <code>+M+S</code> / <code>+M+CP</code> / <code>+M</code>）｜sheet（<code>/A0-01.4</code>＝页.列）｜Designation｜Identification｜manufacturer ident.no.｜Type｜Supplier（4 页，约 194 条）</td></tr>
+          <tr><td>布局页</td><td>对象代号 <code>ELU</code>，sheet <code>1/</code> … <code>10/</code>：terminal location / Control cabinet 2–5 / detail view 6 / Machine 7–10 / Chip conveyor</td></tr>
+          <tr><td>现场注释</td><td>原理图页内直接放装配注释（EN/PL 双语，如「Mount the T-01 Transducer on the L1 cable, bend it 5 times before power supply drives on」）；主开关下方标紧固力矩；断电警示「Volt. also present when main switch … off」</td></tr>
+          <tr><td>缺省项</td><td>无端子图表（Terminal diagram）、无 I/O 分配表（Allocation list）——由端子位置图 ＋ 电缆清单 ＋ 部件清单承载（与样本一 9187 不同）</td></tr>
+        </tbody>
+      </table>
+      <h3>差异与矛盾（C8–C14，仅记录，参考原文不改）</h3>
+      <table>
+        <thead><tr><th>编号</th><th>事项</th><th>9145 参考做法</th><th>与知识库冲突点</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr><td>C8</td><td>24V 电位写法</td><td><code>1/L-/24V</code>、<code>1/L+/24V</code></td><td>O1 决议：统一 <code>1/DC-/0V</code>、<code>1/DC+/24V</code></td><td><span class="badge b-warn">冲突</span> 维持本库 O1 决议；参考为同源旧写法（与 9187、端子标准图一致），仅作历史对照</td></tr>
+          <tr><td>C9</td><td>24V 回路用色</td><td>24V/信号导线以 <code>BU</code> 蓝为主（BU≈104、BK 34、LBU 3、GNYE/GN-YE≈8）；无 BN 棕用于 +24V</td><td>O3 定稿：+24V＝<code>BN</code> 棕、0V/信号＝<code>BU</code> 蓝</td><td><span class="badge b-warn">冲突</span> 维持企业定稿（偏差已在 2.5 注明）；参考与 DIN EN 60204-1 §13.2「DC＝BU」一致</td></tr>
+          <tr><td>C10</td><td>页号变体后缀</td><td>大量启用 /001：<code>A0-00/001–004</code>（TN-S/TN-C/TT/IT）、<code>A0-01/001–003</code>、<code>A8-05/001–002</code>、<code>B2-01/001–002</code>、<code>D1-01/001–002</code>、<code>G7-01</code>、<code>G7-03</code> 等</td><td>O6 决议：永不启用变体后缀</td><td><span class="badge b-warn">冲突</span> 维持 O6（同页多发另开页号）；参考做法记为可选历史方案</td></tr>
+          <tr><td>C11</td><td>端子排标识</td><td><code>A0-01X1</code>、<code>A0-02X1</code>（X 后仅 1 位）</td><td>O2 决议：新项目按五段式补全为 <code>A0-02X11</code></td><td><span class="badge b-warn">冲突</span> 维持五段式；参考为旧格式</td></tr>
+          <tr><td>C12</td><td>导线标注格式</td><td><code>BK-16</code>、<code>LBU-2,5</code>、<code>GN/YE-16</code>（颜色-截面 连字符；PE 写 GN/YE）</td><td>2.5：<code>RD 2,5</code>（缩写＋空格＋截面；PE 写 GNYE）</td><td><span class="badge b-info">格式差异</span> 本库维持空格＋GNYE 写法（小数逗号一致 ✓）</td></tr>
+          <tr><td>C13</td><td>BOM 列结构</td><td>No.｜BMK｜Place（安装位置）｜sheet（页.列）｜Designation｜Identification｜manufacturer ident.no.｜Type｜Supplier</td><td>2.8 T4：序号｜设备标识符｜型号｜部件编号｜制造商｜功能文本（无安装位置/页.列/供应商）</td><td><span class="badge b-ok">已吸收</span> 已写入 2.8 T4 列：增列「安装位置」（<code>+M+EC</code> 等）与「页.列」（<code>/A0-01.4</code>）</td></tr>
+          <tr><td>C14</td><td>PE 与三相电位写法</td><td>PE 写 <code>0/PE</code>、<code>20/PE</code>（不带电压）；三相写 <code>L1/L2/L3</code>（如 <code>1/L1/400V</code>）</td><td>2.4 极性位原记 L/N 或 DC±，PE 示例带电压 <code>0/PE/230V</code></td><td><span class="badge b-ok">格式扩展</span> 已作为 2.4 规则 D5 增补：三相相别位 L1/L2/L3；PE 可省电压</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>处理原则：</b>C8–C14 为参考项目做法与本库决议的差异，设计规范以本知识库为准；参考原文不改，仅作对照记录。</div>
+    </section>
+
+<footer>电气图设计知识库 · 第 3 章 参考项目拆解（9187_S18GI） · 拆解日期 2026-12-28 · 本地离线文件</footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1471 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T13:00:21.979144Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="在线模式_HMI_btn" Datatype="Bool">
+      <StartValue>TRUE</StartValue>
+    </Member>
+    <Member Name="离线模式_HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="循环启动HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="循环停止HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="停止程序HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="暂停_HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="清除错误HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="软急停_HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="RESET_HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="关门确认_HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="人工拖拽ON_HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="浮动使能_HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="一键回原_HMI_btn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="报警确认HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="关门确认HMI" Datatype="Bool" />
+    <Member Name="机器人倍率_HMI" Datatype="DInt" Remanence="Retain">
+      <StartValue>25</StartValue>
+    </Member>
+    <Member Name="机器人倍率_jog+" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="机器人倍率_jog-" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="OffLine_CMDtoPLC" Datatype="Int">
+      <StartValue>0</StartValue>
+    </Member>
+    <Member Name="夹爪手动" Datatype="Struct">
+      <Member Name="夹爪_伸出" Datatype="Array[1..10] of Bool">
+        <Subelement Path="1">
+          <StartValue>false</StartValue>
+        </Subelement>
+        <Subelement Path="2">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="3">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="4">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="5">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="6">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="7">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="8">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="9">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="10">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+      </Member>
+      <Member Name="夹爪_顶压" Datatype="Array[1..10] of Bool">
+        <Subelement Path="1">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="2">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="3">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="4">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="5">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="6">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="7">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="8">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="9">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+        <Subelement Path="10">
+          <StartValue>FALSE</StartValue>
+        </Subelement>
+      </Member>
+    </Member>
+    <Member Name="供苗线阻挡Open_HMI" Datatype="Struct">
+      <Member Name="入口位" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="识别固定" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="识别位" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="缓存位" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="取苗固定" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="取苗位" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+    </Member>
+    <Member Name="栽苗线阻挡Open_HMI" Datatype="Struct">
+      <Member Name="入口位" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="识别固定" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="识别位" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="缓存位" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="栽苗固定" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="栽苗位" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+    </Member>
+    <Member Name="吹气清理HMI" Datatype="Struct">
+      <Member Name="供苗线手动ON" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+      <Member Name="栽苗线手动ON" Datatype="Bool">
+        <StartValue>FALSE</StartValue>
+      </Member>
+    </Member>
+    <Member Name="吹气设置HMI" Datatype="Struct" Remanence="Retain">
+      <Member Name="总时长" Datatype="Int">
+        <StartValue>20</StartValue>
+      </Member>
+      <Member Name="脉冲ON" Datatype="Int">
+        <StartValue>4</StartValue>
+      </Member>
+      <Member Name="脉冲OFF" Datatype="Int">
+        <StartValue>2</StartValue>
+      </Member>
+    </Member>
+    <Member Name="供苗输送电机_HMI" Datatype="&quot;V90_HMI_INF&quot;" Remanence="Retain">
+      <Sections>
+        <Section Name="None">
+          <Member Name="i_JOG+" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG-" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_Auto_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_Start" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_START" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_AUTO_MDI_STOP" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_Pos_mm" Datatype="DInt">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="i_MDI_JOG_Vel_kLU_min" Datatype="DInt">
+            <StartValue>12000</StartValue>
+          </Member>
+          <Member Name="i_Auto_Vel_kLU_min" Datatype="DInt">
+            <StartValue>0</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="供苗提升电机_HMI" Datatype="&quot;V90_HMI_INF&quot;" Remanence="Retain">
+      <Sections>
+        <Section Name="None">
+          <Member Name="i_JOG+" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG-" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_Auto_ON" Datatype="Bool">
+            <StartValue>TRUE</StartValue>
+          </Member>
+          <Member Name="i_REF_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_Start" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_START" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_AUTO_MDI_STOP" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_Pos_mm" Datatype="DInt">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="i_MDI_JOG_Vel_kLU_min" Datatype="DInt">
+            <StartValue>4000</StartValue>
+          </Member>
+          <Member Name="i_Auto_Vel_kLU_min" Datatype="DInt">
+            <StartValue>4000</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="供苗阻挡电机_HMI" Datatype="&quot;V90_HMI_INF&quot;" Remanence="Retain">
+      <Sections>
+        <Section Name="None">
+          <Member Name="i_JOG+" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG-" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_Auto_ON" Datatype="Bool">
+            <StartValue>TRUE</StartValue>
+          </Member>
+          <Member Name="i_REF_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_Start" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_START" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_AUTO_MDI_STOP" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_Pos_mm" Datatype="DInt">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="i_MDI_JOG_Vel_kLU_min" Datatype="DInt">
+            <StartValue>500</StartValue>
+          </Member>
+          <Member Name="i_Auto_Vel_kLU_min" Datatype="DInt">
+            <StartValue>500</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="栽苗输送电机_HMI" Datatype="&quot;V90_HMI_INF&quot;" Remanence="Retain">
+      <Sections>
+        <Section Name="None">
+          <Member Name="i_JOG+" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG-" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_Auto_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_Start" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_START" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_AUTO_MDI_STOP" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_Pos_mm" Datatype="DInt">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="i_MDI_JOG_Vel_kLU_min" Datatype="DInt">
+            <StartValue>12000</StartValue>
+          </Member>
+          <Member Name="i_Auto_Vel_kLU_min" Datatype="DInt">
+            <StartValue>0</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="栽苗提升电机_HMI" Datatype="&quot;V90_HMI_INF&quot;" Remanence="Retain">
+      <Sections>
+        <Section Name="None">
+          <Member Name="i_JOG+" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG-" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_Auto_ON" Datatype="Bool">
+            <StartValue>TRUE</StartValue>
+          </Member>
+          <Member Name="i_REF_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_Start" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_START" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_AUTO_MDI_STOP" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_Pos_mm" Datatype="DInt">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="i_MDI_JOG_Vel_kLU_min" Datatype="DInt">
+            <StartValue>4000</StartValue>
+          </Member>
+          <Member Name="i_Auto_Vel_kLU_min" Datatype="DInt">
+            <StartValue>4000</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="末端变距电机_HMI" Datatype="&quot;V90_HMI_INF&quot;" Remanence="Retain">
+      <Sections>
+        <Section Name="None">
+          <Member Name="i_JOG+" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG-" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_Auto_ON" Datatype="Bool">
+            <StartValue>TRUE</StartValue>
+          </Member>
+          <Member Name="i_REF_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_Start" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_START" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_AUTO_MDI_STOP" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_Pos_mm" Datatype="DInt">
+            <StartValue>810</StartValue>
+          </Member>
+          <Member Name="i_MDI_JOG_Vel_kLU_min" Datatype="DInt">
+            <StartValue>500</StartValue>
+          </Member>
+          <Member Name="i_Auto_Vel_kLU_min" Datatype="DInt">
+            <StartValue>6000</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="模组X轴电机_HMI" Datatype="&quot;V90_HMI_INF&quot;" Remanence="Retain">
+      <Sections>
+        <Section Name="None">
+          <Member Name="i_JOG+" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG-" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_Auto_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_Start" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_START" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_AUTO_MDI_STOP" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_Pos_mm" Datatype="DInt">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="i_MDI_JOG_Vel_kLU_min" Datatype="DInt">
+            <StartValue>2000</StartValue>
+          </Member>
+          <Member Name="i_Auto_Vel_kLU_min" Datatype="DInt">
+            <StartValue>4000</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="模组Y轴电机_HMI" Datatype="&quot;V90_HMI_INF&quot;" Remanence="Retain">
+      <Sections>
+        <Section Name="None">
+          <Member Name="i_JOG+" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG-" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_JOG_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_Auto_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_ON" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_REF_Start" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_START" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_AUTO_MDI_STOP" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="i_MDI_Pos_mm" Datatype="DInt">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="i_MDI_JOG_Vel_kLU_min" Datatype="DInt">
+            <StartValue>2000</StartValue>
+          </Member>
+          <Member Name="i_Auto_Vel_kLU_min" Datatype="DInt">
+            <StartValue>1500</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="移栽开始_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="移栽停止_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="移栽暂停_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="更换供苗盘_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="更换栽苗盘_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="更换供苗盘_HMI_ON" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="更换栽别盘_HMI_ON" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="识别开始_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="识别停止_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="SIM_STEP_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="SIM_AI_upc_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="末端夹爪伸出ACT_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="末端夹爪顶压ACT_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="autoWork_SKU_SEL_HMI" Datatype="Int" Remanence="Retain">
+      <StartValue>1</StartValue>
+    </Member>
+    <Member Name="穴盘种类_SEL_HMI" Datatype="Int" Remanence="Retain">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <StartValue>21</StartValue>
+    </Member>
+    <Member Name="ACT_穴盘种类_SEL" Datatype="Int" Remanence="Retain">
+      <StartValue>21</StartValue>
+    </Member>
+    <Member Name="SKU管理_SEL_HMI" Datatype="Int" Remanence="Retain">
+      <StartValue>0</StartValue>
+    </Member>
+    <Member Name="SKU_ReadtoPLC" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="ACT_SKU管理_SEL" Datatype="Int">
+      <StartValue>0</StartValue>
+    </Member>
+    <Member Name="识别盘_SEL_HMI" Datatype="Int" Remanence="Retain" />
+    <Member Name="识别阈值_SEL_HMI" Datatype="Int" Remanence="Retain" />
+    <Member Name="SUK管理_夹爪激活数量_INF_HMI" Datatype="Int">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <StartValue>0</StartValue>
+    </Member>
+    <Member Name="穴盘数据_INF_HMI" Datatype="&quot;穴盘数据&quot;">
+      <Sections>
+        <Section Name="None">
+          <Member Name="阻挡移动位置_mm" Datatype="Array[0..10] of DInt">
+            <Subelement Path="0">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="1">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>0</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>0</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="穴盘标定位A_m" Datatype="Struct">
+            <Member Name="X" Datatype="Real">
+              <StartValue>0.07603754</StartValue>
+            </Member>
+            <Member Name="Y" Datatype="Real">
+              <StartValue>-0.289055</StartValue>
+            </Member>
+            <Member Name="Z" Datatype="Real">
+              <StartValue>-1.508456</StartValue>
+            </Member>
+          </Member>
+          <Member Name="穴盘标定位B_m" Datatype="Struct">
+            <Member Name="X" Datatype="Real">
+              <StartValue>-0.3858154</StartValue>
+            </Member>
+            <Member Name="Y" Datatype="Real">
+              <StartValue>-0.06978592</StartValue>
+            </Member>
+            <Member Name="Z" Datatype="Real">
+              <StartValue>-1.510288</StartValue>
+            </Member>
+          </Member>
+          <Member Name="穴盘标定位C_m" Datatype="Struct">
+            <Member Name="X" Datatype="Real">
+              <StartValue>0.07892778</StartValue>
+            </Member>
+            <Member Name="Y" Datatype="Real">
+              <StartValue>-0.07284392</StartValue>
+            </Member>
+            <Member Name="Z" Datatype="Real">
+              <StartValue>-1.511529</StartValue>
+            </Member>
+          </Member>
+          <Member Name="穴盘标定位D_m" Datatype="Struct">
+            <Member Name="X" Datatype="Real">
+              <StartValue>-0.06026829</StartValue>
+            </Member>
+            <Member Name="Y" Datatype="Real">
+              <StartValue>-0.02512431</StartValue>
+            </Member>
+            <Member Name="Z" Datatype="Real">
+              <StartValue>-1.462666</StartValue>
+            </Member>
+          </Member>
+          <Member Name="栽苗爪间隔数" Datatype="Int">
+            <StartValue>0</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="SUK管理_INF_HMI" Datatype="&quot;移栽_SKU&quot;">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="供苗盘种类选择" Datatype="Int">
+            <StartValue>1</StartValue>
+          </Member>
+          <Member Name="栽苗盘种类选择" Datatype="Int">
+            <StartValue>21</StartValue>
+          </Member>
+          <Member Name="夹爪激活选择" Datatype="Array[0..12] of Bool">
+            <Subelement Path="0">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="11">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="12">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="预留1" Datatype="Int">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="预留2" Datatype="Int">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="预留3" Datatype="Int">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="预留4" Datatype="Int">
+            <StartValue>0</StartValue>
+          </Member>
+          <Member Name="预留5" Datatype="Real">
+            <StartValue>0.0</StartValue>
+          </Member>
+          <Member Name="预留6" Datatype="Real">
+            <StartValue>0.0</StartValue>
+          </Member>
+          <Member Name="预留7" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="预留8" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="预留9" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+          <Member Name="预留10" Datatype="Bool">
+            <StartValue>FALSE</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="SUK管理_穴盘_readDB_HMI" Datatype="Struct">
+      <Member Name="供苗盘" Datatype="&quot;穴盘数据&quot;">
+        <Sections>
+          <Section Name="None">
+            <Member Name="穴盘每列穴数" Datatype="Int">
+              <StartValue>16</StartValue>
+            </Member>
+            <Member Name="穴盘总列数" Datatype="Int">
+              <StartValue>8</StartValue>
+            </Member>
+            <Member Name="穴孔列间距_m" Datatype="Real">
+              <StartValue>3.3</StartValue>
+            </Member>
+            <Member Name="穴孔行间距_m" Datatype="Real">
+              <StartValue>3.3</StartValue>
+            </Member>
+            <Member Name="夹爪平均间距" Datatype="Real">
+              <StartValue>0.065</StartValue>
+            </Member>
+            <Member Name="夹爪独立X间距" Datatype="Array[0..9] of Real">
+              <Subelement Path="0">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+              <Subelement Path="1">
+                <StartValue>41.0</StartValue>
+              </Subelement>
+              <Subelement Path="2">
+                <StartValue>75.14</StartValue>
+              </Subelement>
+              <Subelement Path="3">
+                <StartValue>113.0</StartValue>
+              </Subelement>
+              <Subelement Path="4">
+                <StartValue>153.52</StartValue>
+              </Subelement>
+              <Subelement Path="5">
+                <StartValue>192.49</StartValue>
+              </Subelement>
+              <Subelement Path="6">
+                <StartValue>228.03</StartValue>
+              </Subelement>
+              <Subelement Path="7">
+                <StartValue>266.65</StartValue>
+              </Subelement>
+              <Subelement Path="8">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+              <Subelement Path="9">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+            </Member>
+            <Member Name="夹爪独立Y间距" Datatype="Array[0..9] of Real">
+              <Subelement Path="0">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+              <Subelement Path="1">
+                <StartValue>3.41</StartValue>
+              </Subelement>
+              <Subelement Path="2">
+                <StartValue>3.47</StartValue>
+              </Subelement>
+              <Subelement Path="3">
+                <StartValue>3.57</StartValue>
+              </Subelement>
+              <Subelement Path="4">
+                <StartValue>2.65</StartValue>
+              </Subelement>
+              <Subelement Path="5">
+                <StartValue>2.53</StartValue>
+              </Subelement>
+              <Subelement Path="6">
+                <StartValue>4.13</StartValue>
+              </Subelement>
+              <Subelement Path="7">
+                <StartValue>4.68</StartValue>
+              </Subelement>
+              <Subelement Path="8">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+              <Subelement Path="9">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+            </Member>
+            <Member Name="末端电机运行距离_mm" Datatype="DInt">
+              <StartValue>251</StartValue>
+            </Member>
+            <Member Name="提升电机运行距离_mm" Datatype="DInt">
+              <StartValue>100</StartValue>
+            </Member>
+            <Member Name="阻挡移动位置_mm" Datatype="Array[0..10] of DInt">
+              <Subelement Path="0">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="1">
+                <StartValue>152</StartValue>
+              </Subelement>
+              <Subelement Path="2">
+                <StartValue>152</StartValue>
+              </Subelement>
+              <Subelement Path="3">
+                <StartValue>152</StartValue>
+              </Subelement>
+              <Subelement Path="4">
+                <StartValue>152</StartValue>
+              </Subelement>
+              <Subelement Path="5">
+                <StartValue>152</StartValue>
+              </Subelement>
+              <Subelement Path="6">
+                <StartValue>152</StartValue>
+              </Subelement>
+              <Subelement Path="7">
+                <StartValue>152</StartValue>
+              </Subelement>
+              <Subelement Path="8">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="9">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="10">
+                <StartValue>0</StartValue>
+              </Subelement>
+            </Member>
+            <Member Name="穴盘标定位A_m" Datatype="Struct">
+              <Member Name="X" Datatype="Real">
+                <StartValue>-0.007377774</StartValue>
+              </Member>
+              <Member Name="Y" Datatype="Real">
+                <StartValue>0.378996</StartValue>
+              </Member>
+              <Member Name="Z" Datatype="Real">
+                <StartValue>-1.511868</StartValue>
+              </Member>
+            </Member>
+            <Member Name="穴盘标定位B_m" Datatype="Struct">
+              <Member Name="X" Datatype="Real">
+                <StartValue>-0.4724799</StartValue>
+              </Member>
+              <Member Name="Y" Datatype="Real">
+                <StartValue>0.3747574</StartValue>
+              </Member>
+              <Member Name="Z" Datatype="Real">
+                <StartValue>-1.500433</StartValue>
+              </Member>
+            </Member>
+            <Member Name="穴盘标定位C_m" Datatype="Struct">
+              <Member Name="X" Datatype="Real">
+                <StartValue>-0.00625441</StartValue>
+              </Member>
+              <Member Name="Y" Datatype="Real">
+                <StartValue>0.6030998</StartValue>
+              </Member>
+              <Member Name="Z" Datatype="Real">
+                <StartValue>-1.514198</StartValue>
+              </Member>
+            </Member>
+            <Member Name="穴盘标定位D_m" Datatype="Struct">
+              <Member Name="X" Datatype="Real">
+                <StartValue>-0.1929026</StartValue>
+              </Member>
+              <Member Name="Y" Datatype="Real">
+                <StartValue>0.349449</StartValue>
+              </Member>
+              <Member Name="Z" Datatype="Real">
+                <StartValue>-1.468908</StartValue>
+              </Member>
+            </Member>
+            <Member Name="栽苗爪间隔数" Datatype="Int">
+              <StartValue>0</StartValue>
+            </Member>
+          </Section>
+        </Sections>
+      </Member>
+      <Member Name="栽苗盘" Datatype="&quot;穴盘数据&quot;">
+        <Sections>
+          <Section Name="None">
+            <Member Name="穴盘每列穴数" Datatype="Int">
+              <StartValue>16</StartValue>
+            </Member>
+            <Member Name="穴盘总列数" Datatype="Int">
+              <StartValue>8</StartValue>
+            </Member>
+            <Member Name="穴孔列间距_m" Datatype="Real">
+              <StartValue>3.162</StartValue>
+            </Member>
+            <Member Name="穴孔行间距_m" Datatype="Real">
+              <StartValue>3.3</StartValue>
+            </Member>
+            <Member Name="夹爪平均间距" Datatype="Real">
+              <StartValue>0.04</StartValue>
+            </Member>
+            <Member Name="夹爪独立X间距" Datatype="Array[0..9] of Real">
+              <Subelement Path="0">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+              <Subelement Path="1">
+                <StartValue>39.97</StartValue>
+              </Subelement>
+              <Subelement Path="2">
+                <StartValue>75.14</StartValue>
+              </Subelement>
+              <Subelement Path="3">
+                <StartValue>113.0</StartValue>
+              </Subelement>
+              <Subelement Path="4">
+                <StartValue>153.52</StartValue>
+              </Subelement>
+              <Subelement Path="5">
+                <StartValue>192.49</StartValue>
+              </Subelement>
+              <Subelement Path="6">
+                <StartValue>228.03</StartValue>
+              </Subelement>
+              <Subelement Path="7">
+                <StartValue>266.65</StartValue>
+              </Subelement>
+              <Subelement Path="8">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+              <Subelement Path="9">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+            </Member>
+            <Member Name="夹爪独立Y间距" Datatype="Array[0..9] of Real">
+              <Subelement Path="0">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+              <Subelement Path="1">
+                <StartValue>4.41</StartValue>
+              </Subelement>
+              <Subelement Path="2">
+                <StartValue>3.47</StartValue>
+              </Subelement>
+              <Subelement Path="3">
+                <StartValue>3.57</StartValue>
+              </Subelement>
+              <Subelement Path="4">
+                <StartValue>2.65</StartValue>
+              </Subelement>
+              <Subelement Path="5">
+                <StartValue>2.53</StartValue>
+              </Subelement>
+              <Subelement Path="6">
+                <StartValue>4.13</StartValue>
+              </Subelement>
+              <Subelement Path="7">
+                <StartValue>4.68</StartValue>
+              </Subelement>
+              <Subelement Path="8">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+              <Subelement Path="9">
+                <StartValue>0.0</StartValue>
+              </Subelement>
+            </Member>
+            <Member Name="末端电机运行距离_mm" Datatype="DInt">
+              <StartValue>808</StartValue>
+            </Member>
+            <Member Name="提升电机运行距离_mm" Datatype="DInt">
+              <StartValue>100</StartValue>
+            </Member>
+            <Member Name="阻挡移动位置_mm" Datatype="Array[0..10] of DInt">
+              <Subelement Path="0">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="1">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="2">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="3">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="4">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="5">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="6">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="7">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="8">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="9">
+                <StartValue>0</StartValue>
+              </Subelement>
+              <Subelement Path="10">
+                <StartValue>0</StartValue>
+              </Subelement>
+            </Member>
+            <Member Name="穴盘标定位A_m" Datatype="Struct">
+              <Member Name="X" Datatype="Real">
+                <StartValue>0.07603754</StartValue>
+              </Member>
+              <Member Name="Y" Datatype="Real">
+                <StartValue>-0.289055</StartValue>
+              </Member>
+              <Member Name="Z" Datatype="Real">
+                <StartValue>-1.508456</StartValue>
+              </Member>
+            </Member>
+            <Member Name="穴盘标定位B_m" Datatype="Struct">
+              <Member Name="X" Datatype="Real">
+                <StartValue>-0.3858154</StartValue>
+              </Member>
+              <Member Name="Y" Datatype="Real">
+                <StartValue>-0.06978592</StartValue>
+              </Member>
+              <Member Name="Z" Datatype="Real">
+                <StartValue>-1.510288</StartValue>
+              </Member>
+            </Member>
+            <Member Name="穴盘标定位C_m" Datatype="Struct">
+              <Member Name="X" Datatype="Real">
+                <StartValue>0.07892778</StartValue>
+              </Member>
+              <Member Name="Y" Datatype="Real">
+                <StartValue>-0.07284392</StartValue>
+              </Member>
+              <Member Name="Z" Datatype="Real">
+                <StartValue>-1.511529</StartValue>
+              </Member>
+            </Member>
+            <Member Name="穴盘标定位D_m" Datatype="Struct">
+              <Member Name="X" Datatype="Real">
+                <StartValue>-0.06026829</StartValue>
+              </Member>
+              <Member Name="Y" Datatype="Real">
+                <StartValue>-0.02512431</StartValue>
+              </Member>
+              <Member Name="Z" Datatype="Real">
+                <StartValue>-1.462666</StartValue>
+              </Member>
+            </Member>
+            <Member Name="栽苗爪间隔数" Datatype="Int">
+              <StartValue>0</StartValue>
+            </Member>
+          </Section>
+        </Sections>
+      </Member>
+    </Member>
+    <Member Name="temp_穴盘数据_readToINF" Datatype="Bool">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="temp_穴盘标定A_TcpToINF" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="temp_穴盘标定B_TcpToINF" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="temp_穴盘标定C_TcpToINF" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="temp_穴盘标定D_TcpToINF" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="temp_SKU_DB_readToINF" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="穴盘标记点A_SET_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="穴盘标记点B_SET_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="穴盘标记点C_SET_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="穴盘标记点D_SET_HMI" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="HMI_变量" Datatype="Struct">
+      <Member Name="移栽开始BTN_条件" Datatype="Int">
+        <StartValue>100</StartValue>
+      </Member>
+    </Member>
+    <Member Name="供苗穴孔_STA_32p_HMI" Datatype="Array[1..10] of DWord">
+      <Subelement Path="1">
+        <StartValue>16#0000_A3F0</StartValue>
+      </Subelement>
+      <Subelement Path="2">
+        <StartValue>16#0000_0164</StartValue>
+      </Subelement>
+      <Subelement Path="3">
+        <StartValue>16#0000_4DAF</StartValue>
+      </Subelement>
+      <Subelement Path="4">
+        <StartValue>16#0000_BCFA</StartValue>
+      </Subelement>
+      <Subelement Path="5">
+        <StartValue>16#0000_FCDF</StartValue>
+      </Subelement>
+      <Subelement Path="6">
+        <StartValue>16#0000_B74D</StartValue>
+      </Subelement>
+      <Subelement Path="7">
+        <StartValue>16#0000_FF6E</StartValue>
+      </Subelement>
+      <Subelement Path="8">
+        <StartValue>16#0000_0214</StartValue>
+      </Subelement>
+      <Subelement Path="9">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="10">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+    </Member>
+    <Member Name="供苗穴孔_Pre_32p_HMI" Datatype="Array[1..10] of DWord">
+      <Subelement Path="1">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="2">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="3">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="4">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="5">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="6">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="7">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="8">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="9">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="10">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+    </Member>
+    <Member Name="供苗穴孔_Act_32p_HMI" Datatype="Array[1..10] of DWord">
+      <Subelement Path="1">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="2">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="3">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="4">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="5">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="6">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="7">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="8">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="9">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="10">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+    </Member>
+    <Member Name="载苗穴孔_STA_32p_HMI" Datatype="Array[1..10] of DWord">
+      <Subelement Path="1">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="2">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="3">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="4">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="5">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="6">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="7">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="8">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="9">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="10">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+    </Member>
+    <Member Name="载苗穴孔_Pre_32p_HMI" Datatype="Array[1..10] of DWord">
+      <Subelement Path="1">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="2">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="3">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="4">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="5">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="6">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="7">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="8">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="9">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="10">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+    </Member>
+    <Member Name="载苗穴孔_Act_32p_HMI" Datatype="Array[1..10] of DWord">
+      <Subelement Path="1">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="2">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="3">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="4">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="5">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="6">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="7">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="8">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="9">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="10">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+    </Member>
+    <Member Name="载苗剔苗穴孔_Act_32p_HMI" Datatype="Array[1..10] of DWord">
+      <Subelement Path="1">
+        <StartValue>16#0000_FAFC</StartValue>
+      </Subelement>
+      <Subelement Path="2">
+        <StartValue>16#0000_FF6F</StartValue>
+      </Subelement>
+      <Subelement Path="3">
+        <StartValue>16#0000_FFFA</StartValue>
+      </Subelement>
+      <Subelement Path="4">
+        <StartValue>16#0000_FFDF</StartValue>
+      </Subelement>
+      <Subelement Path="5">
+        <StartValue>16#0000_FFFF</StartValue>
+      </Subelement>
+      <Subelement Path="6">
+        <StartValue>16#0000_FFFF</StartValue>
+      </Subelement>
+      <Subelement Path="7">
+        <StartValue>16#0000_FF4F</StartValue>
+      </Subelement>
+      <Subelement Path="8">
+        <StartValue>16#0000_F7CF</StartValue>
+      </Subelement>
+      <Subelement Path="9">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+      <Subelement Path="10">
+        <StartValue>16#0000_0000</StartValue>
+      </Subelement>
+    </Member>
+    <Member Name="栽苗盘换盘结束" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="供苗盘换盘结束" Datatype="Bool">
+      <StartValue>TRUE</StartValue>
+    </Member>
+    <Member Name="剔苗显示ON" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="正在识别显示FLAGE" Datatype="Int" />
+    <Member Name="设备状态提示FLAGE" Datatype="Int" />
+    <Member Name="V90_NotAll_AutoMode" Datatype="Bool" />
+  </Section>
+</Sections></Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>100</MemoryReserve>
+      <Name>108_Fx_HMI_DB</Name>
+      <Namespace />
+      <Number>108</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

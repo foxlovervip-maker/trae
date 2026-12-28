@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电气图设计知识库 · 01 端子定义标准</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#5b6675;
+    --line:#dfe4ea; --brand:#0b5cad; --brand-soft:#e8f1fb;
+    --ok:#0d7a45; --warn:#a35b00; --danger:#b42318;
+    --pe:#c8dc1e; --n:#6d3bd1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font:14.5px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",Segoe UI,sans-serif}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .layout{display:flex;min-height:100vh}
+  /* 侧栏 */
+  aside{width:264px;flex:0 0 264px;background:var(--panel);border-right:1px solid var(--line);
+    padding:20px 16px 30px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{font-weight:700;font-size:16px;letter-spacing:.5px;color:var(--brand);
+    padding-bottom:12px;border-bottom:2px solid var(--brand);margin-bottom:14px}
+  .brand small{display:block;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .chaps{display:flex;flex-direction:column;gap:4px;margin:8px 0 12px}
+  .chaps a{font-size:12.5px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+  .chaps a.on{background:var(--brand-soft);border-color:#bcd6f2;color:var(--brand);font-weight:600}
+  .chaps a:hover{text-decoration:none;background:var(--brand-soft)}
+  .toc{list-style:none;margin:0;padding:0;font-size:13.5px}
+  .toc li{margin:0}
+  .toc a{display:block;color:var(--ink);padding:5px 8px;border-radius:6px}
+  .toc a:hover{background:var(--brand-soft);text-decoration:none}
+  .toc .sub a{padding-left:22px;color:var(--muted);font-size:12.5px}
+  .toc .lvl{font-size:11px;color:#8a93a0;letter-spacing:1px;margin:14px 8px 4px}
+  .meta{margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--muted);line-height:1.8}
+  /* 正文 */
+  main{flex:1;min-width:0;padding:28px 40px 60px;max-width:1180px}
+  h1{font-size:25px;margin:0 0 4px;letter-spacing:.3px}
+  .crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  h2{font-size:19px;margin:38px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+  h3{font-size:15.5px;margin:24px 0 8px}
+  p{margin:8px 0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:6px 22px 20px;margin-top:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  /* 表格 */
+  table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+  th{background:#f0f4f9;font-weight:600;white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbfd}
+  td.num,th.num{text-align:center;white-space:nowrap}
+  code{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;
+    background:#eef1f5;border-radius:4px;padding:1px 5px}
+  /* 徽标 */
+  .badge{display:inline-block;font-size:11px;line-height:1;padding:4px 7px;border-radius:999px;
+    vertical-align:1px;white-space:nowrap;font-weight:600}
+  .b-ok{background:#e3f5ec;color:var(--ok);border:1px solid #b6e0c9}
+  .b-warn{background:#fdf0dd;color:var(--warn);border:1px solid #f0cf9b}
+  .b-info{background:var(--brand-soft);color:var(--brand);border:1px solid #bcd6f2}
+  /* 色块 */
+  .sw{display:inline-block;width:22px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.25);
+    vertical-align:middle;margin-right:6px}
+  .sw-pe{background:linear-gradient(90deg,#f2e318 50%,#19c050 50%)}
+  .sw-n{background:#6d3bd1}
+  .sw-g{background:#b9bfc6}
+  /* 提示框 */
+  .callout{border-left:4px solid var(--brand);background:var(--brand-soft);
+    border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:13.5px}
+  .callout.warn{border-color:var(--warn);background:#fdf6e9}
+  .callout.ok{border-color:var(--ok);background:#edf8f2}
+  .callout b{color:inherit}
+  ul,ol{margin:6px 0 6px;padding-left:22px}
+  li{margin:3px 0}
+  /* 图 */
+  .figure{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;margin:12px 0}
+  .figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .figure figcaption{font-size:12.5px;color:var(--muted);padding:7px 12px;border-top:1px solid var(--line);
+    background:#fafbfd}
+  .modal{position:fixed;inset:0;background:rgba(10,14,22,.86);display:none;
+    align-items:center;justify-content:center;z-index:99;cursor:zoom-out;padding:20px}
+  .modal.on{display:flex}
+  .modal img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+  /* 规则卡 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0}
+  .card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fbfcfe}
+  .card .k{font-size:12px;color:var(--muted);letter-spacing:.5px}
+  .card .v{font-size:15px;font-weight:700;color:var(--brand);margin-top:2px}
+  footer{color:var(--muted);font-size:12px;margin-top:30px;text-align:center}
+  @media print{
+    aside{display:none} main{padding:0;max-width:none}
+    section{box-shadow:none;break-inside:avoid}
+    .modal{display:none!important}
+  }
+  @media (max-width:920px){
+    .layout{display:block} aside{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+    main{padding:18px 16px 40px}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">电气图设计知识库</a><small>EPLAN Electric P8 2022 · 内部规范与图纸标准</small></div>
+    <div class="chaps">
+      <a href="index.html">知识库总览</a>
+      <a class="on" href="01-端子定义标准.html">第 1 章 端子设计标准</a>
+      <a href="02-通用设计规范.html">第 2 章 通用设计规范</a>
+      <a href="03-参考项目拆解.html">第 3 章 参考框架与标准</a>
+      <a href="04-装配标识规范.html">第 4 章 装配标识规范</a>
+    </div>
+    <ul class="toc">
+      <li class="lvl">第 1 章 端子定义标准</li>
+      <li><a href="#overview">1.1 标准总览</a></li>
+      <li><a href="#source">1.2 原始标准图</a></li>
+      <li><a href="#potentials">1.3 电位分区表（逐段）</a></li>
+      <li><a href="#numbering">1.4 端号编号规则</a></li>
+      <li><a href="#graphic">1.5 图形表达规范</a></li>
+      <li><a href="#uncertain">1.6 识读备注与待核实项</a></li>
+      <li><a href="#eplan">1.7 EPLAN 落地映射</a></li>
+      <li class="lvl">附录</li>
+      <li><a href="#api">附：本机 EPLAN 2022 API 已核实事实</a></li>
+      <li class="sub"><a href="#api-term">端子相关对象</a></li>
+    </ul>
+    <div class="meta">
+      来源：用户提供《端子定义标准.jpg》<br>
+      识读日期：2026-12-28<br>
+      存储：D:\TRAE CN\Knowledge Bases\Electrical_Design_KB
+    </div>
+  </aside>
+
+  <main>
+    <div class="crumb">电气图设计知识库 / 第 1 章 / 端子定义标准</div>
+    <h1>01 端子定义标准</h1>
+    <p style="margin-top:2px;color:var(--muted)">端子排（Terminal Strip）电位划分、端号编号与图形表达的统一约定，依据随附的标准图逐段识读整理。</p>
+
+    <section id="overview">
+      <h2 style="margin-top:16px">1.1 标准总览</h2>
+      <div class="grid">
+        <div class="card"><div class="k">端子排标记牌（两端）</div><div class="v">A0-02X1</div></div>
+        <div class="card"><div class="k">有端号端子总数</div><div class="v">82 只</div></div>
+        <div class="card"><div class="k">电位分区</div><div class="v">5 大电位 + 1 备用段</div></div>
+        <div class="card"><div class="k">组间隔板</div><div class="v">绿黄隔板（非端子）</div></div>
+      </div>
+      <p>整条端子排自左向右按 <b>PE → N(230V) → 3L1/3L2/3L3(400V) → 24VDC L- → 24VDC L+ 分组 → 备用</b> 排列，同一电位的端子用插拔式桥接件（图中红色）连成一组，不同电位之间由隔板物理隔开。</p>
+      <p style="font-size:12.5px;color:var(--muted)">来源追溯：本图与参考项目《9187_S18GI_en_A.pdf》（DMG DMU 50，Siemens 840D SL）第 125 页 <code>01-LU01/1</code> 电气柜端子位置图同源，第 3 章记录参照关系。</p>
+      <p><span class="badge b-ok">明确可见</span> 端号、电位标注、颜色、桥接件、端头标牌均直接读自标准图；<span class="badge b-warn">推断</span> 项已在表中标注，需与企业规范原文核对。</p>
+    </section>
+
+    <section id="source">
+      <h2 style="margin-top:16px">1.2 原始标准图</h2>
+      <figure class="figure">
+        <img id="stdImg" src="端子定义标准.jpg" alt="端子定义标准图" title="点击放大查看">
+        <figcaption>图 1-1 端子定义标准图（端子排 A0-02X1，左→右共 82 只带号端子；116 与 210 之间为绿黄组间隔板，非端子）。点击图面可放大。</figcaption>
+      </figure>
+    </section>
+
+    <section id="potentials">
+      <h2 style="margin-top:16px">1.3 电位分区表（自左向右逐段）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="num">段</th><th>电位标注</th><th class="num">端号</th><th class="num">数量</th>
+            <th>颜色 / 外观</th><th>桥接与隔离</th><th>功能说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">1</td><td>PE</td><td class="num">1</td><td class="num">1</td>
+            <td><span class="sw sw-pe"></span>黄绿，大规格（带 PE 符号）</td>
+            <td>与 PE 系统连接</td><td>保护接地进线端</td>
+          </tr>
+          <tr>
+            <td class="num">2</td><td>PE</td><td class="num">2–5</td><td class="num">4</td>
+            <td><span class="sw sw-pe"></span>黄绿，中规格</td>
+            <td>同一 PE 组</td><td>设备保护接地分配</td>
+          </tr>
+          <tr>
+            <td class="num">3</td><td>PE</td><td class="num">6–14</td><td class="num">9</td>
+            <td><span class="sw sw-pe"></span>黄绿，窄型小规格</td>
+            <td>同一 PE 组</td><td>小截面 PE 分配（如柜门、安装板等）</td>
+          </tr>
+          <tr>
+            <td class="num">4</td><td>1N/230V</td><td class="num">20</td><td class="num">1</td>
+            <td><span class="sw sw-n"></span>紫色，大规格</td>
+            <td>红色桥接件连接 21–24</td><td>230V 中性线（N）进线端</td>
+          </tr>
+          <tr>
+            <td class="num">5</td><td>1N/230V</td><td class="num">21–24</td><td class="num">4</td>
+            <td><span class="sw sw-n"></span>紫色</td>
+            <td>整组桥接</td><td>230V 中性线分配</td>
+          </tr>
+          <tr>
+            <td class="num">6</td><td>3L1/400V</td><td class="num">30–32</td><td class="num">3</td>
+            <td><span class="sw sw-g"></span>灰色</td>
+            <td>整组桥接</td><td>三相 L1 分配（3 路）</td>
+          </tr>
+          <tr>
+            <td class="num">7</td><td>3L2/400V</td><td class="num">35–36</td><td class="num">2</td>
+            <td><span class="sw sw-g"></span>灰色</td>
+            <td>整组桥接</td><td>三相 L2 分配（2 路）</td>
+          </tr>
+          <tr>
+            <td class="num">8</td><td>3L3/400V</td><td class="num">40–41</td><td class="num">2</td>
+            <td><span class="sw sw-g"></span>灰色</td>
+            <td>整组桥接</td><td>三相 L3 分配（2 路）</td>
+          </tr>
+          <tr>
+            <td class="num">9</td><td>（独立，无分区标注）</td><td class="num">100</td><td class="num">1</td>
+            <td><span class="sw sw-g"></span>灰色，大规格</td>
+            <td>红色桥接件连接 101–116</td>
+            <td>24V DC 0V 进线/汇流端 <span class="badge b-warn">推断</span></td>
+          </tr>
+          <tr>
+            <td class="num">10</td><td>1/L-/24V</td><td class="num">101–116</td><td class="num">16</td>
+            <td><span class="sw sw-g"></span>灰色，小规格</td>
+            <td>全组桥接</td><td>24V DC 0V（L-）公共分配</td>
+          </tr>
+          <tr>
+            <td class="num">11</td><td>（无标注，非端子）</td><td class="num">—</td><td class="num">0</td>
+            <td><span class="sw sw-pe"></span>绿黄隔板</td>
+            <td>位于 116 与 210 之间，隔离两侧电位组</td>
+            <td>组间隔板（不占端号、不计入端子数）<span class="badge b-ok">参照核实</span></td>
+          </tr>
+          <tr>
+            <td class="num">12</td><td>1/L+/24V/A</td><td class="num">210–214</td><td class="num">5</td>
+            <td><span class="sw sw-g"></span>灰色，小规格</td>
+            <td>组内桥接，与 B/C/E/F 组不连通</td><td>24V DC 正极 A 组分配</td>
+          </tr>
+          <tr>
+            <td class="num">13</td><td>1/L+/24V/B</td><td class="num">220–228</td><td class="num">9</td>
+            <td><span class="sw sw-g"></span>灰色，小规格</td>
+            <td>组内桥接</td><td>24V DC 正极 B 组分配</td>
+          </tr>
+          <tr>
+            <td class="num">14</td><td>1/L+/24V/C</td><td class="num">230–232</td><td class="num">3</td>
+            <td><span class="sw sw-g"></span>灰色，小规格</td>
+            <td>组内桥接</td><td>24V DC 正极 C 组分配</td>
+          </tr>
+          <tr>
+            <td class="num">15</td><td>1/L+/24V/E</td><td class="num">240–244</td><td class="num">5</td>
+            <td><span class="sw sw-g"></span>灰色，小规格</td>
+            <td>组内桥接</td><td>24V DC 正极 E 组分配（标准中无 D 组）</td>
+          </tr>
+          <tr>
+            <td class="num">16</td><td>1/L+/24V/F</td><td class="num">250–251</td><td class="num">2</td>
+            <td><span class="sw sw-g"></span>灰色，小规格</td>
+            <td>组内桥接</td><td>24V DC 正极 F 组分配</td>
+          </tr>
+          <tr>
+            <td class="num">17</td><td>RESERVE</td><td class="num">260–274</td><td class="num">15</td>
+            <td><span class="sw sw-g"></span>灰色，小规格</td>
+            <td>不装桥接件</td><td>备用端子，位于排尾</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px;color:var(--muted)">合计：14(PE) + 5(N) + 7(3L1/2/3) + 1(100) + 16(1/L-) + 5(A) + 9(B) + 3(C) + 5(E) + 2(F) + 15(备用) = <b>82 只</b>；116 与 210 之间为 1 块绿黄组间隔板（非端子，不占端号）。</p>
+      <p style="font-size:12.5px;color:var(--muted)">电位写法决议（O1）：新项目 24V 统一写作 <code>1/DC-/0V</code>、<code>1/DC+/24V</code>；本表 <code>1/L-/24V</code>、<code>1/L+/24V/A…F</code> 为原图标注，保留作读图对照（映射见 <a href="02-通用设计规范.html#diff">2.9 节</a>）。</p>
+    </section>
+
+    <section id="numbering">
+      <h2 style="margin-top:16px">1.4 端号编号规则</h2>
+      <table>
+        <thead><tr><th>编号区段</th><th>规则</th><th>示例</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1–99</b><br>强电区</td>
+            <td>按电位分组，每组起始号按 5 递增：PE=1、N=20、3L1=30、3L2=35、3L3=40；组内从起始号顺排，不跨组连号</td>
+            <td>PE 1–14；1N 20–24；3L1 30–32；3L2 35–36；3L3 40–41</td>
+            <td>PE 占 1–19 段，N 从 20 起，三相从 30 起每相位 +5</td>
+          </tr>
+          <tr>
+            <td><b>100</b></td>
+            <td>24V DC 进线/汇流端单端子</td>
+            <td>100</td>
+            <td>经桥接件向 101–116 供电 <span class="badge b-warn">推断</span></td>
+          </tr>
+          <tr>
+            <td><b>1xx</b><br>24V L-</td>
+            <td>1/L-（0V）公共分配，从 101 顺排</td>
+            <td>101–116（16 只）</td>
+            <td>整组同一电位，全组桥接</td>
+          </tr>
+          <tr>
+            <td><b>2xx</b><br>24V L+</td>
+            <td>三位编号：百位 2 = L+；十位 = 分组：1=A、2=B、3=C、4=E、5=F、6=备用；个位 = 组内流水号（从 0 起）</td>
+            <td>210–214 = A 组；260–274 = RESERVE</td>
+            <td>分组字母跳过了 D（A/B/C/E/F）；各 L+ 组互不桥接</td>
+          </tr>
+          <tr>
+            <td><b>260–274</b><br>备用</td>
+            <td>备用端子统一排在排尾 26x 段，不编入任何 L+ 分组，不装桥接件</td>
+            <td>260–274（15 只）</td>
+            <td>为后续扩容预留</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <b>电位标注书写格式：</b><code>电源代号 + 相别/极性 + "/" + 电压等级 [+ "/" + 分组字母]</code><br>
+        例：<code>1N/230V</code>（1 号电源中性线，230V）、<code>3L1/400V</code>（3 号电源 L1 相，400V）、<code>1/L-/24V</code>（1 号电源 L-，24V）、<code>1/L+/24V/A</code>（1 号电源 L+，24V，A 分组）。
+      </div>
+    </section>
+
+    <section id="graphic">
+      <h2 style="margin-top:16px">1.5 图形表达规范</h2>
+      <table>
+        <thead><tr><th>要素</th><th>约定（读自标准图）</th></tr></thead>
+        <tbody>
+          <tr><td>排列顺序</td><td>自左向右按电位从强电到弱电：PE → N → 3L1 → 3L2 → 3L3 → 24V L- → 24V L+ 各分组 → 备用</td></tr>
+          <tr><td>端子朝向</td><td>图形符号在上，号码牌居中，电位标注在下方引线内（标注文字竖排）</td></tr>
+          <tr><td>颜色约定</td><td>黄绿＝PE 保护接地；紫（蓝）＝N 中性线；灰＝相线 / 24V L+ / L- / 备用</td></tr>
+          <tr><td>桥接件</td><td>红色横条贯穿同电位端子；断点处即为不同电位分界，严禁跨电位桥接</td></tr>
+          <tr><td>分组隔离</td><td>组与组之间设隔板（灰色加宽边）；24V 区在 1/L- 与 1/L+ 之间设 1 块绿黄隔板作分界（隔板不是端子）</td></tr>
+          <tr><td>排端结构</td><td>两端为端板 + 固定支架（带螺钉），并各挂 1 块端头标记牌，内容为端子排标识 <code>A0-02X1</code></td></tr>
+          <tr><td>规格区分</td><td>图面以端子宽度区分规格：进线端（1、20、100）为大规格，PE 2–5 及 3L 组为中规格，其余为小规格 <span class="badge b-warn">推断</span></td></tr>
+          <tr><td>备用端子</td><td>以 <code>RESERVE</code> 标注覆盖，数量 15 只，不参与桥接</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="uncertain">
+      <h2 style="margin-top:16px">1.6 识读备注与待核实项</h2>
+      <div class="callout ok"><b>已逐段放大核对：</b>82 个端号（1–14、20–24、30–32、35–36、40–41、100、101–116、210–214、220–228、230–232、240–244、250–251、260–274）与 12 条电位标注（PE、1N/230V、3L1/400V、3L2/400V、3L3/400V、1/L-/24V、1/L+/24V/A、1/L+/24V/B、1/L+/24V/C、1/L+/24V/E、1/L+/24V/F、RESERVE）全部读取无误。</div>
+      <ul>
+        <li><span class="badge b-ok">已核实</span> 来源追溯：本图与参考项目《9187_S18GI_en_A.pdf》（DMG DMU 50）第 125 页 <code>01-LU01/1</code>「Electrical Cabinet terminal location」端子位置图一致（含两端标记牌 <code>A0-02X1</code>、比例 1:5、单位 mm）。原图两端标记牌即 <code>A0-02X1</code>，放大后字迹清晰。</li>
+        <li><span class="badge b-ok">已核实</span> 116 与 210 之间的窄型绿黄件在参考图中为<b>隔板（partition plate）</b>，不是端子，无端号；已从端子数中剔除（总数 82 只不变）。</li>
+        <li><span class="badge b-ok">已核实</span> 100 号端子经红色桥接件连至 101–116，电位标注 <code>1/L-/24V</code> 覆盖 101 起；100 为 24V L- 进线/汇流端，参考图同样如此表达。</li>
+        <li><span class="badge b-ok">已决议（O2）</span> 原图标记牌 <code>A0-02X1</code> 缺 Rung/Counting 两位；新项目端子排标识按五段式补全为 <code>A0-02X11</code> 形式（功能组+页号+字母码 X+列位+计数），<code>A0-02X1</code> 仅作历史样本保留。</li>
+        <li><span class="badge b-ok">已决议（O5）</span> 本图仅以端子宽度区分规格、未标截面与型号；规范定稿：型号/截面积/附件（端板、固定件、标记条）由 T4 部件清单逐项承载（见 <a href="02-通用设计规范.html#conn">2.6 F6</a>），端子位置图可不标。</li>
+        <li><span class="badge b-info">说明</span> 24V L+ 分组字母为 A、B、C、E、F，<b>没有 D 组</b>，属标准原文现状（参考图同样如此），未见说明；建库时按原样保留，不做顺延。</li>
+      </ul>
+    </section>
+
+    <section id="eplan">
+      <h2 style="margin-top:16px">1.7 EPLAN 落地映射</h2>
+      <p style="font-size:12.5px;color:var(--muted)">以下为图面要素到 EPLAN Electric P8 对象的对应关系（面向本机 EPLAN 2022 环境）；具体属性名以 EPLAN 2022 帮助与实际项目模板为准，涉及 API 的条目见附录已核实结论。</p>
+      <table>
+        <thead><tr><th>标准图要素</th><th>EPLAN 对象 / 做法</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>端子排标记牌 A0-02X1</td><td>端子排（Terminal Strip）定义，设备标识取 <code>X1</code> 段</td><td>前缀是否符合项目设备标识规范，需核对</td></tr>
+          <tr><td>端号（如 101、210）</td><td>端子的端号（Terminal designation）</td><td>与编号规则逐条对应：1xx=L-，2xx=L+ 十位分组</td></tr>
+          <tr><td>电位标注（如 1/L+/24V/A）</td><td>电位定义点（Potential definition）＋端子排属性中的电位</td><td>同一电位名称需全项目一致，否则连接生成不一致</td></tr>
+          <tr><td>红色桥接件</td><td>端子排桥接件（Jumper / 桥接）</td><td>只能同电位；跨电位桥接是评审重点项</td></tr>
+          <tr><td>RESERVE 段</td><td>端子功能设为备用（Reserve），不接桥接件</td><td>备用数量 15 只按标准固定</td></tr>
+          <tr><td>PE / N 颜色与分区</td><td>端子颜色属性（黄绿 / 蓝、紫）与端子排内分段顺序</td><td>颜色需与端子排图形属性一致</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="api">
+      <h2 style="margin-top:16px">附录：本机 EPLAN 2022 API 已核实事实</h2>
+      <p style="font-size:12.5px;color:var(--muted)">来源：本项目在 EPLAN 2022 虚拟机（WIN-EPLAN2022，Platform 2022.0.3）上通过无头探针实测，未经实测的成员一律不写入。</p>
+      <table id="api-term">
+        <thead><tr><th>项</th><th>已核实结论</th><th>核对方式</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>程序集</td>
+            <td>API DLL 位于 <code>C:\Program Files\EPLAN\Platform\2022.0.3\Bin</code>，共 13 个 <code>Eplan.EplApi.*u.dll</code></td>
+            <td>ProbeSymbols / SmokeApi 探针</td>
+          </tr>
+          <tr>
+            <td>无头初始化</td>
+            <td><code>EplApplication</code> Init / Exit 可在无界面会话完成，约 20 秒</td>
+            <td>SmokeApi 探针 EXE_EXIT=0</td>
+          </tr>
+          <tr>
+            <td>属性常量类</td>
+            <td>Properties 命名空间下<b>不存在</b> <code>Terminal</code>、<code>Plug</code> 类</td>
+            <td>ReflectIds 动态枚举 Properties 全部嵌套类型</td>
+          </tr>
+          <tr>
+            <td>端子/插头实体对应属性类</td>
+            <td>端子 → <code>TerminalStrip</code>；插头 → <code>PlugStrip</code>；另确认存在 <code>Cable</code>、<code>Function</code> 等属性类</td>
+            <td>ReflectIds 反射结果</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><b>提示：</b>涉及端子排相关函数签名、属性键名与 Action 名称，须在写业务代码前用本机探针二次核实，不得直接套用其它版本资料。</div>
+    </section>
+
+    <footer>电气图设计知识库 · 第 1 章 端子定义标准 · 生成日期 2026-12-28 · 本地离线文件</footer>
+  </main>
+</div>
+
+<div class="modal" id="modal"><img src="端子定义标准.jpg" alt="端子定义标准图（放大）"></div>
+<script>
+  (function(){
+    var m = document.getElementById('modal');
+    document.getElementById('stdImg').addEventListener('click', function(){ m.classList.add('on'); });
+    m.addEventListener('click', function(){ m.classList.remove('on'); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') m.classList.remove('on'); });
+  })();
+</script>
+</body>
+</html>

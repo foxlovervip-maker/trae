@@ -1,0 +1,617 @@
+
+########## FILE: 04_00_ARM__FC_1400.xml ##########
+BLOCK 04_00_ARM [1400] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [CALL ARM_MBUS] 
+  26 CALL FB 04_10_ARM_MbusTcp_V1 inst=04_10_ARM_MbusTcp_V1_DB | IN: en<-RAIL targetAddr1<-04_00_ARM_Public_DB.client.connect.RemoteAddress.ADDR[1] targetAddr2<-04_00_ARM_Public_DB.client.connect.RemoteAddress.ADDR[2] targetAddr3<-04_00_ARM_Public_DB.client.connect.RemoteAddress.ADDR[3] targetAddr4<-04_00_ARM_Public_DB.client.connect.RemoteAddress.ADDR[4] connectId<-04_00_ARM_Public_DB.client.connect.ID | OUT: connected_o->OPEN error_o->OPEN
+
+--- N2 [初始化] 
+  31 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->32.en
+  32 Move | IN: en<-31.out in<-0 | OUT: eno->33.en out1->04_00_ARM_Public_DB.agvData.output_4x000[1] out2->04_00_ARM_Public_DB.agvData.output_4x000[31] out3->04_00_ARM_Public_DB.agvData.自动重定位.STEP
+  33 Move | IN: en<-32.eno in<-04_00_ARM_Public_DB.agvData.自动重定位.地图编号_接口 | OUT: eno->34.in out1->04_00_ARM_Public_DB.agvData.地图编号backup
+  34 RCoil | IN: in<-33.eno operand<-04_00_ARM_Public_DB.agvData.自动重定位.Step_1 | OUT: 
+  35 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->36.in
+  36 Coil | IN: in<-35.out operand<-04_00_ARM_Public_DB.navi.任务链激活 | OUT: 
+
+--- N3 [小车在充电位（固定充电位）] 
+  43 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->44.pre out->45.pre out->46.pre out->47.pre out->48.pre out->49.pre out->50.pre out->51.pre out->52.pre out->53.pre
+  44 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-700 | OUT: out->54.in1
+  45 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-710 | OUT: out->54.in2
+  46 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-720 | OUT: out->54.in3
+  47 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-730 | OUT: out->54.in4
+  48 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-740 | OUT: out->54.in5
+  49 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-750 | OUT: out->54.in6
+  50 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-760 | OUT: out->54.in7
+  51 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-770 | OUT: out->54.in8
+  52 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-780 | OUT: out->54.in9
+  53 Eq SrcType=Int | IN: pre<-43.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-790 | OUT: out->54.in10
+  54 O | IN: in1<-44.out in2<-45.out in3<-46.out in4<-47.out in5<-48.out in6<-49.out in7<-50.out in8<-51.out in9<-52.out in10<-53.out | OUT: out->55.in
+  55 Coil | IN: in<-54.out operand<-04_00_ARM_Public_DB.agv_在充电位置 | OUT: 
+
+--- N4 [小车重新充电条件判断] 
+  37 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agv_在充电位置 | OUT: out->38.in out->40.in
+  38 Contact | IN: in<-37.out operand<-04_00_ARM_Public_DB.agv_导航到充电位 | OUT: out->39.pre
+  39 Ne SrcType=UInt | IN: pre<-38.out in1<-06_00_UPC_PLC_Public_DB.PTMP_指令滤波_end in2<-0 | OUT: out->42.in1
+  40 Contact NEG | IN: in<-37.out operand<-AlwaysTRUE | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-public.alarm[1] | OUT: out->42.in2
+  42 O | IN: in1<-39.out in2<-41.out | OUT: out->43.pre
+  43 Eq SrcType=Int | IN: pre<-42.out in1<-04_00_ARM_Public_DB.navi.crtStation in2<-01_00_AutoRun_Public_DB.ACT_agvSation_Auto | OUT: out->44.IN
+  44 TON inst=04_00_ARM_Public_DB.Timer[23] | IN: IN<-43.out PT<-T#100ms | OUT: Q->46.in ET->OPEN
+  46 PBox | IN: in<-44.Q bit<-04_00_ARM_Public_DB.Plus[7] | OUT: out->47.in
+  47 SCoil | IN: in<-46.out operand<-04_00_ARM_Public_DB.agv_重新充电ON | OUT: 
+  48 Eq SrcType=UInt | IN: pre<-RAIL in1<-06_00_UPC_PLC_Public_DB.PTMP_指令滤波_end in2<-0 | OUT: out->51.in1
+  49 Contact NEG | IN: in<-RAIL operand<-public.alarm[1] | OUT: out->50.in
+  50 PBox | IN: in<-49.out bit<-04_00_ARM_Public_DB.Plus[8] | OUT: out->51.in2
+  51 O | IN: in1<-48.out in2<-50.out | OUT: out->52.in
+  52 RCoil | IN: in<-51.out operand<-04_00_ARM_Public_DB.agv_重新充电ON | OUT: 
+
+--- N5 [CALL ARM_Navi] 
+  62 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.navi.startNavi | OUT: out->63.in
+  63 Contact NEG | IN: in<-62.out operand<-Tag_181 | OUT: out->84.i_startNavi
+  64 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.navi.pauseNavi | OUT: out->69.in1
+  65 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.ARM_PUSH_HMI | OUT: out->69.in2
+  66 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.联机模式_HMI_btn | OUT: out->67.pre
+  67 Eq SrcType=Int | IN: pre<-66.out in1<-06_11_PLC_UPC_交互_DB.to_FxPLC.暂停 in2<-1 | OUT: out->68.in
+  68 PBox | IN: in<-67.out bit<-04_00_ARM_Public_DB.Plus[0] | OUT: out->69.in3
+  69 O | IN: in1<-64.out in2<-65.out in3<-68.out | OUT: out->84.i_pauseNavi
+  70 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.navi.ContinueNavi | OUT: out->75.in1
+  71 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.ARM_continue_HMI | OUT: out->75.in2
+  72 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.联机模式_HMI_btn | OUT: out->73.pre
+  73 Eq SrcType=Int | IN: pre<-72.out in1<-06_11_PLC_UPC_交互_DB.to_FxPLC.继续 in2<-1 | OUT: out->74.in
+  74 PBox | IN: in<-73.out bit<-04_00_ARM_Public_DB.Plus[1] | OUT: out->75.in3
+  75 O | IN: in1<-70.out in2<-71.out in3<-74.out | OUT: out->84.i_continueNavi
+  76 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.navi.cancelNavi | OUT: out->83.in1
+  77 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.ARM_STOP_HMI | OUT: out->83.in2
+  78 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.停止程序HMI | OUT: out->83.in3
+  79 Contact | IN: in<-RAIL operand<-停止按钮 | OUT: out->83.in4
+  80 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.联机模式_HMI_btn | OUT: out->81.pre
+  81 Eq SrcType=Int | IN: pre<-80.out in1<-06_11_PLC_UPC_交互_DB.to_FxPLC.立即停止 in2<-1 | OUT: out->82.in
+  82 PBox | IN: in<-81.out bit<-04_00_ARM_Public_DB.Plus[2] | OUT: out->83.in5
+  83 O | IN: in1<-76.out in2<-77.out in3<-78.out in4<-79.out in5<-82.out | OUT: out->84.i_cancelNavi
+  84 CALL FB 04_03_navigationFB inst=04_03_navigationFB_DB | IN: en<-RAIL i_startNavi<-63.out i_pauseNavi<-69.out i_continueNavi<-75.out i_cancelNavi<-83.out i_locationConfirmSts<-04_00_ARM_Public_DB.agvData.input_3x000[8] i_currentStation<-04_00_ARM_Public_DB.agvData.input_3x000[34] i_navi_sts<-04_00_ARM_Public_DB.agvData.input_3x000[9] i_allowMobile<-1 i_targetStation<-04_00_ARM_Public_DB.navi.targetStation i_任务链激活<-04_00_ARM_Public_DB.navi.任务链激活 i_reset<-04_00_ARM_Public_DB.navi.reset | OUT: o_targetStation->04_00_ARM_Public_DB.agvData.output_4x000[1] o_target任务链号->04_00_ARM_Public_DB.agvData.output_4x000[31] o_locationConfirm->public.hmi.AMR.operation.confirmLocation_auto o_pauseNavi->04_00_ARM_Public_DB.agvData.output_0x000[4] o_continueNavi->04_00_ARM_Public_DB.agvData.output_0x000[5] o_cancelNavi->04_00_ARM_Public_DB.agvData.output_0x000[6] o_currentStation->04_00_ARM_Public_DB.navi.crtStation o_naviMoving->04_00_ARM_Public_DB.navi.naviMoving o_naviDone->04_00_ARM_Public_DB.navi.naviDone o_pauseNaviDone->04_00_ARM_Public_DB.navi.pauseDone o_cancelNaviDone->04_00_ARM_Public_DB.navi.cancelNaviDone o_errorCode->04_00_ARM_Public_DB.navi.error
+
+--- N6 [任务链——站号切换] 
+  27 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.navi.任务链激活 | OUT: out->28.en
+  28 Move | IN: en<-27.out in<-0 | OUT: out1->04_00_ARM_Public_DB.agvData.output_4x000[1]
+  29 Contact NEG | IN: in<-RAIL operand<-04_00_ARM_Public_DB.navi.任务链激活 | OUT: out->30.en
+  30 Move | IN: en<-29.out in<-0 | OUT: out1->04_00_ARM_Public_DB.agvData.output_4x000[31]
+
+--- N7 [ call agv hmi] 
+  21 CALL FC 04_02_ARM_HMI inst= | IN: en<-RAIL | OUT: 
+
+--- N8 [充电阈值设定] 
+  33 Gt SrcType=Int | IN: pre<-RAIL in1<-108_Fx_HMI_DB.Charge_ReST_HMI_i in2<-0 | OUT: out->34.pre
+  34 Lt SrcType=Int | IN: pre<-33.out in1<-108_Fx_HMI_DB.Charge_ReST_HMI_i in2<-10 | OUT: out->35.en
+  35 Move | IN: en<-34.out in<-50 | OUT: out1->108_Fx_HMI_DB.Charge_ReST_HMI_i
+  36 Gt SrcType=Int | IN: pre<-RAIL in1<-108_Fx_HMI_DB.Charge_ReST_HMI_i in2<-95 | OUT: out->38.in1
+  37 Le SrcType=Int | IN: pre<-RAIL in1<-108_Fx_HMI_DB.Charge_ReST_HMI_i in2<-0 | OUT: out->38.in2
+  38 O | IN: in1<-36.out in2<-37.out | OUT: out->39.en
+  39 Move | IN: en<-38.out in<-95 | OUT: out1->108_Fx_HMI_DB.Charge_ReST_HMI_i
+
+--- N9 [地图编号解析] 
+  65 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.navi.naviDone | OUT: out->67.in1
+  66 Ne SrcType=Int | IN: pre<-RAIL in1<-02_20_Robot_Control_v2_DB.OP_Mode in2<-2 | OUT: out->67.in2
+  67 O | IN: in1<-65.out in2<-66.out | OUT: out->68.IN
+  68 TOF inst=04_00_ARM_Public_DB.Timer[26] | IN: IN<-67.out PT<-T#1s | OUT: Q->70.pre Q->72.pre Q->74.pre Q->76.pre Q->78.pre Q->80.pre Q->82.pre Q->84.pre Q->86.pre Q->88.pre ET->OPEN
+  70 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-610 | OUT: out->71.en
+  71 Move | IN: en<-70.out in<-1 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+  72 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-620 | OUT: out->73.en
+  73 Move | IN: en<-72.out in<-2 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+  74 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-630 | OUT: out->75.en
+  75 Move | IN: en<-74.out in<-3 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+  76 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-640 | OUT: out->77.en
+  77 Move | IN: en<-76.out in<-4 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+  78 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-650 | OUT: out->79.en
+  79 Move | IN: en<-78.out in<-5 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+  80 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-660 | OUT: out->81.en
+  81 Move | IN: en<-80.out in<-6 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+  82 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-670 | OUT: out->83.en
+  83 Move | IN: en<-82.out in<-7 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+  84 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-680 | OUT: out->85.en
+  85 Move | IN: en<-84.out in<-8 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+  86 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-690 | OUT: out->87.en
+  87 Move | IN: en<-86.out in<-9 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+  88 Eq SrcType=Int | IN: pre<-68.Q in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-600 | OUT: out->89.en
+  89 Move | IN: en<-88.out in<-10 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号auto
+
+--- N10 [地图编号——离线 在线数据源切换 ] 
+  44 Ne SrcType=Int | IN: pre<-RAIL in1<-02_20_Robot_Control_v2_DB.OP_Mode in2<-2 | OUT: out->45.in out->48.pre
+  45 Contact NEG | IN: in<-44.out operand<-04_00_ARM_Public_DB.AMR_at重定位点 | OUT: out->46.pre
+  46 Gt SrcType=Int | IN: pre<-45.out in1<-108_Fx_HMI_DB.AMR_offline_地图编号 in2<-0 | OUT: out->47.en
+  47 Move | IN: en<-46.out in<-108_Fx_HMI_DB.AMR_offline_地图编号 | OUT: out1->04_00_ARM_Public_DB.agvData.自动重定位.地图编号_接口 out2->04_00_ARM_Public_DB.agvData.地图编号auto
+  48 Ge SrcType=Int | IN: pre<-44.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-600 | OUT: out->49.pre
+  49 Le SrcType=Int | IN: pre<-48.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[7] in2<-690 | OUT: out->50.en out->51.in
+  50 Move | IN: en<-49.out in<-04_00_ARM_Public_DB.agvData.地图编号auto | OUT: out1->04_00_ARM_Public_DB.agvData.自动重定位.地图编号_接口 out2->108_Fx_HMI_DB.AMR_offline_地图编号
+  51 Coil | IN: in<-49.out operand<-04_00_ARM_Public_DB.AMR_at重定位点 | OUT: 
+  52 Eq SrcType=Int | IN: pre<-RAIL in1<-02_20_Robot_Control_v2_DB.OP_Mode in2<-2 | OUT: out->53.pre
+  53 Gt SrcType=Int | IN: pre<-52.out in1<-04_00_ARM_Public_DB.agvData.地图编号auto in2<-0 | OUT: out->54.en
+  54 Move | IN: en<-53.out in<-04_00_ARM_Public_DB.agvData.地图编号auto | OUT: out1->04_00_ARM_Public_DB.agvData.自动重定位.地图编号_接口 out2->108_Fx_HMI_DB.AMR_offline_地图编号
+
+--- N11 [切换地图+自动重定位+置信度判断延时] 因为40029地址，被赋值后会自动变0，所以能用来作为判断
+  46 Ne SrcType=Int | IN: pre<-RAIL in1<-04_00_ARM_Public_DB.agvData.自动重定位.地图编号_接口 in2<-04_00_ARM_Public_DB.agvData.地图编号backup | OUT: out->47.in
+  47 Contact | IN: in<-46.out operand<-Clock_10Hz | OUT: out->48.in
+  48 PBox | IN: in<-47.out bit<-04_00_ARM_Public_DB.Plus[10] | OUT: out->49.in out->51.en
+  49 SCoil | IN: in<-48.out operand<-public.hmi.AMR.operation.occupyCtrolBtn | OUT: out->50.in
+  50 SCoil | IN: in<-49.out operand<-04_00_ARM_Public_DB.agvData.自动重定位.Step_1 | OUT: 
+  51 Move | IN: en<-48.out in<-04_00_ARM_Public_DB.agvData.自动重定位.地图编号_接口 | OUT: out1->04_00_ARM_Public_DB.agvData.地图编号backup out2->04_00_ARM_Public_DB.agvData.output_4x000[29]
+  52 Eq SrcType=Int | IN: pre<-RAIL in1<-04_00_ARM_Public_DB.agvData.自动重定位.地图编号_接口 in2<-04_00_ARM_Public_DB.agvData.地图编号backup | OUT: out->53.pre
+  53 Eq SrcType=Int | IN: pre<-52.out in1<-04_00_ARM_Public_DB.agvData.input_3x000[41] in2<-04_00_ARM_Public_DB.agvData.地图编号backup | OUT: out->54.in
+  54 Contact | IN: in<-53.out operand<-04_00_ARM_Public_DB.agvData.自动重定位.Step_1 | OUT: out->55.IN
+  55 TON inst=04_00_ARM_Public_DB.Timer[24] | IN: IN<-54.out PT<-T#0.5s | OUT: Q->57.in ET->OPEN
+  57 SCoil | IN: in<-55.Q operand<-04_00_ARM_Public_DB.agvData.自动重定位.ON | OUT: 
+  58 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.自动重定位.ON | OUT: out->59.IN
+  59 TON inst=04_00_ARM_Public_DB.Timer[27] | IN: IN<-58.out PT<-T#0.5s | OUT: Q->61.in Q->64.in ET->OPEN
+  61 RCoil | IN: in<-59.Q operand<-public.hmi.AMR.operation.occupyCtrolBtn | OUT: out->62.in
+  62 RCoil | IN: in<-61.out operand<-04_00_ARM_Public_DB.agvData.自动重定位.Step_1 | OUT: out->63.in
+  63 RCoil | IN: in<-62.out operand<-04_00_ARM_Public_DB.agvData.自动重定位.ON | OUT: 
+  64 SCoil | IN: in<-59.Q operand<-04_00_ARM_Public_DB.agvData.置信度CheckFlag | OUT: 
+  65 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.置信度CheckFlag | OUT: out->66.IN
+  66 TON inst=04_00_ARM_Public_DB.Timer[25] | IN: IN<-65.out PT<-T#10s | OUT: Q->68.in ET->OPEN
+  68 RCoil | IN: in<-66.Q operand<-04_00_ARM_Public_DB.agvData.置信度CheckFlag | OUT: 
+
+--- N12 [地图编号反馈] 
+  23 Move | IN: en<-RAIL in<-04_00_ARM_Public_DB.agvData.input_3x000[41] | OUT: out1->06_11_PLC_UPC_交互_DB.to_UPC.地图编号反馈40111
+
+--- N13 [] 
+
+--- N14 [] 
+
+--- N15 [] 
+
+--- N16 [] 
+
+########## FILE: 04_00_ARM_Public_DB__GlobalDB_1400.xml ##########
+BLOCK 04_00_ARM_Public_DB [1400] SW.Blocks.GlobalDB lang=DB
+  [Static] client : Struct; agvData : Struct; navi : Struct; Timer : Array[0..63] of IEC_TIMER; Plus : Array[0..255] of Bool; agv_在充电位置 : Bool; agv_重新充电ON : Bool; agv_导航到充电位 : Bool; AMR_重定位ON_UPC : Bool; AMR_at重定位点 : Bool
+
+########## FILE: 04_02_ARM_HMI__FC_1408.xml ##########
+BLOCK 04_02_ARM_HMI [1408] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [heart beat] 
+  28 Eq SrcType=UDInt | IN: pre<-RAIL in1<-04_10_ARM_MbusTcp_V1_DB.MB_CLENT_INF.BytesReceived in2<-0 | OUT: out->29.IN
+  29 TON inst=04_00_ARM_Public_DB.Timer[0] | IN: IN<-28.out PT<-t#2s | OUT: ET->OPEN
+  31 Contact | IN: in<-RAIL operand<-04_10_ARM_MbusTcp_V1_DB.MB_CLENT_INF.Connected | OUT: out->32.in
+  32 Contact NEG | IN: in<-31.out operand<-04_00_ARM_Public_DB.Timer[0].Q | OUT: out->33.in
+  33 Contact | IN: in<-32.out operand<-Clock_0.5Hz | OUT: out->34.in
+  34 Coil | IN: in<-33.out operand<-public.hmi.AMR.basicInfo.heartBeat | OUT: 
+
+--- N2 [emstop] 
+  23 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[4] | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-public.hmi.AMR.basicInfo.emStop | OUT: 
+
+--- N3 [reset button     无] 
+
+--- N4 [location credibility  置信度] 
+
+--- N5 [location status] 
+  24 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-04_00_ARM_Public_DB.agvData.input_3x000[8] | OUT: out1->public.hmi.AMR.basicInfo.positioningConfirmSts
+
+--- N6 [pos x   pos y pos rz] 
+
+--- N7 [ip] 
+
+--- N8 [] 
+
+--- N9 [//   battery info] 
+
+--- N10 [voltage] 
+
+--- N11 [current] 
+
+--- N12 [elec quantity] 
+  25 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->26.en
+  26 Move | IN: en<-25.out in<-04_00_ARM_Public_DB.agvData.input_3x000[13] | OUT: out1->public.hmi.AMR.batteryInfo.elecQuantity out2->06_11_PLC_UPC_交互_DB.to_UPC.AMR.batteryInfo.elecQuantity
+
+--- N13 [charging sts] 1      in charging
+  23 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[3] | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-public.hmi.AMR.batteryInfo.chargingSts | OUT: 
+
+--- N14 [charge button   ?] 
+
+--- N15 [] 
+
+--- N16 [// amr operation] 
+
+--- N17 [重定位操作] 
+  25 Contact | IN: in<-RAIL operand<-public.hmi.AMR.operation.reLocationBtn | OUT: out->28.in1
+  26 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.自动重定位.ON | OUT: out->28.in2
+  27 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.AMR_重定位ON_UPC | OUT: out->28.in3
+  28 O | IN: in1<-25.out in2<-26.out in3<-27.out | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[2] | OUT: 
+
+--- N18 [confirm location btn] 
+  26 Contact | IN: in<-RAIL operand<-public.hmi.AMR.operation.confirmLocation | OUT: out->29.in1
+  27 Contact | IN: in<-RAIL operand<-public.hmi.AMR.operation.confirmLocation_auto | OUT: out->29.in2
+  28 Eq SrcType=Int | IN: pre<-RAIL in1<-04_00_ARM_Public_DB.agvData.input_3x000[8] in2<-3 | OUT: out->29.in3
+  29 O | IN: in1<-26.out in2<-27.out in3<-28.out | OUT: out->30.in
+  30 Coil | IN: in<-29.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[3] | OUT: 
+
+--- N19 [occupy control] 
+  23 Contact | IN: in<-RAIL operand<-public.hmi.AMR.operation.occupyCtrolBtn | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[10] | OUT: 
+
+--- N20 [release control] 
+  24 Contact | IN: in<-RAIL operand<-public.hmi.AMR.operation.releaseCtrolBtn | OUT: out->25.in
+  25 RCoil | IN: in<-24.out operand<-public.hmi.AMR.operation.occupyCtrolBtn | OUT: out->26.in
+  26 Coil | IN: in<-25.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[11] | OUT: 
+
+--- N21 [导航到站点] 
+  28 Contact | IN: in<-RAIL operand<-public.hmi.AMR.operation.navigationBtn | OUT: out->29.in out->31.in
+  29 Contact NEG | IN: in<-28.out operand<-04_00_ARM_Public_DB.navi.任务链激活 | OUT: out->30.en
+  30 Move | IN: en<-29.out in<-public.hmi.AMR.operation.navigationStation | OUT: out1->04_00_ARM_Public_DB.agvData.output_4x000[1]
+  31 Contact | IN: in<-28.out operand<-04_00_ARM_Public_DB.navi.任务链激活 | OUT: out->32.en
+  32 Move | IN: en<-31.out in<-public.hmi.AMR.operation.navigationStation | OUT: out1->04_00_ARM_Public_DB.agvData.output_4x000[31]
+
+--- N22 [] 
+
+--- N23 [// io] 
+
+--- N24 [input] 
+  37 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[20] | OUT: out->38.in
+  38 Coil | IN: in<-37.out operand<-public.hmi.AMR.io.inputSts.DI_0 | OUT: 
+  39 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[21] | OUT: out->40.in
+  40 Coil | IN: in<-39.out operand<-public.hmi.AMR.io.inputSts.DI_1 | OUT: 
+  41 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[22] | OUT: out->42.in
+  42 Coil | IN: in<-41.out operand<-public.hmi.AMR.io.inputSts.DI_2 | OUT: 
+  43 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[23] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-public.hmi.AMR.io.inputSts.DI_3 | OUT: 
+  45 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[24] | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-public.hmi.AMR.io.inputSts.DI_4 | OUT: 
+  47 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[25] | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-public.hmi.AMR.io.inputSts.DI_5 | OUT: 
+  49 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[26] | OUT: out->50.in
+  50 Coil | IN: in<-49.out operand<-public.hmi.AMR.io.inputSts.DI_6 | OUT: 
+  51 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[27] | OUT: out->52.in
+  52 Coil | IN: in<-51.out operand<-public.hmi.AMR.io.inputSts.DI_7 | OUT: 
+
+--- N25 [output] 
+  37 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[60] | OUT: out->38.in
+  38 Coil | IN: in<-37.out operand<-public.hmi.AMR.io.outputSts.DO_0 | OUT: 
+  39 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[61] | OUT: out->40.in
+  40 Coil | IN: in<-39.out operand<-public.hmi.AMR.io.outputSts.DO_1 | OUT: 
+  41 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[62] | OUT: out->42.in
+  42 Coil | IN: in<-41.out operand<-public.hmi.AMR.io.outputSts.DO_2 | OUT: 
+  43 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[63] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-public.hmi.AMR.io.outputSts.DO_3 | OUT: 
+  45 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[64] | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-public.hmi.AMR.io.outputSts.DO_4 | OUT: 
+  47 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[65] | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-public.hmi.AMR.io.outputSts.DO_5 | OUT: 
+  49 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[66] | OUT: out->50.in
+  50 Coil | IN: in<-49.out operand<-public.hmi.AMR.io.outputSts.DO_6 | OUT: 
+  51 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[67] | OUT: out->52.in
+  52 Coil | IN: in<-51.out operand<-public.hmi.AMR.io.outputSts.DO_7 | OUT: 
+
+--- N26 [output btn] =1   为false
+
+  69 NContact | IN: pre<-RAIL bit<-public.Plus[0] operand<-public.hmi.AMR.io.outputSwitch.DO_0_true | OUT: out->70.in
+  70 SCoil | IN: in<-69.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[20] | OUT: 
+  71 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[20] | OUT: out->72.IN
+  72 TON inst=04_00_ARM_Public_DB.Timer[6] | IN: IN<-71.out PT<-t#2s | OUT: Q->74.in ET->OPEN
+  74 RCoil | IN: in<-72.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[20] | OUT: 
+  75 NContact | IN: pre<-RAIL bit<-public.Plus[1] operand<-public.hmi.AMR.io.outputSwitch.DO_1_true | OUT: out->76.in
+  76 SCoil | IN: in<-75.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[21] | OUT: 
+  77 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[21] | OUT: out->78.IN
+  78 TON inst=04_00_ARM_Public_DB.Timer[7] | IN: IN<-77.out PT<-t#2s | OUT: Q->80.in ET->OPEN
+  80 RCoil | IN: in<-78.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[21] | OUT: 
+  81 NContact | IN: pre<-RAIL bit<-public.Plus[2] operand<-public.hmi.AMR.io.outputSwitch.DO_2_true | OUT: out->82.in
+  82 SCoil | IN: in<-81.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[22] | OUT: 
+  83 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[22] | OUT: out->84.IN
+  84 TON inst=04_00_ARM_Public_DB.Timer[8] | IN: IN<-83.out PT<-t#2s | OUT: Q->86.in ET->OPEN
+  86 RCoil | IN: in<-84.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[22] | OUT: 
+  87 NContact | IN: pre<-RAIL bit<-public.Plus[3] operand<-public.hmi.AMR.io.outputSwitch.DO_3_true | OUT: out->88.in
+  88 SCoil | IN: in<-87.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[23] | OUT: 
+  89 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[23] | OUT: out->90.IN
+  90 TON inst=04_00_ARM_Public_DB.Timer[9] | IN: IN<-89.out PT<-t#2s | OUT: Q->92.in ET->OPEN
+  92 RCoil | IN: in<-90.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[23] | OUT: 
+  93 NContact | IN: pre<-RAIL bit<-public.Plus[4] operand<-public.hmi.AMR.io.outputSwitch.DO_4_true | OUT: out->94.in
+  94 SCoil | IN: in<-93.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[24] | OUT: 
+  95 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[24] | OUT: out->96.IN
+  96 TON inst=04_00_ARM_Public_DB.Timer[10] | IN: IN<-95.out PT<-t#2s | OUT: Q->98.in ET->OPEN
+  98 RCoil | IN: in<-96.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[24] | OUT: 
+  99 NContact | IN: pre<-RAIL bit<-public.Plus[5] operand<-public.hmi.AMR.io.outputSwitch.DO_5_true | OUT: out->100.in
+  100 SCoil | IN: in<-99.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[25] | OUT: 
+  101 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[25] | OUT: out->102.IN
+  102 TON inst=04_00_ARM_Public_DB.Timer[11] | IN: IN<-101.out PT<-t#2s | OUT: Q->104.in ET->OPEN
+  104 RCoil | IN: in<-102.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[25] | OUT: 
+  105 NContact | IN: pre<-RAIL bit<-public.Plus[6] operand<-public.hmi.AMR.io.outputSwitch.DO_6_true | OUT: out->106.in
+  106 SCoil | IN: in<-105.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[26] | OUT: 
+  107 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[26] | OUT: out->108.IN
+  108 TON inst=04_00_ARM_Public_DB.Timer[5] | IN: IN<-107.out PT<-t#2s | OUT: Q->110.in ET->OPEN
+  110 RCoil | IN: in<-108.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[26] | OUT: 
+  111 NContact | IN: pre<-RAIL bit<-public.Plus[7] operand<-public.hmi.AMR.io.outputSwitch.DO_7_true | OUT: out->112.in
+  112 SCoil | IN: in<-111.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[27] | OUT: 
+  113 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[27] | OUT: out->114.IN
+  114 TON inst=04_00_ARM_Public_DB.Timer[3] | IN: IN<-113.out PT<-t#2s | OUT: Q->116.in ET->OPEN
+  116 RCoil | IN: in<-114.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[27] | OUT: 
+
+--- N27 [output btn ] =1 true
+  69 PContact | IN: pre<-RAIL bit<-public.Plus[8] operand<-public.hmi.AMR.io.outputSwitch.DO_0_true | OUT: out->70.in
+  70 SCoil | IN: in<-69.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[60] | OUT: 
+  71 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[60] | OUT: out->72.IN
+  72 TON inst=04_00_ARM_Public_DB.Timer[12] | IN: IN<-71.out PT<-t#2s | OUT: Q->74.in ET->OPEN
+  74 RCoil | IN: in<-72.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[60] | OUT: 
+  75 PContact | IN: pre<-RAIL bit<-public.Plus[9] operand<-public.hmi.AMR.io.outputSwitch.DO_1_true | OUT: out->76.in
+  76 SCoil | IN: in<-75.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[61] | OUT: 
+  77 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[61] | OUT: out->78.IN
+  78 TON inst=04_00_ARM_Public_DB.Timer[13] | IN: IN<-77.out PT<-t#2s | OUT: Q->80.in ET->OPEN
+  80 RCoil | IN: in<-78.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[61] | OUT: 
+  81 PContact | IN: pre<-RAIL bit<-public.Plus[10] operand<-public.hmi.AMR.io.outputSwitch.DO_2_true | OUT: out->82.in
+  82 SCoil | IN: in<-81.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[62] | OUT: 
+  83 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[62] | OUT: out->84.IN
+  84 TON inst=04_00_ARM_Public_DB.Timer[14] | IN: IN<-83.out PT<-t#2s | OUT: Q->86.in ET->OPEN
+  86 RCoil | IN: in<-84.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[62] | OUT: 
+  87 PContact | IN: pre<-RAIL bit<-public.Plus[11] operand<-public.hmi.AMR.io.outputSwitch.DO_3_true | OUT: out->88.in
+  88 SCoil | IN: in<-87.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[63] | OUT: 
+  89 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[63] | OUT: out->90.IN
+  90 TON inst=04_00_ARM_Public_DB.Timer[15] | IN: IN<-89.out PT<-t#2s | OUT: Q->92.in ET->OPEN
+  92 RCoil | IN: in<-90.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[63] | OUT: 
+  93 PContact | IN: pre<-RAIL bit<-public.Plus[12] operand<-public.hmi.AMR.io.outputSwitch.DO_4_true | OUT: out->94.in
+  94 SCoil | IN: in<-93.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[64] | OUT: 
+  95 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[64] | OUT: out->96.IN
+  96 TON inst=04_00_ARM_Public_DB.Timer[16] | IN: IN<-95.out PT<-t#2s | OUT: Q->98.in ET->OPEN
+  98 RCoil | IN: in<-96.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[64] | OUT: 
+  99 PContact | IN: pre<-RAIL bit<-public.Plus[13] operand<-public.hmi.AMR.io.outputSwitch.DO_5_true | OUT: out->100.in
+  100 SCoil | IN: in<-99.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[65] | OUT: 
+  101 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[65] | OUT: out->102.IN
+  102 TON inst=04_00_ARM_Public_DB.Timer[17] | IN: IN<-101.out PT<-t#2s | OUT: Q->104.in ET->OPEN
+  104 RCoil | IN: in<-102.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[65] | OUT: 
+  105 PContact | IN: pre<-RAIL bit<-public.Plus[14] operand<-public.hmi.AMR.io.outputSwitch.DO_6_true | OUT: out->106.in
+  106 SCoil | IN: in<-105.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[66] | OUT: 
+  107 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[66] | OUT: out->108.IN
+  108 TON inst=04_00_ARM_Public_DB.Timer[4] | IN: IN<-107.out PT<-t#2s | OUT: Q->110.in ET->OPEN
+  110 RCoil | IN: in<-108.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[66] | OUT: 
+  111 PContact | IN: pre<-RAIL bit<-public.Plus[15] operand<-public.hmi.AMR.io.outputSwitch.DO_7_true | OUT: out->112.in
+  112 SCoil | IN: in<-111.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[67] | OUT: 
+  113 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.output_0x000[67] | OUT: out->114.IN
+  114 TON inst=04_00_ARM_Public_DB.Timer[2] | IN: IN<-113.out PT<-t#2s | OUT: Q->116.in ET->OPEN
+  116 RCoil | IN: in<-114.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[67] | OUT: 
+
+--- N28 [控制权充电位释放] 
+  27 Contact | IN: in<-RAIL operand<-public.hmi.AMR.operation.occupyCtrolBtn | OUT: out->28.in out->29.in
+  28 Contact | IN: in<-27.out operand<-04_00_ARM_Public_DB.agvData.input_1x000[22] | OUT: out->30.in1
+  29 Contact | IN: in<-27.out operand<-04_00_ARM_Public_DB.agv_在充电位置 | OUT: out->30.in2
+  30 O | IN: in1<-28.out in2<-29.out | OUT: out->31.IN
+  31 TON inst=04_00_ARM_Public_DB.Timer[21] | IN: IN<-30.out PT<-T#6s | OUT: Q->33.in ET->OPEN
+  33 PBox | IN: in<-31.Q bit<-04_00_ARM_Public_DB.Plus[6] | OUT: out->34.in
+  34 RCoil | IN: in<-33.out operand<-public.hmi.AMR.operation.occupyCtrolBtn | OUT: 
+
+--- N29 [充电逻辑(接通)] 
+  31 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[22] | OUT: out->32.IN
+  32 TON inst=04_00_ARM_Public_DB.Timer[18] | IN: IN<-31.out PT<-T#2s | OUT: Q->36.in1 ET->OPEN
+  34 Contact | IN: in<-RAIL operand<-public.hmi.AMR.batteryInfo.chargeBtn | OUT: out->35.in
+  35 Contact | IN: in<-34.out operand<-Clock_1Hz | OUT: out->36.in2
+  36 O | IN: in1<-32.Q in2<-35.out | OUT: out->37.pre
+  37 Le SrcType=Int | IN: pre<-36.out in1<-06_11_PLC_UPC_交互_DB.to_UPC.AMR.batteryInfo.elecQuantity in2<-108_Fx_HMI_DB.Charge_ReST_HMI_i | OUT: out->38.in
+  38 Contact NEG | IN: in<-37.out operand<-04_00_ARM_Public_DB.agvData.input_1x000[3] | OUT: out->39.in
+  39 PBox | IN: in<-38.out bit<-04_00_ARM_Public_DB.Plus[4] | OUT: out->40.in out->41.in
+  40 SCoil | IN: in<-39.out operand<-public.hmi.AMR.operation.occupyCtrolBtn | OUT: 
+  41 SCoil | IN: in<-39.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[69] | OUT: 
+
+--- N30 [充电逻辑(断开)] 
+  33 Contact | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[3] | OUT: out->34.pre
+  34 Ge SrcType=Int | IN: pre<-33.out in1<-06_11_PLC_UPC_交互_DB.to_UPC.AMR.batteryInfo.elecQuantity in2<-100 | OUT: out->37.in1
+  35 Contact NEG | IN: in<-RAIL operand<-04_00_ARM_Public_DB.agvData.input_1x000[22] | OUT: out->36.in
+  36 Contact | IN: in<-35.out operand<-04_00_ARM_Public_DB.agvData.output_0x000[69] | OUT: out->37.in2
+  37 O | IN: in1<-34.out in2<-36.out | OUT: out->38.IN out->42.IN
+  38 TON inst=04_00_ARM_Public_DB.Timer[19] | IN: IN<-37.out PT<-T#2000ms | OUT: Q->40.in ET->OPEN
+  40 PBox | IN: in<-38.Q bit<-04_00_ARM_Public_DB.Plus[9] | OUT: out->41.in
+  41 SCoil | IN: in<-40.out operand<-public.hmi.AMR.operation.occupyCtrolBtn | OUT: 
+  42 TON inst=04_00_ARM_Public_DB.Timer[20] | IN: IN<-37.out PT<-T#2100ms | OUT: Q->44.in Q->45.in ET->OPEN
+  44 RCoil | IN: in<-42.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[69] | OUT: 
+  45 Contact NEG | IN: in<-42.Q operand<-04_00_ARM_Public_DB.agvData.output_0x000[69] | OUT: out->46.in
+  46 RCoil | IN: in<-45.out operand<-public.hmi.AMR.operation.occupyCtrolBtn | OUT: 
+
+--- N31 [] 
+
+--- N32 [] 
+
+--- N33 [] 
+
+########## FILE: 04_03_navigationFB__FB_1420.xml ##########
+BLOCK 04_03_navigationFB [1420] SW.Blocks.FB lang=LAD
+  [Input] i_locationConfirmSts : Int; i_currentStation : Int; i_navi_sts : Int; i_allowMobile : Bool; i_targetStation : Int; i_startNavi : Bool; i_pauseNavi : Bool; i_continueNavi : Bool; i_cancelNavi : Bool; i_任务链激活 : Bool; i_reset : Bool
+  [Output] o_targetStation : Int; o_target任务链号 : Int; o_locationConfirm : Bool; o_pauseNavi : Bool; o_continueNavi : Bool; o_cancelNavi : Bool; o_currentStation : Int; o_naviMoving : Bool; o_naviDone : Bool; o_pauseNaviDone : Bool; o_cancelNaviDone : Bool; o_errorCode : Word
+  [Static] step : Int; navi_pro : Bool; time1 : TON_TIME; time2 : TON_TIME; time3 : TON_TIME; up : Array[0..7] of Bool; time4 : TON_TIME; time5 : TON_TIME
+
+--- N1 [ini] 
+  27 Contact | IN: in<-RAIL operand<-i_reset | OUT: out->28.in out->29.en
+  28 RCoil | IN: in<-27.out operand<-navi_pro | OUT: 
+  29 Move | IN: en<-27.out in<-0 | OUT: eno->30.en out1->step
+  30 Move | IN: en<-29.eno in<-0 | OUT: out1->o_errorCode
+
+--- N2 [start] 
+  28 PContact | IN: pre<-RAIL bit<-up[4] operand<-i_startNavi | OUT: out->29.in
+  29 Contact | IN: in<-28.out operand<-i_allowMobile | OUT: out->30.in
+  30 Contact NEG | IN: in<-29.out operand<-navi_pro | OUT: out->31.in out->32.en
+  31 SCoil | IN: in<-30.out operand<-navi_pro | OUT: 
+  32 Move | IN: en<-30.out in<-10 | OUT: out1->step
+
+--- N3 [confirm location] 
+  30 Contact | IN: in<-RAIL operand<-navi_pro | OUT: out->31.pre
+  31 Eq SrcType=Int | IN: pre<-30.out in1<-step in2<-10 | OUT: out->32.in out->33.IN
+  32 Coil | IN: in<-31.out operand<-o_locationConfirm | OUT: 
+  33 TON inst=time1 | IN: IN<-31.out PT<-T#1S | OUT: Q->35.pre ET->OPEN
+  35 Eq SrcType=Int | IN: pre<-33.Q in1<-i_locationConfirmSts in2<-1 | OUT: out->36.en
+  36 Move | IN: en<-35.out in<-20 | OUT: out1->step
+
+--- N4 [navigation] 2. 导航过程中
+3. 暂停导航
+4. 导航完成
+5. 导航失败
+6. 取消导航
+7. 超时
+  49 Contact | IN: in<-RAIL operand<-navi_pro | OUT: out->50.pre
+  50 Eq SrcType=Int | IN: pre<-49.out in1<-step in2<-20 | OUT: out->51.in out->54.in out->57.in out->58.IN
+  51 Contact NEG | IN: in<-50.out operand<-i_任务链激活 | OUT: out->52.en out->53.en
+  52 Move | IN: en<-51.out in<-i_targetStation | OUT: out1->o_targetStation
+  53 Move | IN: en<-51.out in<-0 | OUT: out1->o_target任务链号
+  54 Contact | IN: in<-50.out operand<-i_任务链激活 | OUT: out->55.en out->56.en
+  55 Move | IN: en<-54.out in<-i_targetStation | OUT: out1->o_target任务链号
+  56 Move | IN: en<-54.out in<-0 | OUT: out1->o_targetStation
+  57 Coil | IN: in<-50.out operand<-o_naviMoving | OUT: 
+  58 TON inst=time2 | IN: IN<-50.out PT<-T#1S | OUT: Q->60.pre Q->62.pre Q->63.pre Q->66.en ET->OPEN
+  60 Eq SrcType=Int | IN: pre<-58.Q in1<-i_navi_sts in2<-4 | OUT: out->61.en
+  61 Move | IN: en<-60.out in<-30 | OUT: out1->step
+  62 Eq SrcType=Int | IN: pre<-58.Q in1<-i_navi_sts in2<-5 | OUT: out->64.in1
+  63 Eq SrcType=Int | IN: pre<-58.Q in1<-i_navi_sts in2<-7 | OUT: out->64.in2
+  64 O | IN: in1<-62.out in2<-63.out | OUT: out->65.en
+  65 Move | IN: en<-64.out in<-100 | OUT: out1->step
+  66 Move | IN: en<-58.Q in<-0 | OUT: out1->o_targetStation out2->o_target任务链号
+
+--- N5 [导航完成] 
+  32 Contact | IN: in<-RAIL operand<-navi_pro | OUT: out->33.pre
+  33 Eq SrcType=Int | IN: pre<-32.out in1<-step in2<-30 | OUT: out->34.in
+  34 PBox | IN: in<-33.out bit<-up[0] | OUT: out->35.in
+  35 SCoil | IN: in<-34.out operand<-o_naviDone | OUT: 
+  36 Contact | IN: in<-RAIL operand<-o_naviDone | OUT: out->37.IN
+  37 TON inst=time3 | IN: IN<-36.out PT<-t#0.5s | OUT: Q->39.in Q->41.en ET->OPEN
+  39 RCoil | IN: in<-37.Q operand<-o_naviDone | OUT: out->40.in
+  40 RCoil | IN: in<-39.out operand<-navi_pro | OUT: 
+  41 Move | IN: en<-37.Q in<-0 | OUT: out1->step
+
+--- N6 [导航失败] 
+  26 Contact | IN: in<-RAIL operand<-navi_pro | OUT: out->27.pre
+  27 Eq SrcType=Int | IN: pre<-26.out in1<-step in2<-100 | OUT: out->28.in
+  28 PBox | IN: in<-27.out bit<-up[1] | OUT: out->29.in
+  29 SCoil | IN: in<-28.out operand<-o_errorCode | OUT: 
+
+--- N7 [暂停导航] 
+  30 Contact | IN: in<-RAIL operand<-i_pauseNavi | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-o_pauseNavi | OUT: 
+  32 Eq SrcType=Int | IN: pre<-RAIL in1<-i_navi_sts in2<-3 | OUT: out->33.in
+  33 PBox | IN: in<-32.out bit<-up[2] | OUT: out->34.in
+  34 SCoil | IN: in<-33.out operand<-o_pauseNaviDone | OUT: 
+  35 Contact | IN: in<-RAIL operand<-o_pauseNaviDone | OUT: out->36.IN
+  36 TON inst=time4 | IN: IN<-35.out PT<-t#0.5s | OUT: Q->38.in ET->OPEN
+  38 RCoil | IN: in<-36.Q operand<-o_pauseNaviDone | OUT: 
+
+--- N8 [继续导航] 
+  23 Contact | IN: in<-RAIL operand<-i_continueNavi | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-o_continueNavi | OUT: 
+
+--- N9 [取消导航] 
+  30 Contact | IN: in<-RAIL operand<-i_cancelNavi | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-o_cancelNavi | OUT: 
+  32 Eq SrcType=Int | IN: pre<-RAIL in1<-i_navi_sts in2<-6 | OUT: out->33.in
+  33 PBox | IN: in<-32.out bit<-up[3] | OUT: out->34.in
+  34 SCoil | IN: in<-33.out operand<-o_cancelNaviDone | OUT: 
+  35 Contact | IN: in<-RAIL operand<-o_cancelNaviDone | OUT: out->36.IN
+  36 TON inst=time5 | IN: IN<-35.out PT<-t#0.5s | OUT: Q->38.in ET->OPEN
+  38 RCoil | IN: in<-36.Q operand<-o_cancelNaviDone | OUT: 
+
+--- N10 [current station] 
+  24 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-i_currentStation | OUT: out1->o_currentStation
+
+--- N11 [errorCode] 0: 导航失败
+
+--- N12 [] 
+
+--- N13 [] 
+
+########## FILE: 04_03_navigationFB_DB__InstanceDB_1420.xml ##########
+BLOCK 04_03_navigationFB_DB [1420] SW.Blocks.InstanceDB lang=DB
+  [Input] i_locationConfirmSts : Int; i_currentStation : Int; i_navi_sts : Int; i_allowMobile : Bool; i_targetStation : Int; i_startNavi : Bool; i_pauseNavi : Bool; i_continueNavi : Bool; i_cancelNavi : Bool; i_任务链激活 : Bool; i_reset : Bool
+  [Output] o_targetStation : Int; o_target任务链号 : Int; o_locationConfirm : Bool; o_pauseNavi : Bool; o_continueNavi : Bool; o_cancelNavi : Bool; o_currentStation : Int; o_naviMoving : Bool; o_naviDone : Bool; o_pauseNaviDone : Bool; o_cancelNaviDone : Bool; o_errorCode : Word
+  [Static] step : Int; navi_pro : Bool; time1 : TON_TIME; time2 : TON_TIME; time3 : TON_TIME; up : Array[0..7] of Bool; time4 : TON_TIME; time5 : TON_TIME
+
+########## FILE: 04_10_ARM_MbusTcp_V1__FB_1410.xml ##########
+BLOCK 04_10_ARM_MbusTcp_V1 [1410] SW.Blocks.FB lang=LAD
+  [Input] targetAddr1 : Byte; targetAddr2 : Byte; targetAddr3 : Byte; targetAddr4 : Byte; connectId : CONN_OUC
+  [Output] connected_o : Bool; error_o : Bool
+  [Static] connectIp : TCON_IP_v4; req : Struct; Timer : Array[0..63] of IEC_TIMER; up : Array[0..9] of Bool; MB_CLENT_INF : MB_CLIENT; connectIp_1 : TCON_IP_v4; connectIp_2 : TCON_IP_v4; connectIp_3 : TCON_IP_v4; connectIp_4 : TCON_IP_v4; connectIp_5 : TCON_IP_v4; connectIp_6 : TCON_IP_v4; connectIp_7 : TCON_IP_v4; connectIp_8 : TCON_IP_v4
+
+--- N1 [] 
+
+--- N2 [ READ ip and id] 
+
+--- N3 [MBUS_TCP START] 
+  44 PContact | IN: pre<-RAIL bit<-up[0] operand<-04_10_ARM_MbusTcp_V1_DB.MB_CLENT_INF.Connected | OUT: out->45.en
+  45 Move | IN: en<-44.out in<-0 | OUT: eno->46.in out1->req.byte1 out2->req.byte2 out3->req.byte3 out4->req.byte4 out5->req.byte5 out6->req.byte6 out7->req.byte7 out8->req.byte8
+  46 SCoil | IN: in<-45.eno operand<-req.byte1 | OUT: 
+  47 Contact | IN: in<-RAIL operand<-04_10_ARM_MbusTcp_V1_DB.MB_CLENT_INF.Connected | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-connected_o | OUT: 
+  49 Contact | IN: in<-RAIL operand<-req.byte1 | OUT: out->57.in1
+  50 Contact | IN: in<-RAIL operand<-req.byte2 | OUT: out->57.in2
+  51 Contact | IN: in<-RAIL operand<-req.byte3 | OUT: out->57.in3
+  52 Contact | IN: in<-RAIL operand<-req.byte4 | OUT: out->57.in4
+  53 Contact | IN: in<-RAIL operand<-req.byte5 | OUT: out->57.in5
+  54 Contact | IN: in<-RAIL operand<-req.byte6 | OUT: out->57.in6
+  55 Contact | IN: in<-RAIL operand<-req.byte7 | OUT: out->57.in7
+  56 Contact | IN: in<-RAIL operand<-req.byte8 | OUT: out->57.in8
+  57 O | IN: in1<-49.out in2<-50.out in3<-51.out in4<-52.out in5<-53.out in6<-54.out in7<-55.out in8<-56.out | OUT: out->58.in
+  58 Coil | IN: in<-57.out operand<-error_o | OUT: 
+
+--- N4 [agv  read bool  _TEST] 是否有报错
+偏移19 底盘是否静止
+  36 MB_CLIENT inst=MB_CLENT_INF | IN: en<-RAIL REQ<-req.byte1 DISCONNECT<-0 MB_MODE<-0 MB_DATA_ADDR<-10001 MB_DATA_LEN<-80 MB_DATA_PTR<-04_00_ARM_Public_DB.agvData.input_1x000 CONNECT<-connectIp_1 | OUT: DONE->req.byte1 BUSY->req.byte1 ERROR->req.byte1 STATUS->req.status1
+  38 Contact | IN: in<-RAIL operand<-req.byte1 | OUT: out->40.in1
+  39 Contact | IN: in<-RAIL operand<-req.byte1 | OUT: out->40.in2
+  40 O | IN: in1<-38.out in2<-39.out | OUT: out->41.in out->42.in
+  41 SCoil | IN: in<-40.out operand<-req.byte2 | OUT: 
+  42 RCoil | IN: in<-40.out operand<-req.byte1 | OUT: 
+
+--- N5 [agv read int   ] 
+  36 MB_CLIENT inst=MB_CLENT_INF | IN: en<-RAIL REQ<-req.byte2 DISCONNECT<-0 MB_MODE<-0 MB_DATA_ADDR<-30001 MB_DATA_LEN<-100 MB_DATA_PTR<-04_00_ARM_Public_DB.agvData.input_3x000 CONNECT<-connectIp_2 | OUT: DONE->req.byte2 BUSY->req.byte2 ERROR->req.byte2 STATUS->req.status2
+  38 Contact | IN: in<-RAIL operand<-req.byte2 | OUT: out->40.in1
+  39 Contact | IN: in<-RAIL operand<-req.byte2 | OUT: out->40.in2
+  40 O | IN: in1<-38.out in2<-39.out | OUT: out->41.in out->42.in
+  41 SCoil | IN: in<-40.out operand<-req.byte3 | OUT: 
+  42 RCoil | IN: in<-40.out operand<-req.byte2 | OUT: 
+
+--- N6 [agv write bool] old  length  75
+  36 MB_CLIENT inst=MB_CLENT_INF | IN: en<-RAIL REQ<-req.byte3 DISCONNECT<-0 MB_MODE<-1 MB_DATA_ADDR<-00001 MB_DATA_LEN<-75 MB_DATA_PTR<-04_00_ARM_Public_DB.agvData.output_0x000 CONNECT<-connectIp_3 | OUT: DONE->req.byte3 BUSY->req.byte3 ERROR->req.byte3 STATUS->req.status3
+  38 Contact | IN: in<-RAIL operand<-req.byte3 | OUT: out->40.in1
+  39 Contact | IN: in<-RAIL operand<-req.byte3 | OUT: out->40.in2
+  40 O | IN: in1<-38.out in2<-39.out | OUT: out->41.in out->42.in
+  41 SCoil | IN: in<-40.out operand<-req.byte4 | OUT: 
+  42 RCoil | IN: in<-40.out operand<-req.byte3 | OUT: 
+
+--- N7 [modbus  agv 写入int 40001   写入导航站点] 
+  36 MB_CLIENT inst=MB_CLENT_INF | IN: en<-RAIL REQ<-req.byte4 DISCONNECT<-0 MB_MODE<-1 MB_DATA_ADDR<-40001 MB_DATA_LEN<-1 MB_DATA_PTR<-04_00_ARM_Public_DB.agvData.output_4x000[1] CONNECT<-connectIp_4 | OUT: DONE->req.byte4 BUSY->req.byte4 ERROR->req.byte4 STATUS->req.status4
+  38 Contact | IN: in<-RAIL operand<-req.byte4 | OUT: out->40.in1
+  39 Contact | IN: in<-RAIL operand<-req.byte4 | OUT: out->40.in2
+  40 O | IN: in1<-38.out in2<-39.out | OUT: out->41.in out->42.in
+  41 SCoil | IN: in<-40.out operand<-req.byte5 | OUT: 
+  42 RCoil | IN: in<-40.out operand<-req.byte4 | OUT: 
+
+--- N8 [modbus  agv 写入int 40031   写入任务链号] 
+  36 MB_CLIENT inst=MB_CLENT_INF | IN: en<-RAIL REQ<-req.byte5 DISCONNECT<-0 MB_MODE<-1 MB_DATA_ADDR<-40031 MB_DATA_LEN<-1 MB_DATA_PTR<-04_00_ARM_Public_DB.agvData.output_4x000[31] CONNECT<-connectIp_5 | OUT: DONE->req.byte5 BUSY->req.byte5 ERROR->req.byte5 STATUS->req.status5
+  38 Contact | IN: in<-RAIL operand<-req.byte5 | OUT: out->40.in1
+  39 Contact | IN: in<-RAIL operand<-req.byte5 | OUT: out->40.in2
+  40 O | IN: in1<-38.out in2<-39.out | OUT: out->41.in out->42.in
+  41 SCoil | IN: in<-40.out operand<-req.byte6 | OUT: 
+  42 RCoil | IN: in<-40.out operand<-req.byte5 | OUT: 
+
+--- N9 [modbus  agv read to PLC int from 135  to 136] 
+  36 MB_CLIENT inst=MB_CLENT_INF | IN: en<-RAIL REQ<-req.byte6 DISCONNECT<-0 MB_MODE<-0 MB_DATA_ADDR<-30135 MB_DATA_LEN<-2 MB_DATA_PTR<-04_00_ARM_Public_DB.agvData.unTr_FloatToPlc CONNECT<-connectIp_6 | OUT: DONE->req.byte6 BUSY->req.byte6 ERROR->req.byte6 STATUS->req.status6
+  38 Contact | IN: in<-RAIL operand<-req.byte6 | OUT: out->40.in1
+  39 Contact | IN: in<-RAIL operand<-req.byte6 | OUT: out->40.in2
+  40 O | IN: in1<-38.out in2<-39.out | OUT: out->41.in out->42.in
+  41 SCoil | IN: in<-40.out operand<-req.byte7 | OUT: 
+  42 RCoil | IN: in<-40.out operand<-req.byte6 | OUT: 
+
+--- N10 [modbus  agv 写入int 40029   写入任务链号] 
+  36 MB_CLIENT inst=MB_CLENT_INF | IN: en<-RAIL REQ<-req.byte7 DISCONNECT<-0 MB_MODE<-1 MB_DATA_ADDR<-40029 MB_DATA_LEN<-1 MB_DATA_PTR<-04_00_ARM_Public_DB.agvData.output_4x000[29] CONNECT<-connectIp_7 | OUT: DONE->req.byte7 BUSY->req.byte7 ERROR->req.byte7 STATUS->req.status7
+  38 Contact | IN: in<-RAIL operand<-req.byte7 | OUT: out->40.in1
+  39 Contact | IN: in<-RAIL operand<-req.byte7 | OUT: out->40.in2
+  40 O | IN: in1<-38.out in2<-39.out | OUT: out->41.in out->42.in
+  41 SCoil | IN: in<-40.out operand<-req.byte1 | OUT: 
+  42 RCoil | IN: in<-40.out operand<-req.byte7 | OUT: 
+
+--- N11 [高低位转换地址（PLC读取）] 
+
+--- N12 [电池循环次数] 
+  23 Convert SrcType=DWord,DestType=Real | IN: en<-RAIL in<-?Address | OUT: out->04_00_ARM_Public_DB.agvData.电池次数
+
+--- N13 [] 
+
+########## FILE: 04_10_ARM_MbusTcp_V1_DB__InstanceDB_1410.xml ##########
+BLOCK 04_10_ARM_MbusTcp_V1_DB [1410] SW.Blocks.InstanceDB lang=DB
+  [Input] targetAddr1 : Byte; targetAddr2 : Byte; targetAddr3 : Byte; targetAddr4 : Byte; connectId : CONN_OUC
+  [Output] connected_o : Bool; error_o : Bool
+  [Static] connectIp : TCON_IP_v4; req : Struct; Timer : Array[0..63] of IEC_TIMER; up : Array[0..9] of Bool; MB_CLENT_INF : MB_CLIENT; connectIp_1 : TCON_IP_v4; connectIp_2 : TCON_IP_v4; connectIp_3 : TCON_IP_v4; connectIp_4 : TCON_IP_v4; connectIp_5 : TCON_IP_v4; connectIp_6 : TCON_IP_v4; connectIp_7 : TCON_IP_v4; connectIp_8 : TCON_IP_v4

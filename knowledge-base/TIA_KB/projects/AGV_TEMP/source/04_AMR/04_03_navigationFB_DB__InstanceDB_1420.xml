@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T12:23:07.9948188Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.InstanceDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <InstanceOfName>04_03_navigationFB</InstanceOfName>
+      <InstanceOfType>FB</InstanceOfType>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="i_locationConfirmSts" Datatype="Int" />
+    <Member Name="i_currentStation" Datatype="Int" />
+    <Member Name="i_navi_sts" Datatype="Int" />
+    <Member Name="i_allowMobile" Datatype="Bool" />
+    <Member Name="i_targetStation" Datatype="Int" />
+    <Member Name="i_startNavi" Datatype="Bool" />
+    <Member Name="i_pauseNavi" Datatype="Bool" />
+    <Member Name="i_continueNavi" Datatype="Bool" />
+    <Member Name="i_cancelNavi" Datatype="Bool" />
+    <Member Name="i_任务链激活" Datatype="Bool" />
+    <Member Name="i_reset" Datatype="Bool" />
+  </Section>
+  <Section Name="Output">
+    <Member Name="o_targetStation" Datatype="Int" />
+    <Member Name="o_target任务链号" Datatype="Int" />
+    <Member Name="o_locationConfirm" Datatype="Bool" />
+    <Member Name="o_pauseNavi" Datatype="Bool" />
+    <Member Name="o_continueNavi" Datatype="Bool" />
+    <Member Name="o_cancelNavi" Datatype="Bool" />
+    <Member Name="o_currentStation" Datatype="Int" />
+    <Member Name="o_naviMoving" Datatype="Bool" />
+    <Member Name="o_naviDone" Datatype="Bool" />
+    <Member Name="o_pauseNaviDone" Datatype="Bool" />
+    <Member Name="o_cancelNaviDone" Datatype="Bool" />
+    <Member Name="o_errorCode" Datatype="Word" />
+  </Section>
+  <Section Name="InOut" />
+  <Section Name="Static">
+    <Member Name="step" Datatype="Int" />
+    <Member Name="navi_pro" Datatype="Bool" />
+    <Member Name="time1" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="time2" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="time3" Datatype="TON_TIME" Version="1.0">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="up" Datatype="Array[0..7] of Bool">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="time4" Datatype="TON_TIME" Version="1.0">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="time5" Datatype="TON_TIME" Version="1.0">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <Name>04_03_navigationFB_DB</Name>
+      <Namespace />
+      <Number>1420</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.InstanceDB>
+</Document>

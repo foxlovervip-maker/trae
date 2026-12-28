@@ -1,0 +1,235 @@
+
+########## 04_00_ARM [1400] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 04_00_ARM_Public_DB [1400] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  client : Struct
+    req : Bool
+    disconnect : Bool
+    mb_mode : USInt
+    mb_data_addr : UDInt
+    mb_data_len : UInt
+    mb_data_ptr : Bool
+    connect : TCON_IP_v4
+    done : Bool
+    busy : Bool
+    error : Bool
+    status : Word
+  agvData : Struct
+    input_1x000 : Array[1..80] of Bool
+    input_3x000 : Array[1..100] of Int
+    input_3x101 : Array[1..40] of Int
+    output_0x000 : Array[1..75] of Bool
+    output_4x000 : Array[1..86] of Int
+    unTr_FloatToPlc : DWord
+    input_3x135_136 : DWord
+    电池次数 : Real
+    自动重定位 : Struct
+      ON : Bool
+      STEP : Int
+      地图编号_接口 : Int
+      Step_1 : Bool
+    地图编号backup : Int
+    地图编号auto : Int
+    置信度CheckFlag : Bool
+  navi : Struct
+    allowMobile : Bool
+    targetStation : Int
+    startNavi : Bool
+    pauseNavi : Bool
+    ContinueNavi : Bool
+    cancelNavi : Bool
+    crtStation : Int
+    pauseDone : Bool
+    naviMoving : Bool
+    naviDone : Bool
+    cancelNaviDone : Bool
+    error : Word
+    任务链激活 : Bool
+    reset : Bool
+  Timer : Array[0..63] of IEC_TIMER
+  Plus : Array[0..255] of Bool
+  agv_在充电位置 : Bool
+  agv_重新充电ON : Bool
+  agv_导航到充电位 : Bool
+  AMR_重定位ON_UPC : Bool
+  AMR_at重定位点 : Bool
+
+########## 04_02_ARM_HMI [1408] SW.Blocks.FC MemoryLayout=Optimized
+
+--- N4 [SCL][location credibility  置信度]
+"public".hmi.AMR.basicInfo.locationCredibilityDint := SHL((IN :=  := INT_TO_DWORD(( 04_00_ARM_Public_DB.agvData.input_3x000[12])), N :=  := 16)) OR INT_TO_DWORD(( 04_00_ARM_Public_DB.agvData.input_3x000[11]));
+"public".hmi.AMR.basicInfo.locationCredibility :=DWORD_TO_REAL(( "public".hmi.AMR.basicInfo.locationCredibilityDint));
+
+--- N6 [SCL][pos x   pos y pos rz]
+posx
+ "public".aDint := INT_TO_DINT("03_modbus_agv".agvData.agvStatus_input_3x000[2]);
+"public".aDint_shl := SHL(IN := "public".aDint, N := 16);
+"public".bDint := "public".aDint_shl OR (INT_TO_DWORD("03_modbus_agv".agvData.agvStatus_input_3x000[1]));
+"public".cReal := DWORD_TO_REAL("public".bDint); 
+"public".hmi.AMR.basicInfo.posXDWord := SHL((IN :=  := INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[2])) , N :=  := 16)) OR INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[1]));
+"public".hmi.AMR.basicInfo.posX := DWORD_TO_REAL(("public".hmi.AMR.basicInfo.posXDWord));
+posy
+"public".hmi.AMR.basicInfo.posYDword := SHL((IN :=  := INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[4])) , N :=  := 16)) OR INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[3])) ;
+"public".hmi.AMR.basicInfo.posY := DWORD_TO_REAL(("public".hmi.AMR.basicInfo.posYDword));
+posRZ
+"public".hmi.AMR.basicInfo.posRZDword := SHL((IN :=  := INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[6])) , N :=  := 16)) OR INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[5]));
+"public".hmi.AMR.basicInfo.posRZ := DWORD_TO_REAL(("public".hmi.AMR.basicInfo.posRZDword));
+
+--- N7 [SCL][ip]
+"public".hmi.AMR.basicInfo.ip.ip1 := BYTE_TO_INT((04_00_ARM_Public_DB.client.connect.RemoteAddress.ADDR[1]));
+"public".hmi.AMR.basicInfo.ip.ip2 := BYTE_TO_INT((04_00_ARM_Public_DB.client.connect.RemoteAddress.ADDR[2]));
+"public".hmi.AMR.basicInfo.ip.ip3 := BYTE_TO_INT((04_00_ARM_Public_DB.client.connect.RemoteAddress.ADDR[3]));
+"public".hmi.AMR.basicInfo.ip.ip4 := BYTE_TO_INT((04_00_ARM_Public_DB.client.connect.RemoteAddress.ADDR[4]));
+"public".hmi.AMR.basicInfo.ip.ip1Str := INT_TO_STRING(("public".hmi.AMR.basicInfo.ip.ip1));
+"public".hmi.AMR.basicInfo.ip.ip2Str := INT_TO_STRING(("public".hmi.AMR.basicInfo.ip.ip2));
+"public".hmi.AMR.basicInfo.ip.ip3Str := INT_TO_STRING(("public".hmi.AMR.basicInfo.ip.ip3));
+"public".hmi.AMR.basicInfo.ip.ip4Str := INT_TO_STRING(("public".hmi.AMR.basicInfo.ip.ip4));
+"public".hmi.AMR.basicInfo.ip.pointStr := '.';
+ "public".hmi.AMR.basicInfo.ipAddr := CONCAT(IN1 := "public".hmi.AMR.basicInfo.ip.ip1Str,
+                                            IN2 := "public".hmi.AMR.basicInfo.ip.pointStr,
+                                            
+                                            IN3 := "public".hmi.AMR.basicInfo.ip.ip2Str,
+                                            IN4 := "public".hmi.AMR.basicInfo.ip.pointStr,
+                                            
+                                            IN5 := "public".hmi.AMR.basicInfo.ip.ip3Str,
+                                            IN6 := "public".hmi.AMR.basicInfo.ip.pointStr,
+                                            
+                                            IN7 := "public".hmi.AMR.basicInfo.ip.ip4Str);
+
+--- N10 [SCL][voltage]
+"public".hmi.AMR.batteryInfo.voltageDword := SHL((IN :=  := INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[18])), N :=  := 16)) OR INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[17]));
+"public".hmi.AMR.batteryInfo.voltage := DWORD_TO_REAL(("public".hmi.AMR.batteryInfo.voltageDword));
+
+--- N11 [SCL][current]
+"public".hmi.AMR.batteryInfo.currentDword:= SHL((IN :=  := INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[20])), N :=  := 16)) OR INT_TO_DWORD((04_00_ARM_Public_DB.agvData.input_3x000[19]));
+"public".hmi.AMR.batteryInfo.current := DWORD_TO_REAL(("public".hmi.AMR.batteryInfo.currentDword));
+
+########## 04_03_navigationFB [1420] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 04_03_navigationFB_DB [1420] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  i_locationConfirmSts : Int
+  i_currentStation : Int
+  i_navi_sts : Int
+  i_allowMobile : Bool
+  i_targetStation : Int
+  i_startNavi : Bool
+  i_pauseNavi : Bool
+  i_continueNavi : Bool
+  i_cancelNavi : Bool
+  i_任务链激活 : Bool
+  i_reset : Bool
+[Output]
+  o_targetStation : Int
+  o_target任务链号 : Int
+  o_locationConfirm : Bool
+  o_pauseNavi : Bool
+  o_continueNavi : Bool
+  o_cancelNavi : Bool
+  o_currentStation : Int
+  o_naviMoving : Bool
+  o_naviDone : Bool
+  o_pauseNaviDone : Bool
+  o_cancelNaviDone : Bool
+  o_errorCode : Word
+[InOut]
+[Static]
+  step : Int
+  navi_pro : Bool
+  time1 : TON_TIME
+  time2 : TON_TIME
+  time3 : TON_TIME
+  up : Array[0..7] of Bool
+  time4 : TON_TIME
+  time5 : TON_TIME
+
+########## 04_10_ARM_MbusTcp_V1 [1410] SW.Blocks.FB MemoryLayout=Optimized
+
+--- N2 [SCL][ READ ip and id]
+connectIp_1.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp_1.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp_1.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp_1.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp_1.ID := 16#5;
+connectIp_2.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp_2.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp_2.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp_2.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp_2.ID := 16#6;
+connectIp_3.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp_3.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp_3.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp_3.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp_3.ID := 16#7;
+connectIp_4.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp_4.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp_4.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp_4.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp_4.ID := 16#8;
+connectIp_5.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp_5.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp_5.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp_5.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp_5.ID := 16#9;
+connectIp_6.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp_6.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp_6.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp_6.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp_6.ID := 16#10;
+connectIp_7.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp_7.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp_7.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp_7.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp_7.ID := 16#11;
+connectIp_8.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp_8.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp_8.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp_8.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp_8.ID := 16#12;
+
+--- N11 [SCL][高低位转换地址（PLC读取）]
+PLC read Dint and Float
+04_00_ARM_Public_DB.agvData.input_3x135_136 := ROL((IN :=  := 04_00_ARM_Public_DB.agvData.unTr_FloatToPlc, N :=  := 16));
+
+########## 04_10_ARM_MbusTcp_V1_DB [1410] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  targetAddr1 : Byte
+  targetAddr2 : Byte
+  targetAddr3 : Byte
+  targetAddr4 : Byte
+  connectId : CONN_OUC
+[Output]
+  connected_o : Bool
+  error_o : Bool
+[InOut]
+[Static]
+  connectIp : TCON_IP_v4
+  req : Struct
+    byte1 : Byte
+    byte2 : Byte
+    byte3 : Byte
+    byte4 : Byte
+    byte5 : Byte
+    byte6 : Byte
+    byte7 : Byte
+    byte8 : Byte
+    status1 : Word
+    status2 : Word
+    status3 : Word
+    status4 : Word
+    status5 : Word
+    status6 : Word
+    status7 : Word
+    status8 : Word
+  Timer : Array[0..63] of IEC_TIMER
+  up : Array[0..9] of Bool
+  MB_CLENT_INF : MB_CLIENT
+  connectIp_1 : TCON_IP_v4
+  connectIp_2 : TCON_IP_v4
+  connectIp_3 : TCON_IP_v4
+  connectIp_4 : TCON_IP_v4
+  connectIp_5 : TCON_IP_v4
+  connectIp_6 : TCON_IP_v4
+  connectIp_7 : TCON_IP_v4
+  connectIp_8 : TCON_IP_v4

@@ -1,0 +1,472 @@
+########## 01_00_AutoRun_Public_DB [1100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  index1 : Int
+  index2 : Int
+  index3 : Int
+  WorkMode : Int
+  BTN_ST : Bool
+  BTN_CFM_ON : Bool
+  AUTO_ReadyOn : Bool
+  AUTO_Start : Bool
+  AUTO_Running : Bool
+  AUTO_Stop : Bool
+  AUTO_洗碗机门open : Bool
+  系统暂停ing : Bool
+  AUTO_STEPS : Int
+  机器人姿态反馈 : Int
+  模组位置RBT_CMD : Int
+  模组位置AUTO_CMD : Int
+  直线模组 : Struct
+    CMDtoPLC : Int
+    目标编号 : Int
+    位置编号反馈 : Int
+    伸出_POS_mm : Array[0..99] of DInt
+
+########## 02_00_Robot_Public_DB [2200] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  脉冲计数_10ms : Array[0..31] of Int
+  MBUS_Start : Bool
+  home_pos : Bool
+  TCP_X_mm : Real
+  TCP_Y_mm : Real
+  TCP_Z_mm : Real
+  TCP_RX_mm : Real
+  TCP_RY_mm : Real
+  TCP_RZ_mm : Real
+  mainPlanID : DInt
+  homePlanID : DInt
+
+########## 02_10_FxRobot_MbusTcp_DB [2210] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  targetAddr1 : Byte
+  targetAddr2 : Byte
+  targetAddr3 : Byte
+  targetAddr4 : Byte
+  connectId : CONN_OUC
+[Output]
+  connected_o : Bool
+  error_o : Bool
+[InOut]
+[Static]
+  MB_CLIENT_Instance : MB_CLIENT
+  connectIp : TCON_IP_v4
+  req : Struct
+    byte1 : Byte
+    byte2 : Byte
+    byte3 : Byte
+    byte4 : Byte
+    byte5 : Byte
+    byte6 : Byte
+    byte7 : Byte
+    byte8 : Byte
+    status1 : Word
+    status2 : Word
+    status3 : Word
+    status4 : Word
+    status5 : Word
+    status6 : Word
+    status7 : Word
+    status8 : Word
+  up : Array[0..9] of Bool
+  index : Int
+  index2 : Int
+  index3 : Int
+
+########## 02_11_PLC_RoT_Mbus交互_DB [2211] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  FX_MBUS_TCP : "FX_MBUS_TCP_v2"
+
+########## 02_20_Robot_Control_v2_DB [2220] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  急停_toPLC_BIT0 : Bool
+  远程运行_toPLC_BIT1 : Bool
+  程序请求_toPLC_BIT2 : Bool
+  程序运行_toPLC_BIT3 : Bool
+  错误状态_toPLC_BIT4 : Bool
+  电机打开状态_toPLC_BIT5 : Bool
+  机器人已暂停_toPLC_BIT6 : Bool
+  机器人可停止_toPLC_BIT7 : Bool
+  需要人工清_toPLC_BIT13 : Bool
+  方案ID状态 : DInt
+  工作方案ID_REQ : DInt
+  人工拖拽_方案ID : DInt
+  一键启动_方案ID : DInt
+  EMG_Btn : Bool
+  STOP_Btn : Bool
+  Start_Btn : Bool
+  Pause_Btn : Bool
+  Continue_Btn : Bool
+  人工拖拽_Btn : Bool
+  一键启动_Btn : Bool
+  安全信号_机器人启动 : Bool
+  Online_Start : Bool
+  Online_CL_Stop : Bool
+  Online_Stop : Bool
+  Online_Pause : Bool
+  Online_Continue : Bool
+  OP_Mode : Int
+[Output]
+  启动程序_toRBT_BIT0 : Bool
+  停止程序_toRBT_BIT1 : Bool
+  允许运动_toRBT_BIT2 : Bool
+  确认程序_toRBT_BIT3 : Bool
+  清除错误_toRBT_BIT4 : Bool
+  打开电机_toRBT_BIT5 : Bool
+  程序暂停_toRBT_BIT6 : Bool
+  预停止toRBT_BIT8 : Bool
+  请求拖拽_toRBT_BIT15 : Bool
+  方案ID_toRBT : DInt
+  程序倍率_toRBT : DInt
+  ROT_Prog_Done : Bool
+  o_errorCode : Word
+[InOut]
+[Static]
+  预停止toRBT_HOLD : Bool
+  PTMP_上电自启动 : Bool
+  Ptmp_机器人倍率缓存 : DInt
+  Ptmp_人工拖拽Start : Bool
+  Ptmp_人工拖拽St_PreStop : Bool
+  Ptmp_人工拖拽Stop : Bool
+  使能on : Bool
+  SKIP_EMG_BTN : Bool
+  Ptmp_循环启动_PLC_ctrl : Bool
+  PLCtemp循环停止_on : Bool
+  PLCtemp循环启动_on : Bool
+  Ptemp_立即停止_ON : Bool
+  循环启动 : Bool
+  程序启动ing : Bool
+  程序启动脉冲_on : Bool
+  PLC_running_flag : Bool
+  Ptemp_机器人暂停_ST : Bool
+  Ptemp_机器人继续 : Bool
+  清错PLC_TEMP : Bool
+  Ptmp_一键启动_HOLD : Bool
+  program_start_step : Int
+
+########## 03_00_Public_DB [1300] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  平移伸出模组 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+
+########## 03_10_平移伸出电机_DB [1310] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 05_00_Public_DB [2500] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  开合门_Open_Auto_i : Bool
+  开合门_Close_Auto_i : Bool
+  卷帘门_Open_Auto_i : Bool
+  卷帘门_Close_Auto_i : Bool
+  开合门_Opened : Bool
+  开合门_Closed : Bool
+  卷帘门_Opened : Bool
+  卷帘门_Closed : Bool
+  开合门可打开 : Bool
+  开合门可关闭 : Bool
+  卷帘门可打开 : Bool
+  卷帘门可关闭 : Bool
+
+########## 05_31_开合门控制_DB [1531] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_32_卷帘门控制_DB [1532] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 06_00_UPC_FxPLC_交互_DB [1601] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  UPC_to_非夕 : Struct
+    上位机指令 : Int
+    穴孔识别数据 : Array[1..256] of Bool
+    预留 : DInt
+  非夕_to_UPC : Struct
+    Op_Mode : Int
+    指令反馈 : Int
+    苗盘选择 : Int
+    识别数据clear : Array[0..255] of Bool
+
+########## 06_00_UPC_PLC_Public_DB [1600] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  UPC_CMD_Step : Int
+  CYCYE_ON : Bool
+  CYCLE_STEP_MAX : Int
+
+########## 100_Public_DB [100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  光栅安全_readyON : Bool
+  急停安全_readyON : Bool
+  其他安全_readyOn : Bool
+  ALL_安全_readyON : Bool
+  浮动允许 : Bool
+  识别盘更换MAUN_ON : Bool
+  idx1 : Int
+  HMI_ByteNo : Int
+  HMI_BitNo : Int
+
+########## 101_INPUT [101] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  i0.0 : Bool
+  i0.1 : Bool
+  i0.2_开合门_Opened : Bool
+  i0.3_开合门_Closed : Bool
+  i0.4_卷帘门_Opened : Bool
+  i0.5_卷帘门_Closed : Bool
+  i0.6_BTN_暂停_i : Bool
+  i0.7 : Bool
+  i1.0 : Bool
+  i1.1 : Bool
+  i1.2 : Bool
+  i1.3 : Bool
+  i1.4 : Bool
+  i1.5 : Bool
+  i1.6 : Bool
+  i1.7 : Bool
+  i2.0_ : Bool
+  i2.1_ : Bool
+  i2.2_ : Bool
+  i2.3_ : Bool
+  i2.4_ : Bool
+  i2.5_ : Bool
+  i2.6 : Bool
+  i2.7 : Bool
+  i3.0 : Bool
+  i3.1 : Bool
+  i3.2 : Bool
+  i3.3 : Bool
+  i3.4 : Bool
+  i3.5 : Bool
+  i3.6 : Bool
+  i3.7 : Bool
+
+########## 102_OUTPUT [102] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  Q0.0 : Bool
+  Q0.1_开合门_Open : Bool
+  Q0.2_开合门_Close : Bool
+  Q0.3_卷帘门_Close : Bool
+  Q0.4_卷帘门_Open : Bool
+  Q0.5_机器人EMG_REL : Bool
+  Q0.6_洗碗机开门_P : Bool
+  Q0.7_LED_GN : Bool
+  Q1.0_LED_BU : Bool
+  Q1.1 : Bool
+  Q1.2 : Bool
+  Q1.3 : Bool
+  Q1.4 : Bool
+  Q1.5 : Bool
+  Q1.6 : Bool
+  Q1.7 : Bool
+
+########## 103_Alarm_DB [103] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  外部变量报警组01 : Word
+  外部变量报警组02 : Word
+  外部变量报警组03 : Word
+  外部变量报警组04 : Word
+  外部变量报警组05 : Word
+  外部变量报警组06 : Word
+
+########## 106_LAMP_DB [106] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+[Output]
+  Q_LED_GN : Bool
+  Q_LED_RD : Bool
+  Q_LED_YE : Bool
+  Q_LED_BU : Bool
+  Q_LED_WH : Bool
+  Q_PRE : Bool
+[InOut]
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  BU_ON : Array[0..7] of Bool
+  GN_ON : Array[0..7] of Bool
+
+########## 108_Fx_HMI_DB [108] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  联机模式_HMI_btn : Bool
+  离线模式_HMI_btn : Bool
+  循环启动HMI_btn : Bool
+  循环停止HMI_btn : Bool
+  停止程序HMI : Bool
+  暂停_HMI_btn : Bool
+  继续_HMI_btn : Bool
+  清除错误HMI : Bool
+  立即停止_HMI_btn : Bool
+  RESET_HMI_btn : Bool
+  主程序切换_HMI_btn : Bool
+  单擦灶台_HMI_btn : Bool
+  单擦灶台_on : Bool
+  单收杯碗_HMI_btn : Bool
+  单收杯碗_on : Bool
+  人工拖拽ON_HMI_btn : Bool
+  浮动使能_HMI_btn : Bool
+  夹爪打开_HMI_btn : Bool
+  一键回原_HMI_btn : Bool
+  安全确认HMI : Bool
+  机器人倍率_HMI : DInt
+  机器人倍率_jog+ : Bool
+  机器人倍率_jog- : Bool
+  洗碗机开门_open : Bool
+  洗碗机开门_open_hmi_o : Bool
+  平移模组权限toRBT_HMI : Bool
+  OffLine_CMDtoPLC : Int
+  SIMI_I : Struct
+    开合门SIM_ON : Bool
+    设备开合门Opened : Bool
+    设备开合门Closed : Bool
+    卷帘门SIM_ON : Bool
+    设备卷帘门Opened : Bool
+    设备卷帘门Closed : Bool
+    姿态屏蔽_ON : Bool
+  模组平移电机_HMI : "V90_HMI_INF"
+  HMI_变量 : Struct
+    移栽开始BTN_条件 : Int
+  卷帘门控制 : Struct
+    Open_HMI_i : Bool
+    Close_HMI_i : Bool
+    Opened_HMI_o : Bool
+    Closed_HMI_o : Bool
+  开合门控制 : Struct
+    Open_HMI_i : Bool
+    Close_HMI_i : Bool
+    Opened_HMI_o : Bool
+    Closed_HMI_o : Bool
+  AUTO_RUN : Struct
+    Ready : Bool
+    Start : Bool
+    Stop : Bool
+    Holding : Bool

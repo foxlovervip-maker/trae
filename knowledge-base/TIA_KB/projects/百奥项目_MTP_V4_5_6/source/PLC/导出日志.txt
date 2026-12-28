@@ -1,0 +1,47 @@
+﻿START 2026-12-26 21:51:43
+procCount=1
+proc 128 D:\TIA Projects\百奥项目\百奥项目_MTP_V4_5_6\百奥项目_MTP_V4_5_6.ap19
+attached project=D:\TIA Projects\百奥项目\百奥项目_MTP_V4_5_6\百奥项目_MTP_V4_5_6.ap19
+OK Main OB 1
+FAIL public 使用“2”个参数调用“Export”时发生异常:“Error when calling method 'Export' of type 'Siemens.Engineering.SW.Blocks.GlobalDB'.
+
+Inconsistent blocks and PLC data types (UDT) cannot be exported.”
+OK Flexiv_Teset_FB FB 5
+OK 108_Fx_HMI_DB GlobalDB 108
+OK 09_out FC 3
+OK 02_alarm FC 2
+OK 101_INPUT GlobalDB 101
+OK cmdSku GlobalDB 200
+OK 105_FX_HMI FC 105
+OK 02_10_FxRobot_MbusTcp_V2_2 FB 1210
+OK 02_00_Robot_Public_DB GlobalDB 2200
+OK 02_10_FxRobot_MbusTcp_DB InstanceDB 2210
+OK 02_20_Robot_Control_v2_DB InstanceDB 2220
+OK 02_11_PLC_RoT_Mbus交互_DB GlobalDB 2211
+OK 02_00_ROBOT FC 1200
+OK 02_20_Robot_Control_v2_1 FB 1220
+OK 06_00_UPC_PLC_Public_DB GlobalDB 2600
+OK 06_10_PLC_MbusServ_DB InstanceDB 2610
+OK 06_00_UPC_PLC FC 1600
+OK 06_20_CMD_UPC_PLC_ROT FC 1620
+OK 06_10_PLC_MbusServ FB 1610
+OK 06_11_PLC_UPC_交互_DB GlobalDB 2611
+OK 01_auto FC 1100
+OK 01_10_CALL_Robot_AGV_autoRun_DB InstanceDB 1101
+OK 01_10_Rot_AGV_AutoRun GlobalDB 1110
+OK 01_00_AutoRun_Public_DB GlobalDB 1100
+OK 01_10_robot_agv_AutoRun_backup FB 1198
+OK 01_01_CALL_Robot_AGV_autoRun FB 1101
+OK 01_10_robot_agv_AutoRun FB 1110
+OK 04_02_ARM_HMI FC 1408
+OK 04_03_navigationFB FB 1420
+OK 04_10_ARM_MbusTcp_V1 FB 1410
+OK 04_03_navigationFB_DB InstanceDB 1420
+OK 04_10_ARM_MbusTcp_V1_DB InstanceDB 1410
+FAIL 04_00_ARM 使用“2”个参数调用“Export”时发生异常:“Error when calling method 'Export' of type 'Siemens.Engineering.SW.Blocks.FC'.
+
+Inconsistent blocks and PLC data types (UDT) cannot be exported.”
+FAIL 04_00_ARM_Public_DB 使用“2”个参数调用“Export”时发生异常:“Error when calling method 'Export' of type 'Siemens.Engineering.SW.Blocks.GlobalDB'.
+
+Inconsistent blocks and PLC data types (UDT) cannot be exported.”
+DONE

@@ -1,0 +1,707 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T13:51:44.4556059Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.FB ID="0">
+    <AttributeList>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="Trigger" Datatype="Bool">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">触发</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="Open" Datatype="Bool">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">打开</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="Init" Datatype="Bool">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">初始化</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="ReCali" Datatype="Bool">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">重新校准</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="TargetVel" Datatype="Int">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">目标速度</MultiLanguageText>
+      </Comment>
+      <StartValue>500</StartValue>
+    </Member>
+    <Member Name="TargetForce" Datatype="Int">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">目标力</MultiLanguageText>
+      </Comment>
+      <StartValue>500</StartValue>
+    </Member>
+    <Member Name="TargetPosition" Datatype="Int">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">目标位置</MultiLanguageText>
+      </Comment>
+      <StartValue>10000</StartValue>
+    </Member>
+    <Member Name="Input" Datatype="&quot;Flexiv_Input_UDT&quot;">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+  <Section Name="Output">
+    <Member Name="Ready" Datatype="Bool">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Nm" Datatype="Int">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Position" Datatype="Int">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+  <Section Name="InOut">
+    <Member Name="Output" Datatype="&quot;Flexiv_Output_UDT&quot;" />
+  </Section>
+  <Section Name="Static">
+    <Member Name="SystemReady" Datatype="Bool">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+  <Section Name="Temp" />
+  <Section Name="Constant" />
+</Sections></Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>100</MemoryReserve>
+      <Name>Flexiv_Teset_FB</Name>
+      <Namespace />
+      <Number>5</Number>
+      <ProgrammingLanguage>SCL</ProgrammingLanguage>
+      <SetENOAutomatically>false</SetENOAutomatically>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="4" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><StructuredText xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/StructuredText/v4">
+  <Token Text="REGION" UId="21" />
+  <NewLine UId="22" />
+  <Blank Num="4" UId="23" />
+  <LineComment UId="24">
+    <Text UId="25">系统准备好</Text>
+  </LineComment>
+  <NewLine UId="26" />
+  <Blank Num="4" UId="27" />
+  <Access Scope="LocalVariable" UId="28">
+    <Symbol UId="29">
+      <Component Name="SystemReady" UId="30" />
+    </Symbol>
+  </Access>
+  <Blank UId="31" />
+  <Token Text=":=" UId="32" />
+  <Blank UId="33" />
+  <Token Text="(" UId="34" />
+  <Access Scope="LocalVariable" UId="35">
+    <Symbol UId="36">
+      <Component Name="Output" UId="37" />
+      <Token Text="." UId="38" />
+      <Component Name="rMSW0" UId="39" />
+    </Symbol>
+  </Access>
+  <Blank UId="40" />
+  <Token Text="OR" UId="41" />
+  <Blank UId="42" />
+  <Token Text="(" UId="43" />
+  <Access Scope="LocalVariable" UId="44">
+    <Symbol UId="45">
+      <Component Name="Output" UId="46" />
+      <Token Text="." UId="47" />
+      <Component Name="rMSW0" UId="48" />
+    </Symbol>
+  </Access>
+  <Blank UId="49" />
+  <Token Text="AND" UId="50" />
+  <Blank UId="51" />
+  <Access Scope="LocalVariable" UId="52">
+    <Symbol UId="53">
+      <Component Name="Output" UId="54" />
+      <Token Text="." UId="55" />
+      <Component Name="rMSW1" UId="56" />
+    </Symbol>
+  </Access>
+  <Token Text=")" UId="57" />
+  <Token Text=")" UId="58" />
+  <Blank UId="59" />
+  <Token Text="AND" UId="60" />
+  <Blank UId="61" />
+  <Access Scope="LocalVariable" UId="62">
+    <Symbol UId="63">
+      <Component Name="Input" UId="64" />
+      <Token Text="." UId="65" />
+      <Component Name="gACT" UId="66" />
+    </Symbol>
+  </Access>
+  <Blank UId="67" />
+  <Token Text="AND" UId="68" />
+  <Blank UId="69" />
+  <Token Text="NOT" UId="70" />
+  <Blank UId="71" />
+  <Access Scope="LocalVariable" UId="72">
+    <Symbol UId="73">
+      <Component Name="Input" UId="74" />
+      <Token Text="." UId="75" />
+      <Component Name="gGTO" UId="76" />
+    </Symbol>
+  </Access>
+  <Blank UId="77" />
+  <Token Text="AND" UId="78" />
+  <Blank UId="79" />
+  <Access Scope="LocalVariable" UId="80">
+    <Symbol UId="81">
+      <Component Name="Input" UId="82" />
+      <Token Text="." UId="83" />
+      <Component Name="gSTA0" UId="84" />
+    </Symbol>
+  </Access>
+  <Blank UId="85" />
+  <Token Text="AND" UId="86" />
+  <Blank UId="87" />
+  <Access Scope="LocalVariable" UId="88">
+    <Symbol UId="89">
+      <Component Name="Input" UId="90" />
+      <Token Text="." UId="91" />
+      <Component Name="gSTA1" UId="92" />
+    </Symbol>
+  </Access>
+  <Blank UId="93" />
+  <Token Text="AND" UId="94" />
+  <Blank UId="95" />
+  <Token Text="NOT" UId="96" />
+  <Blank UId="97" />
+  <Access Scope="LocalVariable" UId="98">
+    <Symbol UId="99">
+      <Component Name="Input" UId="100" />
+      <Token Text="." UId="101" />
+      <Component Name="gSetup" UId="102" />
+    </Symbol>
+  </Access>
+  <Blank UId="103" />
+  <Token Text="AND" UId="104" />
+  <Blank UId="105" />
+  <Access Scope="LocalVariable" UId="106">
+    <Symbol UId="107">
+      <Component Name="Input" UId="108" />
+      <Token Text="." UId="109" />
+      <Component Name="gReCali" UId="110" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="111" />
+  <NewLine UId="112" />
+  <Blank Num="4" UId="113" />
+  <NewLine UId="114" />
+  <Blank Num="4" UId="115" />
+  <LineComment UId="116">
+    <Text UId="117">激活夹爪</Text>
+  </LineComment>
+  <NewLine UId="118" />
+  <Blank Num="4" UId="119" />
+  <Access Scope="LocalVariable" UId="120">
+    <Symbol UId="121">
+      <Component Name="Output" UId="122" />
+      <Token Text="." UId="123" />
+      <Component Name="rACT" UId="124" />
+    </Symbol>
+  </Access>
+  <Blank UId="125" />
+  <Token Text=":=" UId="126" />
+  <Blank UId="127" />
+  <Token Text="NOT" UId="128" />
+  <Blank UId="129" />
+  <Access Scope="LocalVariable" UId="130">
+    <Symbol UId="131">
+      <Component Name="Input" UId="132" />
+      <Token Text="." UId="133" />
+      <Component Name="gACT" UId="134" />
+    </Symbol>
+  </Access>
+  <Blank UId="135" />
+  <Token Text="AND" UId="136" />
+  <Blank UId="137" />
+  <Token Text="NOT" UId="138" />
+  <Blank UId="139" />
+  <Access Scope="LocalVariable" UId="140">
+    <Symbol UId="141">
+      <Component Name="Input" UId="142" />
+      <Token Text="." UId="143" />
+      <Component Name="gSTA0" UId="144" />
+    </Symbol>
+  </Access>
+  <Blank UId="145" />
+  <Token Text="AND" UId="146" />
+  <Blank UId="147" />
+  <Token Text="NOT" UId="148" />
+  <Blank UId="149" />
+  <Access Scope="LocalVariable" UId="150">
+    <Symbol UId="151">
+      <Component Name="Input" UId="152" />
+      <Token Text="." UId="153" />
+      <Component Name="gSTA0" UId="154" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="155" />
+  <NewLine UId="156" />
+  <Blank Num="4" UId="157" />
+  <NewLine UId="158" />
+  <Blank Num="4" UId="159" />
+  <LineComment UId="160">
+    <Text UId="161">重新校准</Text>
+  </LineComment>
+  <NewLine UId="162" />
+  <Blank Num="4" UId="163" />
+  <Access Scope="LocalVariable" UId="164">
+    <Symbol UId="165">
+      <Component Name="Output" UId="166" />
+      <Token Text="." UId="167" />
+      <Component Name="rReCali" UId="168" />
+    </Symbol>
+  </Access>
+  <Blank UId="169" />
+  <Token Text=":=" UId="170" />
+  <Blank UId="171" />
+  <Access Scope="LocalVariable" UId="172">
+    <Symbol UId="173">
+      <Component Name="ReCali" UId="174" />
+    </Symbol>
+  </Access>
+  <Blank UId="175" />
+  <Token Text="AND" UId="176" />
+  <Blank UId="177" />
+  <Token Text="NOT" UId="178" />
+  <Blank UId="179" />
+  <Access Scope="LocalVariable" UId="180">
+    <Symbol UId="181">
+      <Component Name="Input" UId="182" />
+      <Token Text="." UId="183" />
+      <Component Name="gReCali" UId="184" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="185" />
+  <NewLine UId="186" />
+  <Blank Num="4" UId="187" />
+  <NewLine UId="188" />
+  <Blank Num="4" UId="189" />
+  <LineComment UId="190">
+    <Text UId="191">初始化</Text>
+  </LineComment>
+  <NewLine UId="192" />
+  <Blank Num="4" UId="193" />
+  <Access Scope="LocalVariable" UId="194">
+    <Symbol UId="195">
+      <Component Name="Output" UId="196" />
+      <Token Text="." UId="197" />
+      <Component Name="rSetup" UId="198" />
+    </Symbol>
+  </Access>
+  <Blank UId="199" />
+  <Token Text=":=" UId="200" />
+  <Blank UId="201" />
+  <Access Scope="LocalVariable" UId="202">
+    <Symbol UId="203">
+      <Component Name="Init" UId="204" />
+    </Symbol>
+  </Access>
+  <Blank UId="205" />
+  <Token Text="AND" UId="206" />
+  <Blank UId="207" />
+  <Access Scope="LocalVariable" UId="208">
+    <Symbol UId="209">
+      <Component Name="Input" UId="210" />
+      <Token Text="." UId="211" />
+      <Component Name="gSetup" UId="212" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="213" />
+  <NewLine UId="214" />
+  <Blank Num="4" UId="215" />
+  <NewLine UId="216" />
+  <Blank Num="4" UId="217" />
+  <LineComment UId="218">
+    <Text UId="219">力位混合模式</Text>
+  </LineComment>
+  <NewLine UId="220" />
+  <Blank Num="4" UId="221" />
+  <Access Scope="LocalVariable" UId="222">
+    <Symbol UId="223">
+      <Component Name="Output" UId="224" />
+      <Token Text="." UId="225" />
+      <Component Name="rMSW0" UId="226" />
+    </Symbol>
+  </Access>
+  <Blank UId="227" />
+  <Token Text=":=" UId="228" />
+  <Blank UId="229" />
+  <Access Scope="LocalVariable" UId="230">
+    <Symbol UId="231">
+      <Component Name="Output" UId="232" />
+      <Token Text="." UId="233" />
+      <Component Name="rMSW1" UId="234" />
+    </Symbol>
+  </Access>
+  <Blank UId="235" />
+  <Token Text=":=" UId="236" />
+  <Blank UId="237" />
+  <Access Scope="LocalVariable" UId="238">
+    <Symbol UId="239">
+      <Component Name="Input" UId="240" />
+      <Token Text="." UId="241" />
+      <Component Name="gACT" UId="242" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="243" />
+  <NewLine UId="244" />
+  <Blank Num="4" UId="245" />
+  <NewLine UId="246" />
+  <Blank Num="4" UId="247" />
+  <LineComment UId="248">
+    <Text UId="249">控制参数映射</Text>
+  </LineComment>
+  <NewLine UId="250" />
+  <Blank Num="4" UId="251" />
+  <Access Scope="LocalVariable" UId="252">
+    <Symbol UId="253">
+      <Component Name="Output" UId="254" />
+      <Token Text="." UId="255" />
+      <Component Name="TargetForce" UId="256" />
+    </Symbol>
+  </Access>
+  <Blank UId="257" />
+  <Token Text=":=" UId="258" />
+  <Blank UId="259" />
+  <Access Scope="LocalVariable" UId="260">
+    <Symbol UId="261">
+      <Component Name="TargetForce" UId="262" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="263" />
+  <NewLine UId="264" />
+  <Blank Num="4" UId="265" />
+  <Access Scope="LocalVariable" UId="266">
+    <Symbol UId="267">
+      <Component Name="Output" UId="268" />
+      <Token Text="." UId="269" />
+      <Component Name="TargetVel" UId="270" />
+    </Symbol>
+  </Access>
+  <Blank UId="271" />
+  <Token Text=":=" UId="272" />
+  <Blank UId="273" />
+  <Access Scope="LocalVariable" UId="274">
+    <Symbol UId="275">
+      <Component Name="TargetVel" UId="276" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="277" />
+  <NewLine UId="278" />
+  <Blank Num="4" UId="279" />
+  <Access Scope="LocalVariable" UId="280">
+    <Symbol UId="281">
+      <Component Name="Output" UId="282" />
+      <Token Text="." UId="283" />
+      <Component Name="TargetPos" UId="284" />
+    </Symbol>
+  </Access>
+  <Blank UId="285" />
+  <Token Text=":=" UId="286" />
+  <Blank UId="287" />
+  <Access Scope="LocalVariable" UId="288">
+    <Symbol UId="289">
+      <Component Name="TargetPosition" UId="290" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="291" />
+  <NewLine UId="292" />
+  <Blank Num="4" UId="293" />
+  <NewLine UId="294" />
+  <Blank Num="4" UId="295" />
+  <LineComment UId="296">
+    <Text UId="297">执行动作</Text>
+  </LineComment>
+  <NewLine UId="298" />
+  <Blank Num="4" UId="299" />
+  <Access Scope="LocalVariable" UId="300">
+    <Symbol UId="301">
+      <Component Name="Output" UId="302" />
+      <Token Text="." UId="303" />
+      <Component Name="rGTO" UId="304" />
+    </Symbol>
+  </Access>
+  <Blank UId="305" />
+  <Token Text=":=" UId="306" />
+  <Blank UId="307" />
+  <Access Scope="LocalVariable" UId="308">
+    <Symbol UId="309">
+      <Component Name="Trigger" UId="310" />
+    </Symbol>
+  </Access>
+  <Blank UId="311" />
+  <Token Text="AND" UId="312" />
+  <Blank UId="313" />
+  <Access Scope="LocalVariable" UId="314">
+    <Symbol UId="315">
+      <Component Name="SystemReady" UId="316" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="317" />
+  <NewLine UId="318" />
+  <Blank Num="4" UId="319" />
+  <Access Scope="LocalVariable" UId="320">
+    <Symbol UId="321">
+      <Component Name="Output" UId="322" />
+      <Token Text="." UId="323" />
+      <Component Name="rATR" UId="324" />
+    </Symbol>
+  </Access>
+  <Blank UId="325" />
+  <Token Text=":=" UId="326" />
+  <Blank UId="327" />
+  <Access Scope="LocalVariable" UId="328">
+    <Symbol UId="329">
+      <Component Name="Open" UId="330" />
+    </Symbol>
+  </Access>
+  <Blank UId="331" />
+  <Token Text="AND" UId="332" />
+  <Blank UId="333" />
+  <Access Scope="LocalVariable" UId="334">
+    <Symbol UId="335">
+      <Component Name="SystemReady" UId="336" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="337" />
+  <NewLine UId="338" />
+  <Blank Num="4" UId="339" />
+  <NewLine UId="340" />
+  <Blank Num="4" UId="341" />
+  <LineComment UId="342">
+    <Text UId="343">夹爪状态映射</Text>
+  </LineComment>
+  <NewLine UId="344" />
+  <Blank Num="4" UId="345" />
+  <Access Scope="LocalVariable" UId="346">
+    <Symbol UId="347">
+      <Component Name="Nm" UId="348" />
+    </Symbol>
+  </Access>
+  <Blank UId="349" />
+  <Token Text=":=" UId="350" />
+  <Blank UId="351" />
+  <Access Scope="LocalVariable" UId="352">
+    <Symbol UId="353">
+      <Component Name="Input" UId="354" />
+      <Token Text="." UId="355" />
+      <Component Name="ActualForce" UId="356" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="357" />
+  <NewLine UId="358" />
+  <Blank Num="4" UId="359" />
+  <Access Scope="LocalVariable" UId="360">
+    <Symbol UId="361">
+      <Component Name="Position" UId="362" />
+    </Symbol>
+  </Access>
+  <Blank UId="363" />
+  <Token Text=":=" UId="364" />
+  <Blank UId="365" />
+  <Access Scope="LocalVariable" UId="366">
+    <Symbol UId="367">
+      <Component Name="Input" UId="368" />
+      <Token Text="." UId="369" />
+      <Component Name="ActualPos" UId="370" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="371" />
+  <NewLine UId="372" />
+  <Blank Num="4" UId="373" />
+  <Access Scope="LocalVariable" UId="374">
+    <Symbol UId="375">
+      <Component Name="Ready" UId="376" />
+    </Symbol>
+  </Access>
+  <Blank UId="377" />
+  <Token Text=":=" UId="378" />
+  <Blank UId="379" />
+  <Access Scope="LocalVariable" UId="380">
+    <Symbol UId="381">
+      <Component Name="SystemReady" UId="382" />
+    </Symbol>
+  </Access>
+  <Token Text=";" UId="383" />
+  <NewLine UId="384" />
+  <Blank Num="4" UId="385" />
+  <NewLine UId="386" />
+  <Token Text="END_REGION" UId="387" />
+  <NewLine UId="388" />
+</StructuredText></NetworkSource>
+          <ProgrammingLanguage>SCL</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="5" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="6" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="8" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="9" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="A" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <MultilingualText ID="B" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="C" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="D" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.FB>
+</Document>

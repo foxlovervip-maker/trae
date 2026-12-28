@@ -1,0 +1,555 @@
+########## 01_00_AutoRun_Public_DB [1100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..31] of IEC_TIMER
+  index1 : Int
+  index2 : Int
+  index3 : Int
+  index4 : Int
+  index5 : Int
+  TEMP : Struct
+    01 : Int
+    02 : Int
+    03 : Bool
+    CMDcheck : Int
+  WorkMode : Int
+  SKU_SEL : Int
+  SKU_Read to PLC : Bool
+  readSku : Struct
+    供苗盘种类选择 : Int
+    栽苗盘种类选择 : Int
+    夹爪激活选择_i : Array[0..12] of Bool
+    供苗盘skuDB : "穴盘数据"
+    栽苗盘skuDB : "穴盘数据"
+  初次开始 : Bool
+  STOP_Reset : Bool
+  机器人取苗结束 : Bool
+  机器人栽苗结束 : Bool
+  机器人已完成指令 : Int
+  供苗工作位换盘结束 : Bool
+  栽苗工作位换盘结束 : Bool
+  供苗识别位换盘结束 : Bool
+  栽苗识别位换盘结束 : Bool
+  当前取苗列号 : Int
+  当前取苗起始穴号 : Int
+  当前取苗起始爪号 : Int
+  当前栽苗列号 : Int
+  当前栽苗起始穴号 : Int
+  当前栽苗起始爪号 : Int
+  当前剔苗列号 : Int
+  当前剔苗起始穴号 : Int
+  当前剔苗起始爪号 : Int
+  机器人移栽STEP : Int
+  更换工作位供苗盘 : Bool
+  更换工作位栽苗盘 : Bool
+  供苗盘识别结束 : Bool
+  栽苗盘识别结束 : Bool
+  当前动作用夹爪_o : Array[0..12] of Bool
+  TEMP_供苗线体运动中 : Bool
+  供苗线步进停止_INPUT : Bool
+  TEMP_栽苗线体运动中 : Bool
+  栽苗线步进停止_INPUT : Bool
+  当前动作夹爪伸出到位_o : Bool
+  当前动作夹爪顶压到位_o : Bool
+  Valve_NowWorkGripper_ACT : Bool
+  Valve_NowWorkPRD_ACT : Bool
+  供苗线卡料Alarm : Bool
+  栽苗线卡料Alarm : Bool
+  当前阻挡列号反馈 : Int
+  Auto阻挡电机初始 : Bool
+  供苗盘识别Start_Hold : Bool
+  栽苗盘识别Start_Hold : Bool
+  相机模组 : Struct
+    CMDtoPLC : Int
+    识别位标识 : Int
+    X目标编号 : Int
+    Y目标编号 : Int
+    X位置编号反馈 : Int
+    Y位置编号反馈 : Int
+    X1_POS_mm : Array[0..31] of DInt
+    Y1_POS_mm : Array[0..31] of DInt
+    X2_POS_mm : Array[0..31] of DInt
+    Y2_POS_mm : Array[0..31] of DInt
+  TEMP_识别线体运动中 : Bool
+  当前动作夹爪数量 : Int
+  吹气控制 : Struct
+    供苗线计数100ms : Int
+    供苗线脉冲计数100ms : Int
+    栽苗线计数100ms : Int
+    栽苗线脉冲计数100ms : Int
+    总时长计数 : Int
+    脉冲ON计数 : Int
+    脉冲OFF计数 : Int
+    脉冲总计数 : Int
+  AI数据delayON : Bool
+  供苗线数据flowing : Bool
+  栽苗线数据flowing : Bool
+  供苗线数据flowSteps : Int
+  栽苗线数据flowSteps : Int
+  SIM_INPUT : Struct
+    SIM_ON : Bool
+    供苗线运动中 : Bool
+    栽苗线运动中 : Bool
+    换供苗盘启动 : Bool
+    换栽苗盘启动 : Bool
+    供苗入口信号 : Bool
+    供苗识别信号 : Bool
+    供苗缓存信号 : Bool
+    供苗工作位信号 : Bool
+    栽苗入口信号 : Bool
+    栽苗识别信号 : Bool
+    栽苗缓存信号 : Bool
+    栽苗工作位信号 : Bool
+    入口光栅信号_NC : Bool
+    允许末端运动 : Bool
+    末端位置编号_toV90 : Int
+    机器人已完成反馈SIM_ON : Bool
+    识别入口信号 : Bool
+    识别缓存信号 : Bool
+    识别工作位信号 : Bool
+    safty_OK : Bool
+    更换工作位供苗盘 : Bool
+    更换工作位栽苗盘 : Bool
+    线体运动状态ON : Bool
+    识别simON : Bool
+    识别数据NUM : Int
+    苗盘穴孔数据1_fromAI : Array[1..256] of Bool
+    苗盘穴孔数据2_fromAI : Array[1..256] of Bool
+    苗盘穴孔数据3_fromAI : Array[1..256] of Bool
+    苗盘穴孔数据4_fromAI : Array[1..256] of Bool
+    苗盘穴孔数据5_fromAI : Array[1..256] of Bool
+  Clear_识别数据 : Array[1..256] of Bool
+  识别数据_Copying : Bool
+  check1 : Int
+  check2 : Bool
+  check3 : Bool
+  check4 : Bool
+  补苗数量 : DInt
+
+########## 02_00_Robot_Public_DB [2200] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  脉冲计数_10ms : Array[0..31] of Int
+  MBUS_Start : Bool
+
+########## 02_11_PLC_RoT_Mbus交互_DB [2211] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  FX_MBUS_TCP : "FX_MBUS_TCP_v2"
+
+########## 03_00_Public_DB [1300] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  输送线 : Struct
+    供苗线电机_INF : "V90_CALL_INF"
+    供苗线输送可运行 : Bool
+    供苗线输送_auto_+ : Bool
+    供苗线输送_auto_- : Bool
+    栽苗线电机_INF : "V90_CALL_INF"
+    栽苗线输送可运行 : Bool
+    栽苗线输送_auto_+ : Bool
+    栽苗线输送_auto_- : Bool
+    识别进料线电机_INF : "V90_CALL_INF"
+    识别进料线可运行 : Bool
+    识别进料输送线_auto_+ : Bool
+    识别进料输送线_auto_- : Bool
+  供苗线提升 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  栽苗线提升 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  供苗线阻挡 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  末端变距电机 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  相机模组_X轴 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  相机模组_Y轴 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  末端变距ACT_ON : Bool
+
+########## 05_00_Public_DB [2500] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  夹爪伸出_Auto_i : Array[0..10] of Bool
+  夹爪顶压_Auto_i : Array[0..10] of Bool
+  夹爪HomePos_OK : Array[0..10] of Bool
+  夹爪WorkPos_OK : Array[0..10] of Bool
+  供苗线阻挡_Open : Struct
+    入口位_Auto_i : Bool
+    识别固定_Auto_i : Bool
+    识别位_Auto_i : Bool
+    缓存位_Auto_i : Bool
+    取苗固定_Auto_i : Bool
+    取苗位_Auto_i : Bool
+  栽苗线阻挡_Open : Struct
+    入口位_Auto_i : Bool
+    识别固定_Auto_i : Bool
+    识别位_Auto_i : Bool
+    缓存位_Auto_i : Bool
+    栽苗固定_Auto_i : Bool
+    栽苗位_Auto_i : Bool
+  吹气清理_ON : Struct
+    供苗线 : Bool
+    栽苗线 : Bool
+
+########## 06_00_UPC_FxPLC_交互_DB [1601] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  UPC_to_非夕 : Struct
+    上位机指令 : Int
+    穴孔识别数据 : Array[1..256] of Bool
+    识别参数反馈 : Int
+    预留2 : Int
+  非夕_to_UPC : Struct
+    Op_Mode : Int
+    指令反馈 : Int
+    识别参数 : Int
+    识别数据clear : Array[0..255] of Bool
+
+########## 06_00_UPC_PLC_Public_DB [1600] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  UPC_CMD_Step : Int
+  CYCYE_ON : Bool
+  CYCLE_STEP_MAX : Int
+  识别流程_Working : Bool
+  识别位切换FIN : Bool
+  模组到位显示FLAG : Int
+  模组到位显示FLAG_tmp : Bool
+  识别参数_P1 : Int
+  识别参数_P2 : Int
+  识别参数_P3 : Int
+  识别参数_P4 : Int
+  识别参数_temp_P1 : Int
+  识别参数_temp_P2 : Int
+  read_识别参数_P1 : Int
+  read_识别参数_P1_x1000 : Int
+  read_识别参数_P2 : Int
+  read_识别参数_P2_x100 : Int
+  read_识别参数_P3_x10 : Int
+  read_识别参数_P4 : Int
+  参数更改OK : Bool
+
+########## 100_Public_DB [100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..20] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  光栅安全_readyON : Bool
+  急停安全_readyON : Bool
+  其他安全_readyOn : Bool
+  ALL_安全_readyON : Bool
+  浮动允许 : Bool
+  idx1 : Int
+  HMI_DwordNo : Int
+  HMI_BitNo : Int
+  lamp1 : Bool
+  lamp2 : Bool
+  ActAlarmNum : DInt
+  AlarmList : Array[0..255] of Bool
+  Alarm_index : Int
+  Alarm_index_2 : Int
+  OneAlarm_DelayOn : Bool
+  m13.0 : Bool
+
+########## 101_INPUT [101] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  i0.0_急停_BTN : Bool
+  i0.1_循环启动_BTN : Bool
+  i0.2_循环停止_BTN : Bool
+  i0.3_暂停_BTN : Bool
+  i0.4_继续_BTN : Bool
+  i0.5_安全门_locked : Bool
+  i0.6_外部急停 : Bool
+  i0.7_按钮1 : Bool
+  i1.0_按钮2 : Bool
+  i1.1_按钮3 : Bool
+  i1.2_按钮4 : Bool
+  i1.3_按钮5 : Bool
+  i1.4_识别线缓存检测 : Bool
+  i1.5_识别位检测 : Bool
+  i1.6 : Bool
+  i1.7 : Bool
+  i2.0_供苗入口检测 : Bool
+  i2.1_供苗识别检测 : Bool
+  i2.2_供苗缓存检测 : Bool
+  i2.3_供苗位置检测 : Bool
+  i2.4_栽苗入口检测 : Bool
+  i2.5_栽苗识别检测 : Bool
+  i2.6_栽苗缓存检测 : Bool
+  i2.7_栽苗位置检测 : Bool
+  i3.0 : Bool
+  i3.1 : Bool
+  i3.2 : Bool
+  i3.3 : Bool
+  i3.4 : Bool
+  i3.5 : Bool
+  i3.6 : Bool
+  i3.7 : Bool
+
+########## 102_OUTPUT [102] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  Q0.0_绿灯 : Bool
+  Q0.1_黄灯 : Bool
+  Q0.2_红灯 : Bool
+  Q0.3_蜂鸣器 : Bool
+  Q0.4_供苗线吹气 : Bool
+  Q0.5_栽苗线吹气 : Bool
+  Q0.6_机器人安全停止 : Bool
+  Q0.7_机器人安全复位 : Bool
+  Q1.0 : Bool
+  Q1.1 : Bool
+  Q1.2 : Bool
+  Q1.3 : Bool
+  Q1.4 : Bool
+  Q1.5 : Bool
+  Q1.6 : Bool
+  Q1.7 : Bool
+  Q2.0_夹爪01_伸出 : Bool
+  Q2.1_夹爪02_伸出 : Bool
+  Q2.2_夹爪03_伸出 : Bool
+  Q2.3_夹爪04_伸出 : Bool
+  Q2.4_夹爪05_伸出 : Bool
+  Q2.5_夹爪06_伸出 : Bool
+  Q2.6_夹爪07_伸出 : Bool
+  Q2.7_夹爪08_伸出 : Bool
+  Q3.0_夹爪09_伸出 : Bool
+  Q3.1_夹爪10_伸出 : Bool
+  Q3.2_夹爪01_顶压 : Bool
+  Q3.3_夹爪02_顶压 : Bool
+  Q3.4_夹爪03_顶压 : Bool
+  Q3.5_夹爪04_顶压 : Bool
+  Q3.6_夹爪05_顶压 : Bool
+  Q3.7_夹爪06_顶压 : Bool
+  Q4.0_夹爪07_顶压 : Bool
+  Q4.1_夹爪08_顶压 : Bool
+  Q4.2_夹爪09_顶压 : Bool
+  Q4.3_夹爪10_顶压 : Bool
+  Q4.4_供苗线入口阻挡 : Bool
+  Q4.5_供苗线识别阻挡 : Bool
+  Q4.6_供苗线缓存阻挡 : Bool
+  Q4.7_供苗线取苗出口阻挡 : Bool
+  Q5.0_栽苗线入口阻挡 : Bool
+  Q5.1_栽苗线识别阻挡 : Bool
+  Q5.2_栽苗线缓存阻挡 : Bool
+  Q5.3_栽苗线栽苗出口阻挡 : Bool
+  Q5.4_供苗线识别位固定 : Bool
+  Q5.5_供苗线取苗位固定 : Bool
+  Q5.6_栽苗线识别位固定 : Bool
+  Q5.7_栽苗线栽苗位固定 : Bool
+
+########## 103_Alarm_DB [103] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  外部变量报警组01 : Word
+  外部变量报警组02 : Word
+  外部变量报警组03 : Word
+  外部变量报警组04 : Word
+  外部变量报警组05 : Word
+  外部变量报警组06 : Word
+
+########## 108_Fx_HMI_DB [108] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  在线模式_HMI_btn : Bool
+  离线模式_HMI_btn : Bool
+  循环启动HMI_btn : Bool
+  循环停止HMI_btn : Bool
+  停止程序HMI : Bool
+  暂停_HMI_btn : Bool
+  清除错误HMI : Bool
+  软急停_HMI_btn : Bool
+  RESET_HMI_btn : Bool
+  关门确认_HMI_btn : Bool
+  人工拖拽ON_HMI_btn : Bool
+  浮动使能_HMI_btn : Bool
+  一键回原_HMI_btn : Bool
+  报警确认HMI : Bool
+  关门确认HMI : Bool
+  机器人倍率_HMI : DInt
+  机器人倍率_jog+ : Bool
+  机器人倍率_jog- : Bool
+  OffLine_CMDtoPLC : Int
+  夹爪手动 : Struct
+    夹爪_伸出 : Array[1..10] of Bool
+    夹爪_顶压 : Array[1..10] of Bool
+  供苗线阻挡Open_HMI : Struct
+    入口位 : Bool
+    识别固定 : Bool
+    识别位 : Bool
+    缓存位 : Bool
+    取苗固定 : Bool
+    取苗位 : Bool
+  栽苗线阻挡Open_HMI : Struct
+    入口位 : Bool
+    识别固定 : Bool
+    识别位 : Bool
+    缓存位 : Bool
+    栽苗固定 : Bool
+    栽苗位 : Bool
+  吹气清理HMI : Struct
+    供苗线手动ON : Bool
+    栽苗线手动ON : Bool
+  吹气设置HMI : Struct
+    总时长 : Int
+    脉冲ON : Int
+    脉冲OFF : Int
+  供苗输送电机_HMI : "V90_HMI_INF"
+  供苗提升电机_HMI : "V90_HMI_INF"
+  供苗阻挡电机_HMI : "V90_HMI_INF"
+  栽苗输送电机_HMI : "V90_HMI_INF"
+  栽苗提升电机_HMI : "V90_HMI_INF"
+  末端变距电机_HMI : "V90_HMI_INF"
+  模组X轴电机_HMI : "V90_HMI_INF"
+  模组Y轴电机_HMI : "V90_HMI_INF"
+  移栽开始_HMI : Bool
+  移栽停止_HMI : Bool
+  移栽暂停_HMI : Bool
+  更换供苗盘_HMI : Bool
+  更换栽苗盘_HMI : Bool
+  更换供苗盘_HMI_ON : Bool
+  更换栽别盘_HMI_ON : Bool
+  识别开始_HMI : Bool
+  识别停止_HMI : Bool
+  SIM_STEP_HMI : Bool
+  SIM_AI_upc_HMI : Bool
+  末端夹爪伸出ACT_HMI : Bool
+  末端夹爪顶压ACT_HMI : Bool
+  autoWork_SKU_SEL_HMI : Int
+  穴盘种类_SEL_HMI : Int
+  ACT_穴盘种类_SEL : Int
+  SKU管理_SEL_HMI : Int
+  SKU_ReadtoPLC : Bool
+  ACT_SKU管理_SEL : Int
+  识别盘_SEL_HMI : Int
+  识别阈值_SEL_HMI : Int
+  SUK管理_夹爪激活数量_INF_HMI : Int
+  穴盘数据_INF_HMI : "穴盘数据"
+  SUK管理_INF_HMI : "移栽_SKU"
+  SUK管理_穴盘_readDB_HMI : Struct
+    供苗盘 : "穴盘数据"
+    栽苗盘 : "穴盘数据"
+  temp_穴盘数据_readToINF : Bool
+  temp_穴盘标定A_TcpToINF : Bool
+  temp_穴盘标定B_TcpToINF : Bool
+  temp_穴盘标定C_TcpToINF : Bool
+  temp_穴盘标定D_TcpToINF : Bool
+  temp_SKU_DB_readToINF : Bool
+  穴盘标记点A_SET_HMI : Bool
+  穴盘标记点B_SET_HMI : Bool
+  穴盘标记点C_SET_HMI : Bool
+  穴盘标记点D_SET_HMI : Bool
+  HMI_变量 : Struct
+    移栽开始BTN_条件 : Int
+  供苗穴孔_STA_32p_HMI : Array[1..10] of DWord
+  供苗穴孔_Pre_32p_HMI : Array[1..10] of DWord
+  供苗穴孔_Act_32p_HMI : Array[1..10] of DWord
+  载苗穴孔_STA_32p_HMI : Array[1..10] of DWord
+  载苗穴孔_Pre_32p_HMI : Array[1..10] of DWord
+  载苗穴孔_Act_32p_HMI : Array[1..10] of DWord
+  载苗剔苗穴孔_Act_32p_HMI : Array[1..10] of DWord
+  栽苗盘换盘结束 : Bool
+  供苗盘换盘结束 : Bool
+  剔苗显示ON : Bool
+  正在识别显示FLAGE : Int
+  设备状态提示FLAGE : Int
+  V90_NotAll_AutoMode : Bool
+
+########## 201_SKU_DB [201] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  SKU : Array[0..99] of "移栽_SKU"
+  穴盘数据 : Array[0..50] of "穴盘数据"
+  夹爪数量激活预设 : Struct
+    10_Act : Array[0..12] of Bool
+    8_Act : Array[0..12] of Bool
+
+########## 210_苗盘穴孔识别 [210] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  From_AI : Array[1..256] of Bool
+  供苗穴孔_Pre : Array[1..256] of Bool
+  供苗穴孔_Act : Array[1..256] of Bool
+  载苗穴孔_Pre : Array[1..256] of Bool
+  载苗穴孔_Act : Array[1..256] of Bool
+  供苗穴孔_Start : Array[1..256] of Bool
+  载苗穴孔_Start : Array[1..256] of Bool
+  剔苗穴孔_Act : Array[1..256] of Bool

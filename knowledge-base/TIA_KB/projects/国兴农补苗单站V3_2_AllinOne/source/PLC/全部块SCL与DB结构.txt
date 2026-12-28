@@ -1,0 +1,4692 @@
+
+########## 01_00_AutoRun [1100] SW.Blocks.FC MemoryLayout=Optimized
+
+--- N5 [SCL][SKU数据 or 手动数据 TO 移栽计算]
+IF 01_00_AutoRun_Public_DB.WorkMode=2 OR 01_00_AutoRun_Public_DB.SKU_Read to PLC=1 THEN   WorkMode=2 读取 SKU 数据 to 数据接口
+ 
+ 01_00_AutoRun_Public_DB.readSku.夹爪激活选择_i := 201_SKU_DB.SKU[01_00_AutoRun_Public_DB.SKU_SEL].夹爪激活选择;
+ 
+ 01_00_AutoRun_Public_DB.readSku.供苗盘种类选择 := 201_SKU_DB.SKU[01_00_AutoRun_Public_DB.SKU_SEL].供苗盘种类选择;
+ 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB := 201_SKU_DB.穴盘数据[01_00_AutoRun_Public_DB.readSku.供苗盘种类选择];
+ 
+ 01_00_AutoRun_Public_DB.readSku.栽苗盘种类选择 := 201_SKU_DB.SKU[01_00_AutoRun_Public_DB.SKU_SEL].栽苗盘种类选择;
+ 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB := 201_SKU_DB.穴盘数据[01_00_AutoRun_Public_DB.readSku.栽苗盘种类选择];
+ 
+ELSE
+ ; WorkMode=1 读取 手动输入 数据 to 数据接口;
+ 
+END_IF;
+
+--- N12 [SCL][AutoWork 移栽数据 to 机器人]
+IF "01_00_AutoRun_Public_DB".WorkMode = 2 THEN  //  WorkMode=2 读取 SKU 数据 to 数据接口
+ 
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[3] := 01_00_AutoRun_Public_DB.SKU_SEL;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[4] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘每列穴数;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[5] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘总列数;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[6] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘每列穴数;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[7] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘总列数;
+ 
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[9] := 01_00_AutoRun_Public_DB.当前取苗列号;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[10] := 01_00_AutoRun_Public_DB.当前取苗起始穴号;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[11] := 01_00_AutoRun_Public_DB.当前取苗起始爪号;
+ 
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[12] := 01_00_AutoRun_Public_DB.当前栽苗列号;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[13] := 01_00_AutoRun_Public_DB.当前栽苗起始穴号;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[14] := 01_00_AutoRun_Public_DB.当前栽苗起始爪号;
+ 
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[17] := 01_00_AutoRun_Public_DB.当前剔苗列号;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[18] := 01_00_AutoRun_Public_DB.当前剔苗起始穴号;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[19] := 01_00_AutoRun_Public_DB.当前剔苗起始爪号;
+ 
+ ==========================================================================================================//
+ 
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[0] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.夹爪平均间距;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[1] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.夹爪平均间距;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[2]:=01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴孔列间距_m;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[3] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴孔行间距_m;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[4] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴孔列间距_m;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[5] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴孔行间距_m;
+ 
+ ==========================================================================================================//
+ 
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[6] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位A_m.X;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[7] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位A_m.Y;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[8] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位A_m.Z;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[9] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位B_m.X;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[10] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位B_m.Y;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[11] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位B_m.Z;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[12] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位C_m.X;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[13] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位C_m.Y;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[14] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位C_m.Z;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[15] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位D_m.X;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[16] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位D_m.Y;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[17] := 01_00_AutoRun_Public_DB.readSku.供苗盘skuDB.穴盘标定位D_m.Z;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[18] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位A_m.X;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[19] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位A_m.Y;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[20] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位A_m.Z;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[21] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位B_m.X;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[22] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位B_m.Y;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[23] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位B_m.Z;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[24] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位C_m.X;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[25] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位C_m.Y;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[26] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位C_m.Z;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[27] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位D_m.X;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[28] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位D_m.Y;
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[29] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.穴盘标定位D_m.Z;
+ 
+ ==========================================================================================================//
+ 夹爪间距浮动误差
+ 
+ IF 01_00_AutoRun_Public_DB.机器人移栽STEP >= 131 AND 01_00_AutoRun_Public_DB.机器人移栽STEP <= 140 THEN
+ 
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[30] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.夹爪独立X间距[01_00_AutoRun_Public_DB.当前栽苗起始爪号];
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[31] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.夹爪独立Y间距[01_00_AutoRun_Public_DB.当前栽苗起始爪号];
+ 
+ END_IF;
+ 
+ IF 01_00_AutoRun_Public_DB.机器人移栽STEP >= 311 AND 01_00_AutoRun_Public_DB.机器人移栽STEP <= 320 THEN
+ 
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[30] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.夹爪独立X间距[01_00_AutoRun_Public_DB.当前剔苗起始爪号];
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[31] := 01_00_AutoRun_Public_DB.readSku.栽苗盘skuDB.夹爪独立Y间距[01_00_AutoRun_Public_DB.当前剔苗起始爪号];
+ 
+ END_IF;
+ 
+ 
+END_IF;
+
+--- N21 [SCL][当前动作夹爪数量]
+01_00_AutoRun_Public_DB.TEMP.01 := 0;
+FOR 01_00_AutoRun_Public_DB.index4 := 1 TO 10 DO
+ IF 01_00_AutoRun_Public_DB.当前动作用夹爪_o[01_00_AutoRun_Public_DB.index4] = 1 THEN
+ 01_00_AutoRun_Public_DB.TEMP.01 := 01_00_AutoRun_Public_DB.TEMP.01 + 1;
+ END_IF;
+END_FOR;
+01_00_AutoRun_Public_DB.当前动作夹爪数量 := 01_00_AutoRun_Public_DB.TEMP.01;
+
+--- N22 [SCL][机器人指令 当前动作夹爪伸出]
+IF 01_00_AutoRun_Public_DB.WorkMode = 2 THEN   WorkMode=2 机器人控制末端夹爪电磁阀
+ FOR 01_00_AutoRun_Public_DB.index2 := 1 TO 10 DO
+ IF 01_00_AutoRun_Public_DB.Valve_NowWorkGripper_ACT = 1 THEN
+ 05_00_Public_DB.夹爪伸出_Auto_i[01_00_AutoRun_Public_DB.index2] := 01_00_AutoRun_Public_DB.当前动作用夹爪_o[01_00_AutoRun_Public_DB.index2];
+ ELSE
+ 05_00_Public_DB.夹爪伸出_Auto_i[01_00_AutoRun_Public_DB.index2] := 0;
+ END_IF;
+ END_FOR;
+ END_IF;
+
+--- N23 [SCL][机器人指令 当前动作夹爪顶压杆伸出]
+IF 01_00_AutoRun_Public_DB.WorkMode = 2 THEN   WorkMode=2 机器人控制末端夹爪电磁阀 
+ FOR 01_00_AutoRun_Public_DB.index3 := 1 TO 10 DO
+ IF 01_00_AutoRun_Public_DB.Valve_NowWorkPRD_ACT = 1 THEN
+ 05_00_Public_DB.夹爪顶压_Auto_i[01_00_AutoRun_Public_DB.index3] := 01_00_AutoRun_Public_DB.当前动作用夹爪_o[01_00_AutoRun_Public_DB.index3];
+ ELSE
+ 05_00_Public_DB.夹爪顶压_Auto_i[01_00_AutoRun_Public_DB.index3] := 0;
+ END_IF;
+ END_FOR;
+ END_IF;
+
+########## 01_00_AutoRun_Public_DB [1100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..31] of IEC_TIMER
+  index1 : Int
+  index2 : Int
+  index3 : Int
+  index4 : Int
+  index5 : Int
+  TEMP : Struct
+    01 : Int
+    02 : Int
+    03 : Bool
+    CMDcheck : Int
+  WorkMode : Int
+  SKU_SEL : Int
+  SKU_Read to PLC : Bool
+  readSku : Struct
+    供苗盘种类选择 : Int
+    栽苗盘种类选择 : Int
+    夹爪激活选择_i : Array[0..12] of Bool
+    供苗盘skuDB : "穴盘数据"
+    栽苗盘skuDB : "穴盘数据"
+  初次开始 : Bool
+  STOP_Reset : Bool
+  机器人取苗结束 : Bool
+  机器人栽苗结束 : Bool
+  机器人已完成指令 : Int
+  供苗工作位换盘结束 : Bool
+  栽苗工作位换盘结束 : Bool
+  供苗识别位换盘结束 : Bool
+  栽苗识别位换盘结束 : Bool
+  当前取苗列号 : Int
+  当前取苗起始穴号 : Int
+  当前取苗起始爪号 : Int
+  当前栽苗列号 : Int
+  当前栽苗起始穴号 : Int
+  当前栽苗起始爪号 : Int
+  当前剔苗列号 : Int
+  当前剔苗起始穴号 : Int
+  当前剔苗起始爪号 : Int
+  机器人移栽STEP : Int
+  更换工作位供苗盘 : Bool
+  更换工作位栽苗盘 : Bool
+  供苗盘识别结束 : Bool
+  栽苗盘识别结束 : Bool
+  当前动作用夹爪_o : Array[0..12] of Bool
+  TEMP_供苗线体运动中 : Bool
+  供苗线步进停止_INPUT : Bool
+  TEMP_栽苗线体运动中 : Bool
+  栽苗线步进停止_INPUT : Bool
+  当前动作夹爪伸出到位_o : Bool
+  当前动作夹爪顶压到位_o : Bool
+  Valve_NowWorkGripper_ACT : Bool
+  Valve_NowWorkPRD_ACT : Bool
+  供苗线卡料Alarm : Bool
+  栽苗线卡料Alarm : Bool
+  当前阻挡列号反馈 : Int
+  Auto阻挡电机初始 : Bool
+  供苗盘识别Start_Hold : Bool
+  栽苗盘识别Start_Hold : Bool
+  相机模组 : Struct
+    CMDtoPLC : Int
+    识别位标识 : Int
+    X目标编号 : Int
+    Y目标编号 : Int
+    X位置编号反馈 : Int
+    Y位置编号反馈 : Int
+    X1_POS_mm : Array[0..31] of DInt
+    Y1_POS_mm : Array[0..31] of DInt
+    X2_POS_mm : Array[0..31] of DInt
+    Y2_POS_mm : Array[0..31] of DInt
+  TEMP_识别线体运动中 : Bool
+  当前动作夹爪数量 : Int
+  吹气控制 : Struct
+    供苗线计数100ms : Int
+    供苗线脉冲计数100ms : Int
+    栽苗线计数100ms : Int
+    栽苗线脉冲计数100ms : Int
+    总时长计数 : Int
+    脉冲ON计数 : Int
+    脉冲OFF计数 : Int
+    脉冲总计数 : Int
+  AI数据delayON : Bool
+  供苗线数据flowing : Bool
+  栽苗线数据flowing : Bool
+  供苗线数据flowSteps : Int
+  栽苗线数据flowSteps : Int
+  SIM_INPUT : Struct
+    SIM_ON : Bool
+    供苗线运动中 : Bool
+    栽苗线运动中 : Bool
+    换供苗盘启动 : Bool
+    换栽苗盘启动 : Bool
+    供苗入口信号 : Bool
+    供苗识别信号 : Bool
+    供苗缓存信号 : Bool
+    供苗工作位信号 : Bool
+    栽苗入口信号 : Bool
+    栽苗识别信号 : Bool
+    栽苗缓存信号 : Bool
+    栽苗工作位信号 : Bool
+    入口光栅信号_NC : Bool
+    允许末端运动 : Bool
+    末端位置编号_toV90 : Int
+    机器人已完成反馈SIM_ON : Bool
+    识别入口信号 : Bool
+    识别缓存信号 : Bool
+    识别工作位信号 : Bool
+    safty_OK : Bool
+    更换工作位供苗盘 : Bool
+    更换工作位栽苗盘 : Bool
+    线体运动状态ON : Bool
+    识别simON : Bool
+    识别数据NUM : Int
+    苗盘穴孔数据1_fromAI : Array[1..256] of Bool
+    苗盘穴孔数据2_fromAI : Array[1..256] of Bool
+    苗盘穴孔数据3_fromAI : Array[1..256] of Bool
+    苗盘穴孔数据4_fromAI : Array[1..256] of Bool
+    苗盘穴孔数据5_fromAI : Array[1..256] of Bool
+  Clear_识别数据 : Array[1..256] of Bool
+  识别数据_Copying : Bool
+  check1 : Int
+  check2 : Bool
+  check3 : Bool
+  check4 : Bool
+  补苗数量 : DInt
+
+########## 01_01_补苗_剔苗计算 [1105] SW.Blocks.FB MemoryLayout=Optimized
+
+--- N11 [SCL][STEP62 栽苗盘中是否有废苗需要剔除，如果没有则换一盘]
+IF 机器人移栽STEP = 62 AND 申请更换栽苗盘 = 0 THEN
+ 
+ FOR 栽苗盘穴孔序号 := 1 TO 栽苗盘总穴数 + 1 DO
+ IF 210_苗盘穴孔识别.载苗穴孔_Act[栽苗盘穴孔序号] = 0 THEN
+ EXIT;
+ END_IF;
+ END_FOR;
+ 
+ 
+ IF 栽苗盘穴孔序号 >= 1 AND 栽苗盘穴孔序号 <= 128 THEN
+ 机器人移栽STEP := 63;栽苗盘有废苗需要剔除，进入剔除流程
+ ELSIF 栽苗盘穴孔序号 > 128 THEN
+ 申请更换栽苗盘 := 1; 更换好栽苗盘后，需要再次判断是否有废苗
+ 当前栽苗列号 := 0;
+ 当前栽苗起始穴号 := 0;
+ 当前剔苗爪号 := 1;
+ 当前取苗用夹爪 := 夹爪_all_off;
+ 当前栽苗用夹爪 := 夹爪_all_off;
+ 机器人移栽STEP := 61;
+ END_IF;
+ 
+ 
+END_IF;
+
+--- N12 [SCL][STEP63  判断栽苗盘内是否有废苗 CDM300]
+IF 机器人移栽STEP = 63 AND 申请更换栽苗盘 = 0 THEN
+ Temp.count_end1:= 0;计算完成标识
+ 判断栽苗盘中是否还有废苗，（通过 #栽苗盘穴孔序号 变量轮询）
+ FOR 栽苗盘穴孔序号 := Temp.栽苗盘穴孔序号ST TO 栽苗盘总穴数 + 1 DO
+ IF 210_苗盘穴孔识别.载苗穴孔_Act[栽苗盘穴孔序号] = 0 THEN
+ 
+ EXIT;
+ END_IF;
+ END_FOR;
+ 
+ 判断废苗在栽苗盘的哪列
+ IF 栽苗盘穴孔序号 >= 1 AND 栽苗盘穴孔序号 <= 16 THEN
+ 当前剔苗列号 := 1;
+ Temp.count_end1 := 1;
+ ELSIF 栽苗盘穴孔序号 >= 17 AND 栽苗盘穴孔序号 <= 32 THEN
+ 当前剔苗列号 := 2;
+ Temp.count_end1 := 1;
+ ELSIF 栽苗盘穴孔序号 >= 33 AND 栽苗盘穴孔序号 <= 48 THEN
+ 当前剔苗列号 := 3;
+ Temp.count_end1 := 1;
+ ELSIF 栽苗盘穴孔序号 >= 49 AND 栽苗盘穴孔序号 <= 64 THEN
+ 当前剔苗列号 := 4;
+ Temp.count_end1 := 1;
+ ELSIF 栽苗盘穴孔序号 >= 65 AND 栽苗盘穴孔序号 <= 80 THEN
+ 当前剔苗列号 := 5;
+ Temp.count_end1 := 1;
+ ELSIF 栽苗盘穴孔序号 >= 81 AND 栽苗盘穴孔序号 <= 96 THEN
+ 当前剔苗列号 := 6;
+ Temp.count_end1 := 1;
+ ELSIF 栽苗盘穴孔序号 >= 97 AND 栽苗盘穴孔序号 <= 112 THEN
+ 当前剔苗列号 := 7;
+ Temp.count_end1 := 1;
+ ELSIF 栽苗盘穴孔序号 >= 113 AND 栽苗盘穴孔序号 <= 128 THEN
+ 当前剔苗列号 := 8;
+ Temp.count_end1 := 1;
+ 如果没有废苗，则先丢废苗，再激活取苗。同时 剔苗结束=1
+ ELSIF 栽苗盘穴孔序号 > 128 THEN
+ 当前剔苗爪号 := 1;
+ 当前剔苗列号 := 0;
+ 当前剔苗起始穴号 := 0;
+ Temp.栽苗盘穴孔序号ST := 1; 将栽苗盘检索序号初始化
+ 剔苗结束_RotOK := 1;剔苗结束，完成丢苗流程后，进入取苗流程
+ 丢苗结束_RotOK := 0;丢苗FLAG 复位
+ 机器人移栽STEP := 300;  丢废苗指令
+ END_IF;
+ 
+ ;  丢废苗指令
+ 计算 当前剔苗起始穴号
+ IF 机器人移栽STEP <> 300 AND 当前剔苗列号 >= 1 AND 当前剔苗列号 <= 8 AND Temp.count_end1=1 THEN
+ 当前剔苗起始穴号 := 栽苗盘穴孔序号 - (当前剔苗列号 - 1) * 16;
+ 机器人移栽STEP := 65; 跳转到剔苗流程
+ END_IF;
+ 
+ 
+END_IF;
+
+--- N21 [SCL][STEP23 换盘或换列后，重新计算当前末端对应的有效苗数; 栽苗盘需补苗数]
+IF 机器人移栽STEP = 23 AND 申请更换供苗盘 = 0 THEN
+ 
+ 
+ Temp.Start1 := 当前取苗起始穴号 + 供苗盘每列穴数 * (当前取苗列号 - 1); 计算起始爪号对应的穴位，在苗盘中的序号
+ Temp.end1 := (供苗盘每列穴数 - 2) + (当前取苗起始穴号 + 供苗盘每列穴数 * (当前取苗列号 - 1)); 根据夹爪间隔取苗，计算末位爪号对的穴位，在苗盘中的序号
+ 
+ 
+ 末端取苗有效数 := 0;初始化末端有效苗数
+ 栽苗盘需补苗数 := 0;初始化栽苗盘需补苗数
+ 
+ Temp.count_end2 := 0;
+ Temp.count_end3 := 0;
+ Temp.idx1 := 0;
+ 栽苗盘穴孔序号 := 0;
+ 
+ 计算末端有效苗数
+ FOR Temp.idx1 := Temp.Start1 TO Temp.end1 BY 2 DO
+ IF 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx1] = 1 THEN
+ 末端取苗有效数 := 末端取苗有效数 + 1;
+ END_IF;
+ END_FOR;
+ 
+ 计算栽苗盘需补苗数
+ FOR 栽苗盘穴孔序号 := 1 TO 栽苗盘总穴数 DO
+ IF 210_苗盘穴孔识别.载苗穴孔_Act[栽苗盘穴孔序号] = 0 THEN
+ 栽苗盘需补苗数 := 栽苗盘需补苗数 + 1;
+ END_IF;
+ END_FOR;
+ 
+ IF Temp.idx1 >= Temp.end1 THEN
+ Temp.count_end2 := 1;
+ END_IF;
+ 
+ IF 栽苗盘穴孔序号 >= 栽苗盘总穴数 + 1 THEN
+ Temp.count_end3 := 1;
+ END_IF;
+ 
+ 
+ IF 栽苗盘需补苗数 > 0 THEN
+ 
+ IF 末端取苗有效数 > 0 AND Temp.count_end2 = 1 AND Temp.count_end3 = 1 THEN 如果该排有有效苗，则进入对应的栽苗流程
+ 单个取苗和整排取苗切换
+ IF 栽苗盘需补苗数 >= 末端取苗有效数 THEN
+ 单个取苗 := 0;
+ ELSE
+ 单个取苗 := 1;
+ END_IF;
+ 机器人移栽STEP := 25;
+ END_IF;
+ 
+ IF 末端取苗有效数 = 0 AND Temp.count_end2 = 1 AND Temp.count_end3 = 1 THEN 如果该排无有效苗，则换列或更新起始穴
+ 单个取苗 := 0; 复位取苗模式
+ 机器人移栽STEP := 2;
+ END_IF;
+ 
+ ELSIF 栽苗盘需补苗数<=0 THEN
+ 
+ 当前剔苗爪号 := 1;
+ 当前剔苗列号 := 0;
+ 当前剔苗起始穴号 := 0;
+ Temp.栽苗盘穴孔序号ST := 1; 将栽苗盘检索序号初始化
+ 机器人移栽STEP := 61;
+ 
+ END_IF;
+ 
+ 
+END_IF;
+
+--- N22 [SCL][STEP25 计算取苗夹爪状态]
+IF 机器人移栽STEP = 25 AND 申请更换供苗盘 = 0 THEN
+ Temp.Start1 := 0;
+ Temp.end1 := 0;
+ Temp.Start1 := 当前取苗起始穴号 + 供苗盘每列穴数 * (当前取苗列号 - 1); 计算起始爪号对应的穴位，在苗盘中的序号
+ Temp.end1 := (供苗盘每列穴数 - 2) + (当前取苗起始穴号 + 供苗盘每列穴数 * (当前取苗列号 - 1)); 根据夹爪间隔取苗，计算末位爪号对的穴位，在苗盘中的序号
+ 
+ 单次取苗爪号 := 0;
+ Temp.idx1 := 0;
+ Temp.idx5 := 0;
+ 
+ IF 单个取苗 = 0 THEN
+  整体取苗前，清空夹爪
+ 当前取苗用夹爪 := 夹爪_all_off;
+ 
+ FOR Temp.idx1 := Temp.Start1 TO Temp.end1 BY 2 DO
+ 当前穴号与爪号换算
+ Temp.idx5 := Temp.idx5 + 1;
+ IF 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx1] = 1 THEN
+ 当前取苗用夹爪[Temp.idx5] := 1; 如果爪号对应的穴位有料，则将对应的末端爪置为1
+ END_IF;
+ END_FOR;
+ END_IF;
+ 
+ IF 单个取苗 = 1 THEN
+ FOR Temp.idx1 := Temp.Start1 TO Temp.end1 BY 2 DO
+ 当前穴号与爪号换算
+ 单次取苗爪号 := 单次取苗爪号 + 1;
+ IF 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx1] = 1 THEN
+ 当前取苗用夹爪[单次取苗爪号] := 1; 如果爪号对应的穴位有料，则将对应的末端爪置为1
+ 
+ EXIT; 因为是单个取苗，所以计算出一个夹爪后就退出
+ END_IF;
+ END_FOR;
+ 
+ END_IF;
+ 
+ 
+ 机器人移栽STEP := 26;
+ 
+END_IF;
+
+--- N24 [SCL][STEP27 整排取苗或单个取苗，数据计算， 将当前供苗盘末端对应有效苗状态与爪号对应]
+IF 机器人移栽STEP = 27 AND 申请更换供苗盘 = 0 THEN
+ 
+ Temp.Start2 :=0; 
+ Temp.end2 := 0;
+ Temp.Start2 := 当前取苗起始穴号 + 供苗盘每列穴数 * (当前取苗列号 - 1); 计算起始爪号对应的穴位，在苗盘中的序号
+ Temp.end2 := (供苗盘每列穴数 - 2) + (当前取苗起始穴号 + 供苗盘每列穴数 * (当前取苗列号 - 1)); 根据夹爪间隔取苗，计算末位爪号对的穴位，在苗盘中的序号
+ 
+ 单次取苗爪号 := 0;
+ Temp.idx1 := 0;
+ 
+ IF 单个取苗 = 0 THEN
+ FOR Temp.idx1 := Temp.Start2 TO Temp.end2 BY 2 DO
+ 当前穴号与爪号换算
+ 单次取苗爪号 := 单次取苗爪号 + 1;
+ 
+ IF 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx1] = 1 THEN
+ 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx1] := 0;
+ END_IF;
+ END_FOR;
+ END_IF;
+ 
+ IF 单个取苗 = 1 THEN
+ FOR Temp.idx1 := Temp.Start2 TO Temp.end2 BY 2 DO
+ 当前穴号与爪号换算
+ 单次取苗爪号 := 单次取苗爪号 + 1;
+ 
+ IF 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx1] = 1 THEN
+ 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx1] := 0;
+ EXIT; 因为是单个取苗，所以计算出一个夹爪后就退出
+ END_IF;
+ END_FOR;
+ 
+ END_IF;
+ 
+ 
+ 机器人移栽STEP := 29;
+ 
+END_IF;
+
+--- N29 [SCL][STEP44 计算末端栽苗夹爪号， 计算供苗盘剩余苗数，判断是否更换供苗盘]
+IF 机器人移栽STEP = 44 THEN
+ FOR Temp.idx3 := 1 TO 末端夹爪激活数 DO
+ 当前栽苗爪号 := Temp.idx3;
+ IF 当前栽苗用夹爪[Temp.idx3] = 1 THEN
+ EXIT;
+ END_IF;
+ END_FOR;
+ 
+ 
+ 并行计算，供苗盘是否是要换盘
+ 
+ 供苗盘剩余苗数 := 0;先初始化
+ Temp.idx2 := 0;
+ FOR Temp.idx2 := 1 TO 供苗盘总穴数 DO
+ IF 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx2] = 1 THEN
+ 供苗盘剩余苗数 := 供苗盘剩余苗数 + 1;
+ END_IF;
+ END_FOR;
+ 
+ 如果需要换盘，则更新取苗数据
+ IF Temp.idx2>=供苗盘总穴数 AND 供苗盘剩余苗数 = 0 THEN
+ 当前取苗列号 := 1;初始化取苗数据
+ 当前取苗起始穴号 := 1;初始化取苗数据
+ 当前取苗起始爪号 := 1;初始化取苗数据
+ 申请更换供苗盘 := 1;
+ END_IF;
+ 
+ IF "01_00_AutoRun_Public_DB".check2 = 1 THEN
+ 机器人移栽STEP := 46;
+  END_IF;
+ 
+ END_IF;
+
+--- N30 [SCL][STEP46 计算目标栽苗盘空穴位，如果栽苗盘没有空位，则更换栽苗盘  STEP61]
+IF 机器人移栽STEP = 46 AND 申请更换栽苗盘 = 0 THEN
+ 
+ 栽苗盘穴孔序号 := 0;
+ FOR 栽苗盘穴孔序号 := 1 TO 栽苗盘总穴数 DO
+ IF 210_苗盘穴孔识别.载苗穴孔_Act[栽苗盘穴孔序号] = 0 THEN
+ EXIT;
+ END_IF;
+ END_FOR;
+ 
+ 
+ IF 栽苗盘穴孔序号 >= 1 AND 栽苗盘穴孔序号 <= 16 THEN
+ 当前栽苗列号 := 1;
+ ELSIF 栽苗盘穴孔序号 >= 17 AND 栽苗盘穴孔序号 <= 32 THEN
+ 当前栽苗列号 := 2;
+ ELSIF 栽苗盘穴孔序号 >= 33 AND 栽苗盘穴孔序号 <= 48 THEN
+ 当前栽苗列号 := 3;
+ ELSIF 栽苗盘穴孔序号 >= 49 AND 栽苗盘穴孔序号 <= 64 THEN
+ 当前栽苗列号 := 4;
+ ELSIF 栽苗盘穴孔序号 >= 65 AND 栽苗盘穴孔序号 <= 80 THEN
+ 当前栽苗列号 := 5;
+ ELSIF 栽苗盘穴孔序号 >= 81 AND 栽苗盘穴孔序号 <= 96 THEN
+ 当前栽苗列号 := 6;
+ ELSIF 栽苗盘穴孔序号 >= 97 AND 栽苗盘穴孔序号 <= 112 THEN
+ 当前栽苗列号 := 7;
+ ELSIF 栽苗盘穴孔序号 >= 113 AND 栽苗盘穴孔序号 <= 128 THEN
+ 当前栽苗列号 := 8;
+ ELSIF 栽苗盘穴孔序号 > 128 THEN
+ 当前栽苗列号 := 0;
+ 当前栽苗起始穴号 := 0;
+ 申请更换栽苗盘 := 1; 更换好栽苗盘后，需要剔苗
+ 当前剔苗爪号 := 1;
+ 当前取苗用夹爪 := 夹爪_all_off;
+ 当前栽苗用夹爪 := 夹爪_all_off;
+ 机器人移栽STEP := 61;
+ END_IF;
+ 
+ IF 当前栽苗列号 >= 1 AND 当前栽苗列号 <= 8 THEN
+ 当前栽苗起始穴号 := 栽苗盘穴孔序号 - (当前栽苗列号 - 1) * 16;
+ END_IF;
+ 
+ IF "01_00_AutoRun_Public_DB".check3 = 1 THEN
+ 机器人移栽STEP := 48;
+ END_IF;
+END_IF;
+
+--- N34 [SCL][剔苗（剔苗动作，都是单爪）]
+IF 机器人移栽STEP >= 311 AND 机器人移栽STEP <= 320 THEN
+ FOR Temp.idx4 := 1 TO 末端夹爪激活数 DO
+ IF Temp.idx4 = 当前剔苗爪号 THEN
+ 当前动作选用夹爪_o[Temp.idx4] := 1;
+ ELSE
+ 当前动作选用夹爪_o[Temp.idx4] := 0;
+ END_IF;
+ END_FOR;
+END_IF;
+
+--- N36 [SCL][单次取苗]
+IF 机器人移栽STEP >= 111 AND 机器人移栽STEP <= 120 THEN
+ FOR Temp.idx4 := 1 TO 末端夹爪激活数 DO
+ IF Temp.idx4 = 单次取苗爪号 THEN
+ 当前动作选用夹爪_o[Temp.idx4] := 1;
+ ELSE
+ 当前动作选用夹爪_o[Temp.idx4] := 0;
+ END_IF;
+ END_FOR;
+END_IF;
+
+--- N37 [SCL][补苗 (补苗动作，都是单爪)]
+IF 机器人移栽STEP >= 131 AND 机器人移栽STEP <= 140 THEN
+ FOR Temp.idx4 := 1 TO 末端夹爪激活数 DO
+ IF Temp.idx4 = 当前栽苗爪号 THEN
+ 当前动作选用夹爪_o[Temp.idx4] := 1;
+ ELSE
+ 当前动作选用夹爪_o[Temp.idx4] := 0;
+ END_IF;
+ END_FOR;
+END_IF;
+
+########## 01_01_补苗_剔苗计算_DB [1105] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  初次开始 : Bool
+  Stop_Reset : Bool
+  机器人已完成指令 : Int
+  供苗盘换盘结束 : Bool
+  栽苗盘换盘结束 : Bool
+  供苗盘每列穴数 : Int
+  供苗盘总列数 : Int
+  栽苗盘每列穴数 : Int
+  栽苗盘总列数 : Int
+  夹爪激活选择 : Array[0..12] of Bool
+[Output]
+  当前取苗列号 : Int
+  当前取苗起始穴号 : Int
+  当前取苗起始爪号 : Int
+  当前栽苗列号 : Int
+  当前栽苗起始穴号 : Int
+  当前栽苗爪号 : Int
+  当前剔苗列号 : Int
+  当前剔苗起始穴号 : Int
+  当前剔苗爪号 : Int
+  申请更换供苗盘 : Bool
+  申请更换栽苗盘 : Bool
+  当前夹爪持苗状态 : Array[0..12] of Bool
+  当前动作选用夹爪_o : Array[0..12] of Bool
+[InOut]
+  机器人移栽STEP : Int
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  Temp : Struct
+    first_start : Bool
+    idx0 : Int
+    tmp1 : Int
+    idx1 : Int
+    Start1 : Int
+    end1 : Int
+    Start2 : Int
+    end2 : Int
+    idx2 : Int
+    idx3 : Int
+    idx4 : Int
+    idx5 : Int
+    idx6 : Int
+    栽苗盘穴孔序号ST : Int
+    当前取苗夹爪计算 : Int
+    末端夹爪为空 : Bool
+    count_end1 : Bool
+    count_end2 : Bool
+    count_end3 : Bool
+    tmp2 : Bool
+  当前取苗用夹爪 : Array[0..12] of Bool
+  当前栽苗用夹爪 : Array[0..12] of Bool
+  当前剔苗用夹爪 : Array[0..12] of Bool
+  夹爪_all_off : Array[0..12] of Bool
+  单次取苗爪号 : Int
+  栽苗盘穴孔序号 : Int
+  供苗盘总穴数 : Int
+  栽苗盘总穴数 : Int
+  栽苗盘需补苗数 : Int
+  供苗盘剩余苗数 : Int
+  末端取苗有效数 : Int
+  末端持苗数 : Int
+  末端夹爪激活数 : Int
+  单个取苗 : Bool
+  First_Start_Hold : Bool
+  取苗结束_RotOK : Bool
+  栽苗结束_RotOK : Bool
+  剔苗结束_RotOK : Bool
+  丢苗结束_RotOK : Bool
+
+########## 01_01_补苗计算 [1103] SW.Blocks.FB MemoryLayout=Optimized
+
+--- N12 [SCL][STEP25 计算供苗盘轮询参数]
+IF 机器人移栽STEP = 25 AND 申请更换供苗盘 = FALSE THEN
+ Temp.Start1 := 当前取苗起始穴号 + 供苗盘每列穴数 * (当前取苗列号 - 1); 计算起始爪号对应的穴位，在苗盘中的序号
+ Temp.end1 := (供苗盘每列穴数 - 2) + (当前取苗起始穴号 + 供苗盘每列穴数 * (当前取苗列号 - 1)); 根据夹爪间隔取苗，计算末位爪号对的穴位，在苗盘中的序号
+ 机器人移栽STEP := 26;
+END_IF;
+
+--- N13 [SCL][STEP26  将当前供苗盘穴孔数据与爪号对应 (通过轮询末端夹爪数量的穴位，更新当前取苗用夹爪的状态）]
+IF 机器人移栽STEP = 26 AND 申请更换供苗盘=FALSE THEN
+ 
+ 末端夹爪序号 := 0;
+ 
+ FOR Temp.idx1:= Temp.Start1 TO Temp.end1 BY 2 DO
+ 当前穴号与爪号换算
+ 末端夹爪序号:=末端夹爪序号+1;
+ 
+ IF 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx1] = 1 THEN
+ 当前取苗用夹爪[末端夹爪序号] := 1; 如果爪号对应的穴位有料，则将对应的末端爪置为1
+ 210_苗盘穴孔识别.供苗穴孔_Act[Temp.idx1] := 0;
+ END_IF;
+ 
+ END_FOR;
+ 
+ 
+ 
+ 机器人移栽STEP := 28;
+ 
+END_IF;
+
+--- N15 [SCL][STEP205  计算第一次栽苗 CMD120 的栽苗数据  (根据上次取苗后的夹爪状态，和当前栽苗盘的穴孔状态计算)]
+IF 机器人移栽STEP = 205 THEN
+ 
+ 
+ FOR Temp.idx2 := 1 TO 8 DO
+ 
+ IF 当前栽苗用夹爪[Temp.idx2] = 1 THEN
+ 
+ 当前栽苗爪号 := Temp.idx2;
+ 
+ EXIT;
+ END_IF;
+ 
+ END_FOR;
+ 
+ 
+ 机器人移栽STEP := 208;
+ 
+END_IF;
+
+--- N20 [SCL][STEP405 计算末端栽苗夹爪号,  如果末端夹爪都为空，取苗流程开始]
+IF 机器人移栽STEP = 405 THEN
+ 
+ Temp.末端夹爪为空 := 1;该标识为1时，表示末端夹爪为空
+ FOR Temp.idx3 := Temp.Start3 TO 8 DO
+ IF 当前栽苗用夹爪[Temp.idx3] = 1 THEN
+ Temp.末端夹爪为空 := 0; 末端上还有苗
+ 当前栽苗爪号 := Temp.idx3;
+ EXIT;
+ END_IF;
+ END_FOR;
+ 
+ 机器人移栽STEP := 401;
+ 
+END_IF;
+
+--- N24 [SCL][SETP208 计算目标栽苗盘空穴位，如果栽苗盘没有空位，则更换栽苗盘]
+IF 机器人移栽STEP = 208 AND 申请更换栽苗盘=0 THEN
+ FOR 栽苗盘穴孔序号 := Temp.栽苗盘穴孔序号ST TO 栽苗盘总穴数 +1 DO
+ IF 210_苗盘穴孔识别.载苗穴孔_Act[栽苗盘穴孔序号] = 0 THEN
+ EXIT;
+ END_IF;
+ END_FOR;
+ 
+ IF 栽苗盘穴孔序号 >= 1 AND 栽苗盘穴孔序号 <= 16 THEN
+ 当前栽苗列号 := 1;
+ ELSIF 栽苗盘穴孔序号 >= 17 AND 栽苗盘穴孔序号 <= 32 THEN
+ 当前栽苗列号 := 2;
+ ELSIF 栽苗盘穴孔序号 >= 33 AND 栽苗盘穴孔序号 <= 48 THEN
+ 当前栽苗列号 := 3;
+ ELSIF 栽苗盘穴孔序号 >= 49 AND 栽苗盘穴孔序号 <= 64 THEN
+ 当前栽苗列号 := 4;
+ ELSIF 栽苗盘穴孔序号 >= 65 AND 栽苗盘穴孔序号 <= 80 THEN
+ 当前栽苗列号 := 5;
+ ELSIF 栽苗盘穴孔序号 >= 81 AND 栽苗盘穴孔序号 <= 96 THEN
+ 当前栽苗列号 := 6;
+ ELSIF 栽苗盘穴孔序号 >= 97 AND 栽苗盘穴孔序号 <= 112 THEN
+ 当前栽苗列号 := 7;
+ ELSIF 栽苗盘穴孔序号 >= 113 AND 栽苗盘穴孔序号 <= 128 THEN
+ 当前栽苗列号 := 8;
+ ELSIF 栽苗盘穴孔序号 > 128 THEN
+ 当前栽苗列号 := 0;
+ 当前栽苗起始穴号 := 0;
+ Temp.栽苗盘穴孔序号ST := 1; 将栽苗盘检索序号初始化
+ 申请更换栽苗盘 := 1; 更换好栽苗盘后，需要再次计算补苗穴位数据（回到当前程序）
+ 机器人移栽STEP := 208;
+ END_IF;
+ 
+ IF 当前栽苗列号 >= 1 AND 当前栽苗列号 <= 8 THEN
+ 当前栽苗起始穴号 := 栽苗盘穴孔序号 - (当前栽苗列号 - 1) * 16;
+ END_IF;
+ 
+ IF 申请更换栽苗盘 = 0 AND 取苗结束_RotOK = 1 THEN
+ 机器人移栽STEP := 62;
+ END_IF;
+ 
+ IF 申请更换栽苗盘 = 0 AND 栽苗结束_RotOK = 1 THEN
+ 机器人移栽STEP := 64;
+ END_IF;
+ 
+END_IF;
+
+########## 01_01_补苗计算_DB [1103] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  初次开始 : Bool
+  Stop_Reset : Bool
+  机器人已完成指令 : Int
+  供苗盘换盘结束 : Bool
+  栽苗盘换盘结束 : Bool
+  供苗盘每列穴数 : Int
+  供苗盘总列数 : Int
+  栽苗盘每列穴数 : Int
+  栽苗盘总列数 : Int
+  夹爪激活选择 : Array[0..12] of Bool
+[Output]
+  当前取苗列号 : Int
+  当前取苗起始穴号 : Int
+  当前取苗起始爪号 : Int
+  当前栽苗列号 : Int
+  当前栽苗起始穴号 : Int
+  当前栽苗爪号 : Int
+  申请更换供苗盘 : Bool
+  申请更换栽苗盘 : Bool
+  当前动作选用夹爪_o : Array[0..12] of Bool
+  CMDtoROT : Int
+[InOut]
+  机器人移栽STEP : Int
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  Temp : Struct
+    first_start : Bool
+    idx0 : Int
+    tmp1 : Int
+    idx1 : Int
+    Start1 : Int
+    end1 : Int
+    idx2 : Int
+    idx3 : Int
+    Start3 : Int
+    栽苗盘穴孔序号ST : Int
+    末端夹爪为空 : Bool
+  当前取苗用夹爪 : Array[0..11] of Bool
+  当前栽苗用夹爪 : Array[0..11] of Bool
+  夹爪_all_off : Array[0..11] of Bool
+  末端夹爪序号 : Int
+  栽苗盘穴孔序号 : Int
+  供苗盘总穴数 : Int
+  栽苗盘总穴数 : Int
+  First_Start_Hold : Bool
+  末端夹爪激活数 : Int
+  当前末端持苗数 : Int
+  取苗结束_RotOK : Bool
+  栽苗结束_RotOK : Bool
+
+########## 01_01_线体控制 [1102] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 01_10_供苗线_DB [1110] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  WorkMode : Int
+  线体步进启动 : Bool
+  线体步进停止 : Bool
+  Safty_i_Lock_OK : Bool
+  识别结束 : Bool
+  入口位传感器 : Bool
+  识别位传感器 : Bool
+  缓存位传感器 : Bool
+  工作位传感器 : Bool
+  线体运动中_i : Bool
+[Output]
+  线体运行_ON_o : Bool
+  入口位阻挡_OPEN : Bool
+  识别位阻挡_OPEN : Bool
+  缓存位阻挡_OPEN : Bool
+  工作位阻挡_OPEN : Bool
+  识别位换料完成 : Bool
+  工作位换料完成 : Bool
+  Er_运行被中断_o : Bool
+[InOut]
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..31] of IEC_TIMER
+  入口位状态 : Int
+  识别位状态 : Int
+  缓存位状态 : Int
+  工作位状态 : Int
+  AutoSTEP : Int
+  TMP_运行中断 : Bool
+  入口传感器状态_Snap : Bool
+  识别传感器状态_Snap : Bool
+  缓存传感器状态_Snap : Bool
+  工作传感器状态_Snap : Bool
+
+########## 01_20_栽苗线_DB [1120] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  WorkMode : Int
+  线体步进启动 : Bool
+  线体步进停止 : Bool
+  Safty_i_Lock_OK : Bool
+  识别结束 : Bool
+  入口位传感器 : Bool
+  识别位传感器 : Bool
+  缓存位传感器 : Bool
+  工作位传感器 : Bool
+  线体运动中_i : Bool
+[Output]
+  线体运行_ON_o : Bool
+  入口位阻挡_OPEN : Bool
+  识别位阻挡_OPEN : Bool
+  缓存位阻挡_OPEN : Bool
+  工作位阻挡_OPEN : Bool
+  识别位换料完成 : Bool
+  工作位换料完成 : Bool
+  Er_运行被中断_o : Bool
+[InOut]
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..31] of IEC_TIMER
+  入口位状态 : Int
+  识别位状态 : Int
+  缓存位状态 : Int
+  工作位状态 : Int
+  AutoSTEP : Int
+  TMP_运行中断 : Bool
+  入口传感器状态_Snap : Bool
+  识别传感器状态_Snap : Bool
+  缓存传感器状态_Snap : Bool
+  工作传感器状态_Snap : Bool
+
+########## 02_00_ROBOT [1200] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 02_00_Robot_Public_DB [2200] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  脉冲计数_10ms : Array[0..31] of Int
+  MBUS_Start : Bool
+
+########## 02_10_FxRobot_MbusTcp_DB [2210] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  targetAddr1 : Byte
+  targetAddr2 : Byte
+  targetAddr3 : Byte
+  targetAddr4 : Byte
+  connectId : CONN_OUC
+[Output]
+  connected_o : Bool
+  error_o : Bool
+[InOut]
+[Static]
+  MB_CLIENT_Instance : MB_CLIENT
+  connectIp : TCON_IP_v4
+  req : Struct
+    byte1 : Byte
+    byte2 : Byte
+    byte3 : Byte
+    byte4 : Byte
+    byte5 : Byte
+    byte6 : Byte
+    byte7 : Byte
+    byte8 : Byte
+    status1 : Word
+    status2 : Word
+    status3 : Word
+    status4 : Word
+    status5 : Word
+    status6 : Word
+    status7 : Word
+    status8 : Word
+  up : Array[0..9] of Bool
+  index : Int
+  index2 : Int
+  index3 : Int
+
+########## 02_10_FxRobot_MbusTcp_V2_2 [1210] SW.Blocks.FB MemoryLayout=Optimized
+
+--- N1 [SCL][]
+connectIp.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp.ID := connectId;
+
+--- N12 [SCL][高低位转换地址（PLC读取）]
+PLC read Dint and Float
+FOR index := 0 TO 63 DO
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_DintToPlc[index], N :=  := 16));
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.FloatToPlc[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_FloatToPlc[index], N :=  := 16));
+END_FOR;
+------------------------------------
+PLC read ROT Joint
+FOR index := 0 TO 20 DO
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.JointToPlc[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_JointToPlc[index], N :=  := 16));
+END_FOR;
+------------------------------------
+PLC read ROT TCP
+FOR index := 0 TO 18 DO
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.TcpToPlc[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_TcpToPlc[index], N :=  := 16));
+END_FOR;
+
+--- N13 [SCL][高低位转换地址（PLC写入）]
+PLC write Dint and Float
+FOR index := 0 TO 63 DO
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.Tr_DintToRot[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[index], N :=  := 16));
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.Tr_FloatToBot[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.FloatToBot[index], N :=  := 16));
+END_FOR;
+------------------------------------
+
+--- N15 [SCL][FLOAT 读写接口]
+FOR index2 := 0 TO 63 DO
+ RotToPlc_Float
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.RotToPlc[index2] := DWORD_TO_REAL((02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.FloatToPlc[index2]));
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.JointToPlc[index2] := DWORD_TO_REAL((02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.JointToPlc[index2]));
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[index2] := DWORD_TO_REAL((02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.TcpToPlc[index2]));
+ 
+ PlcToRot_Float
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.FloatToBot[index2] := REAL_TO_DWORD((02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[index2]));
+END_FOR;
+
+########## 02_11_PLC_RoT_Mbus交互_DB [2211] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  FX_MBUS_TCP : "FX_MBUS_TCP_v2"
+
+########## 02_20_Robot_Control_v2_DB [2220] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  急停_toPLC_BIT0 : Bool
+  远程运行_toPLC_BIT1 : Bool
+  程序请求_toPLC_BIT2 : Bool
+  程序运行_toPLC_BIT3 : Bool
+  错误状态_toPLC_BIT4 : Bool
+  电机打开状态_toPLC_BIT5 : Bool
+  机器人已暂停_toPLC_BIT6 : Bool
+  机器人可停止_toPLC_BIT7 : Bool
+  需要人工清_toPLC_BIT13 : Bool
+  方案ID状态 : DInt
+  工作方案ID_REQ : DInt
+  人工拖拽_方案ID : DInt
+  一键启动_方案ID : DInt
+  EMG_Btn : Bool
+  STOP_Btn : Bool
+  Start_Btn : Bool
+  Pause_Btn : Bool
+  人工拖拽_Btn : Bool
+  一键启动_Btn : Bool
+  安全信号_机器人启动 : Bool
+  Online_Start : Bool
+  Online_CL_Stop : Bool
+  Online_Stop : Bool
+  Online_Pause : Bool
+  Online_Continue : Bool
+  OP_Mode : Int
+[Output]
+  启动程序_toRBT_BIT0 : Bool
+  停止程序_toRBT_BIT1 : Bool
+  允许运动_toRBT_BIT2 : Bool
+  确认程序_toRBT_BIT3 : Bool
+  清除错误_toRBT_BIT4 : Bool
+  打开电机_toRBT_BIT5 : Bool
+  程序暂停_toRBT_BIT6 : Bool
+  预停止toRBT_BIT8 : Bool
+  请求拖拽_toRBT_BIT15 : Bool
+  方案ID_toRBT : DInt
+  程序倍率_toRBT : DInt
+  ROT_Prog_Done : Bool
+  o_errorCode : Word
+[InOut]
+[Static]
+  预停止toRBT_HOLD : Bool
+  PTMP_上电自启动 : Bool
+  Ptmp_机器人倍率缓存 : DInt
+  Ptmp_人工拖拽Start : Bool
+  Ptmp_人工拖拽St_PreStop : Bool
+  Ptmp_人工拖拽Stop : Bool
+  使能on : Bool
+  SKIP_EMG_BTN : Bool
+  Ptmp_循环启动_PLC_ctrl : Bool
+  PLCtemp循环停止_on : Bool
+  PLCtemp循环启动_on : Bool
+  Ptemp_立即停止_ON : Bool
+  循环启动 : Bool
+  程序启动ing : Bool
+  程序启动脉冲_on : Bool
+  PLC_running_flag : Bool
+  Ptemp_机器人暂停_ST : Bool
+  Ptemp_机器人继续 : Bool
+  清错PLC_TEMP : Bool
+  Ptmp_一键启动_HOLD : Bool
+  program_start_step : Int
+
+########## 02_20_Robot_Control_v3 [1220] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 03_00_1_SINA_POS [1301] SW.Blocks.FB MemoryLayout=Optimized
+
+--- N1 [SCL][]
+=============================================================================
+SIEMENS AG
+(c)Copyright 2019 All Rights Reserved
+-----------------------------------------------------------------------------
+ Library: DriveLib
+ Tested with: -
+ Engineering: TIA Portal V15.1
+ Restrictions: -
+ Requirements: S7-1200 / S7-1500
+ Functionality: cyclic communication between a SINAMICS (Basic positioner)and a PLC
+                If in HWConfig Std.TLG 111 is projected 12 PZD-words are exchanged
+                in every bus cycle.
+                The parametrisation of these words is described in the manual of the
+                SINAMICS
+=============================================================================
+ Betriebsart ermitteln
+IF ModePos > siModePosMax THEN
+ 
+ sbModePos := FALSE;
+ Error := True;
+ swStatus := 16#8202;
+ELSIF ModePos < 1 THEN
+ 
+ sbModePos := FALSE;
+ Error := True;
+ swStatus := 16#8202;
+ELSE
+  Betriebsartenwechsel ist nur möglich, wenn die Achse nicht beschleunigt oder nicht verzögert 
+  und die Geschwindigkeit Null ist
+ IF NOT sbFWD AND NOT sbBWD AND NOT sbAccel AND NOT sbDecel THEN
+ 
+ sbModePos := TRUE;
+ siModePos := ModePos;
+ 
+  Fehler wieder zurücknehmen, wenn er mal ausgelöst wurde
+ IF swStatus = 16#8202 THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ END_IF;
+END_IF;
+ Überprüfung der analogen Eingabewerte, ob sie innerhalb des möglichen Bereiches liegen
+ Geschwindigkeitsoverride (0% - 199%, 100% => W#16#4000)
+IF (OverV < 0) OR (OverV > 199) THEN
+ swStatus := 16#8203;
+ Error := True;
+ELSE
+  Geschwindigkeitsoverride in den Sendepuffer eintragen
+ sxSendBuf.OverrideV := INT_TO_WORD((REAL_TO_INT((16384.0 * (INT_TO_REAL((OverV)) / 100.0)))));
+END_IF;
+ Beschleunigungsoverride (0% - 100%, 100% => W#16#4000)
+IF (OverAcc < 0) OR (OverAcc > 100) THEN
+ swStatus := 16#8203;
+ Error := True;
+ELSE
+  Beschleunigungsoverride in den Sendepuffer eintragen
+ sxSendBuf.OverrideA := INT_TO_WORD((REAL_TO_INT((16384.0 * (INT_TO_REAL((OverAcc)) / 100.0)))));
+END_IF;
+ Verzögerungsoverride (0% - 100%, 100% => W#16#4000)
+IF (OverDec < 0) OR (OverDec > 100) THEN
+ swStatus := 16#8203;
+ Error := True;
+ELSE
+  Verzögerungsoverride in den Sendepuffer eintragen
+ sxSendBuf.OverrideD := INT_TO_WORD((REAL_TO_INT((16384.0 * (INT_TO_REAL((OverDec)) / 100.0)))));
+END_IF;
+ Fehler wieder zurücknehmen, wenn er mal ausgelöst wurde
+IF NOT (OverV < 0) AND NOT (OverV > 199) AND NOT (OverAcc < 0) AND NOT (OverAcc > 100) AND
+ NOT (OverDec < 0) AND NOT (OverDec > 100) THEN
+ IF swStatus = 16#8203 THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+END_IF;
+ Positionssollwert
+ Positionssollwert in den Sendepuffer eintragen
+sxSendBuf.Position := DINT_TO_DWORD((Position));
+ Geschwindigkeitssollwert (Begrenzung / Überwachung
+ Geschwindigkeitssollwert in den Sendepuffer eintragen
+sxSendBuf.Velocity := DINT_TO_DWORD((Velocity));
+ Einschalten bzw. Ausschalten des Antriebes erkennen
+IF EnableAxis AND NOT sbOff1Edge AND NOT sbBusy AND sbModePos THEN
+ sbOff1 := True;
+END_IF;
+ Einschalten bzw. Ausschalten des Antriebes Flanke merken
+sbOff1Edge := EnableAxis AND NOT sbBusy;
+ Einschaltflankenmerker wieder zurücksetzen
+IF NOT EnableAxis THEN
+ sbOff1 := False;
+END_IF;
+ Fliegendes Referenzieren aktivieren erkennen
+IF FlyRef AND NOT sbRefTypEdge THEN
+ sbRefTyp := True;
+END_IF;
+ Fliegendes Referenzieren aktivieren Flanke merken
+sbRefTypEdge := FlyRef;
+ Fliegendes Referenzieren Flankenmerker wieder zurücksetzen
+IF NOT FlyRef THEN
+ sbRefTyp := False;
+ siRefTypCyc := 0;
+END_IF;
+ Betriebsart aktivieren erkennen (RQ 3901129, RQ 4094299)
+IF ExecuteMode AND NOT sbExecuteEdge THEN
+ sbExecute := True;
+ siExecuteCyc := 0;
+ELSIF ActMode <> ModePos THEN
+ sbExecute := FALSE;
+ELSIF siExecuteCyc > (2 * siCycWait) THEN
+ IF ModePos <> 4 THEN
+ sbExecute := FALSE;
+ ELSE
+ IF sxRecvBuf.ZSW1.%X11 OR NOT ExecuteMode THEN
+ sbExecute := FALSE;
+ END_IF;
+ END_IF;
+ELSE
+ ;  not used
+END_IF;
+IF siExecuteCyc > 100 THEN
+ siExecuteCyc := 0;
+ELSE
+ siExecuteCyc := siExecuteCyc + 1;
+END_IF;
+ Verfahrauftrag aktivieren Flanke merken
+sbExecuteEdge := ExecuteMode;
+ Betriebsart MDI / Sollwertdirektvorgabe Flanke merken
+IF #sxSendBuf.sxEPosSTW1.MdiStart AND NOT #sbMdiStartEdge THEN
+          #sbMdiStart := True;
+      END_IF;
+      // Betriebsart MDI / Sollwertdirektvorgabe Flanke merken
+      #sbMdiStartEdge := #sxSendBuf.sxEPosSTW1.MdiStart AND NOT #Busy;
+ Verfahrauftragflankenmerker wieder zurücksetzen
+IF NOT #sxSendBuf.sxEPosSTW1.MdiStart THEN
+          #sbMdiStart := False;
+          #siMdiStartCyc := 0;
+      END_IF;
+IF sxSendBuf.EPosSTW1.%X15 AND NOT sbMdiStartEdge THEN
+ sbMdiStart := True;
+END_IF;
+ Betriebsart MDI / Sollwertdirektvorgabe Flanke merken
+sbMdiStartEdge := sxSendBuf.EPosSTW1.%X15 AND NOT sbBusy;
+ Verfahrauftragflankenmerker wieder zurücksetzen
+IF NOT sxSendBuf.EPosSTW1.%X15 THEN
+ sbMdiStart := False;
+ siMdiStartCyc := 0;
+END_IF;
+ Schreibdaten zusammenstellen
+ Steuerword STW1 für alle Betriebsart aufbereiten
+#sxSendBuf.sxSTW1.RejTrvTsk        := #RejTrvTsk;
+      #sxSendBuf.sxSTW1.IntMStop         := #IntMStop;
+      #sxSendBuf.sxSTW1.AckFault         := #AckFlt;
+sxSendBuf.STW1.%X4 := CancelTraversing;
+sxSendBuf.STW1.%X5 := IntermediateStop;
+sxSendBuf.STW1.%X7 := AckError;
+sxSendBuf.STW1.%X1 := TRUE;
+sxSendBuf.STW1.%X2 := TRUE;
+sxSendBuf.STW1.%X3 := TRUE;
+sxSendBuf.STW1.%X10 := TRUE;
+ Hauptbetriebsart "Positionieren / manueller Sollwertvorgabe (MDI)" 
+ Betriebsart "Positionieren Relativ positiv" oder "Positionieren Relativ negativ"
+IF (siModePos = 1 AND sbModePos) THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1          := False;
+          #sxSendBuf.sxSTW1.Jog2          := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp    := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos    := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg    := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup  := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+          #sxSendBuf.sxEPosSTW2.JogInc    := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi   := False;
+          #sxSendBuf.sxSTW1.RefStart      := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp    := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart  := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ 
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Betriebsart MDI / Sollwertdirektvorgabe setzen
+ #sxSendBuf.sxEPosSTW1.MdiStart := True;
+ sxSendBuf.EPosSTW1.%X15 := True;
+ 
+  Positioniertyp auf relatives Positionieren stellen 
+ #sxSendBuf.sxEPosSTW1.MdiTyp := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ 
+  die Richtungswahl für das Positionieren auf positive Richtung oder negative Richtung einstellen
+ IF Positive AND NOT Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := True;
+ sxSendBuf.EPosSTW1.%X9 := True;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+  die Richtungswahl für das Positionieren auf negative Richtung einstellen                
+ ELSIF NOT Positive AND Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := True;
+ sxSendBuf.EPosSTW1.%X10 := True;
+ 
+  die Richtungswahl für das Positionieren auf keine Richtung einstellen                
+ ELSE
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+ END_IF;
+ 
+  Nach dem Einschalten des Antriebes und dem Betriebsart MDI / Sollwertvorgabe starten, 
+  ein Paar Zyklen warten bevor die Flanke für die Sollwertübernahme MDI gesetzt werden kann
+ IF sbMdiStart AND (siMdiStartCyc < siCycWait) THEN
+ siMdiStartCyc := siMdiStartCyc + 1;
+ ELSE
+  Flanke Sollwertübernahme MDI
+ #sxSendBuf.sxSTW1.TrvStart := #Execute;
+ sxSendBuf.STW1.%X6 := sbExecute;
+ 
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ 
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Betriebsart "Positionieren Absolut" oder "Positonieren Absolut positiv" oder "Positionieren Absolut negativ"
+ELSIF siModePos = 2 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1         := False;
+          #sxSendBuf.sxSTW1.Jog2         := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp   := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos   := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg   := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt := False;
+          #sxSendBuf.sxEPosSTW2.JogInc   := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi  := False;
+          #sxSendBuf.sxSTW1.RefStart     := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp   := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Betriebsart MDI / Sollwertdirektvorgabe setzen
+ #sxSendBuf.sxEPosSTW1.MdiStart := True;
+ sxSendBuf.EPosSTW1.%X15 := True;
+ 
+  Positioniertyp auf absolutes Positionieren stellen 
+ #sxSendBuf.sxEPosSTW1.MdiTyp := True;
+ sxSendBuf.EPosSTW1.%X8 := True;
+ 
+  die Richtungswahl für das Positionieren auf positive Richtung oder negative Richtung einstellen
+ IF Positive AND NOT Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := True;
+ sxSendBuf.EPosSTW1.%X9 := True;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+  die Richtungswahl für das Positionieren auf negative Richtung einstellen                
+ ELSIF NOT Positive AND Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := True;
+ sxSendBuf.EPosSTW1.%X10 := True;
+ 
+  die Richtungswahl für das Positionieren auf keine Richtung einstellen                
+ ELSE
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+ END_IF;
+ 
+  Nach dem Einschalten des Antriebes und dem Betriebsart MDI / Sollwertvorgabe starten, 
+  ein Paar Zyklen warten bevor die Flanke für die Sollwertübernahme MDI gesetzt werden kann
+ IF sbMdiStart AND (siMdiStartCyc < siCycWait) THEN
+ siMdiStartCyc := siMdiStartCyc + 1;
+ ELSE
+  Flanke Sollwertübernahme MDI
+ #sxSendBuf.sxSTW1.TrvStart := #Execute;
+ sxSendBuf.STW1.%X6 := sbExecute;
+ 
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ 
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Betriebsart "Positionieren als Einrichten positiv" oder "Positionieren als Einrichten negativ"
+ELSIF siModePos = 3 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1           := False;
+          #sxSendBuf.sxSTW1.Jog2           := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp     := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos     := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg     := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup   := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt   := False;
+          #sxSendBuf.sxEPosSTW2.JogInc     := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi    := False;
+          #sxSendBuf.sxSTW1.RefStart       := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp     := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart   := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Betriebsart MDI / Sollwertdirektvorgabe setzen
+ #sxSendBuf.sxEPosSTW1.MdiStart := True;
+ sxSendBuf.EPosSTW1.%X15 := True;
+ 
+  Positioniertyp auf absolutes Positionieren stellen 
+ #sxSendBuf.sxEPosSTW1.MdiTyp := True;
+ sxSendBuf.EPosSTW1.%X8 := True;
+ 
+  die Anwahl für MDI Modus auf Einrichten einstellen
+ #sxSendBuf.sxEPosSTW1.MdiSetup := True;
+ sxSendBuf.EPosSTW1.%X14 := True;
+ 
+  die Richtungswahl für das Positionieren auf positive Richtung oder negative Richtung einstellen
+ IF Positive AND NOT Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := True;
+ sxSendBuf.EPosSTW1.%X9 := True;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+  die Richtungswahl für das Positionieren auf negative Richtung einstellen                
+ ELSIF NOT Positive AND Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := True;
+ sxSendBuf.EPosSTW1.%X10 := True;
+ 
+  die Richtungswahl für das Positionieren auf keine Richtung einstellen                
+ ELSE
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+ END_IF;
+ 
+  Nach dem Einschalten des Antriebes und dem Betriebsart MDI / Sollwertvorgabe starten, 
+  ein Paar Zyklen warten bevor die Flanke für die Sollwertübernahme MDI gesetzt werden kann
+ IF sbMdiStart AND (siMdiStartCyc < siCycWait) THEN
+ siMdiStartCyc := siMdiStartCyc + 1;
+ ELSE
+  Flanke Sollwertübernahme MDI
+ #sxSendBuf.sxSTW1.TrvStart := #Execute;
+ sxSendBuf.STW1.%X6 := sbExecute;
+ 
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ 
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Hauptbetriebsart "Referenzieren" (Reference)
+  Betriebsart "Referenzieren - Referenzpunktfahrt positiv" oder "Referenzieren - Referenzpunktfahrt negativ"
+ELSIF siModePos = 4 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1         := False;
+          #sxSendBuf.sxSTW1.Jog2         := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt := False;
+          #sxSendBuf.sxEPosSTW2.JogInc   := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp   := False;
+          #sxSendBuf.sxSTW1.RefStart     := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi  := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := #Execute;
+ sxSendBuf.STW1.%X11 := sbExecute;
+ 
+  die Richtungswahl für das Referenzpunktfahrt positiv einstellen
+ IF Positive AND NOT Negative THEN
+ 
+  positive Referenzpunktfahrt
+ #sxSendBuf.sxEPosSTW2.RefStDi := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ 
+  die Richtungswahl für das Referenzpunktfahrt negativ einstellen                
+ ELSIF NOT Positive AND Negative THEN
+ 
+  negative Referenzpunktfahrt
+ #sxSendBuf.sxEPosSTW2.RefStDi := True;
+ sxSendBuf.EPosSTW2.%X9 := True;
+ 
+ END_IF;
+ END_IF;
+ 
+  Betriebsart "Referenzieren - Referenzpunkt setzen"
+ELSIF siModePos = 5 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1          := False;
+          #sxSendBuf.sxSTW1.Jog2          := False;
+          #sxSendBuf.sxSTW1.RefStart      := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart  := False;
+          #sxSendBuf.sxEPosSTW2.JogInc    := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp    := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi   := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF NOT sbFault THEN
+ 
+  Referenzpunktfahrt negativ
+ #sxSendBuf.sxEPosSTW2.SetRefPt := #Execute;
+ sxSendBuf.EPosSTW2.%X1 := sbExecute;
+ 
+ END_IF;
+ 
+  Hauptbetriebsart "Verfahrsätze" (Traversing Blocks)
+ELSIF siModePos = 6 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1          := False;
+          #sxSendBuf.sxSTW1.Jog2          := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp    := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos    := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg    := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup  := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+          #sxSendBuf.sxEPosSTW2.JogInc    := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi   := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp    := False;
+          #sxSendBuf.sxSTW1.RefStart      := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit0   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit1   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit2   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit3   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit4   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit5   := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart  := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW1.%X0 := False;
+ sxSendBuf.EPosSTW1.%X1 := False;
+ sxSendBuf.EPosSTW1.%X2 := False;
+ sxSendBuf.EPosSTW1.%X3 := False;
+ sxSendBuf.EPosSTW1.%X4 := False;
+ sxSendBuf.EPosSTW1.%X5 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ 
+  Bei der Auswahl der Verfahrsätze entspricht die Position der Verfahrensatznummer 
+  Verfahrsatznummer aus der Position ermitteln und in die einzelnen Bit's aufteilen
+  Es sind die Verfahrsatznummern 0 - 63 möglich
+ IF (DINT_TO_INT((Position)) < 0) OR (DINT_TO_INT((Position)) > 63) THEN
+  Fehler, ungültiger Verfahrsatznummer
+ swStatus := 16#8204;
+ Error := True;
+ ELSE
+  Fehler wieder zurücknehmen, wenn er mal ausgelöst wurde
+ IF swStatus = 16#8204 THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 0 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#01) = W#16#01 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit0 := True;
+ sxSendBuf.EPosSTW1.%X0 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 1 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#02) = W#16#02 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit1 := True;
+ sxSendBuf.EPosSTW1.%X1 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 2 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#04) = W#16#04 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit2 := True;
+ sxSendBuf.EPosSTW1.%X2 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 3 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#08) = W#16#08 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit3 := True;
+ sxSendBuf.EPosSTW1.%X3 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 4 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#10) = W#16#10 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit4 := True;
+ sxSendBuf.EPosSTW1.%X4 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 5 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#20) = W#16#20 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit5 := True;
+ sxSendBuf.EPosSTW1.%X5 := True;
+ END_IF;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+ sxSendBuf.STW1.%X6 := sbExecute;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ END_IF;
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Hauptbetriebsart "Tippen" (Jogging)
+  Betriebsart "Tippen positiv" oder "Tippen negativ" angewählt 
+ELSIF siModePos = 7 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxEPosSTW1.MdiStart := False;
+          #sxSendBuf.sxEPosSTW2.JogInc   := False;
+          #sxSendBuf.sxSTW1.Jog1         := False;
+          #sxSendBuf.sxSTW1.Jog2         := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp   := False;
+          #sxSendBuf.sxSTW1.RefStart     := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+ 
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann kann Tippen positiv oder negativ gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Tippen positiv
+ IF Jog1 AND NOT Jog2 THEN
+ #sxSendBuf.sxSTW1.Jog1 := True;
+ sxSendBuf.STW1.%X8 := True;
+ END_IF;
+ 
+  Tippen negativ
+ IF Jog2 AND NOT Jog1 THEN
+ #sxSendBuf.sxSTW1.Jog2 := True;
+ sxSendBuf.STW1.%X9 := True;
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := #FlyRef;
+ sxSendBuf.EPosSTW2.%X8 := FlyRef;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Betriebsart "Tippen positiv / Tippen negativ inkrementell" 
+ELSIF siModePos = 8 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.OFF1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxEPosSTW1.MdiStart := False;
+          #sxSendBuf.sxEPosSTW2.JogInc   := False;
+          #sxSendBuf.sxSTW1.Jog1         := False;
+          #sxSendBuf.sxSTW1.Jog2         := False;
+          #sxSendBuf.sxSTW1.RefStart     := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp   := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+ 
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ 
+  Nach dem Einschalten des Antriebes, ein Paar Zyklen warten bevor Tippen negativ gesetzt werden kann
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann kann Tippen positiv oder negativ gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Tippen inkrementell einstellen
+ #sxSendBuf.sxEPosSTW2.JogInc := True;
+ sxSendBuf.EPosSTW2.%X5 := True;
+ 
+ sbJogInc := True;
+ 
+  Nach dem Einstellen des Antriebes, ein Paar Zyklen warten bevor Tippen negativ oder Tippen positiv gesetz werden kann
+ IF sbJogInc AND (siJogIncCyc = 0) THEN
+ siJogIncCyc := siJogIncCyc + 1;
+ ELSE
+ 
+  Tippen positiv oder negativ inkrementell zulassen
+ IF Jog1 XOR Jog2 THEN
+ 
+ #sxSendBuf.sxSTW1.Jog1 := #Jog1;
+ #sxSendBuf.sxSTW1.Jog2 := #Jog2;
+ sxSendBuf.STW1.%X8 := Jog1;
+ sxSendBuf.STW1.%X9 := Jog2;
+ END_IF;
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ END_IF;
+ END_IF;
+ END_IF;
+ELSE
+  Werte wieder zurücknehmen
+ #sxSendBuf.sxSTW1.Off1          := #Off1;
+          #sxSendBuf.sxSTW1.RejTrvTsk     := False;
+          #sxSendBuf.sxSTW1.TrvStart      := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart  := False;
+          #sxSendBuf.sxSTW1.Jog1          := False;
+          #sxSendBuf.sxSTW1.Jog2          := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp    := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos    := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg    := False;
+          #sxSendBuf.sxEPosSTW1.MdiTrTyp  := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup  := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp    := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi   := False;
+          #sxSendBuf.sxEPosSTW2.JogInc    := False;
+          #sxSendBuf.sxSTW1.RefStart      := False;
+ 
+ sxSendBuf.STW1.%X0 := EnableAxis;
+ sxSendBuf.STW1.%X4 := False;
+ sxSendBuf.STW1.%X6 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X12 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.STW1.%X11 := False;
+END_IF;  Hauptbetriebsart "Verfahrsätze" (Traversing Blocks)
+Den Eingang ConfigEPos auf die einzelnen Bits im Telegramm verschalten
+sxSendBuf.STW1.%X1 := ConfigEPos.%X0;
+sxSendBuf.STW1.%X2 := ConfigEPos.%X1;
+sxSendBuf.EPosSTW2.%X14 := ConfigEPos.%X2;
+sxSendBuf.EPosSTW2.%X15 := ConfigEPos.%X3;
+sxSendBuf.EPosSTW2.%X11 := ConfigEPos.%X4;
+sxSendBuf.EPosSTW2.%X10 := ConfigEPos.%X5;
+sxSendBuf.EPosSTW2.%X2 := ConfigEPos.%X6;
+sxSendBuf.STW1.%X13 := ConfigEPos.%X7;
+sxSendBuf.EPosSTW1.%X12 := ConfigEPos.%X8;
+sxSendBuf.STW2.%X0 := ConfigEPos.%X9;
+sxSendBuf.STW2.%X1 := ConfigEPos.%X10;
+sxSendBuf.STW2.%X2 := ConfigEPos.%X11;
+sxSendBuf.STW2.%X3 := ConfigEPos.%X12;
+sxSendBuf.STW2.%X4 := ConfigEPos.%X13;
+sxSendBuf.STW2.%X7 := ConfigEPos.%X14;
+sxSendBuf.STW1.%X12 := ConfigEPos.%X15;
+sxSendBuf.STW1.%X14 := ConfigEPos.%X16;
+sxSendBuf.STW1.%X15 := ConfigEPos.%X17;
+sxSendBuf.EPosSTW1.%X6 := ConfigEPos.%X18;
+sxSendBuf.EPosSTW1.%X7 := ConfigEPos.%X19;
+sxSendBuf.EPosSTW1.%X11 := ConfigEPos.%X20;
+sxSendBuf.EPosSTW1.%X13 := ConfigEPos.%X21;
+sxSendBuf.EPosSTW2.%X3 := ConfigEPos.%X22;
+sxSendBuf.EPosSTW2.%X4 := ConfigEPos.%X23;
+sxSendBuf.EPosSTW2.%X6 := ConfigEPos.%X24;
+sxSendBuf.EPosSTW2.%X7 := ConfigEPos.%X25;
+sxSendBuf.EPosSTW2.%X12 := ConfigEPos.%X26;
+sxSendBuf.EPosSTW2.%X13 := ConfigEPos.%X27;
+sxSendBuf.STW2.%X5 := ConfigEPos.%X28;
+sxSendBuf.STW2.%X6 := ConfigEPos.%X29;
+sxSendBuf.STW2.%X8 := ConfigEPos.%X30;
+sxSendBuf.STW2.%X9 := ConfigEPos.%X31;
+swSendBuf[0] := sxSendBuf.STW1;
+swSendBuf[1] := sxSendBuf.EPosSTW1;
+swSendBuf[2] := sxSendBuf.EPosSTW2;
+swSendBuf[3] := sxSendBuf.STW2;
+swSendBuf[4] := sxSendBuf.OverrideV;
+swSendBuf[5] := sxSendBuf.Position.%W1;
+swSendBuf[6] := sxSendBuf.Position.%W0;
+swSendBuf[7] := sxSendBuf.Velocity.%W1;
+swSendBuf[8] := sxSendBuf.Velocity.%W0;
+swSendBuf[9] := sxSendBuf.OverrideA;
+swSendBuf[10] := sxSendBuf.OverrideD;
+swSendBuf[11] := sxSendBuf.Reserve;
+Prozessdaten zur Signalbaugruppe schreiben
+piRetSFC := DPWR_DAT((LADDR :=  := HWIDSTW,
+ RECORD :=  := swSendBuf));
+ Fehler der Rückmeldung ausgeben
+DiagID := INT_TO_WORD((piRetSFC));
+kein Fehler beim Schreiben
+IF piRetSFC = 0 THEN
+ 
+  Fehler wieder zurück nehmen
+ IF (swStatus = 16#8601) THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ 
+ Prozessdaten von der Signalbaugruppe lesen
+ piRetSFC := DPRD_DAT((LADDR :=  := HWIDZSW,
+ RECORD :=  => swRecvBuf));
+ 
+  Fehlermeldung der Rückmeldung ausgeben
+ DiagID := INT_TO_WORD((piRetSFC));
+ 
+ Fehler beim Lesen (Profibus-Kommunikation unterbrochen)
+ IF piRetSFC <> 0 THEN
+ 
+  Fehler
+ Error := TRUE;
+ swStatus := 16#8600;
+ 
+  Zustandsworte löschen
+ sxRecvBuf.ZSW1 := W#16#0;
+ sxRecvBuf.EPosZSW1 := W#16#0;
+ sxRecvBuf.EPosZSW2 := W#16#0;
+ sxRecvBuf.ZSW2 := W#16#0;
+ sxRecvBuf.NotUsed := W#16#00;
+ sxRecvBuf.Position := DW#16#00;
+ sxRecvBuf.Velocity := DW#16#00;
+ sxRecvBuf.ErrNr := W#16#00;
+ sxRecvBuf.WarnNr := W#16#00;
+ sxRecvBuf.Reserve := W#16#00;
+ 
+  Werte auslesen
+ ELSE
+ 
+  Fehler wieder zurück nehmen
+ IF (swStatus = 16#8600) THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ 
+ sxRecvBuf.ZSW1 := swRecvBuf[0];
+ sxRecvBuf.EPosZSW1 := swRecvBuf[1];
+ sxRecvBuf.EPosZSW2 := swRecvBuf[2];
+ sxRecvBuf.ZSW2 := swRecvBuf[3];
+ sxRecvBuf.NotUsed := swRecvBuf[4];
+ sxRecvBuf.Position.%W1 := swRecvBuf[5];
+ sxRecvBuf.Position.%W0 := swRecvBuf[6];
+ sxRecvBuf.Velocity.%W1 := swRecvBuf[7];
+ sxRecvBuf.Velocity.%W0 := swRecvBuf[8];
+ sxRecvBuf.ErrNr := swRecvBuf[9];
+ sxRecvBuf.WarnNr := swRecvBuf[10];
+ sxRecvBuf.Reserve := swRecvBuf[11];
+ 
+  ZSW1 aufbereiten
+ #Busy := #sxRecvBuf.sxZSW1.IOp;
+ sbBusy := sxRecvBuf.ZSW1.%X2;
+ 
+  Fehler auswerten
+ IF sxRecvBuf.ZSW1.%X3 THEN
+ swStatus := 16#8401;
+ Error := True;
+ ELSIF sxRecvBuf.ZSW1.%X6 THEN
+ swStatus := 16#8402;
+ Error := True;
+ ELSE
+  Fehler wieder zurück nehmen
+ IF (swStatus = 16#8401) OR (swStatus = 16#8402) THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ END_IF;
+ 
+  EPOS_ZSW1            
+  EPOS-Wort-1 BIT 00 --> 1 = Active traversing block bit 0
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit0 THEN
+ IF sxRecvBuf.EPosZSW1.%X0 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#01;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFFE;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 01 --> 1 = Active traversing block bit 1
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit1 THEN
+ IF sxRecvBuf.EPosZSW1.%X1 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#02;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFFD;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 02 --> 1 = Active traversing block bit 2
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit2 THEN
+ IF sxRecvBuf.EPosZSW1.%X2 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#04;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFFB;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 03 --> 1 = Active traversing block bit 3
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit3 THEN
+ IF sxRecvBuf.EPosZSW1.%X3 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#08;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFF7;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 04 --> 1 = Active traversing block bit 4 
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit4 THEN
+ IF sxRecvBuf.EPosZSW1.%X4 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#10;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFEF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 05 --> 1 = Active traversing block bit 5
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit5 THEN
+ IF sxRecvBuf.EPosZSW1.%X5 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#20;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFDF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 08 --> 1 = STOP cam minus active
+ IF #sxRecvBuf.sxEPosZSW1.StpCamMinAct THEN
+ IF sxRecvBuf.EPosZSW1.%X8 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#100;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FEFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 09 --> 1 = STOP cam plus active
+ IF #sxRecvBuf.sxEPosZSW1.StpCamPlsAct THEN
+ IF sxRecvBuf.EPosZSW1.%X9 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#200;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FDFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 10 --> 1 = Jogging active
+ IF #sxRecvBuf.sxEPosZSW1.JogAct THEN
+ IF sxRecvBuf.EPosZSW1.%X10 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#400;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FBFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 11 --> 1 = Reference point approach active
+ IF #sxRecvBuf.sxEPosZSW1.RefAct THEN
+ IF sxRecvBuf.EPosZSW1.%X11 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#800;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#F7FF;
+ END_IF;
+ 
+  Anstossen des fliegenden Referenzieren prüfen, wenn die Rückmeldung fehlt dann wiederholen
+ IF NOT #sxRecvBuf.sxEPosZSW1.FlyRefAct AND #sbRefTyp AND #sxSendBuf.sxSTW1.RefStart THEN
+ IF NOT sxRecvBuf.EPosZSW1.%X12 AND sbRefTyp AND sxSendBuf.STW1.%X11 THEN
+ 
+  Wiederholung anstossen 
+ IF siRefActRetry < siRetryMax THEN
+ siRefActRetry := siRefActRetry + 1;
+ 
+  Referenzieren starten wieder wegnehmen
+ #sxSendBuf.sxSTW1.RefStart := False;
+ sxSendBuf.STW1.%X11 := False;
+ ELSE
+ 
+  Fehlermeldung
+ swStatus := 16#8403;
+ Error := True;
+ END_IF;
+ ELSE
+ 
+  Fehler wieder zurücknehmen, wenn er mal ausgelöst wurde
+ IF swStatus = 16#8403 THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+  Zähler zurücksetzen bei Rückmeldung fliegendes Referenzieren jetzt aktiviert oder bei Abwahl der Funktion
+ IF (sxRecvBuf.EPosZSW1.%X12 AND sbRefTyp AND sxSendBuf.STW1.%X11) OR NOT FlyRef THEN
+ siRefActRetry := 0;
+ END_IF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 12 --> 1 = Flying referencing active
+ IF #sxRecvBuf.sxEPosZSW1.FlyRefAct THEN
+ IF sxRecvBuf.EPosZSW1.%X12 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#1000;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#EFFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 13 --> 1 = Traversing block active
+ IF #sxRecvBuf.sxEPosZSW1.TrvBlAct THEN
+ IF sxRecvBuf.EPosZSW1.%X13 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#2000;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#DFFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 14 --> 1 = MDI setup active
+ IF #sxRecvBuf.sxEPosZSW1.MdiStupAct THEN
+ IF sxRecvBuf.EPosZSW1.%X14 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#4000;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#BFFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 15 --> 1 = MDI positing active
+ IF #sxRecvBuf.sxEPosZSW1.MdiPosAct THEN
+ IF sxRecvBuf.EPosZSW1.%X15 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#8000;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#7FFF;
+ END_IF;
+ 
+  EPOS_ZSW2 
+  EPOS-Wort-2 Bit 00 --> 1 = Tracking mode active
+ IF #sxRecvBuf.sxEPosZSW2.TrkModeAct THEN
+ IF sxRecvBuf.EPosZSW2.%X0 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#01;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFFE;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 01 --> 1 = Velocity limit active
+ IF #sxRecvBuf.sxEPosZSW2.VeloLimAct THEN
+ IF sxRecvBuf.EPosZSW2.%X1 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#02;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFFD;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 02 --> 1 = Setpoint static
+ IF #sxRecvBuf.sxEPosZSW2.SetPStat THEN
+ IF sxRecvBuf.EPosZSW2.%X2 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#04;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFFB;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 03 --> 1 = Printmark outside outer window
+ IF #sxRecvBuf.sxEPosZSW2.PrnMrkOut THEN
+ IF sxRecvBuf.EPosZSW2.%X3 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#08;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFF7;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 04 --> 1 = Axis forwards
+ IF #sxRecvBuf.sxEPosZSW2.FWD THEN
+ IF sxRecvBuf.EPosZSW2.%X4 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#10;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFEF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 05 --> 1 = Axis backwards
+ IF #sxRecvBuf.sxEPosZSW2.BWD THEN
+ IF sxRecvBuf.EPosZSW2.%X5 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#20;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFDF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 06 --> 1 = Software limit switch minus active
+ IF #sxRecvBuf.sxEPosZSW2.SftSwMinAct THEN
+ IF sxRecvBuf.EPosZSW2.%X6 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#40;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFBF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 07 --> 1 = Software limit switch plus active
+ IF #sxRecvBuf.sxEPosZSW2.SftSwPlsAct THEN
+ IF sxRecvBuf.EPosZSW2.%X7 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#80;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FF7F;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 08 --> 1 = Position actual value <= cam position 1
+ IF #sxRecvBuf.sxEPosZSW2.PosSmCam1 THEN
+ IF sxRecvBuf.EPosZSW2.%X8 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#100;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FEFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 09 --> 1 = Position actual value <= cam position 2
+ IF #sxRecvBuf.sxEPosZSW2.PosSmCam2 THEN
+ IF sxRecvBuf.EPosZSW2.%X9 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#200;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FDFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 10 --> 1 = Direct output 1 via traversing block
+ IF #sxRecvBuf.sxEPosZSW2.TrvOut1 THEN
+ IF sxRecvBuf.EPosZSW2.%X10 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#400;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FBFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 11 --> 1 = Direct output 2 via traversing block
+ IF #sxRecvBuf.sxEPosZSW2.TrvOut2 THEN
+ IF sxRecvBuf.EPosZSW2.%X11 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#800;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#F7FF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 12 --> 1 = Fixed STOP reached
+ IF #sxRecvBuf.sxEPosZSW2.FxStpRd THEN
+ IF sxRecvBuf.EPosZSW2.%X12 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#1000;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#EFFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 13 --> 1 = Fixed STOP clamping torque reached
+ IF #sxRecvBuf.sxEPosZSW2.FxStpTrRd THEN
+ IF sxRecvBuf.EPosZSW2.%X13 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#2000;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#DFFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 14 --> 1 = Traversing fixed STOP active
+ IF #sxRecvBuf.sxEPosZSW2.TrvFxStpAct THEN
+ IF sxRecvBuf.EPosZSW2.%X14 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#4000;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#BFFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 15 --> 1 = Traversing command active
+ IF #sxRecvBuf.sxEPosZSW2.CmdAct THEN
+ IF sxRecvBuf.EPosZSW2.%X15 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#8000;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#7FFF;
+ END_IF;
+ 
+ sbReady := sxRecvBuf.ZSW1.%X1;
+ 
+ AxisEnabled := sxRecvBuf.ZSW1.%X2;
+ sbIOp := sxRecvBuf.ZSW1.%X2;
+ 
+ AxisError := sxRecvBuf.ZSW1.%X3;
+ sbFault := sxRecvBuf.ZSW1.%X3;
+ 
+ AxisWarn := sxRecvBuf.ZSW1.%X7;
+ sbAlarm := sxRecvBuf.ZSW1.%X7;
+ 
+ AxisPosOk := sxRecvBuf.ZSW1.%X10;
+ AxisRef := sxRecvBuf.ZSW1.%X11;
+ AxisSpFixed := sxRecvBuf.ZSW1.%X13;
+ 
+ sbAccel := sxRecvBuf.ZSW1.%X14;
+ sbDecel := sxRecvBuf.ZSW1.%X15;
+ 
+ ActVelocity := DWORD_TO_DINT((sxRecvBuf.Velocity));
+ ActPosition := DWORD_TO_DINT((sxRecvBuf.Position));
+ ActMode := ModePos;
+ ActWarn := sxRecvBuf.WarnNr;
+ ActFault := sxRecvBuf.ErrNr;
+ 
+ Lockout := sxRecvBuf.ZSW1.%X6;
+ END_IF;
+ELSE
+ 
+  Fehler
+ Error := TRUE;
+ swStatus := 16#8601;
+ 
+END_IF;
+ Initialisierung von Ausg㭧en
+Status := swStatus;
+EPosZSW1 := swEPosZSW1;
+EPosZSW2 := swEPosZSW2;
+
+########## 03_00_2_V90_INF [1302] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 03_00_Public_DB [1300] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  输送线 : Struct
+    供苗线电机_INF : "V90_CALL_INF"
+    供苗线输送可运行 : Bool
+    供苗线输送_auto_+ : Bool
+    供苗线输送_auto_- : Bool
+    栽苗线电机_INF : "V90_CALL_INF"
+    栽苗线输送可运行 : Bool
+    栽苗线输送_auto_+ : Bool
+    栽苗线输送_auto_- : Bool
+    识别进料线电机_INF : "V90_CALL_INF"
+    识别进料线可运行 : Bool
+    识别进料输送线_auto_+ : Bool
+    识别进料输送线_auto_- : Bool
+  供苗线提升 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  栽苗线提升 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  供苗线阻挡 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  末端变距电机 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  相机模组_X轴 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  相机模组_Y轴 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+  末端变距ACT_ON : Bool
+
+########## 03_00_V90_CALL [1300] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 03_11_供苗输送电机_DB [1311] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 03_12_供苗线提升电机_DB [1312] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 03_13_供苗线阻挡电机_DB [1313] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 03_21_栽苗输送电机_DB [1321] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 03_22_栽苗线提升电机_DB [1322] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 03_30_末端变距电机_DB [1330] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 03_41_识别进料输送电机_DB [1341] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 03_42_模组X电机_DB [1342] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 03_43_模组Y电机_DB [1343] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 05_00_Public_DB [2500] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  夹爪伸出_Auto_i : Array[0..10] of Bool
+  夹爪顶压_Auto_i : Array[0..10] of Bool
+  夹爪HomePos_OK : Array[0..10] of Bool
+  夹爪WorkPos_OK : Array[0..10] of Bool
+  供苗线阻挡_Open : Struct
+    入口位_Auto_i : Bool
+    识别固定_Auto_i : Bool
+    识别位_Auto_i : Bool
+    缓存位_Auto_i : Bool
+    取苗固定_Auto_i : Bool
+    取苗位_Auto_i : Bool
+  栽苗线阻挡_Open : Struct
+    入口位_Auto_i : Bool
+    识别固定_Auto_i : Bool
+    识别位_Auto_i : Bool
+    缓存位_Auto_i : Bool
+    栽苗固定_Auto_i : Bool
+    栽苗位_Auto_i : Bool
+  吹气清理_ON : Struct
+    供苗线 : Bool
+    栽苗线 : Bool
+
+########## 05_00_Valve_Control [1500] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 05_01_Valve_Function_V1 [1501] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 05_11_夹爪01_DB [1511] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_12_夹爪02_DB [1512] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_13_夹爪03_DB [1513] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_14_夹爪04_DB [1514] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_15_夹爪05_DB [1515] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_16_夹爪06_DB [1516] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_17_夹爪07_DB [1517] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_18_夹爪08_DB [1518] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_19_夹爪09_DB [1519] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_20_夹爪10_DB [1520] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_21_顶压01_DB [1521] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_22_顶压02_DB [1522] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_23_顶压03_DB [1523] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_24_顶压04_DB [1524] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_25_顶压05_DB [1525] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_26_顶压06_DB [1526] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_27_顶压07_DB [1527] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_28_顶压08_DB [1528] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_29_顶压09_DB [1529] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_30_顶压30_DB [1530] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_31_供苗线入口阻挡_DB [1531] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_32_供苗线识别固定_DB [1532] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_33_供苗线识别阻挡_DB [1533] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_34_供苗线缓存阻挡_DB [1534] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_35_供苗线取苗固定_DB [1535] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_36_供苗线取苗阻挡_DB [1536] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_41_栽苗线入口阻挡_DB [1541] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_42_栽苗线识别固定_DB [1542] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_43_栽苗线识别阻挡_DB [1543] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_44_栽苗线缓存阻挡_DB [1544] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_45_栽苗线栽苗固定_DB [1545] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_46_栽苗线栽苗阻挡_DB [1546] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_50_供苗线吹气清理_DB [1550] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_51_栽苗线吹气清理_DB [1551] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 06_00_UPC_FxPLC_交互_DB [1601] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  UPC_to_非夕 : Struct
+    上位机指令 : Int
+    穴孔识别数据 : Array[1..256] of Bool
+    识别参数反馈 : Int
+    预留2 : Int
+  非夕_to_UPC : Struct
+    Op_Mode : Int
+    指令反馈 : Int
+    识别参数 : Int
+    识别数据clear : Array[0..255] of Bool
+
+########## 06_00_UPC_PLC [1600] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 06_00_UPC_PLC_Public_DB [1600] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  UPC_CMD_Step : Int
+  CYCYE_ON : Bool
+  CYCLE_STEP_MAX : Int
+  识别流程_Working : Bool
+  识别位切换FIN : Bool
+  模组到位显示FLAG : Int
+  模组到位显示FLAG_tmp : Bool
+  识别参数_P1 : Int
+  识别参数_P2 : Int
+  识别参数_P3 : Int
+  识别参数_P4 : Int
+  识别参数_temp_P1 : Int
+  识别参数_temp_P2 : Int
+  read_识别参数_P1 : Int
+  read_识别参数_P1_x1000 : Int
+  read_识别参数_P2 : Int
+  read_识别参数_P2_x100 : Int
+  read_识别参数_P3_x10 : Int
+  read_识别参数_P4 : Int
+  参数更改OK : Bool
+
+########## 100_Public_DB [100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..20] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  光栅安全_readyON : Bool
+  急停安全_readyON : Bool
+  其他安全_readyOn : Bool
+  ALL_安全_readyON : Bool
+  浮动允许 : Bool
+  idx1 : Int
+  HMI_DwordNo : Int
+  HMI_BitNo : Int
+  lamp1 : Bool
+  lamp2 : Bool
+  ActAlarmNum : DInt
+  AlarmList : Array[0..255] of Bool
+  Alarm_index : Int
+  Alarm_index_2 : Int
+  OneAlarm_DelayOn : Bool
+  m13.0 : Bool
+
+########## 101_INPUT [101] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  i0.0_急停_BTN : Bool
+  i0.1_循环启动_BTN : Bool
+  i0.2_循环停止_BTN : Bool
+  i0.3_暂停_BTN : Bool
+  i0.4_继续_BTN : Bool
+  i0.5_安全门_locked : Bool
+  i0.6_外部急停 : Bool
+  i0.7_按钮1 : Bool
+  i1.0_按钮2 : Bool
+  i1.1_按钮3 : Bool
+  i1.2_按钮4 : Bool
+  i1.3_按钮5 : Bool
+  i1.4_识别线缓存检测 : Bool
+  i1.5_识别位检测 : Bool
+  i1.6 : Bool
+  i1.7 : Bool
+  i2.0_供苗入口检测 : Bool
+  i2.1_供苗识别检测 : Bool
+  i2.2_供苗缓存检测 : Bool
+  i2.3_供苗位置检测 : Bool
+  i2.4_栽苗入口检测 : Bool
+  i2.5_栽苗识别检测 : Bool
+  i2.6_栽苗缓存检测 : Bool
+  i2.7_栽苗位置检测 : Bool
+  i3.0 : Bool
+  i3.1 : Bool
+  i3.2 : Bool
+  i3.3 : Bool
+  i3.4 : Bool
+  i3.5 : Bool
+  i3.6 : Bool
+  i3.7 : Bool
+
+########## 102_OUTPUT [102] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  Q0.0_绿灯 : Bool
+  Q0.1_黄灯 : Bool
+  Q0.2_红灯 : Bool
+  Q0.3_蜂鸣器 : Bool
+  Q0.4_供苗线吹气 : Bool
+  Q0.5_栽苗线吹气 : Bool
+  Q0.6_机器人安全停止 : Bool
+  Q0.7_机器人安全复位 : Bool
+  Q1.0 : Bool
+  Q1.1 : Bool
+  Q1.2 : Bool
+  Q1.3 : Bool
+  Q1.4 : Bool
+  Q1.5 : Bool
+  Q1.6 : Bool
+  Q1.7 : Bool
+  Q2.0_夹爪01_伸出 : Bool
+  Q2.1_夹爪02_伸出 : Bool
+  Q2.2_夹爪03_伸出 : Bool
+  Q2.3_夹爪04_伸出 : Bool
+  Q2.4_夹爪05_伸出 : Bool
+  Q2.5_夹爪06_伸出 : Bool
+  Q2.6_夹爪07_伸出 : Bool
+  Q2.7_夹爪08_伸出 : Bool
+  Q3.0_夹爪09_伸出 : Bool
+  Q3.1_夹爪10_伸出 : Bool
+  Q3.2_夹爪01_顶压 : Bool
+  Q3.3_夹爪02_顶压 : Bool
+  Q3.4_夹爪03_顶压 : Bool
+  Q3.5_夹爪04_顶压 : Bool
+  Q3.6_夹爪05_顶压 : Bool
+  Q3.7_夹爪06_顶压 : Bool
+  Q4.0_夹爪07_顶压 : Bool
+  Q4.1_夹爪08_顶压 : Bool
+  Q4.2_夹爪09_顶压 : Bool
+  Q4.3_夹爪10_顶压 : Bool
+  Q4.4_供苗线入口阻挡 : Bool
+  Q4.5_供苗线识别阻挡 : Bool
+  Q4.6_供苗线缓存阻挡 : Bool
+  Q4.7_供苗线取苗出口阻挡 : Bool
+  Q5.0_栽苗线入口阻挡 : Bool
+  Q5.1_栽苗线识别阻挡 : Bool
+  Q5.2_栽苗线缓存阻挡 : Bool
+  Q5.3_栽苗线栽苗出口阻挡 : Bool
+  Q5.4_供苗线识别位固定 : Bool
+  Q5.5_供苗线取苗位固定 : Bool
+  Q5.6_栽苗线识别位固定 : Bool
+  Q5.7_栽苗线栽苗位固定 : Bool
+
+########## 103_ALARM [103] SW.Blocks.FC MemoryLayout=Optimized
+
+--- N1 [SCL][ActiveAlarm Display(首页报警轮播)]
+IF 100_Public_DB.OneAlarm_DelayOn = FALSE THEN
+ 
+ FOR 100_Public_DB.Alarm_index := 100_Public_DB.Alarm_index_2 + 1 TO 255 DO
+ 
+ IF 100_Public_DB.AlarmList[100_Public_DB.Alarm_index] = 1 THEN
+ IF 100_Public_DB.Alarm_index >= 0 AND 100_Public_DB.Alarm_index <= 15 THEN
+ 100_Public_DB.ActAlarmNum := 100_Public_DB.Alarm_index + 10000;
+ 100_Public_DB.OneAlarm_DelayOn := true;
+ EXIT;
+ ELSIF 100_Public_DB.Alarm_index >= 20 AND 100_Public_DB.Alarm_index <= 35 THEN
+ 100_Public_DB.ActAlarmNum := 100_Public_DB.Alarm_index - 20 + 20000;
+ 100_Public_DB.OneAlarm_DelayOn := true;
+ EXIT;
+ ELSIF 100_Public_DB.Alarm_index >= 40 AND 100_Public_DB.Alarm_index <= 55 THEN
+ 100_Public_DB.ActAlarmNum := 100_Public_DB.Alarm_index - 40 + 30000;
+ 100_Public_DB.OneAlarm_DelayOn := true;
+ EXIT;
+ END_IF;
+ 
+ END_IF;
+ END_FOR;
+ 
+END_IF;
+
+########## 103_Alarm_DB [103] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  外部变量报警组01 : Word
+  外部变量报警组02 : Word
+  外部变量报警组03 : Word
+  外部变量报警组04 : Word
+  外部变量报警组05 : Word
+  外部变量报警组06 : Word
+
+########## 104_安全信号 [104] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 106_LAMP [106] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 106_LAMP_DB [106] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+[Output]
+  Q_LED_GN : Bool
+  Q_LED_RD : Bool
+  Q_LED_YE : Bool
+  Q_LED_BU : Bool
+  Q_LED_WH : Bool
+  Q_PRE : Bool
+[InOut]
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+
+########## 108_Fx_HMI [108] SW.Blocks.FC MemoryLayout=Optimized
+
+--- N13 [SCL][穴孔数据 TO HMI display    ONLY FOR 128穴苗盘 _NEW  DWORD]
+FOR 100_Public_DB.idx1 := 1 TO 128 DO
+ 
+ IF 100_Public_DB.idx1 >= 1 AND 100_Public_DB.idx1 <= 16 THENBIT0-BIT15
+ 100_Public_DB.HMI_DwordNo := 1;
+ 
+ ELSIF 100_Public_DB.idx1 >= 17 AND 100_Public_DB.idx1 <= 32 THENBIT0-BIT15
+ 100_Public_DB.HMI_DwordNo := 2;
+ 
+ ELSIF 100_Public_DB.idx1 >= 33 AND 100_Public_DB.idx1 <= 48 THEN
+ 100_Public_DB.HMI_DwordNo := 3;
+ 
+ ELSIF 100_Public_DB.idx1 >= 49 AND 100_Public_DB.idx1 <= 64 THEN
+ 100_Public_DB.HMI_DwordNo := 4;
+ 
+ ELSIF 100_Public_DB.idx1 >= 65 AND 100_Public_DB.idx1 <= 80 THEN
+ 100_Public_DB.HMI_DwordNo := 5;
+ 
+ ELSIF 100_Public_DB.idx1 >= 81 AND 100_Public_DB.idx1 <= 96 THEN
+ 100_Public_DB.HMI_DwordNo := 6;
+ 
+ ELSIF 100_Public_DB.idx1 >= 97 AND 100_Public_DB.idx1 <= 112 THEN
+ 100_Public_DB.HMI_DwordNo := 7;
+ 
+ ELSIF 100_Public_DB.idx1 >= 113 AND 100_Public_DB.idx1 <= 128 THEN
+ 100_Public_DB.HMI_DwordNo := 8;
+ 
+ END_IF;
+ 
+ 0-15
+ 100_Public_DB.HMI_BitNo := 100_Public_DB.idx1 - 1 - (100_Public_DB.HMI_DwordNo - 1) * 16;
+ 
+ CASE 100_Public_DB.HMI_BitNo OF
+ 0:  bit0
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X0 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X0 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X0 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X0 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X0 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X0 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X0 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 1:  bit1
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X1 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X1 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X1 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X1 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X1 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X1 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X1 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 2:  bit2
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X2 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X2 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X2 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X2 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X2 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X2 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X2 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 3:  bit3
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X3 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X3 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X3 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X3 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X3 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X3 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X3 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 4:  bit4
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X4 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X4 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X4 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X4 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X4 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X4 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X4 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 5:  bit5
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X5 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X5 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X5 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X5 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X5 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X5 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X5 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 6:  bit6
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X6 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X6 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X6 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X6 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X6 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X6 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X6 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 7:  bit7
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X7 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X7 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X7 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X7 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X7 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X7 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X7 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 8:  bit8
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X8 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X8 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X8 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X8 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X8 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X8 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X8 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 9:  bit9
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X9 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X9 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X9 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X9 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X9 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X9 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X9 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 10:  bit10
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X10 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X10 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X10 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X10 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X10 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X10 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X10 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 11:  bit11
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X11 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X11 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X11 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X11 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X11 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X11 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X11 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 12:  bit12
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X12 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X12 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X12 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X12 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X12 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X12 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X12 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 13:  bit13
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X13 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X13 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X13 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X13 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X13 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X13 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X13 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 14:  bit14
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X14 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X14 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X14 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X14 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X14 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X14 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X14 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ 15:  bit15
+ 108_Fx_HMI_DB.供苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X15 := 210_苗盘穴孔识别.供苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X15 := 210_苗盘穴孔识别.供苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.供苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X15 := 210_苗盘穴孔识别.供苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_STA_32p_HMI[100_Public_DB.HMI_DwordNo].%X15 := 210_苗盘穴孔识别.载苗穴孔_Start[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Pre_32p_HMI[100_Public_DB.HMI_DwordNo].%X15 := 210_苗盘穴孔识别.载苗穴孔_Pre[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X15 := 210_苗盘穴孔识别.载苗穴孔_Act[100_Public_DB.idx1];
+ 108_Fx_HMI_DB.载苗剔苗穴孔_Act_32p_HMI[100_Public_DB.HMI_DwordNo].%X15 := 210_苗盘穴孔识别.剔苗穴孔_Act[100_Public_DB.idx1];
+ END_CASE;
+ 
+ 
+END_FOR;
+
+########## 108_Fx_HMI_DB [108] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  在线模式_HMI_btn : Bool
+  离线模式_HMI_btn : Bool
+  循环启动HMI_btn : Bool
+  循环停止HMI_btn : Bool
+  停止程序HMI : Bool
+  暂停_HMI_btn : Bool
+  清除错误HMI : Bool
+  软急停_HMI_btn : Bool
+  RESET_HMI_btn : Bool
+  关门确认_HMI_btn : Bool
+  人工拖拽ON_HMI_btn : Bool
+  浮动使能_HMI_btn : Bool
+  一键回原_HMI_btn : Bool
+  报警确认HMI : Bool
+  关门确认HMI : Bool
+  机器人倍率_HMI : DInt
+  机器人倍率_jog+ : Bool
+  机器人倍率_jog- : Bool
+  OffLine_CMDtoPLC : Int
+  夹爪手动 : Struct
+    夹爪_伸出 : Array[1..10] of Bool
+    夹爪_顶压 : Array[1..10] of Bool
+  供苗线阻挡Open_HMI : Struct
+    入口位 : Bool
+    识别固定 : Bool
+    识别位 : Bool
+    缓存位 : Bool
+    取苗固定 : Bool
+    取苗位 : Bool
+  栽苗线阻挡Open_HMI : Struct
+    入口位 : Bool
+    识别固定 : Bool
+    识别位 : Bool
+    缓存位 : Bool
+    栽苗固定 : Bool
+    栽苗位 : Bool
+  吹气清理HMI : Struct
+    供苗线手动ON : Bool
+    栽苗线手动ON : Bool
+  吹气设置HMI : Struct
+    总时长 : Int
+    脉冲ON : Int
+    脉冲OFF : Int
+  供苗输送电机_HMI : "V90_HMI_INF"
+  供苗提升电机_HMI : "V90_HMI_INF"
+  供苗阻挡电机_HMI : "V90_HMI_INF"
+  栽苗输送电机_HMI : "V90_HMI_INF"
+  栽苗提升电机_HMI : "V90_HMI_INF"
+  末端变距电机_HMI : "V90_HMI_INF"
+  模组X轴电机_HMI : "V90_HMI_INF"
+  模组Y轴电机_HMI : "V90_HMI_INF"
+  移栽开始_HMI : Bool
+  移栽停止_HMI : Bool
+  移栽暂停_HMI : Bool
+  更换供苗盘_HMI : Bool
+  更换栽苗盘_HMI : Bool
+  更换供苗盘_HMI_ON : Bool
+  更换栽别盘_HMI_ON : Bool
+  识别开始_HMI : Bool
+  识别停止_HMI : Bool
+  SIM_STEP_HMI : Bool
+  SIM_AI_upc_HMI : Bool
+  末端夹爪伸出ACT_HMI : Bool
+  末端夹爪顶压ACT_HMI : Bool
+  autoWork_SKU_SEL_HMI : Int
+  穴盘种类_SEL_HMI : Int
+  ACT_穴盘种类_SEL : Int
+  SKU管理_SEL_HMI : Int
+  SKU_ReadtoPLC : Bool
+  ACT_SKU管理_SEL : Int
+  识别盘_SEL_HMI : Int
+  识别阈值_SEL_HMI : Int
+  SUK管理_夹爪激活数量_INF_HMI : Int
+  穴盘数据_INF_HMI : "穴盘数据"
+  SUK管理_INF_HMI : "移栽_SKU"
+  SUK管理_穴盘_readDB_HMI : Struct
+    供苗盘 : "穴盘数据"
+    栽苗盘 : "穴盘数据"
+  temp_穴盘数据_readToINF : Bool
+  temp_穴盘标定A_TcpToINF : Bool
+  temp_穴盘标定B_TcpToINF : Bool
+  temp_穴盘标定C_TcpToINF : Bool
+  temp_穴盘标定D_TcpToINF : Bool
+  temp_SKU_DB_readToINF : Bool
+  穴盘标记点A_SET_HMI : Bool
+  穴盘标记点B_SET_HMI : Bool
+  穴盘标记点C_SET_HMI : Bool
+  穴盘标记点D_SET_HMI : Bool
+  HMI_变量 : Struct
+    移栽开始BTN_条件 : Int
+  供苗穴孔_STA_32p_HMI : Array[1..10] of DWord
+  供苗穴孔_Pre_32p_HMI : Array[1..10] of DWord
+  供苗穴孔_Act_32p_HMI : Array[1..10] of DWord
+  载苗穴孔_STA_32p_HMI : Array[1..10] of DWord
+  载苗穴孔_Pre_32p_HMI : Array[1..10] of DWord
+  载苗穴孔_Act_32p_HMI : Array[1..10] of DWord
+  载苗剔苗穴孔_Act_32p_HMI : Array[1..10] of DWord
+  栽苗盘换盘结束 : Bool
+  供苗盘换盘结束 : Bool
+  剔苗显示ON : Bool
+  正在识别显示FLAGE : Int
+  设备状态提示FLAGE : Int
+  V90_NotAll_AutoMode : Bool
+
+########## 119_Factory_IO [199] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 201_SKU_DB [201] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  SKU : Array[0..99] of "移栽_SKU"
+  穴盘数据 : Array[0..50] of "穴盘数据"
+  夹爪数量激活预设 : Struct
+    10_Act : Array[0..12] of Bool
+    8_Act : Array[0..12] of Bool
+
+########## 210_苗盘穴孔识别 [210] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  From_AI : Array[1..256] of Bool
+  供苗穴孔_Pre : Array[1..256] of Bool
+  供苗穴孔_Act : Array[1..256] of Bool
+  载苗穴孔_Pre : Array[1..256] of Bool
+  载苗穴孔_Act : Array[1..256] of Bool
+  供苗穴孔_Start : Array[1..256] of Bool
+  载苗穴孔_Start : Array[1..256] of Bool
+  剔苗穴孔_Act : Array[1..256] of Bool
+
+########## Main [1] SW.Blocks.OB MemoryLayout=Optimized

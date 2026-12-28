@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V21.1" />
+  <SW.Types.PlcStruct ID="0">
+    <AttributeList>
+      <Interface>
+        <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+          <Section Name="None">
+            <Member Name="i_JOG+" Datatype="Bool" />
+            <Member Name="i_JOG-" Datatype="Bool" />
+            <Member Name="i_JOG_ON" Datatype="Bool" />
+            <Member Name="i_MDI_ON" Datatype="Bool" />
+            <Member Name="i_Auto_ON" Datatype="Bool" />
+            <Member Name="i_REF_ON" Datatype="Bool" />
+            <Member Name="i_REF_Start" Datatype="Bool" />
+            <Member Name="i_MDI_START" Datatype="Bool" />
+            <Member Name="i_AUTO_MDI_STOP" Datatype="Bool" />
+            <Member Name="i_MDI_Pos_mm" Datatype="DInt">
+              <AttributeList>
+                <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+              </AttributeList>
+            </Member>
+            <Member Name="i_MDI_JOG_Vel_kLU_min" Datatype="DInt">
+              <AttributeList>
+                <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+              </AttributeList>
+            </Member>
+            <Member Name="i_Auto_Vel_kLU_min" Datatype="DInt">
+              <AttributeList>
+                <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+              </AttributeList>
+            </Member>
+          </Section>
+        </Sections>
+      </Interface>
+      <Name>V90_HMI_INF</Name>
+      <Namespace />
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Types.PlcStruct>
+</Document>

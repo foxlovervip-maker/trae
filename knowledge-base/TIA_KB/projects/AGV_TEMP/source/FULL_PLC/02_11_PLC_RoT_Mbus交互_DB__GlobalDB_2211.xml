@@ -1,0 +1,581 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T12:34:34.5262759Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="FX_MBUS_TCP" Datatype="&quot;FX_MBUS_TCP_v2&quot;">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="RotToPlc" Datatype="Struct">
+            <Member Name="BitToPlc" Datatype="Array[0..255] of Bool">
+              <Subelement Path="8">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">机器人在收拢位_toPLC_BIT8</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="11">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">夹爪伸出_toPLC_BIT11</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="12">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">夹爪顶压_toPLC_BIT12</MultiLanguageText>
+                </Comment>
+              </Subelement>
+            </Member>
+            <Member Name="DintToPlc" Datatype="Array[0..63] of DInt">
+              <Subelement Path="2">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">动作指令完成反馈</MultiLanguageText>
+                </Comment>
+              </Subelement>
+            </Member>
+          </Member>
+          <Member Name="PlcToRot" Datatype="Struct">
+            <Member Name="BitToRot" Datatype="Array[0..255] of Bool">
+              <Subelement Path="7">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">开始动作_toRBT_BIT7</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="9">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">机器人在原点_toRBT_BIT9</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="15">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">请求拖拽机器人toRBT_BIT15</MultiLanguageText>
+                </Comment>
+              </Subelement>
+            </Member>
+            <Member Name="DintToRot" Datatype="Array[0..63] of DInt">
+              <Subelement Path="3">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">自动部署位置</MultiLanguageText>
+                </Comment>
+              </Subelement>
+            </Member>
+            <Member Name="FloatToBot" Datatype="Array[0..63] of DWord">
+              <Subelement Path="2">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">穴孔列间距</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="3">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">穴孔行间距</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="4">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标A_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="5">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标A_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="6">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标A_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="7">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标B_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="8">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标B_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="9">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标B_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="10">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标C_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="11">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标C_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="12">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标C_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="13">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标D_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="14">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标D_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="15">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">当前SKU_标定点坐标D_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+            </Member>
+          </Member>
+          <Member Name="Float_读写" Datatype="Struct">
+            <Member Name="JointToPlc" Datatype="Array[0..63] of Real">
+              <Subelement Path="0">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 1 position (float) [rad]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="1">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 2 position (float) [rad]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="2">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 3 position (float) [rad]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="3">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 4 position (float) [rad]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="4">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 5 position (float) [rad]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="5">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 6 position (float) [rad]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="6">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 7 position (float) [rad]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="7">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 1 velocity (float) [rad/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="8">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 2 velocity (float) [rad/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="9">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 3 velocity (float) [rad/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="10">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 4 velocity (float) [rad/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="11">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 5 velocity (float) [rad/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="12">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 6 velocity (float) [rad/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="13">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 7 velocity (float) [rad/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="14">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 1 Torque (float) [Nm]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="15">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 2 Torque (float) [Nm]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="16">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 3 Torque (float) [Nm]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="17">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 4 Torque (float) [Nm]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="18">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 5 Torque (float) [Nm]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="19">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 6 Torque (float) [Nm]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="20">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">Joint 7 Torque (float) [Nm]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+            </Member>
+            <Member Name="TcpToPlc" Datatype="Array[0..63] of Real">
+              <Subelement Path="0">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP position X (float) [m]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="1">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP position Y (float) [m]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="2">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP position Z (float) [m]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="3">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP position RX (float)</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="4">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP position RY (float)</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="5">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP position RZ (float)</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="6">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP velocity X (float) [m/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="7">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP velocity Y (float) [m/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="8">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP velocity Z (float) [m/s]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="9">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP velocity RX (float) </MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="10">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP velocity RY (float) </MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="11">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP velocity RZ (float) </MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="12">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP force X (float) [N]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="13">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP force Y (float) [N]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="14">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP force Z (float) [N]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="15">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP torque X (float) [N.m]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="16">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP torque Y (float) [N.m]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="17">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP torque Z (float) [N.m]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="18">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">TCP force scalar (float) [N]</MultiLanguageText>
+                </Comment>
+              </Subelement>
+            </Member>
+            <Member Name="PlcToRot" Datatype="Array[0..63] of Real">
+              <Subelement Path="0">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">取苗时末端间距_m</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="1">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗时末端间距_m</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="2">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">取苗穴孔列间距_m</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="3">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">取苗穴孔行间距_m</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="4">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗穴孔列间距_m</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="5">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗穴孔行间距_m</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="6">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_A_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="7">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_A_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="8">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_A_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="9">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_B_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="10">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_B_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="11">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_B_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="12">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_C_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="13">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_C_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="14">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_C_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="15">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_D_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="16">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_D_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="17">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">供苗盘标定点_D_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="18">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_A_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="19">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_A_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="20">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_A_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="21">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_B_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="22">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_B_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="23">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_B_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="24">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_C_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="25">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_C_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="26">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_C_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="27">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_D_X</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="28">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_D_Y</MultiLanguageText>
+                </Comment>
+              </Subelement>
+              <Subelement Path="29">
+                <Comment>
+                  <MultiLanguageText Lang="zh-CN">栽苗盘标定点_D_Z</MultiLanguageText>
+                </Comment>
+              </Subelement>
+            </Member>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <MemoryLayout>Standard</MemoryLayout>
+      <Name>02_11_PLC_RoT_Mbus交互_DB</Name>
+      <Namespace />
+      <Number>2211</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

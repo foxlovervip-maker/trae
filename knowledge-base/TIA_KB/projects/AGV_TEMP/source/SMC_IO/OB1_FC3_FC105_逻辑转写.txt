@@ -1,0 +1,101 @@
+
+########## FILE: 09_out__FC_3.xml ##########
+BLOCK 09_out [3] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [启动按钮灯 绿色] 
+  25 Contact | IN: in<-RAIL operand<-02_20_Robot_Control_v2_DB.程序运行_toPLC_BIT3 | OUT: out->26.in
+  26 Contact | IN: in<-25.out operand<-AlwaysFALSE | OUT: out->28.in1
+  27 Contact | IN: in<-RAIL operand<-public.autoTest.autoPro | OUT: out->28.in2
+  28 O | IN: in1<-26.out in2<-27.out | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-启动按钮灯 | OUT: 
+
+--- N2 [红色 按钮灯] 
+  27 Contact NEG | IN: in<-RAIL operand<-02_20_Robot_Control_v2_DB.程序运行_toPLC_BIT3 | OUT: out->28.in
+  28 Contact | IN: in<-27.out operand<-AlwaysFALSE | OUT: out->32.in1
+  29 Contact NEG | IN: in<-RAIL operand<-急停按钮 | OUT: out->32.in2
+  30 Contact NEG | IN: in<-RAIL operand<-02_00_Robot_Public_DB.ROT_connected_o | OUT: out->31.in
+  31 Contact | IN: in<-30.out operand<-Clock_2Hz | OUT: out->32.in3
+  32 O | IN: in1<-28.out in2<-29.out in3<-31.out | OUT: out->33.in
+  33 Coil | IN: in<-32.out operand<-停止按钮灯 | OUT: 
+
+--- N3 [黄色 按钮灯] 
+  24 Contact | IN: in<-RAIL operand<-public.hmi.主页.机器人状态 | OUT: out->25.in
+  25 Contact | IN: in<-24.out operand<-Clock_2Hz | OUT: out->26.in
+  26 Coil | IN: in<-25.out operand<-复位按钮灯 | OUT: 
+
+--- N4 [] 
+
+--- N5 [] 
+
+--- N6 [] 
+
+--- N7 [] 
+
+########## FILE: 105_FX_HMI__FC_105.xml ##########
+BLOCK 105_FX_HMI [105] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [] 
+
+--- N2 [] 
+
+--- N3 [] 
+
+--- N4 [] 
+
+########## FILE: 108_Fx_HMI_DB__GlobalDB_108.xml ##########
+BLOCK 108_Fx_HMI_DB [108] SW.Blocks.GlobalDB lang=DB
+  [Static] 联机模式_HMI_btn : Bool; 离线模式_HMI_btn : Bool; 循环启动HMI_btn : Bool; 循环停止HMI_btn : Bool; 停止程序HMI : Bool; 暂停_HMI_btn : Bool; 清除错误HMI : Bool; 软急停_HMI_btn : Bool; RESET_HMI_btn : Bool; 关门确认_HMI_btn : Bool; 人工拖拽ON_HMI_btn : Bool; 浮动使能_HMI_btn : Bool; 一键回原_HMI_btn : Bool; 安全确认HMI : Bool; 清除报警信息HMI : Bool; 机器人倍率_HMI : DInt; 机器人倍率_jog+ : Bool; 机器人倍率_jog- : Bool; autoWork_PLAN_ID : DInt; 人工拖拽_PLAN_ID : DInt; 一键启动_PLAN_ID : DInt; OffLine_CMDtoPLC : UInt; Charge_ReST_HMI_i : Int; 置信度判断阈值_HMI_i : Real; ARM_STOP_HMI : Bool; ARM_PUSH_HMI : Bool; ARM_continue_HMI : Bool; AMR_offline_地图编号 : Int; HMI_变量 : Struct; SIM_ON : Bool
+
+########## FILE: Main__OB_1.xml ##########
+BLOCK Main [1] SW.Blocks.OB lang=LAD
+  [Input] Initial_Call : Bool; Remanence : Bool
+
+--- N1 [alarm] 
+  21 CALL FC 02_alarm inst= | IN: en<-RAIL | OUT: 
+
+--- N2 [out] 
+  21 CALL FC 09_out inst= | IN: en<-RAIL | OUT: 
+
+--- N3 [modbus robot] 
+  21 CALL FC 02_00_ROBOT inst= | IN: en<-RAIL | OUT: 
+
+--- N4 [CALL AUTO] 
+  21 CALL FC 01_auto inst= | IN: en<-RAIL | OUT: 
+
+--- N5 [call ARM] 
+  21 CALL FC 04_00_ARM inst= | IN: en<-RAIL | OUT: 
+
+--- N6 [CALL UPC_PLC] 
+  21 CALL FC 06_00_UPC_PLC inst= | IN: en<-RAIL | OUT: 
+
+--- N7 [CALL SMC IO] 
+  25 CALL FB 116_BYTEtoDO_DItoBYTE inst=116_SMC_EXW1_RDM_1 | IN: en<-RAIL DO_PLC<-111_SMC_Remot.DO DI_Byte_SMC<-EXW1-RDM _1 DIB | OUT: DO_Byte_SMC->EXW1-RDM _1 DQB DI_bit_PLC->111_SMC_Remot.DI
+
+--- N8 [REMOT TEST] 
+  27 Contact | IN: in<-RAIL operand<-Clock_1Hz | OUT: out->29.in1
+  28 Contact | IN: in<-RAIL operand<-111_SMC_Remot.DI[6] | OUT: out->29.in2
+  29 O | IN: in1<-27.out in2<-28.out | OUT: out->30.in
+  30 Coil | IN: in<-29.out operand<-111_SMC_Remot.DO[6] | OUT: 
+  31 Contact NEG | IN: in<-RAIL operand<-Clock_1Hz | OUT: out->33.in1
+  32 Contact | IN: in<-RAIL operand<-111_SMC_Remot.DI[7] | OUT: out->33.in2
+  33 O | IN: in1<-31.out in2<-32.out | OUT: out->34.in
+  34 Coil | IN: in<-33.out operand<-111_SMC_Remot.DO[7] | OUT: 
+
+--- N9 [REMOT TO ROT TEST] 
+  29 Contact | IN: in<-RAIL operand<-111_SMC_Remot.DI[6] | OUT: out->30.in
+  30 Coil | IN: in<-29.out operand<-111_SMC_Remot.DO[0] | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-111_SMC_Remot.DO[2] | OUT: out->32.in
+  32 Coil | IN: in<-31.out operand<-111_SMC_Remot.DO[4] | OUT: 
+  33 Contact | IN: in<-RAIL operand<-111_SMC_Remot.DI[7] | OUT: out->34.in
+  34 Coil | IN: in<-33.out operand<-111_SMC_Remot.DO[1] | OUT: out->35.in
+  35 Coil | IN: in<-34.out operand<-111_SMC_Remot.DO[3] | OUT: out->36.in
+  36 Coil | IN: in<-35.out operand<-111_SMC_Remot.DO[5] | OUT: 
+
+--- N10 [] 
+
+--- N11 [AI TEST] 
+  21 CALL FC 09_00_CALL_AI_TEST inst= | IN: en<-RAIL | OUT: 
+
+--- N12 [] 

@@ -1,0 +1,9 @@
+{
+    S7_BlockNumber := "2220";
+    S7_Culture := "zh-CN";
+    S7_Optimized := "TRUE";
+    S7_StandardRetain := "FALSE";
+    S7_Version := "0.2"
+}
+DATA_BLOCK "02_20_Robot_Control_v2_DB" : "02_20_Robot_Control_v3_2"
+END_DATA_BLOCK

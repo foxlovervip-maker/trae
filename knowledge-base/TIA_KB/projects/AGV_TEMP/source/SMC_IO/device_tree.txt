@@ -1,0 +1,32 @@
+﻿===== DEVICE TREE =====
+DEVICE S7-1200 station_1 type=System:Device.S71200
+  ITEM name=Rack_0 type=System:Rack.S71200 pos=0
+  ITEM name=PLC_1 type=OrderNumber:6ES7 214-1AG40-0XB0/V4.6 pos=1
+  ITEM name=读卡器/写卡器 type= pos=4
+  ITEM name=PROFINET 接口_1 type= pos=32768
+  ITEM name=HSC_1 type= pos=16
+  ITEM name=HSC_2 type= pos=17
+  ITEM name=HSC_3 type= pos=18
+  ITEM name=HSC_4 type= pos=19
+  ITEM name=HSC_5 type= pos=20
+  ITEM name=HSC_6 type= pos=21
+  ITEM name=AI 2_1 type= pos=2
+  ITEM name=DI 14/DQ 10_1 type= pos=1
+  ITEM name=OPC UA type= pos=254
+  ITEM name=Pulse_1 type= pos=32
+  ITEM name=Pulse_2 type= pos=33
+  ITEM name=Pulse_3 type= pos=34
+  ITEM name=Pulse_4 type= pos=35
+  ITEM name=端口_1 type= pos=32769
+DEVICE HMI_1 type=
+  ITEM name=HMI_1 type=OrderNumber:6AV2 123-2GB03-0AX0/17.0.0.0 pos=0
+  ITEM name=HMI_RT_1 type= pos=1
+  ITEM name=HMI_1.IE_CP_1 type= pos=5
+  ITEM name=PROFINET Interface_1 type= pos=1
+  ITEM name=Port_1 type= pos=1
+DEVICE HMI_2 type=
+  ITEM name=HMI_2 type=OrderNumber:6AV2 123-3GB32-0AW0/19.0.0.0 pos=0
+  ITEM name=HMI_RT_2 type= pos=1
+  ITEM name=HMI_2.IE_CP_1 type= pos=6
+  ITEM name=PROFINET Interface_GBit type= pos=1
+  ITEM name=Port_1 type= pos=1

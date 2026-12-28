@@ -1,0 +1,26 @@
+{
+    S7_BlockNumber := "2200";
+    S7_Culture := "zh-CN";
+    S7_Optimized := "TRUE";
+    S7_StandardRetain := "FALSE";
+    S7_Version := "0.1"
+}
+DATA_BLOCK "02_00_Robot_Public_DB"
+    VAR
+        Plus : Array[0..255] of Bool;
+        { S7_Setpoint := "False" }
+        "Timer" : Array[0..63] of IEC_TIMER;
+        { S7_Setpoint := "True" }
+        脉冲计数_10ms : Array[0..31] of Int;
+        MBUS_Start : Bool;
+        home_pos : Bool;
+        TCP_X_mm : Real;
+        TCP_Y_mm : Real;
+        TCP_Z_mm : Real;
+        TCP_RX_mm : Real;
+        TCP_RY_mm : Real;
+        TCP_RZ_mm : Real;
+        mainPlanID : DInt;
+        homePlanID : DInt;
+    END_VAR
+END_DATA_BLOCK

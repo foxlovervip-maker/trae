@@ -1,0 +1,3176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T13:51:45.8936317Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.FC ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input" />
+  <Section Name="Output" />
+  <Section Name="InOut" />
+  <Section Name="Temp" />
+  <Section Name="Constant" />
+  <Section Name="Return">
+    <Member Name="Ret_Val" Datatype="Void" />
+  </Section>
+</Sections></Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>02_00_ROBOT</Name>
+      <Namespace />
+      <Number>1200</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <SetENOAutomatically>false</SetENOAutomatically>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="4" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="AlwaysTRUE" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="01_00_AutoRun_Public_DB" />
+        <Component Name="WorkMode" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="23">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="OP_Mode" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="24">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Move" UId="25" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="26">
+      <Powerrail />
+      <NameCon UId="24" Name="in" />
+    </Wire>
+    <Wire UId="27">
+      <IdentCon UId="21" />
+      <NameCon UId="24" Name="operand" />
+    </Wire>
+    <Wire UId="28">
+      <NameCon UId="24" Name="out" />
+      <NameCon UId="25" Name="en" />
+    </Wire>
+    <Wire UId="29">
+      <IdentCon UId="22" />
+      <NameCon UId="25" Name="in" />
+    </Wire>
+    <Wire UId="30">
+      <NameCon UId="25" Name="out1" />
+      <IdentCon UId="23" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="5" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="6" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="8" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="9" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>工作模式切换(该项目不在这个位置切换)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="A" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="B" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="AlwaysTRUE" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="FirstScan" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="23">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>50</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="24">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="机器人倍率_HMI" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="25">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="26" />
+    <Part Name="Move" UId="27" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="28">
+      <Powerrail />
+      <NameCon UId="25" Name="in" />
+    </Wire>
+    <Wire UId="29">
+      <IdentCon UId="21" />
+      <NameCon UId="25" Name="operand" />
+    </Wire>
+    <Wire UId="30">
+      <NameCon UId="25" Name="out" />
+      <NameCon UId="26" Name="in" />
+    </Wire>
+    <Wire UId="31">
+      <IdentCon UId="22" />
+      <NameCon UId="26" Name="operand" />
+    </Wire>
+    <Wire UId="32">
+      <NameCon UId="26" Name="out" />
+      <NameCon UId="27" Name="en" />
+    </Wire>
+    <Wire UId="33">
+      <IdentCon UId="23" />
+      <NameCon UId="27" Name="in" />
+    </Wire>
+    <Wire UId="34">
+      <NameCon UId="27" Name="out1" />
+      <IdentCon UId="24" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="C" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="D" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="E" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="F" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="10" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>上电初始化机器人倍率  (暂时屏蔽)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="11" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="12" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="Timer" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+        <Component Name="Q" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="22">
+      <Constant>
+        <ConstantValue>T#10ms</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="23">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="Plus" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="24">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="脉冲计数_10ms" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="25">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="26">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="脉冲计数_10ms" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="27">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="脉冲计数_10ms" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>1</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="28">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="29">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="脉冲计数_10ms" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>1</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="30">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="脉冲计数_10ms" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="31">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1000</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="32">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1001</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="33">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="脉冲计数_10ms" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="34">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="脉冲计数_10ms" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>1</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="35">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1000</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="36">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1001</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="37">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="脉冲计数_10ms" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>1</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="38">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="TON" Version="1.0" UId="39">
+      <Instance Scope="GlobalVariable" UId="40">
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="Timer" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Instance>
+      <TemplateValue Name="time_type" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="PBox" UId="41" />
+    <Part Name="Add" UId="42" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="Add" UId="43" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="Gt" UId="44">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="45" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Gt" UId="46">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="47" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="49">
+      <Powerrail />
+      <NameCon UId="38" Name="in" />
+    </Wire>
+    <Wire UId="50">
+      <IdentCon UId="21" />
+      <NameCon UId="38" Name="operand" />
+    </Wire>
+    <Wire UId="51">
+      <NameCon UId="38" Name="out" />
+      <NameCon UId="39" Name="IN" />
+      <NameCon UId="41" Name="in" />
+      <NameCon UId="44" Name="pre" />
+      <NameCon UId="46" Name="pre" />
+    </Wire>
+    <Wire UId="52">
+      <IdentCon UId="22" />
+      <NameCon UId="39" Name="PT" />
+    </Wire>
+    <Wire UId="53">
+      <NameCon UId="39" Name="ET" />
+      <OpenCon UId="48" />
+    </Wire>
+    <Wire UId="54">
+      <IdentCon UId="23" />
+      <NameCon UId="41" Name="bit" />
+    </Wire>
+    <Wire UId="55">
+      <NameCon UId="41" Name="out" />
+      <NameCon UId="42" Name="en" />
+      <NameCon UId="43" Name="en" />
+    </Wire>
+    <Wire UId="56">
+      <IdentCon UId="24" />
+      <NameCon UId="42" Name="in1" />
+    </Wire>
+    <Wire UId="57">
+      <IdentCon UId="25" />
+      <NameCon UId="42" Name="in2" />
+    </Wire>
+    <Wire UId="58">
+      <NameCon UId="42" Name="out" />
+      <IdentCon UId="26" />
+    </Wire>
+    <Wire UId="59">
+      <IdentCon UId="27" />
+      <NameCon UId="43" Name="in1" />
+    </Wire>
+    <Wire UId="60">
+      <IdentCon UId="28" />
+      <NameCon UId="43" Name="in2" />
+    </Wire>
+    <Wire UId="61">
+      <NameCon UId="43" Name="out" />
+      <IdentCon UId="29" />
+    </Wire>
+    <Wire UId="62">
+      <IdentCon UId="30" />
+      <NameCon UId="44" Name="in1" />
+    </Wire>
+    <Wire UId="63">
+      <IdentCon UId="31" />
+      <NameCon UId="44" Name="in2" />
+    </Wire>
+    <Wire UId="64">
+      <NameCon UId="44" Name="out" />
+      <NameCon UId="45" Name="en" />
+    </Wire>
+    <Wire UId="65">
+      <IdentCon UId="32" />
+      <NameCon UId="45" Name="in" />
+    </Wire>
+    <Wire UId="66">
+      <NameCon UId="45" Name="out1" />
+      <IdentCon UId="33" />
+    </Wire>
+    <Wire UId="67">
+      <IdentCon UId="34" />
+      <NameCon UId="46" Name="in1" />
+    </Wire>
+    <Wire UId="68">
+      <IdentCon UId="35" />
+      <NameCon UId="46" Name="in2" />
+    </Wire>
+    <Wire UId="69">
+      <NameCon UId="46" Name="out" />
+      <NameCon UId="47" Name="en" />
+    </Wire>
+    <Wire UId="70">
+      <IdentCon UId="36" />
+      <NameCon UId="47" Name="in" />
+    </Wire>
+    <Wire UId="71">
+      <NameCon UId="47" Name="out1" />
+      <IdentCon UId="37" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="13" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="14" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="15" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="16" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="17" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>脉冲计数10ms</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="18" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="19" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource />
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="1A" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="1B" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="1C" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="1D" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="1E" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>脉冲计数10ms</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="1F" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="20" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="LiteralConstant" UId="21">
+      <Constant>
+        <ConstantType>Byte</ConstantType>
+        <ConstantValue>192</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="22">
+      <Constant>
+        <ConstantType>Byte</ConstantType>
+        <ConstantValue>168</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="23">
+      <Constant>
+        <ConstantType>Byte</ConstantType>
+        <ConstantValue>2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="24">
+      <Constant>
+        <ConstantType>Byte</ConstantType>
+        <ConstantValue>156</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="25">
+      <Constant>
+        <ConstantType>CONN_OUC</ConstantType>
+        <ConstantValue>1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="26">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="ROT_connected_o" />
+      </Symbol>
+    </Access>
+    <Call UId="27">
+      <CallInfo Name="02_10_FxRobot_MbusTcp_V2_2" BlockType="FB">
+        <Instance Scope="GlobalVariable" UId="28">
+          <Component Name="02_10_FxRobot_MbusTcp_DB" />
+        </Instance>
+        <Parameter Name="targetAddr1" Section="Input" Type="Byte" />
+        <Parameter Name="targetAddr2" Section="Input" Type="Byte" />
+        <Parameter Name="targetAddr3" Section="Input" Type="Byte" />
+        <Parameter Name="targetAddr4" Section="Input" Type="Byte" />
+        <Parameter Name="connectId" Section="Input" Type="CONN_OUC" />
+        <Parameter Name="connected_o" Section="Output" Type="Bool" />
+        <Parameter Name="error_o" Section="Output" Type="Bool" />
+      </CallInfo>
+    </Call>
+  </Parts>
+  <Wires>
+    <Wire UId="30">
+      <Powerrail />
+      <NameCon UId="27" Name="en" />
+    </Wire>
+    <Wire UId="31">
+      <IdentCon UId="21" />
+      <NameCon UId="27" Name="targetAddr1" />
+    </Wire>
+    <Wire UId="32">
+      <IdentCon UId="22" />
+      <NameCon UId="27" Name="targetAddr2" />
+    </Wire>
+    <Wire UId="33">
+      <IdentCon UId="23" />
+      <NameCon UId="27" Name="targetAddr3" />
+    </Wire>
+    <Wire UId="34">
+      <IdentCon UId="24" />
+      <NameCon UId="27" Name="targetAddr4" />
+    </Wire>
+    <Wire UId="35">
+      <IdentCon UId="25" />
+      <NameCon UId="27" Name="connectId" />
+    </Wire>
+    <Wire UId="36">
+      <NameCon UId="27" Name="connected_o" />
+      <IdentCon UId="26" />
+    </Wire>
+    <Wire UId="37">
+      <NameCon UId="27" Name="error_o" />
+      <OpenCon UId="29" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="21" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="22" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="23" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="24" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="25" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>Call Robot  ModbusTcp</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="26" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="27" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="急停按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="停止按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="23">
+      <Symbol>
+        <Component Name="急停按钮" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="24">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="25">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="联机模式_HMI_btn" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="26">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_FxPLC" />
+        <Component Name="立即停止" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="27">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="28">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="联机模式_HMI_btn" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="29">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_FxPLC" />
+        <Component Name="暂停" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="30">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="31">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="联机模式_HMI_btn" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="32">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_FxPLC" />
+        <Component Name="继续" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="33">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="34">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="Plus" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>16</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="35">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="36">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>1</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="37">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>2</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="38">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>3</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="39">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>4</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="40">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>5</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="41">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>6</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="42">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>7</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="43">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>13</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="44">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="DintToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="45">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="autoWork_PLAN_ID" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="46">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="人工拖拽_PLAN_ID" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="47">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="一键启动_PLAN_ID" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="48">
+      <Symbol>
+        <Component Name="101_INPUT" />
+        <Component Name="i0.1_循环启动_BTN" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="49">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="ROT_ERR_Pause" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="50">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="人工拖拽ON_HMI_btn" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="51">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="一键回原_HMI_btn" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="52">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="安全信号_机器人启动" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="53">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="Online_Start" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="54">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="Online_CL_Stop" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="55">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="OP_Mode" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="56">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="BitToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="57">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="BitToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>1</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="58">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="BitToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>2</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="59">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="BitToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>3</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="60">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="BitToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>4</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="61">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="BitToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>5</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="62">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="BitToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>6</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="63">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="BitToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>8</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="64">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="BitToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>15</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="65">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="DintToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="66">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="PlcToRot" />
+        <Component Name="DintToRot" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>1</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="67">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="Auto_ROT_Prog_Done" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="68">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="ROT_sts_errorCode" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="69" />
+    <Part Name="Contact" UId="70" />
+    <Part Name="Contact" UId="71">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="72">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="O" UId="73">
+      <TemplateValue Name="Card" Type="Cardinality">3</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="74" />
+    <Part Name="Eq" UId="75">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="76" />
+    <Part Name="Eq" UId="77">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="78" />
+    <Part Name="Eq" UId="79">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="PBox" UId="80" />
+    <Call UId="81">
+      <CallInfo Name="02_20_Robot_Control_v2_1" BlockType="FB">
+        <Instance Scope="GlobalVariable" UId="82">
+          <Component Name="02_20_Robot_Control_v2_DB" />
+        </Instance>
+        <Parameter Name="急停_toPLC_BIT0" Section="Input" Type="Bool" />
+        <Parameter Name="远程运行_toPLC_BIT1" Section="Input" Type="Bool" />
+        <Parameter Name="程序请求_toPLC_BIT2" Section="Input" Type="Bool" />
+        <Parameter Name="程序运行_toPLC_BIT3" Section="Input" Type="Bool" />
+        <Parameter Name="错误状态_toPLC_BIT4" Section="Input" Type="Bool" />
+        <Parameter Name="电机打开状态_toPLC_BIT5" Section="Input" Type="Bool" />
+        <Parameter Name="机器人已暂停_toPLC_BIT6" Section="Input" Type="Bool" />
+        <Parameter Name="机器人可停止_toPLC_BIT7" Section="Input" Type="Bool" />
+        <Parameter Name="需要人工清_toPLC_BIT13" Section="Input" Type="Bool" />
+        <Parameter Name="方案ID状态" Section="Input" Type="DInt" />
+        <Parameter Name="工作方案ID_REQ" Section="Input" Type="DInt" />
+        <Parameter Name="人工拖拽_方案ID" Section="Input" Type="DInt" />
+        <Parameter Name="一键启动_方案ID" Section="Input" Type="DInt" />
+        <Parameter Name="EMG_Btn" Section="Input" Type="Bool" />
+        <Parameter Name="STOP_Btn" Section="Input" Type="Bool" />
+        <Parameter Name="Start_Btn" Section="Input" Type="Bool" />
+        <Parameter Name="Pause_Btn" Section="Input" Type="Bool" />
+        <Parameter Name="人工拖拽_Btn" Section="Input" Type="Bool" />
+        <Parameter Name="一键启动_Btn" Section="Input" Type="Bool" />
+        <Parameter Name="安全信号_机器人启动" Section="Input" Type="Bool" />
+        <Parameter Name="Online_Start" Section="Input" Type="Bool" />
+        <Parameter Name="Online_CL_Stop" Section="Input" Type="Bool" />
+        <Parameter Name="Online_Stop" Section="Input" Type="Bool" />
+        <Parameter Name="Online_Pause" Section="Input" Type="Bool" />
+        <Parameter Name="Online_Continue" Section="Input" Type="Bool" />
+        <Parameter Name="OP_Mode" Section="Input" Type="Int" />
+        <Parameter Name="启动程序_toRBT_BIT0" Section="Output" Type="Bool" />
+        <Parameter Name="停止程序_toRBT_BIT1" Section="Output" Type="Bool" />
+        <Parameter Name="允许运动_toRBT_BIT2" Section="Output" Type="Bool" />
+        <Parameter Name="确认程序_toRBT_BIT3" Section="Output" Type="Bool" />
+        <Parameter Name="清除错误_toRBT_BIT4" Section="Output" Type="Bool" />
+        <Parameter Name="打开电机_toRBT_BIT5" Section="Output" Type="Bool" />
+        <Parameter Name="程序暂停_toRBT_BIT6" Section="Output" Type="Bool" />
+        <Parameter Name="预停止toRBT_BIT8" Section="Output" Type="Bool" />
+        <Parameter Name="请求拖拽_toRBT_BIT15" Section="Output" Type="Bool" />
+        <Parameter Name="方案ID_toRBT" Section="Output" Type="DInt" />
+        <Parameter Name="程序倍率_toRBT" Section="Output" Type="DInt" />
+        <Parameter Name="ROT_Prog_Done" Section="Output" Type="Bool" />
+        <Parameter Name="o_errorCode" Section="Output" Type="Word" />
+      </CallInfo>
+    </Call>
+  </Parts>
+  <Wires>
+    <Wire UId="83">
+      <Powerrail />
+      <NameCon UId="81" Name="en" />
+      <NameCon UId="69" Name="in" />
+      <NameCon UId="70" Name="in" />
+      <NameCon UId="71" Name="in" />
+      <NameCon UId="72" Name="in" />
+      <NameCon UId="74" Name="in" />
+      <NameCon UId="76" Name="in" />
+      <NameCon UId="78" Name="in" />
+    </Wire>
+    <Wire UId="84">
+      <IdentCon UId="21" />
+      <NameCon UId="69" Name="operand" />
+    </Wire>
+    <Wire UId="85">
+      <NameCon UId="69" Name="out" />
+      <NameCon UId="81" Name="EMG_Btn" />
+    </Wire>
+    <Wire UId="86">
+      <IdentCon UId="22" />
+      <NameCon UId="70" Name="operand" />
+    </Wire>
+    <Wire UId="87">
+      <NameCon UId="70" Name="out" />
+      <NameCon UId="73" Name="in1" />
+    </Wire>
+    <Wire UId="88">
+      <IdentCon UId="23" />
+      <NameCon UId="71" Name="operand" />
+    </Wire>
+    <Wire UId="89">
+      <NameCon UId="71" Name="out" />
+      <NameCon UId="73" Name="in2" />
+    </Wire>
+    <Wire UId="90">
+      <IdentCon UId="24" />
+      <NameCon UId="72" Name="operand" />
+    </Wire>
+    <Wire UId="91">
+      <NameCon UId="72" Name="out" />
+      <NameCon UId="73" Name="in3" />
+    </Wire>
+    <Wire UId="92">
+      <NameCon UId="73" Name="out" />
+      <NameCon UId="81" Name="STOP_Btn" />
+    </Wire>
+    <Wire UId="93">
+      <IdentCon UId="25" />
+      <NameCon UId="74" Name="operand" />
+    </Wire>
+    <Wire UId="94">
+      <NameCon UId="74" Name="out" />
+      <NameCon UId="75" Name="pre" />
+    </Wire>
+    <Wire UId="95">
+      <IdentCon UId="26" />
+      <NameCon UId="75" Name="in1" />
+    </Wire>
+    <Wire UId="96">
+      <IdentCon UId="27" />
+      <NameCon UId="75" Name="in2" />
+    </Wire>
+    <Wire UId="97">
+      <NameCon UId="75" Name="out" />
+      <NameCon UId="81" Name="Online_Stop" />
+    </Wire>
+    <Wire UId="98">
+      <IdentCon UId="28" />
+      <NameCon UId="76" Name="operand" />
+    </Wire>
+    <Wire UId="99">
+      <NameCon UId="76" Name="out" />
+      <NameCon UId="77" Name="pre" />
+    </Wire>
+    <Wire UId="100">
+      <IdentCon UId="29" />
+      <NameCon UId="77" Name="in1" />
+    </Wire>
+    <Wire UId="101">
+      <IdentCon UId="30" />
+      <NameCon UId="77" Name="in2" />
+    </Wire>
+    <Wire UId="102">
+      <NameCon UId="77" Name="out" />
+      <NameCon UId="81" Name="Online_Pause" />
+    </Wire>
+    <Wire UId="103">
+      <IdentCon UId="31" />
+      <NameCon UId="78" Name="operand" />
+    </Wire>
+    <Wire UId="104">
+      <NameCon UId="78" Name="out" />
+      <NameCon UId="79" Name="pre" />
+    </Wire>
+    <Wire UId="105">
+      <IdentCon UId="32" />
+      <NameCon UId="79" Name="in1" />
+    </Wire>
+    <Wire UId="106">
+      <IdentCon UId="33" />
+      <NameCon UId="79" Name="in2" />
+    </Wire>
+    <Wire UId="107">
+      <NameCon UId="79" Name="out" />
+      <NameCon UId="80" Name="in" />
+    </Wire>
+    <Wire UId="108">
+      <IdentCon UId="34" />
+      <NameCon UId="80" Name="bit" />
+    </Wire>
+    <Wire UId="109">
+      <NameCon UId="80" Name="out" />
+      <NameCon UId="81" Name="Online_Continue" />
+    </Wire>
+    <Wire UId="110">
+      <IdentCon UId="35" />
+      <NameCon UId="81" Name="急停_toPLC_BIT0" />
+    </Wire>
+    <Wire UId="111">
+      <IdentCon UId="36" />
+      <NameCon UId="81" Name="远程运行_toPLC_BIT1" />
+    </Wire>
+    <Wire UId="112">
+      <IdentCon UId="37" />
+      <NameCon UId="81" Name="程序请求_toPLC_BIT2" />
+    </Wire>
+    <Wire UId="113">
+      <IdentCon UId="38" />
+      <NameCon UId="81" Name="程序运行_toPLC_BIT3" />
+    </Wire>
+    <Wire UId="114">
+      <IdentCon UId="39" />
+      <NameCon UId="81" Name="错误状态_toPLC_BIT4" />
+    </Wire>
+    <Wire UId="115">
+      <IdentCon UId="40" />
+      <NameCon UId="81" Name="电机打开状态_toPLC_BIT5" />
+    </Wire>
+    <Wire UId="116">
+      <IdentCon UId="41" />
+      <NameCon UId="81" Name="机器人已暂停_toPLC_BIT6" />
+    </Wire>
+    <Wire UId="117">
+      <IdentCon UId="42" />
+      <NameCon UId="81" Name="机器人可停止_toPLC_BIT7" />
+    </Wire>
+    <Wire UId="118">
+      <IdentCon UId="43" />
+      <NameCon UId="81" Name="需要人工清_toPLC_BIT13" />
+    </Wire>
+    <Wire UId="119">
+      <IdentCon UId="44" />
+      <NameCon UId="81" Name="方案ID状态" />
+    </Wire>
+    <Wire UId="120">
+      <IdentCon UId="45" />
+      <NameCon UId="81" Name="工作方案ID_REQ" />
+    </Wire>
+    <Wire UId="121">
+      <IdentCon UId="46" />
+      <NameCon UId="81" Name="人工拖拽_方案ID" />
+    </Wire>
+    <Wire UId="122">
+      <IdentCon UId="47" />
+      <NameCon UId="81" Name="一键启动_方案ID" />
+    </Wire>
+    <Wire UId="123">
+      <IdentCon UId="48" />
+      <NameCon UId="81" Name="Start_Btn" />
+    </Wire>
+    <Wire UId="124">
+      <IdentCon UId="49" />
+      <NameCon UId="81" Name="Pause_Btn" />
+    </Wire>
+    <Wire UId="125">
+      <IdentCon UId="50" />
+      <NameCon UId="81" Name="人工拖拽_Btn" />
+    </Wire>
+    <Wire UId="126">
+      <IdentCon UId="51" />
+      <NameCon UId="81" Name="一键启动_Btn" />
+    </Wire>
+    <Wire UId="127">
+      <IdentCon UId="52" />
+      <NameCon UId="81" Name="安全信号_机器人启动" />
+    </Wire>
+    <Wire UId="128">
+      <IdentCon UId="53" />
+      <NameCon UId="81" Name="Online_Start" />
+    </Wire>
+    <Wire UId="129">
+      <IdentCon UId="54" />
+      <NameCon UId="81" Name="Online_CL_Stop" />
+    </Wire>
+    <Wire UId="130">
+      <IdentCon UId="55" />
+      <NameCon UId="81" Name="OP_Mode" />
+    </Wire>
+    <Wire UId="131">
+      <NameCon UId="81" Name="启动程序_toRBT_BIT0" />
+      <IdentCon UId="56" />
+    </Wire>
+    <Wire UId="132">
+      <NameCon UId="81" Name="停止程序_toRBT_BIT1" />
+      <IdentCon UId="57" />
+    </Wire>
+    <Wire UId="133">
+      <NameCon UId="81" Name="允许运动_toRBT_BIT2" />
+      <IdentCon UId="58" />
+    </Wire>
+    <Wire UId="134">
+      <NameCon UId="81" Name="确认程序_toRBT_BIT3" />
+      <IdentCon UId="59" />
+    </Wire>
+    <Wire UId="135">
+      <NameCon UId="81" Name="清除错误_toRBT_BIT4" />
+      <IdentCon UId="60" />
+    </Wire>
+    <Wire UId="136">
+      <NameCon UId="81" Name="打开电机_toRBT_BIT5" />
+      <IdentCon UId="61" />
+    </Wire>
+    <Wire UId="137">
+      <NameCon UId="81" Name="程序暂停_toRBT_BIT6" />
+      <IdentCon UId="62" />
+    </Wire>
+    <Wire UId="138">
+      <NameCon UId="81" Name="预停止toRBT_BIT8" />
+      <IdentCon UId="63" />
+    </Wire>
+    <Wire UId="139">
+      <NameCon UId="81" Name="请求拖拽_toRBT_BIT15" />
+      <IdentCon UId="64" />
+    </Wire>
+    <Wire UId="140">
+      <NameCon UId="81" Name="方案ID_toRBT" />
+      <IdentCon UId="65" />
+    </Wire>
+    <Wire UId="141">
+      <NameCon UId="81" Name="程序倍率_toRBT" />
+      <IdentCon UId="66" />
+    </Wire>
+    <Wire UId="142">
+      <NameCon UId="81" Name="ROT_Prog_Done" />
+      <IdentCon UId="67" />
+    </Wire>
+    <Wire UId="143">
+      <NameCon UId="81" Name="o_errorCode" />
+      <IdentCon UId="68" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="28" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="29" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>HMI 按钮地址，直接在程序中使用</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="2A" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="2B" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="2C" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>CALL FX ROBOT V2</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="2D" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="2E" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="AlwaysTRUE" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="04_00_ARM_Public_DB" />
+        <Component Name="agvData" />
+        <Component Name="input_1x000" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>3</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="23">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="安全信号_机器人启动" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="24" />
+    <Part Name="Contact" UId="25">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="O" UId="26">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="27" />
+  </Parts>
+  <Wires>
+    <Wire UId="28">
+      <Powerrail />
+      <NameCon UId="24" Name="in" />
+      <NameCon UId="25" Name="in" />
+    </Wire>
+    <Wire UId="29">
+      <IdentCon UId="21" />
+      <NameCon UId="24" Name="operand" />
+    </Wire>
+    <Wire UId="30">
+      <NameCon UId="24" Name="out" />
+      <NameCon UId="26" Name="in1" />
+    </Wire>
+    <Wire UId="31">
+      <IdentCon UId="22" />
+      <NameCon UId="25" Name="operand" />
+    </Wire>
+    <Wire UId="32">
+      <NameCon UId="25" Name="out" />
+      <NameCon UId="26" Name="in2" />
+    </Wire>
+    <Wire UId="33">
+      <NameCon UId="26" Name="out" />
+      <NameCon UId="27" Name="in" />
+    </Wire>
+    <Wire UId="34">
+      <IdentCon UId="23" />
+      <NameCon UId="27" Name="operand" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="2F" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="30" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="31" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="32" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="33" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>Robot 状态初始化</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="34" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="35" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="机器人倍率_jog+" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="Plus" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>12</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="23">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="机器人倍率_HMI" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="24">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>5</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="25">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="机器人倍率_HMI" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="26">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="机器人倍率_HMI" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="27">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="Ptmp_机器人倍率缓存" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="28">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="机器人倍率_jog-" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="29">
+      <Symbol>
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="Plus" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>13</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="30">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="机器人倍率_HMI" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="31">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>5</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="32">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="机器人倍率_HMI" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="33">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="机器人倍率_HMI" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="34">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="Ptmp_机器人倍率缓存" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="35" />
+    <Part Name="PBox" UId="36" />
+    <Part Name="Add" UId="37" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="Move" UId="38" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="39" />
+    <Part Name="PBox" UId="40" />
+    <Part Name="Sub" UId="41" DisabledENO="true">
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="Move" UId="42" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="43">
+      <Powerrail />
+      <NameCon UId="35" Name="in" />
+      <NameCon UId="39" Name="in" />
+    </Wire>
+    <Wire UId="44">
+      <IdentCon UId="21" />
+      <NameCon UId="35" Name="operand" />
+    </Wire>
+    <Wire UId="45">
+      <NameCon UId="35" Name="out" />
+      <NameCon UId="36" Name="in" />
+    </Wire>
+    <Wire UId="46">
+      <IdentCon UId="22" />
+      <NameCon UId="36" Name="bit" />
+    </Wire>
+    <Wire UId="47">
+      <NameCon UId="36" Name="out" />
+      <NameCon UId="37" Name="en" />
+      <NameCon UId="38" Name="en" />
+    </Wire>
+    <Wire UId="48">
+      <IdentCon UId="23" />
+      <NameCon UId="37" Name="in1" />
+    </Wire>
+    <Wire UId="49">
+      <IdentCon UId="24" />
+      <NameCon UId="37" Name="in2" />
+    </Wire>
+    <Wire UId="50">
+      <NameCon UId="37" Name="out" />
+      <IdentCon UId="25" />
+    </Wire>
+    <Wire UId="51">
+      <IdentCon UId="26" />
+      <NameCon UId="38" Name="in" />
+    </Wire>
+    <Wire UId="52">
+      <NameCon UId="38" Name="out1" />
+      <IdentCon UId="27" />
+    </Wire>
+    <Wire UId="53">
+      <IdentCon UId="28" />
+      <NameCon UId="39" Name="operand" />
+    </Wire>
+    <Wire UId="54">
+      <NameCon UId="39" Name="out" />
+      <NameCon UId="40" Name="in" />
+    </Wire>
+    <Wire UId="55">
+      <IdentCon UId="29" />
+      <NameCon UId="40" Name="bit" />
+    </Wire>
+    <Wire UId="56">
+      <NameCon UId="40" Name="out" />
+      <NameCon UId="41" Name="en" />
+      <NameCon UId="42" Name="en" />
+    </Wire>
+    <Wire UId="57">
+      <IdentCon UId="30" />
+      <NameCon UId="41" Name="in1" />
+    </Wire>
+    <Wire UId="58">
+      <IdentCon UId="31" />
+      <NameCon UId="41" Name="in2" />
+    </Wire>
+    <Wire UId="59">
+      <NameCon UId="41" Name="out" />
+      <IdentCon UId="32" />
+    </Wire>
+    <Wire UId="60">
+      <IdentCon UId="33" />
+      <NameCon UId="42" Name="in" />
+    </Wire>
+    <Wire UId="61">
+      <NameCon UId="42" Name="out1" />
+      <IdentCon UId="34" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="36" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="37" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="38" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="39" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="3A" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>倍率HMI设置</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="3B" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="3C" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource />
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="3D" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="3E" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="3F" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="40" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="41" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="42" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="43" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="AlwaysTRUE" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>4</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="23">
+      <Symbol>
+        <Component Name="public" />
+        <Component Name="alarm" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="24">
+      <Constant>
+        <ConstantType>Word</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="25">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="26">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="27">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>1</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="28">
+      <Constant>
+        <ConstantValue>T#2s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="29">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>4</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="30">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>6</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="31">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="32">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="33">
+      <Symbol>
+        <Component Name="public" />
+        <Component Name="alarm" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="34">
+      <Constant>
+        <ConstantType>Word</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="35">
+      <Symbol>
+        <Component Name="108_Fx_HMI_DB" />
+        <Component Name="清除错误HMI" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="36">
+      <Symbol>
+        <Component Name="public" />
+        <Component Name="autoTest" />
+        <Component Name="ini" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="37">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="OP_Mode" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="38">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="39">
+      <Symbol>
+        <Component Name="Clock_1Hz" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="40">
+      <Symbol>
+        <Component Name="06_00_UPC_PLC_Public_DB" />
+        <Component Name="UPC_立即停止_on" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="41">
+      <Symbol>
+        <Component Name="public" />
+        <Component Name="autoTest" />
+        <Component Name="autoPro" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="42">
+      <Symbol>
+        <Component Name="06_00_UPC_PLC_Public_DB" />
+        <Component Name="PTMP_指令滤波_end" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="43">
+      <Constant>
+        <ConstantType>UInt</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="44">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="指令反馈_40105" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="45">
+      <Constant>
+        <ConstantType>UInt</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="46">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="OP_Mode" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="47">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="48">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>5</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="49">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="50">
+      <Symbol>
+        <Component Name="02_20_Robot_Control_v2_DB" />
+        <Component Name="OP_Mode" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="51">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>1</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="52">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>55</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="53">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="54">
+      <Symbol>
+        <Component Name="public" />
+        <Component Name="autoTest" />
+        <Component Name="autoPro" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="55">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>3</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="56">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="57">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="58">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>6</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="59">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="60">
+      <Symbol>
+        <Component Name="06_00_UPC_PLC_Public_DB" />
+        <Component Name="PTMP_指令滤波_end" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="61">
+      <Constant>
+        <ConstantType>UInt</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="62">
+      <Symbol>
+        <Component Name="06_00_UPC_PLC_Public_DB" />
+        <Component Name="Plus" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>0</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="63">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>5</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="64">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="65" />
+    <Part Name="Contact" UId="66" />
+    <Part Name="Ne" UId="67">
+      <TemplateValue Name="SrcType" Type="Type">Word</TemplateValue>
+    </Part>
+    <Part Name="O" UId="68">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="69" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="70" />
+    <Part Name="TOF" Version="1.0" UId="71">
+      <Instance Scope="GlobalVariable" UId="72">
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="Timer" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>10</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Instance>
+      <TemplateValue Name="time_type" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="73">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="74" />
+    <Part Name="Move" UId="75" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="76">
+      <TemplateValue Name="SrcType" Type="Type">Word</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="77" />
+    <Part Name="Contact" UId="78" />
+    <Part Name="Ne" UId="79">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="80" />
+    <Part Name="Contact" UId="81" />
+    <Part Name="Contact" UId="82">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Eq" UId="83">
+      <TemplateValue Name="SrcType" Type="Type">UInt</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="84">
+      <TemplateValue Name="SrcType" Type="Type">UInt</TemplateValue>
+    </Part>
+    <Part Name="O" UId="85">
+      <TemplateValue Name="Card" Type="Cardinality">4</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="86">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="87" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="88">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="89" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="90" />
+    <Part Name="Contact" UId="91" />
+    <Part Name="O" UId="92">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="93" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="94">
+      <TemplateValue Name="SrcType" Type="Type">Int</TemplateValue>
+    </Part>
+    <Part Name="Eq" UId="95">
+      <TemplateValue Name="SrcType" Type="Type">UInt</TemplateValue>
+    </Part>
+    <Part Name="PBox" UId="96" />
+    <Part Name="Move" UId="97" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="99">
+      <Powerrail />
+      <NameCon UId="65" Name="in" />
+    </Wire>
+    <Wire UId="100">
+      <IdentCon UId="21" />
+      <NameCon UId="65" Name="operand" />
+    </Wire>
+    <Wire UId="101">
+      <NameCon UId="65" Name="out" />
+      <NameCon UId="66" Name="in" />
+      <NameCon UId="67" Name="pre" />
+      <NameCon UId="70" Name="in" />
+    </Wire>
+    <Wire UId="102">
+      <IdentCon UId="22" />
+      <NameCon UId="66" Name="operand" />
+    </Wire>
+    <Wire UId="103">
+      <NameCon UId="66" Name="out" />
+      <NameCon UId="68" Name="in1" />
+    </Wire>
+    <Wire UId="104">
+      <IdentCon UId="23" />
+      <NameCon UId="67" Name="in1" />
+    </Wire>
+    <Wire UId="105">
+      <IdentCon UId="24" />
+      <NameCon UId="67" Name="in2" />
+    </Wire>
+    <Wire UId="106">
+      <NameCon UId="67" Name="out" />
+      <NameCon UId="68" Name="in2" />
+    </Wire>
+    <Wire UId="107">
+      <NameCon UId="68" Name="out" />
+      <NameCon UId="69" Name="en" />
+    </Wire>
+    <Wire UId="108">
+      <IdentCon UId="25" />
+      <NameCon UId="69" Name="in" />
+    </Wire>
+    <Wire UId="109">
+      <NameCon UId="69" Name="out1" />
+      <IdentCon UId="26" />
+    </Wire>
+    <Wire UId="110">
+      <IdentCon UId="27" />
+      <NameCon UId="70" Name="operand" />
+    </Wire>
+    <Wire UId="111">
+      <NameCon UId="70" Name="out" />
+      <NameCon UId="71" Name="IN" />
+    </Wire>
+    <Wire UId="112">
+      <IdentCon UId="28" />
+      <NameCon UId="71" Name="PT" />
+    </Wire>
+    <Wire UId="113">
+      <NameCon UId="71" Name="Q" />
+      <NameCon UId="73" Name="in" />
+    </Wire>
+    <Wire UId="114">
+      <NameCon UId="71" Name="ET" />
+      <OpenCon UId="98" />
+    </Wire>
+    <Wire UId="115">
+      <IdentCon UId="29" />
+      <NameCon UId="73" Name="operand" />
+    </Wire>
+    <Wire UId="116">
+      <NameCon UId="73" Name="out" />
+      <NameCon UId="74" Name="in" />
+      <NameCon UId="76" Name="pre" />
+      <NameCon UId="90" Name="in" />
+      <NameCon UId="91" Name="in" />
+      <NameCon UId="94" Name="pre" />
+    </Wire>
+    <Wire UId="117">
+      <IdentCon UId="30" />
+      <NameCon UId="74" Name="operand" />
+    </Wire>
+    <Wire UId="118">
+      <NameCon UId="74" Name="out" />
+      <NameCon UId="75" Name="en" />
+    </Wire>
+    <Wire UId="119">
+      <IdentCon UId="31" />
+      <NameCon UId="75" Name="in" />
+    </Wire>
+    <Wire UId="120">
+      <NameCon UId="75" Name="out1" />
+      <IdentCon UId="32" />
+    </Wire>
+    <Wire UId="121">
+      <IdentCon UId="33" />
+      <NameCon UId="76" Name="in1" />
+    </Wire>
+    <Wire UId="122">
+      <IdentCon UId="34" />
+      <NameCon UId="76" Name="in2" />
+    </Wire>
+    <Wire UId="123">
+      <NameCon UId="76" Name="out" />
+      <NameCon UId="77" Name="in" />
+      <NameCon UId="78" Name="in" />
+      <NameCon UId="79" Name="pre" />
+      <NameCon UId="82" Name="in" />
+    </Wire>
+    <Wire UId="124">
+      <IdentCon UId="35" />
+      <NameCon UId="77" Name="operand" />
+    </Wire>
+    <Wire UId="125">
+      <NameCon UId="77" Name="out" />
+      <NameCon UId="85" Name="in1" />
+    </Wire>
+    <Wire UId="126">
+      <IdentCon UId="36" />
+      <NameCon UId="78" Name="operand" />
+    </Wire>
+    <Wire UId="127">
+      <NameCon UId="78" Name="out" />
+      <NameCon UId="85" Name="in2" />
+    </Wire>
+    <Wire UId="128">
+      <IdentCon UId="37" />
+      <NameCon UId="79" Name="in1" />
+    </Wire>
+    <Wire UId="129">
+      <IdentCon UId="38" />
+      <NameCon UId="79" Name="in2" />
+    </Wire>
+    <Wire UId="130">
+      <NameCon UId="79" Name="out" />
+      <NameCon UId="80" Name="in" />
+    </Wire>
+    <Wire UId="131">
+      <IdentCon UId="39" />
+      <NameCon UId="80" Name="operand" />
+    </Wire>
+    <Wire UId="132">
+      <NameCon UId="80" Name="out" />
+      <NameCon UId="81" Name="in" />
+    </Wire>
+    <Wire UId="133">
+      <IdentCon UId="40" />
+      <NameCon UId="81" Name="operand" />
+    </Wire>
+    <Wire UId="134">
+      <NameCon UId="81" Name="out" />
+      <NameCon UId="85" Name="in3" />
+    </Wire>
+    <Wire UId="135">
+      <IdentCon UId="41" />
+      <NameCon UId="82" Name="operand" />
+    </Wire>
+    <Wire UId="136">
+      <NameCon UId="82" Name="out" />
+      <NameCon UId="83" Name="pre" />
+    </Wire>
+    <Wire UId="137">
+      <IdentCon UId="42" />
+      <NameCon UId="83" Name="in1" />
+    </Wire>
+    <Wire UId="138">
+      <IdentCon UId="43" />
+      <NameCon UId="83" Name="in2" />
+    </Wire>
+    <Wire UId="139">
+      <NameCon UId="83" Name="out" />
+      <NameCon UId="84" Name="pre" />
+    </Wire>
+    <Wire UId="140">
+      <IdentCon UId="44" />
+      <NameCon UId="84" Name="in1" />
+    </Wire>
+    <Wire UId="141">
+      <IdentCon UId="45" />
+      <NameCon UId="84" Name="in2" />
+    </Wire>
+    <Wire UId="142">
+      <NameCon UId="84" Name="out" />
+      <NameCon UId="85" Name="in4" />
+    </Wire>
+    <Wire UId="143">
+      <NameCon UId="85" Name="out" />
+      <NameCon UId="86" Name="pre" />
+      <NameCon UId="88" Name="pre" />
+    </Wire>
+    <Wire UId="144">
+      <IdentCon UId="46" />
+      <NameCon UId="86" Name="in1" />
+    </Wire>
+    <Wire UId="145">
+      <IdentCon UId="47" />
+      <NameCon UId="86" Name="in2" />
+    </Wire>
+    <Wire UId="146">
+      <NameCon UId="86" Name="out" />
+      <NameCon UId="87" Name="en" />
+    </Wire>
+    <Wire UId="147">
+      <IdentCon UId="48" />
+      <NameCon UId="87" Name="in" />
+    </Wire>
+    <Wire UId="148">
+      <NameCon UId="87" Name="out1" />
+      <IdentCon UId="49" />
+    </Wire>
+    <Wire UId="149">
+      <IdentCon UId="50" />
+      <NameCon UId="88" Name="in1" />
+    </Wire>
+    <Wire UId="150">
+      <IdentCon UId="51" />
+      <NameCon UId="88" Name="in2" />
+    </Wire>
+    <Wire UId="151">
+      <NameCon UId="88" Name="out" />
+      <NameCon UId="89" Name="en" />
+    </Wire>
+    <Wire UId="152">
+      <IdentCon UId="52" />
+      <NameCon UId="89" Name="in" />
+    </Wire>
+    <Wire UId="153">
+      <NameCon UId="89" Name="out1" />
+      <IdentCon UId="53" />
+    </Wire>
+    <Wire UId="154">
+      <IdentCon UId="54" />
+      <NameCon UId="90" Name="operand" />
+    </Wire>
+    <Wire UId="155">
+      <NameCon UId="90" Name="out" />
+      <NameCon UId="92" Name="in1" />
+    </Wire>
+    <Wire UId="156">
+      <IdentCon UId="55" />
+      <NameCon UId="91" Name="operand" />
+    </Wire>
+    <Wire UId="157">
+      <NameCon UId="91" Name="out" />
+      <NameCon UId="92" Name="in2" />
+    </Wire>
+    <Wire UId="158">
+      <NameCon UId="92" Name="out" />
+      <NameCon UId="93" Name="en" />
+    </Wire>
+    <Wire UId="159">
+      <IdentCon UId="56" />
+      <NameCon UId="93" Name="in" />
+    </Wire>
+    <Wire UId="160">
+      <NameCon UId="93" Name="out1" />
+      <IdentCon UId="57" />
+    </Wire>
+    <Wire UId="161">
+      <IdentCon UId="58" />
+      <NameCon UId="94" Name="in1" />
+    </Wire>
+    <Wire UId="162">
+      <IdentCon UId="59" />
+      <NameCon UId="94" Name="in2" />
+    </Wire>
+    <Wire UId="163">
+      <NameCon UId="94" Name="out" />
+      <NameCon UId="95" Name="pre" />
+    </Wire>
+    <Wire UId="164">
+      <IdentCon UId="60" />
+      <NameCon UId="95" Name="in1" />
+    </Wire>
+    <Wire UId="165">
+      <IdentCon UId="61" />
+      <NameCon UId="95" Name="in2" />
+    </Wire>
+    <Wire UId="166">
+      <NameCon UId="95" Name="out" />
+      <NameCon UId="96" Name="in" />
+    </Wire>
+    <Wire UId="167">
+      <IdentCon UId="62" />
+      <NameCon UId="96" Name="bit" />
+    </Wire>
+    <Wire UId="168">
+      <NameCon UId="96" Name="out" />
+      <NameCon UId="97" Name="en" />
+    </Wire>
+    <Wire UId="169">
+      <IdentCon UId="63" />
+      <NameCon UId="97" Name="in" />
+    </Wire>
+    <Wire UId="170">
+      <NameCon UId="97" Name="out1" />
+      <IdentCon UId="64" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="44" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="45" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text> 远程运行信号为0 后，延时2秒将状态变为0</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="46" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="47" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="48" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>机器人状态反馈(程序运行时)   除系统级别报警外，其它待机状态基本都为5, </Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="49" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="4A" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>3</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>4</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="23">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>3</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="24">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="25">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>4</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="26">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>6</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="27">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>4</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="28">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="29">
+      <Symbol>
+        <Component Name="02_11_PLC_RoT_Mbus交互_DB" />
+        <Component Name="FX_MBUS_TCP" />
+        <Component Name="RotToPlc" />
+        <Component Name="BitToPlc" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>1</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="30">
+      <Constant>
+        <ConstantValue>T#2s</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="31">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="32">
+      <Symbol>
+        <Component Name="06_11_PLC_UPC_交互_DB" />
+        <Component Name="to_UPC" />
+        <Component Name="机器人状态_40104" />
+      </Symbol>
+    </Access>
+    <Part Name="Contact" UId="33">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="34" />
+    <Part Name="Move" UId="35" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="36">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="Contact" UId="37" />
+    <Part Name="Move" UId="38" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="39">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="TON" Version="1.0" UId="40">
+      <Instance Scope="GlobalVariable" UId="41">
+        <Component Name="02_00_Robot_Public_DB" />
+        <Component Name="Timer" AccessModifier="Array">
+          <Access Scope="LiteralConstant">
+            <Constant>
+              <ConstantType>DInt</ConstantType>
+              <ConstantValue>11</ConstantValue>
+            </Constant>
+          </Access>
+        </Component>
+      </Instance>
+      <TemplateValue Name="time_type" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="42" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="44">
+      <Powerrail />
+      <NameCon UId="33" Name="in" />
+    </Wire>
+    <Wire UId="45">
+      <IdentCon UId="21" />
+      <NameCon UId="33" Name="operand" />
+    </Wire>
+    <Wire UId="46">
+      <NameCon UId="33" Name="out" />
+      <NameCon UId="34" Name="in" />
+      <NameCon UId="36" Name="in" />
+      <NameCon UId="39" Name="in" />
+    </Wire>
+    <Wire UId="47">
+      <IdentCon UId="22" />
+      <NameCon UId="34" Name="operand" />
+    </Wire>
+    <Wire UId="48">
+      <NameCon UId="34" Name="out" />
+      <NameCon UId="35" Name="en" />
+    </Wire>
+    <Wire UId="49">
+      <IdentCon UId="23" />
+      <NameCon UId="35" Name="in" />
+    </Wire>
+    <Wire UId="50">
+      <NameCon UId="35" Name="out1" />
+      <IdentCon UId="24" />
+    </Wire>
+    <Wire UId="51">
+      <IdentCon UId="25" />
+      <NameCon UId="36" Name="operand" />
+    </Wire>
+    <Wire UId="52">
+      <NameCon UId="36" Name="out" />
+      <NameCon UId="37" Name="in" />
+    </Wire>
+    <Wire UId="53">
+      <IdentCon UId="26" />
+      <NameCon UId="37" Name="operand" />
+    </Wire>
+    <Wire UId="54">
+      <NameCon UId="37" Name="out" />
+      <NameCon UId="38" Name="en" />
+    </Wire>
+    <Wire UId="55">
+      <IdentCon UId="27" />
+      <NameCon UId="38" Name="in" />
+    </Wire>
+    <Wire UId="56">
+      <NameCon UId="38" Name="out1" />
+      <IdentCon UId="28" />
+    </Wire>
+    <Wire UId="57">
+      <IdentCon UId="29" />
+      <NameCon UId="39" Name="operand" />
+    </Wire>
+    <Wire UId="58">
+      <NameCon UId="39" Name="out" />
+      <NameCon UId="40" Name="IN" />
+    </Wire>
+    <Wire UId="59">
+      <IdentCon UId="30" />
+      <NameCon UId="40" Name="PT" />
+    </Wire>
+    <Wire UId="60">
+      <NameCon UId="40" Name="Q" />
+      <NameCon UId="42" Name="en" />
+    </Wire>
+    <Wire UId="61">
+      <NameCon UId="40" Name="ET" />
+      <OpenCon UId="43" />
+    </Wire>
+    <Wire UId="62">
+      <IdentCon UId="31" />
+      <NameCon UId="42" Name="in" />
+    </Wire>
+    <Wire UId="63">
+      <NameCon UId="42" Name="out1" />
+      <IdentCon UId="32" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="4B" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="4C" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="4D" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="4E" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="4F" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text>机器人状态反馈(程序非运行时)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="50" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="51" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource />
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="52" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="53" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="54" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="55" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="56" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="57" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="58" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource />
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="59" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="5A" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="5B" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="5C" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="5D" CompositionName="Items">
+                <AttributeList>
+                  <Culture>zh-CN</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+              <MultilingualTextItem ID="5E" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <MultilingualText ID="5F" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="60" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="61" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.FC>
+</Document>

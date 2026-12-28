@@ -1,0 +1,1761 @@
+
+########## FILE: 01_00_AutoRun__FC_1100.xml ##########
+BLOCK 01_00_AutoRun [1100] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [] 
+
+--- N2 [机器人使能（强制）] 
+  26 Ne SrcType=DInt | IN: pre<-RAIL in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-103 | OUT: out->27.pre
+  27 Ne SrcType=DInt | IN: pre<-26.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-0 | OUT: out->28.in
+  28 SCoil | IN: in<-27.out operand<-102_OUTPUT.Q0.5_机器人EMG_REL | OUT: 
+
+--- N3 [暂停恢复] 
+  27 Contact NEG | IN: in<-RAIL operand<-101_INPUT.i0.6_BTN_暂停_i | OUT: out->28.in
+  28 PBox | IN: in<-27.out bit<-01_00_AutoRun_Public_DB.Plus[16] | OUT: out->29.in
+  29 SCoil | IN: in<-28.out operand<-01_00_AutoRun_Public_DB.系统暂停ing | OUT: 
+  30 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.继续_HMI_btn | OUT: out->31.in
+  31 Contact | IN: in<-30.out operand<-101_INPUT.i0.6_BTN_暂停_i | OUT: out->32.in
+  32 RCoil | IN: in<-31.out operand<-01_00_AutoRun_Public_DB.系统暂停ing | OUT: 
+
+--- N4 [开机工作模式不为2，则默认设为2，] 
+  26 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->27.in out->29.en
+  27 RCoil | IN: in<-26.out operand<-108_Fx_HMI_DB.平移模组权限toRBT_HMI | OUT: out->28.in
+  28 RCoil | IN: in<-27.out operand<-108_Fx_HMI_DB.联机模式_HMI_btn | OUT: 
+  29 Move | IN: en<-26.out in<-0 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+
+--- N5 [在线模式，状态初始化+机器人平移模组权限+机器人开洗碗机门] 
+  46 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->47.in out->50.in out->51.in out->57.in out->61.en out->62.en
+  47 Contact NEG | IN: in<-46.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[8] | OUT: out->48.in
+  48 Contact NEG | IN: in<-47.out operand<-108_Fx_HMI_DB.平移模组权限toRBT_HMI | OUT: out->49.en
+  49 Move | IN: en<-48.out in<-01_00_AutoRun_Public_DB.模组位置AUTO_CMD | OUT: out1->01_00_AutoRun_Public_DB.直线模组.CMDtoPLC out2->108_Fx_HMI_DB.OffLine_CMDtoPLC
+  50 Contact | IN: in<-46.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[8] | OUT: out->52.in1
+  51 Contact | IN: in<-46.out operand<-108_Fx_HMI_DB.平移模组权限toRBT_HMI | OUT: out->52.in2
+  52 O | IN: in1<-50.out in2<-51.out | OUT: out->53.pre out->54.pre
+  53 Eq SrcType=Int | IN: pre<-52.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-20 | OUT: out->55.in1
+  54 Eq SrcType=DInt | IN: pre<-52.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[0] in2<-6 | OUT: out->55.in2
+  55 O | IN: in1<-53.out in2<-54.out | OUT: out->56.en
+  56 Move | IN: en<-55.out in<-01_00_AutoRun_Public_DB.模组位置RBT_CMD | OUT: out1->01_00_AutoRun_Public_DB.直线模组.CMDtoPLC out2->108_Fx_HMI_DB.OffLine_CMDtoPLC
+  57 Contact | IN: in<-46.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[9] | OUT: out->58.pre
+  58 Eq SrcType=Int | IN: pre<-57.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-20 | OUT: out->59.in
+  59 PBox | IN: in<-58.out bit<-01_00_AutoRun_Public_DB.Plus[14] | OUT: out->60.in
+  60 SCoil | IN: in<-59.out operand<-01_00_AutoRun_Public_DB.AUTO_洗碗机门open | OUT: 
+  61 Move | IN: en<-46.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] | OUT: out1->01_00_AutoRun_Public_DB.机器人姿态反馈
+  62 Move | IN: en<-46.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[3] | OUT: out1->01_00_AutoRun_Public_DB.模组位置RBT_CMD
+
+--- N6 [手动模式] 
+  31 Ne SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->32.in out->34.en out->35.en
+  32 Contact NEG | IN: in<-31.out operand<-AlwaysTRUE | OUT: out->33.en
+  33 Move | IN: en<-32.out in<-108_Fx_HMI_DB.OffLine_CMDtoPLC | OUT: out1->01_00_AutoRun_Public_DB.直线模组.CMDtoPLC
+  34 Move | IN: en<-31.out in<-0 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+  35 Move | IN: en<-31.out in<-108_Fx_HMI_DB.OffLine_CMDtoPLC | OUT: out1->01_00_AutoRun_Public_DB.直线模组.CMDtoPLC out2->01_00_AutoRun_Public_DB.模组位置AUTO_CMD
+
+--- N7 [平移模组CMD TO 模组POS序号] 
+  27 Ge SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.直线模组.CMDtoPLC in2<-0 | OUT: out->28.pre
+  28 Le SrcType=Int | IN: pre<-27.out in1<-01_00_AutoRun_Public_DB.直线模组.CMDtoPLC in2<-99 | OUT: out->29.en
+  29 Move | IN: en<-28.out in<-01_00_AutoRun_Public_DB.直线模组.CMDtoPLC | OUT: out1->01_00_AutoRun_Public_DB.直线模组.目标编号
+
+--- N8 [开始按钮地址映射] 
+  23 Contact | IN: in<-RAIL operand<-101_INPUT.i0.0 | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-01_00_AutoRun_Public_DB.BTN_ST | OUT: 
+
+--- N9 [STEP=0    AUTO READY +机器人EMG OFF + AUTOMODE ON] 
+  56 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-0 | OUT: out->57.in out->64.in out->69.in out->75.in
+  57 Contact | IN: in<-56.out operand<-01_00_AutoRun_Public_DB.BTN_ST | OUT: out->58.IN
+  58 TON inst=01_00_AutoRun_Public_DB.Timer[0] | IN: IN<-57.out PT<-T#2s | OUT: Q->60.in ET->OPEN
+  60 NBox | IN: in<-58.Q bit<-01_00_AutoRun_Public_DB.Plus[3] | OUT: out->61.in out->63.en
+  61 SCoil | IN: in<-60.out operand<-01_00_AutoRun_Public_DB.BTN_CFM_ON | OUT: out->62.in
+  62 SCoil | IN: in<-61.out operand<-01_00_AutoRun_Public_DB.AUTO_ReadyOn | OUT: 
+  63 Move | IN: en<-60.out in<-1 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+  64 Contact | IN: in<-56.out operand<-108_Fx_HMI_DB.AUTO_RUN.Ready | OUT: out->65.in
+  65 PBox | IN: in<-64.out bit<-01_00_AutoRun_Public_DB.Plus[2] | OUT: out->66.in out->67.in out->68.en
+  66 SCoil | IN: in<-65.out operand<-01_00_AutoRun_Public_DB.AUTO_ReadyOn | OUT: 
+  67 SCoil | IN: in<-65.out operand<-01_00_AutoRun_Public_DB.BTN_CFM_ON | OUT: 
+  68 Move | IN: en<-65.out in<-1 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+  69 Contact | IN: in<-56.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[3] | OUT: out->70.in
+  70 Contact | IN: in<-69.out operand<-Clock_1Hz | OUT: out->71.in out->73.in
+  71 PBox | IN: in<-70.out bit<-01_00_AutoRun_Public_DB.Plus[12] | OUT: out->72.in
+  72 SCoil | IN: in<-71.out operand<-02_20_Robot_Control_v2_DB.Online_Stop | OUT: 
+  73 NBox | IN: in<-70.out bit<-01_00_AutoRun_Public_DB.Plus[13] | OUT: out->74.in
+  74 RCoil | IN: in<-73.out operand<-02_20_Robot_Control_v2_DB.Online_Stop | OUT: 
+  75 Contact | IN: in<-56.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[0] | OUT: out->76.pre out->77.pre
+  76 Eq SrcType=DInt | IN: pre<-75.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-103 | OUT: out->78.in1
+  77 Eq SrcType=DInt | IN: pre<-75.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-0 | OUT: out->78.in2
+  78 O | IN: in1<-76.out in2<-77.out | OUT: out->79.IN
+  79 TON inst=01_00_AutoRun_Public_DB.Timer[6] | IN: IN<-78.out PT<-T#30s | OUT: Q->81.in ET->OPEN
+  81 RCoil | IN: in<-79.Q operand<-102_OUTPUT.Q0.5_机器人EMG_REL | OUT: 
+  82 Contact | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.AUTO_ReadyOn | OUT: out->83.in
+  83 Contact | IN: in<-82.out operand<-01_00_AutoRun_Public_DB.BTN_CFM_ON | OUT: out->84.in out->86.in
+  84 Contact | IN: in<-83.out operand<-01_00_AutoRun_Public_DB.BTN_ST | OUT: out->85.in
+  85 Coil | IN: in<-84.out operand<-01_00_AutoRun_Public_DB.AUTO_Start | OUT: 
+  86 PBox | IN: in<-83.out bit<-01_00_AutoRun_Public_DB.Plus[5] | OUT: out->87.in out->88.in
+  87 SCoil | IN: in<-86.out operand<-102_OUTPUT.Q0.5_机器人EMG_REL | OUT: 
+  88 SCoil | IN: in<-86.out operand<-108_Fx_HMI_DB.联机模式_HMI_btn | OUT: 
+
+--- N10 [STEP=1 READY HOLDING TIME OFF + MANU RESET ] 
+  50 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->51.pre
+  51 Eq SrcType=Int | IN: pre<-50.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-1 | OUT: out->52.IN
+  52 TON inst=01_00_AutoRun_Public_DB.Timer[1] | IN: IN<-51.out PT<-T#30S | OUT: Q->61.in1 ET->OPEN
+  54 Contact | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.BTN_ST | OUT: out->55.IN
+  55 TON inst=01_00_AutoRun_Public_DB.Timer[2] | IN: IN<-54.out PT<-T#10S | OUT: Q->61.in2 ET->OPEN
+  57 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.AUTO_RUN.Stop | OUT: out->61.in3
+  58 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->61.in4
+  59 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-1 | OUT: out->60.in
+  60 PBox | IN: in<-59.out bit<-01_00_AutoRun_Public_DB.Plus[15] | OUT: out->61.in5
+  61 O | IN: in1<-52.Q in2<-55.Q in3<-57.out in4<-58.out in5<-60.out | OUT: out->62.in out->65.pre out->71.en
+  62 RCoil | IN: in<-61.out operand<-01_00_AutoRun_Public_DB.AUTO_ReadyOn | OUT: out->63.in
+  63 RCoil | IN: in<-62.out operand<-01_00_AutoRun_Public_DB.BTN_CFM_ON | OUT: out->64.in
+  64 RCoil | IN: in<-63.out operand<-01_00_AutoRun_Public_DB.AUTO_Running | OUT: 
+  65 Eq SrcType=Int | IN: pre<-61.out in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->66.pre
+  66 Eq SrcType=Int | IN: pre<-65.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-1 | OUT: out->67.pre out->68.pre
+  67 Eq SrcType=DInt | IN: pre<-66.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-103 | OUT: out->69.in1
+  68 Eq SrcType=DInt | IN: pre<-66.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-0 | OUT: out->69.in2
+  69 O | IN: in1<-67.out in2<-68.out | OUT: out->70.in
+  70 RCoil | IN: in<-69.out operand<-102_OUTPUT.Q0.5_机器人EMG_REL | OUT: 
+  71 Move | IN: en<-61.out in<-0 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS out2->01_00_AutoRun_Public_DB.直线模组.CMDtoPLC out3->01_00_AutoRun_Public_DB.模组位置AUTO_CMD out4->108_Fx_HMI_DB.OffLine_CMDtoPLC
+
+--- N11 [auto 确认开始 STEP=1] 
+  35 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->36.pre
+  36 Eq SrcType=Int | IN: pre<-35.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-1 | OUT: out->37.in
+  37 Contact | IN: in<-36.out operand<-01_00_AutoRun_Public_DB.AUTO_ReadyOn | OUT: out->38.in out->39.in out->40.in
+  38 Contact | IN: in<-37.out operand<-01_00_AutoRun_Public_DB.AUTO_Start | OUT: out->42.in1
+  39 Contact | IN: in<-37.out operand<-108_Fx_HMI_DB.AUTO_RUN.Start | OUT: out->42.in2
+  40 Contact | IN: in<-37.out operand<-108_Fx_HMI_DB.AUTO_RUN.Holding | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-Clock_1Hz | OUT: out->42.in3
+  42 O | IN: in1<-38.out in2<-39.out in3<-41.out | OUT: out->43.in out->46.en
+  43 RCoil | IN: in<-42.out operand<-01_00_AutoRun_Public_DB.AUTO_ReadyOn | OUT: out->44.in
+  44 RCoil | IN: in<-43.out operand<-01_00_AutoRun_Public_DB.BTN_CFM_ON | OUT: out->45.in
+  45 SCoil | IN: in<-44.out operand<-01_00_AutoRun_Public_DB.AUTO_Running | OUT: 
+  46 Move | IN: en<-42.out in<-5 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+
+--- N12 [ STEP=5 自动门打开] 
+  36 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->37.in
+  37 Contact | IN: in<-36.out operand<-01_00_AutoRun_Public_DB.AUTO_Running | OUT: out->38.pre
+  38 Eq SrcType=Int | IN: pre<-37.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-5 | OUT: out->39.in out->41.IN out->45.in
+  39 PBox | IN: in<-38.out bit<-01_00_AutoRun_Public_DB.Plus[6] | OUT: out->40.in
+  40 SCoil | IN: in<-39.out operand<-05_00_Public_DB.开合门_Open_Auto_i | OUT: 
+  41 TON inst=01_00_AutoRun_Public_DB.Timer[3] | IN: IN<-38.out PT<-T#3S | OUT: Q->43.in ET->OPEN
+  43 PBox | IN: in<-41.Q bit<-01_00_AutoRun_Public_DB.Plus[7] | OUT: out->44.in
+  44 SCoil | IN: in<-43.out operand<-05_00_Public_DB.卷帘门_Open_Auto_i | OUT: 
+  45 Contact | IN: in<-38.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[0] | OUT: out->46.in
+  46 Contact | IN: in<-45.out operand<-05_00_Public_DB.开合门_Opened | OUT: out->47.in
+  47 Contact | IN: in<-46.out operand<-05_00_Public_DB.卷帘门_Opened | OUT: out->48.en
+  48 Move | IN: en<-47.out in<-10 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+
+--- N13 [STEP=10 平移模组伸出+机器人启动] 
+  37 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->38.in
+  38 Contact | IN: in<-37.out operand<-01_00_AutoRun_Public_DB.AUTO_Running | OUT: out->39.pre
+  39 Eq SrcType=Int | IN: pre<-38.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-10 | OUT: out->40.in out->41.pre out->43.pre
+  40 SCoil | IN: in<-39.out operand<-02_20_Robot_Control_v2_DB.Online_Start | OUT: 
+  41 Ne SrcType=Int | IN: pre<-39.out in1<-01_00_AutoRun_Public_DB.直线模组.位置编号反馈 in2<-2 | OUT: out->42.en
+  42 Move | IN: en<-41.out in<-2 | OUT: out1->01_00_AutoRun_Public_DB.模组位置AUTO_CMD
+  43 Eq SrcType=Int | IN: pre<-39.out in1<-01_00_AutoRun_Public_DB.直线模组.位置编号反馈 in2<-2 | OUT: out->44.in
+  44 Contact | IN: in<-43.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[3] | OUT: out->45.in
+  45 RCoil | IN: in<-44.out operand<-02_20_Robot_Control_v2_DB.Online_Start | OUT: out->46.en
+  46 Move | IN: en<-45.out in<-15 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+
+--- N14 [STEP=15 等待机器人展开到半折叠，关闭开合门] 
+  34 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->35.in
+  35 Contact | IN: in<-34.out operand<-01_00_AutoRun_Public_DB.AUTO_Running | OUT: out->36.pre
+  36 Eq SrcType=Int | IN: pre<-35.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-15 | OUT: out->37.pre out->41.in
+  37 Eq SrcType=DInt | IN: pre<-36.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-101 | OUT: out->38.in
+  38 PBox | IN: in<-37.out bit<-01_00_AutoRun_Public_DB.Plus[8] | OUT: out->39.in out->40.in
+  39 SCoil | IN: in<-38.out operand<-05_00_Public_DB.开合门_Close_Auto_i | OUT: 
+  40 SCoil | IN: in<-38.out operand<-01_00_AutoRun_Public_DB.AUTO_洗碗机门open | OUT: 
+  41 Contact | IN: in<-36.out operand<-05_00_Public_DB.开合门_Closed | OUT: out->42.en
+  42 Move | IN: en<-41.out in<-20 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+
+--- N15 [STEP=20 robot working +  等待机器人结束工作，半折叠，打开开合门] 
+  33 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->34.in
+  34 Contact | IN: in<-33.out operand<-01_00_AutoRun_Public_DB.AUTO_Running | OUT: out->35.pre
+  35 Eq SrcType=Int | IN: pre<-34.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-20 | OUT: out->36.pre out->39.in
+  36 Eq SrcType=DInt | IN: pre<-35.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-102 | OUT: out->37.in
+  37 PBox | IN: in<-36.out bit<-01_00_AutoRun_Public_DB.Plus[9] | OUT: out->38.in
+  38 SCoil | IN: in<-37.out operand<-05_00_Public_DB.开合门_Open_Auto_i | OUT: 
+  39 Contact | IN: in<-35.out operand<-05_00_Public_DB.开合门_Opened | OUT: out->40.en
+  40 Move | IN: en<-39.out in<-25 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+
+--- N16 [STEP=25   等待机器人完全收拢，缩回平移模组 +机器人停止] 
+  48 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->49.in
+  49 Contact | IN: in<-48.out operand<-01_00_AutoRun_Public_DB.AUTO_Running | OUT: out->55.in1
+  50 Eq SrcType=DInt | IN: pre<-RAIL in1<-02_20_Robot_Control_v2_DB.方案ID状态 in2<-02_20_Robot_Control_v2_DB.一键启动_方案ID | OUT: out->51.in
+  51 Contact | IN: in<-50.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Auto_Mode_ON | OUT: out->52.in
+  52 Contact | IN: in<-51.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[0] | OUT: out->53.in
+  53 Contact | IN: in<-52.out operand<-05_00_Public_DB.开合门_Opened | OUT: out->54.in
+  54 Contact | IN: in<-53.out operand<-05_00_Public_DB.卷帘门_Opened | OUT: out->55.in2
+  55 O | IN: in1<-49.out in2<-54.out | OUT: out->56.pre
+  56 Eq SrcType=Int | IN: pre<-55.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-25 | OUT: out->57.pre out->60.pre
+  57 Eq SrcType=DInt | IN: pre<-56.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-103 | OUT: out->58.pre
+  58 Ne SrcType=Int | IN: pre<-57.out in1<-01_00_AutoRun_Public_DB.直线模组.位置编号反馈 in2<-1 | OUT: out->59.en
+  59 Move | IN: en<-58.out in<-1 | OUT: out1->01_00_AutoRun_Public_DB.模组位置AUTO_CMD
+  60 Eq SrcType=Int | IN: pre<-56.out in1<-01_00_AutoRun_Public_DB.直线模组.位置编号反馈 in2<-1 | OUT: out->61.en
+  61 Move | IN: en<-60.out in<-30 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+  62 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.一键回原_HMI_btn | OUT: out->63.in
+  63 PBox | IN: in<-62.out bit<-01_00_AutoRun_Public_DB.Plus[17] | OUT: out->64.en out->65.in
+  64 Move | IN: en<-63.out in<-25 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+  65 SCoil | IN: in<-63.out operand<-102_OUTPUT.Q0.5_机器人EMG_REL | OUT: out->66.in
+  66 SCoil | IN: in<-65.out operand<-108_Fx_HMI_DB.联机模式_HMI_btn | OUT: 
+
+--- N17 [STEP=30   关闭自动门+END] 
+  45 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->46.pre
+  46 Eq SrcType=Int | IN: pre<-45.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-30 | OUT: out->47.in out->49.IN out->53.in out->65.pre
+  47 PBox | IN: in<-46.out bit<-01_00_AutoRun_Public_DB.Plus[10] | OUT: out->48.in
+  48 SCoil | IN: in<-47.out operand<-05_00_Public_DB.开合门_Close_Auto_i | OUT: 
+  49 TON inst=01_00_AutoRun_Public_DB.Timer[4] | IN: IN<-46.out PT<-T#3S | OUT: Q->51.in ET->OPEN
+  51 PBox | IN: in<-49.Q bit<-01_00_AutoRun_Public_DB.Plus[11] | OUT: out->52.in
+  52 SCoil | IN: in<-51.out operand<-05_00_Public_DB.卷帘门_Close_Auto_i | OUT: 
+  53 Contact NEG | IN: in<-46.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[3] | OUT: out->54.in
+  54 Contact | IN: in<-53.out operand<-05_00_Public_DB.开合门_Closed | OUT: out->55.in
+  55 Contact | IN: in<-54.out operand<-05_00_Public_DB.卷帘门_Closed | OUT: out->56.IN
+  56 TON inst=01_00_AutoRun_Public_DB.Timer[5] | IN: IN<-55.out PT<-T#1s | OUT: Q->58.in Q->61.in ET->OPEN
+  58 Contact | IN: in<-56.Q operand<-01_00_AutoRun_Public_DB.AUTO_ReadyOn | OUT: out->59.in
+  59 Contact | IN: in<-58.out operand<-01_00_AutoRun_Public_DB.BTN_CFM_ON | OUT: out->60.en
+  60 Move | IN: en<-59.out in<-1 | OUT: out1->01_00_AutoRun_Public_DB.AUTO_STEPS
+  61 RCoil | IN: in<-56.Q operand<-01_00_AutoRun_Public_DB.AUTO_Running | OUT: out->62.in
+  62 SCoil | IN: in<-61.out operand<-01_00_AutoRun_Public_DB.AUTO_ReadyOn | OUT: out->63.in
+  63 SCoil | IN: in<-62.out operand<-01_00_AutoRun_Public_DB.BTN_CFM_ON | OUT: out->64.in
+  64 RCoil | IN: in<-63.out operand<-02_20_Robot_Control_v2_DB.Online_Stop | OUT: 
+  65 Eq SrcType=DInt | IN: pre<-46.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-0 | OUT: out->66.in
+  66 SCoil | IN: in<-65.out operand<-02_20_Robot_Control_v2_DB.Online_Stop | OUT: 
+
+--- N18 [] 
+
+--- N19 [] 
+
+--- N20 [] 
+
+--- N21 [] 
+
+--- N22 [] 
+
+########## FILE: 01_00_AutoRun_Public_DB__GlobalDB_1100.xml ##########
+BLOCK 01_00_AutoRun_Public_DB [1100] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER; index1 : Int; index2 : Int; index3 : Int; WorkMode : Int; BTN_ST : Bool; BTN_CFM_ON : Bool; AUTO_ReadyOn : Bool; AUTO_Start : Bool; AUTO_Running : Bool; AUTO_Stop : Bool; AUTO_洗碗机门open : Bool; 系统暂停ing : Bool; AUTO_STEPS : Int; 机器人姿态反馈 : Int; 模组位置RBT_CMD : Int; 模组位置AUTO_CMD : Int; 直线模组 : Struct
+
+########## FILE: 02_00_ROBOT__FC_1200.xml ##########
+BLOCK 02_00_ROBOT [1200] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [工作模式切换] 
+  23 Move | IN: en<-RAIL in<-01_00_AutoRun_Public_DB.WorkMode | OUT: out1->02_20_Robot_Control_v2_DB.OP_Mode
+
+--- N2 [上电初始化机器人倍率  (暂时屏蔽)] 
+  25 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->26.in
+  26 Contact | IN: in<-25.out operand<-FirstScan | OUT: out->27.en
+  27 Move | IN: en<-26.out in<-50 | OUT: out1->108_Fx_HMI_DB.机器人倍率_HMI
+
+--- N3 [脉冲计数10ms] 
+  31 Contact NEG | IN: in<-RAIL operand<-02_00_Robot_Public_DB.Timer[0].Q | OUT: out->32.IN out->34.in out->36.pre
+  32 TON inst=02_00_Robot_Public_DB.Timer[0] | IN: IN<-31.out PT<-T#10ms | OUT: ET->OPEN
+  34 PBox | IN: in<-31.out bit<-02_00_Robot_Public_DB.Plus[0] | OUT: out->35.en
+  35 Add | IN: en<-34.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-1 | OUT: out->02_00_Robot_Public_DB.脉冲计数_10ms[0]
+  36 Gt SrcType=Int | IN: pre<-31.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-1000 | OUT: out->37.en
+  37 Move | IN: en<-36.out in<-1001 | OUT: out1->02_00_Robot_Public_DB.脉冲计数_10ms[0]
+
+--- N4 [Call Robot  ModbusTcp] 
+  26 CALL FB 02_10_FxRobot_MbusTcp_V2_2 inst=02_10_FxRobot_MbusTcp_DB | IN: en<-RAIL targetAddr1<-192 targetAddr2<-168 targetAddr3<-2 targetAddr4<-100 connectId<-1 | OUT: connected_o->OPEN error_o->OPEN
+
+--- N5 [CALL FX ROBOT V2] 
+  57 Contact NEG | IN: in<-RAIL operand<-101_INPUT.i0.6_BTN_暂停_i | OUT: out->58.Pause_Btn
+  58 CALL FB 02_20_Robot_Control_v3_2 inst=02_20_Robot_Control_v2_DB | IN: en<-RAIL Pause_Btn<-57.out 急停_toPLC_BIT0<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[0] 远程运行_toPLC_BIT1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[1] 程序请求_toPLC_BIT2<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[2] 程序运行_toPLC_BIT3<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[3] 错误状态_toPLC_BIT4<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[4] 电机打开状态_toPLC_BIT5<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[5] 机器人已暂停_toPLC_BIT6<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[6] 机器人可停止_toPLC_BIT7<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[7] 需要人工清_toPLC_BIT13<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[13] 方案ID状态<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[0] 工作方案ID_REQ<-02_00_Robot_Public_DB.mainPlanID 人工拖拽_方案ID<-2 一键启动_方案ID<-02_00_Robot_Public_DB.homePlanID EMG_Btn<-OPEN STOP_Btn<-OPEN Start_Btn<-OPEN Continue_Btn<-108_Fx_HMI_DB.继续_HMI_btn 人工拖拽_Btn<-108_Fx_HMI_DB.人工拖拽ON_HMI_btn 一键启动_Btn<-108_Fx_HMI_DB.一键回原_HMI_btn 安全信号_机器人启动<-02_20_Robot_Control_v2_DB.安全信号_机器人启动 Online_Start<-02_20_Robot_Control_v2_DB.Online_Start Online_CL_Stop<-02_20_Robot_Control_v2_DB.Online_CL_Stop Online_Stop<-02_20_Robot_Control_v2_DB.Online_Stop Online_Pause<-02_20_Robot_Control_v2_DB.Online_Pause Online_Continue<-02_20_Robot_Control_v2_DB.Online_Continue OP_Mode<-02_20_Robot_Control_v2_DB.OP_Mode | OUT: 启动程序_toRBT_BIT0->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[0] 停止程序_toRBT_BIT1->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[1] 允许运动_toRBT_BIT2->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[2] 确认程序_toRBT_BIT3->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[3] 清除错误_toRBT_BIT4->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[4] 打开电机_toRBT_BIT5->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[5] 程序暂停_toRBT_BIT6->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[6] 预停止toRBT_BIT8->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[8] 请求拖拽_toRBT_BIT15->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[15] 方案ID_toRBT->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[0] 程序倍率_toRBT->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[1] ROT_Prog_Done->Tag_7 o_errorCode->OPEN
+
+--- N6 [Robot 状态初始化] 
+  23 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-02_20_Robot_Control_v2_DB.安全信号_机器人启动 | OUT: 
+
+--- N7 [倍率HMI设置] 
+  31 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.机器人倍率_jog+ | OUT: out->32.in
+  32 PBox | IN: in<-31.out bit<-02_00_Robot_Public_DB.Plus[12] | OUT: out->33.en
+  33 Add | IN: en<-32.out in1<-108_Fx_HMI_DB.机器人倍率_HMI in2<-5 | OUT: out->108_Fx_HMI_DB.机器人倍率_HMI
+  34 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.机器人倍率_jog- | OUT: out->35.in
+  35 PBox | IN: in<-34.out bit<-02_00_Robot_Public_DB.Plus[13] | OUT: out->36.en
+  36 Sub | IN: en<-35.out in1<-108_Fx_HMI_DB.机器人倍率_HMI in2<-5 | OUT: out->108_Fx_HMI_DB.机器人倍率_HMI
+
+--- N8 [开合门状态反馈 BIT9 （1=打开，0关闭）] 
+  27 Contact | IN: in<-RAIL operand<-05_00_Public_DB.开合门_Opened | OUT: out->28.in
+  28 Contact NEG | IN: in<-27.out operand<-05_00_Public_DB.开合门_Closed | OUT: out->29.in
+  29 SCoil | IN: in<-28.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[9] | OUT: 
+  30 Contact | IN: in<-RAIL operand<-05_00_Public_DB.开合门_Closed | OUT: out->31.in
+  31 Contact NEG | IN: in<-30.out operand<-05_00_Public_DB.开合门_Opened | OUT: out->32.in
+  32 RCoil | IN: in<-31.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[9] | OUT: 
+
+--- N9 [平移模组位置序号反馈] 
+  23 Move | IN: en<-RAIL in<-01_00_AutoRun_Public_DB.直线模组.位置编号反馈 | OUT: out1->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[2]
+
+--- N10 [EMG to PLC STOP v90] 
+  24 Contact | IN: in<-RAIL operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[1] | OUT: out->25.in
+  25 Contact NEG | IN: in<-24.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[0] | OUT: out->26.in
+  26 Coil | IN: in<-25.out operand<-03_00_Public_DB.平移伸出模组.Run_Stop_安全条件 | OUT: 
+
+--- N11 [夹爪打开（拖拽模式下）] 
+  26 Eq SrcType=DInt | IN: pre<-RAIL in1<-02_20_Robot_Control_v2_DB.方案ID_toRBT in2<-02_20_Robot_Control_v2_DB.人工拖拽_方案ID | OUT: out->27.in
+  27 Contact | IN: in<-26.out operand<-02_20_Robot_Control_v2_DB.程序运行_toPLC_BIT3 | OUT: out->28.in
+  28 Contact | IN: in<-27.out operand<-108_Fx_HMI_DB.夹爪打开_HMI_btn | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[14] | OUT: 
+
+--- N12 [home pos] 
+  30 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->31.pre
+  31 InRange SrcType=Real | IN: pre<-30.out min<-78.0 in<-02_00_Robot_Public_DB.TCP_X_mm max<-500.0 | OUT: out->32.pre
+  32 InRange SrcType=Real | IN: pre<-31.out min<--645.0 in<-02_00_Robot_Public_DB.TCP_Y_mm max<--69.0 | OUT: out->33.in out->34.in
+  33 Coil | IN: in<-32.out operand<-02_00_Robot_Public_DB.home_pos | OUT: 
+  34 Coil | IN: in<-32.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot[13] | OUT: 
+
+--- N13 [TCP M TO mm] 
+  40 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->41.en out->44.en
+  41 Mul | IN: en<-40.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[0] in2<-1000.0 | OUT: eno->42.en out->02_00_Robot_Public_DB.TCP_X_mm
+  42 Mul | IN: en<-41.eno in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[1] in2<-1000.0 | OUT: eno->43.en out->02_00_Robot_Public_DB.TCP_Y_mm
+  43 Mul | IN: en<-42.eno in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[2] in2<-1000.0 | OUT: out->02_00_Robot_Public_DB.TCP_Z_mm
+  44 Mul | IN: en<-40.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[3] in2<-100.0 | OUT: eno->45.en out->02_00_Robot_Public_DB.TCP_RX_mm
+  45 Mul | IN: en<-44.eno in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[4] in2<-100.0 | OUT: eno->46.en out->02_00_Robot_Public_DB.TCP_RY_mm
+  46 Mul | IN: en<-45.eno in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[5] in2<-100.0 | OUT: out->02_00_Robot_Public_DB.TCP_RZ_mm
+
+--- N14 [主程序切换+一键回原程序号切换] PLAN ID=1:  厨房场景
+PLAN ID=3:  洗衣场景
+  51 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.主程序切换_HMI_btn | OUT: out->52.in out->55.in out->57.in out->62.in out->64.in out->69.en
+  52 Contact NEG | IN: in<-51.out operand<-108_Fx_HMI_DB.单擦灶台_on | OUT: out->53.in
+  53 Contact NEG | IN: in<-52.out operand<-108_Fx_HMI_DB.单收杯碗_on | OUT: out->54.en
+  54 Move | IN: en<-53.out in<-1 | OUT: out1->02_00_Robot_Public_DB.mainPlanID
+  55 Contact | IN: in<-51.out operand<-108_Fx_HMI_DB.单擦灶台_on | OUT: out->56.en
+  56 Move | IN: en<-55.out in<-11 | OUT: out1->02_00_Robot_Public_DB.mainPlanID
+  57 Contact | IN: in<-51.out operand<-108_Fx_HMI_DB.单擦灶台_HMI_btn | OUT: out->58.in
+  58 Contact NEG | IN: in<-57.out operand<-108_Fx_HMI_DB.单收杯碗_HMI_btn | OUT: out->59.in
+  59 PBox | IN: in<-58.out bit<-02_00_Robot_Public_DB.Plus[15] | OUT: out->60.in
+  60 SCoil | IN: in<-59.out operand<-108_Fx_HMI_DB.单擦灶台_on | OUT: out->61.in
+  61 RCoil | IN: in<-60.out operand<-108_Fx_HMI_DB.单收杯碗_on | OUT: 
+  62 Contact | IN: in<-51.out operand<-108_Fx_HMI_DB.单收杯碗_on | OUT: out->63.en
+  63 Move | IN: en<-62.out in<-12 | OUT: out1->02_00_Robot_Public_DB.mainPlanID
+  64 Contact | IN: in<-51.out operand<-108_Fx_HMI_DB.单收杯碗_HMI_btn | OUT: out->65.in
+  65 Contact NEG | IN: in<-64.out operand<-108_Fx_HMI_DB.单擦灶台_HMI_btn | OUT: out->66.in
+  66 PBox | IN: in<-65.out bit<-02_00_Robot_Public_DB.Plus[16] | OUT: out->67.in
+  67 SCoil | IN: in<-66.out operand<-108_Fx_HMI_DB.单收杯碗_on | OUT: out->68.in
+  68 RCoil | IN: in<-67.out operand<-108_Fx_HMI_DB.单擦灶台_on | OUT: 
+  69 Move | IN: en<-51.out in<-5 | OUT: out1->02_00_Robot_Public_DB.homePlanID
+  70 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.主程序切换_HMI_btn | OUT: out->71.en out->73.in
+  71 Move | IN: en<-70.out in<-3 | OUT: eno->72.en out1->02_00_Robot_Public_DB.mainPlanID
+  72 Move | IN: en<-71.eno in<-6 | OUT: out1->02_00_Robot_Public_DB.homePlanID
+  73 RCoil | IN: in<-70.out operand<-108_Fx_HMI_DB.单擦灶台_on | OUT: out->74.in
+  74 RCoil | IN: in<-73.out operand<-108_Fx_HMI_DB.单收杯碗_on | OUT: 
+
+--- N15 [] 
+
+########## FILE: 02_00_Robot_Public_DB__GlobalDB_2200.xml ##########
+BLOCK 02_00_Robot_Public_DB [2200] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..255] of Bool; Timer : Array[0..63] of IEC_TIMER; 脉冲计数_10ms : Array[0..31] of Int; MBUS_Start : Bool; home_pos : Bool; TCP_X_mm : Real; TCP_Y_mm : Real; TCP_Z_mm : Real; TCP_RX_mm : Real; TCP_RY_mm : Real; TCP_RZ_mm : Real; mainPlanID : DInt; homePlanID : DInt
+
+########## FILE: 02_10_FxRobot_MbusTcp_DB__InstanceDB_2210.xml ##########
+BLOCK 02_10_FxRobot_MbusTcp_DB [2210] SW.Blocks.InstanceDB lang=DB
+  [Input] targetAddr1 : Byte; targetAddr2 : Byte; targetAddr3 : Byte; targetAddr4 : Byte; connectId : CONN_OUC
+  [Output] connected_o : Bool; error_o : Bool
+  [Static] MB_CLIENT_Instance : MB_CLIENT; connectIp : TCON_IP_v4; req : Struct; up : Array[0..9] of Bool; index : Int; index2 : Int; index3 : Int
+
+########## FILE: 02_10_FxRobot_MbusTcp_V2_2__FB_1210.xml ##########
+BLOCK 02_10_FxRobot_MbusTcp_V2_2 [1210] SW.Blocks.FB lang=LAD
+  [Input] targetAddr1 : Byte; targetAddr2 : Byte; targetAddr3 : Byte; targetAddr4 : Byte; connectId : CONN_OUC
+  [Output] connected_o : Bool; error_o : Bool
+  [Static] MB_CLIENT_Instance : MB_CLIENT; connectIp : TCON_IP_v4; req : Struct; up : Array[0..9] of Bool; index : Int; index2 : Int; index3 : Int
+
+--- N1 [] 
+
+--- N2 [MBUS_TCP START] 
+  44 PContact | IN: pre<-RAIL bit<-up[0] operand<-MB_CLIENT_Instance.Connected | OUT: out->45.en
+  45 Move | IN: en<-44.out in<-0 | OUT: eno->46.in out1->req.byte1 out2->req.byte2 out3->req.byte3 out4->req.byte4 out5->req.byte5 out6->req.byte6 out7->req.byte7 out8->req.byte8
+  46 SCoil | IN: in<-45.eno operand<-req.byte1 | OUT: 
+  47 Contact | IN: in<-RAIL operand<-MB_CLIENT_Instance.Connected | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-connected_o | OUT: 
+  49 Contact | IN: in<-RAIL operand<-req.byte1 | OUT: out->57.in1
+  50 Contact | IN: in<-RAIL operand<-req.byte2 | OUT: out->57.in2
+  51 Contact | IN: in<-RAIL operand<-req.byte3 | OUT: out->57.in3
+  52 Contact | IN: in<-RAIL operand<-req.byte4 | OUT: out->57.in4
+  53 Contact | IN: in<-RAIL operand<-req.byte5 | OUT: out->57.in5
+  54 Contact | IN: in<-RAIL operand<-req.byte6 | OUT: out->57.in6
+  55 Contact | IN: in<-RAIL operand<-req.byte7 | OUT: out->57.in7
+  56 Contact | IN: in<-RAIL operand<-req.byte8 | OUT: out->57.in8
+  57 O | IN: in1<-49.out in2<-50.out in3<-51.out in4<-52.out in5<-53.out in6<-54.out in7<-55.out in8<-56.out | OUT: out->58.in
+  58 Coil | IN: in<-57.out operand<-error_o | OUT: 
+
+--- N3 [BitToPlc] 
+  38 Contact | IN: in<-RAIL operand<-req.byte1 | OUT: out->40.in1
+  39 Contact | IN: in<-RAIL operand<-02_00_Robot_Public_DB.MBUS_Start | OUT: out->40.in2
+  40 O | IN: in1<-38.out in2<-39.out | OUT: out->41.REQ
+  41 MB_CLIENT inst=MB_CLIENT_Instance | IN: en<-RAIL REQ<-40.out DISCONNECT<-0 MB_MODE<-0 MB_DATA_ADDR<-1 MB_DATA_LEN<-255 RD_MB_DATA_ADDR<-OPEN RD_MB_DATA_LEN<-OPEN WR_MB_DATA_ADDR<-OPEN WR_MB_DATA_LEN<-OPEN MB_DATA_PTR<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc CONNECT<-connectIp RD_MB_DATA_PTR<-OPEN WR_MB_DATA_PTR<-OPEN | OUT: DONE->req.byte1 BUSY->req.byte1 ERROR->req.byte1 STATUS->req.status1
+  43 Contact | IN: in<-RAIL operand<-req.byte1 | OUT: out->45.in1
+  44 Contact | IN: in<-RAIL operand<-req.byte1 | OUT: out->45.in2
+  45 O | IN: in1<-43.out in2<-44.out | OUT: out->46.in out->47.in out->48.in
+  46 SCoil | IN: in<-45.out operand<-req.byte2 | OUT: 
+  47 RCoil | IN: in<-45.out operand<-req.byte1 | OUT: 
+  48 RCoil | IN: in<-45.out operand<-02_00_Robot_Public_DB.MBUS_Start | OUT: 
+
+--- N4 [DintToPlc] 
+  36 Contact | IN: in<-RAIL operand<-req.byte2 | OUT: out->37.REQ
+  37 MB_CLIENT inst=MB_CLIENT_Instance | IN: en<-RAIL REQ<-36.out DISCONNECT<-0 MB_MODE<-0 MB_DATA_ADDR<-40177 MB_DATA_LEN<-120 RD_MB_DATA_ADDR<-OPEN RD_MB_DATA_LEN<-OPEN WR_MB_DATA_ADDR<-OPEN WR_MB_DATA_LEN<-OPEN MB_DATA_PTR<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_DintToPlc CONNECT<-connectIp RD_MB_DATA_PTR<-OPEN WR_MB_DATA_PTR<-OPEN | OUT: DONE->req.byte2 BUSY->req.byte2 ERROR->req.byte2 STATUS->req.status2
+  39 Contact | IN: in<-RAIL operand<-req.byte2 | OUT: out->41.in1
+  40 Contact | IN: in<-RAIL operand<-req.byte2 | OUT: out->41.in2
+  41 O | IN: in1<-39.out in2<-40.out | OUT: out->42.in out->43.in
+  42 SCoil | IN: in<-41.out operand<-req.byte3 | OUT: 
+  43 RCoil | IN: in<-41.out operand<-req.byte2 | OUT: 
+
+--- N5 [FloatToPlc] 
+  36 Contact | IN: in<-RAIL operand<-req.byte3 | OUT: out->37.REQ
+  37 MB_CLIENT inst=MB_CLIENT_Instance | IN: en<-RAIL REQ<-36.out DISCONNECT<-0 MB_MODE<-0 MB_DATA_ADDR<-40305 MB_DATA_LEN<-120 RD_MB_DATA_ADDR<-OPEN RD_MB_DATA_LEN<-OPEN WR_MB_DATA_ADDR<-OPEN WR_MB_DATA_LEN<-OPEN MB_DATA_PTR<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_FloatToPlc CONNECT<-connectIp RD_MB_DATA_PTR<-OPEN WR_MB_DATA_PTR<-OPEN | OUT: DONE->req.byte3 BUSY->req.byte3 ERROR->req.byte3 STATUS->req.status3
+  39 Contact | IN: in<-RAIL operand<-req.byte3 | OUT: out->41.in1
+  40 Contact | IN: in<-RAIL operand<-req.byte3 | OUT: out->41.in2
+  41 O | IN: in1<-39.out in2<-40.out | OUT: out->42.in out->43.in
+  42 SCoil | IN: in<-41.out operand<-req.byte4 | OUT: 
+  43 RCoil | IN: in<-41.out operand<-req.byte3 | OUT: 
+
+--- N6 [JointToPlc] 
+  36 Contact | IN: in<-RAIL operand<-req.byte4 | OUT: out->37.REQ
+  37 MB_CLIENT inst=MB_CLIENT_Instance | IN: en<-RAIL REQ<-36.out DISCONNECT<-0 MB_MODE<-0 MB_DATA_ADDR<-40001 MB_DATA_LEN<-42 RD_MB_DATA_ADDR<-OPEN RD_MB_DATA_LEN<-OPEN WR_MB_DATA_ADDR<-OPEN WR_MB_DATA_LEN<-OPEN MB_DATA_PTR<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_JointToPlc CONNECT<-connectIp RD_MB_DATA_PTR<-OPEN WR_MB_DATA_PTR<-OPEN | OUT: DONE->req.byte4 BUSY->req.byte4 ERROR->req.byte4 STATUS->req.status4
+  39 Contact | IN: in<-RAIL operand<-req.byte4 | OUT: out->41.in1
+  40 Contact | IN: in<-RAIL operand<-req.byte4 | OUT: out->41.in2
+  41 O | IN: in1<-39.out in2<-40.out | OUT: out->42.in out->43.in
+  42 SCoil | IN: in<-41.out operand<-req.byte5 | OUT: 
+  43 RCoil | IN: in<-41.out operand<-req.byte4 | OUT: 
+
+--- N7 [TcpToPlc] 
+  36 Contact | IN: in<-RAIL operand<-req.byte5 | OUT: out->37.REQ
+  37 MB_CLIENT inst=MB_CLIENT_Instance | IN: en<-RAIL REQ<-36.out DISCONNECT<-0 MB_MODE<-0 MB_DATA_ADDR<-40085 MB_DATA_LEN<-38 RD_MB_DATA_ADDR<-OPEN RD_MB_DATA_LEN<-OPEN WR_MB_DATA_ADDR<-OPEN WR_MB_DATA_LEN<-OPEN MB_DATA_PTR<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_TcpToPlc CONNECT<-connectIp RD_MB_DATA_PTR<-OPEN WR_MB_DATA_PTR<-OPEN | OUT: DONE->req.byte5 BUSY->req.byte5 ERROR->req.byte5 STATUS->req.status5
+  39 Contact | IN: in<-RAIL operand<-req.byte5 | OUT: out->41.in1
+  40 Contact | IN: in<-RAIL operand<-req.byte5 | OUT: out->41.in2
+  41 O | IN: in1<-39.out in2<-40.out | OUT: out->42.in out->43.in
+  42 SCoil | IN: in<-41.out operand<-req.byte6 | OUT: 
+  43 RCoil | IN: in<-41.out operand<-req.byte5 | OUT: 
+
+--- N8 [BitToRot] 
+  36 Contact | IN: in<-RAIL operand<-req.byte6 | OUT: out->37.REQ
+  37 MB_CLIENT inst=MB_CLIENT_Instance | IN: en<-RAIL REQ<-36.out DISCONNECT<-0 MB_MODE<-1 MB_DATA_ADDR<-1 MB_DATA_LEN<-255 RD_MB_DATA_ADDR<-OPEN RD_MB_DATA_LEN<-OPEN WR_MB_DATA_ADDR<-OPEN WR_MB_DATA_LEN<-OPEN MB_DATA_PTR<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.BitToRot CONNECT<-connectIp RD_MB_DATA_PTR<-OPEN WR_MB_DATA_PTR<-OPEN | OUT: DONE->req.byte6 BUSY->req.byte6 ERROR->req.byte6 STATUS->req.status6
+  39 Contact | IN: in<-RAIL operand<-req.byte6 | OUT: out->41.in1
+  40 Contact | IN: in<-RAIL operand<-req.byte6 | OUT: out->41.in2
+  41 O | IN: in1<-39.out in2<-40.out | OUT: out->42.in out->43.in
+  42 SCoil | IN: in<-41.out operand<-req.byte7 | OUT: 
+  43 RCoil | IN: in<-41.out operand<-req.byte6 | OUT: 
+
+--- N9 [DintToRot] 
+  36 Contact | IN: in<-RAIL operand<-req.byte7 | OUT: out->37.REQ
+  37 MB_CLIENT inst=MB_CLIENT_Instance | IN: en<-RAIL REQ<-36.out DISCONNECT<-0 MB_MODE<-1 MB_DATA_ADDR<-40017 MB_DATA_LEN<-120 RD_MB_DATA_ADDR<-OPEN RD_MB_DATA_LEN<-OPEN WR_MB_DATA_ADDR<-OPEN WR_MB_DATA_LEN<-OPEN MB_DATA_PTR<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.Tr_DintToRot CONNECT<-connectIp RD_MB_DATA_PTR<-OPEN WR_MB_DATA_PTR<-OPEN | OUT: DONE->req.byte7 BUSY->req.byte7 ERROR->req.byte7 STATUS->req.status7
+  39 Contact | IN: in<-RAIL operand<-req.byte7 | OUT: out->41.in1
+  40 Contact | IN: in<-RAIL operand<-req.byte7 | OUT: out->41.in2
+  41 O | IN: in1<-39.out in2<-40.out | OUT: out->42.in out->43.in
+  42 SCoil | IN: in<-41.out operand<-req.byte8 | OUT: 
+  43 RCoil | IN: in<-41.out operand<-req.byte7 | OUT: 
+
+--- N10 [FloatToRot] 
+  36 Contact | IN: in<-RAIL operand<-req.byte8 | OUT: out->37.REQ
+  37 MB_CLIENT inst=MB_CLIENT_Instance | IN: en<-RAIL REQ<-36.out DISCONNECT<-0 MB_MODE<-1 MB_DATA_ADDR<-40145 MB_DATA_LEN<-120 RD_MB_DATA_ADDR<-OPEN RD_MB_DATA_LEN<-OPEN WR_MB_DATA_ADDR<-OPEN WR_MB_DATA_LEN<-OPEN MB_DATA_PTR<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.Tr_FloatToBot CONNECT<-connectIp RD_MB_DATA_PTR<-OPEN WR_MB_DATA_PTR<-OPEN | OUT: DONE->req.byte8 BUSY->req.byte8 ERROR->req.byte8 STATUS->req.status8
+  39 Contact | IN: in<-RAIL operand<-req.byte8 | OUT: out->41.in1
+  40 Contact | IN: in<-RAIL operand<-req.byte8 | OUT: out->41.in2
+  41 O | IN: in1<-39.out in2<-40.out | OUT: out->42.in out->43.in
+  42 SCoil | IN: in<-41.out operand<-req.byte1 | OUT: 
+  43 RCoil | IN: in<-41.out operand<-req.byte8 | OUT: 
+
+--- N11 [] 
+
+--- N12 [高低位转换地址（PLC读取）] 
+
+--- N13 [高低位转换地址（PLC写入）] 
+
+--- N14 [] 
+
+--- N15 [FLOAT 读写接口] 
+
+--- N16 [] 
+
+--- N17 [] 
+
+########## FILE: 02_11_PLC_RoT_Mbus交互_DB__GlobalDB_2211.xml ##########
+BLOCK 02_11_PLC_RoT_Mbus交互_DB [2211] SW.Blocks.GlobalDB lang=DB
+  [Static] FX_MBUS_TCP : "FX_MBUS_TCP_v2"
+
+########## FILE: 02_20_Robot_Control_v2_DB__InstanceDB_2220.xml ##########
+BLOCK 02_20_Robot_Control_v2_DB [2220] SW.Blocks.InstanceDB lang=DB
+  [Input] 急停_toPLC_BIT0 : Bool; 远程运行_toPLC_BIT1 : Bool; 程序请求_toPLC_BIT2 : Bool; 程序运行_toPLC_BIT3 : Bool; 错误状态_toPLC_BIT4 : Bool; 电机打开状态_toPLC_BIT5 : Bool; 机器人已暂停_toPLC_BIT6 : Bool; 机器人可停止_toPLC_BIT7 : Bool; 需要人工清_toPLC_BIT13 : Bool; 方案ID状态 : DInt; 工作方案ID_REQ : DInt; 人工拖拽_方案ID : DInt; 一键启动_方案ID : DInt; EMG_Btn : Bool; STOP_Btn : Bool; Start_Btn : Bool; Pause_Btn : Bool; Continue_Btn : Bool; 人工拖拽_Btn : Bool; 一键启动_Btn : Bool; 安全信号_机器人启动 : Bool; Online_Start : Bool; Online_CL_Stop : Bool; Online_Stop : Bool; Online_Pause : Bool; Online_Continue : Bool; OP_Mode : Int
+  [Output] 启动程序_toRBT_BIT0 : Bool; 停止程序_toRBT_BIT1 : Bool; 允许运动_toRBT_BIT2 : Bool; 确认程序_toRBT_BIT3 : Bool; 清除错误_toRBT_BIT4 : Bool; 打开电机_toRBT_BIT5 : Bool; 程序暂停_toRBT_BIT6 : Bool; 预停止toRBT_BIT8 : Bool; 请求拖拽_toRBT_BIT15 : Bool; 方案ID_toRBT : DInt; 程序倍率_toRBT : DInt; ROT_Prog_Done : Bool; o_errorCode : Word
+  [Static] 预停止toRBT_HOLD : Bool; PTMP_上电自启动 : Bool; Ptmp_机器人倍率缓存 : DInt; Ptmp_人工拖拽Start : Bool; Ptmp_人工拖拽St_PreStop : Bool; Ptmp_人工拖拽Stop : Bool; 使能on : Bool; SKIP_EMG_BTN : Bool; Ptmp_循环启动_PLC_ctrl : Bool; PLCtemp循环停止_on : Bool; PLCtemp循环启动_on : Bool; Ptemp_立即停止_ON : Bool; 循环启动 : Bool; 程序启动ing : Bool; 程序启动脉冲_on : Bool; PLC_running_flag : Bool; Ptemp_机器人暂停_ST : Bool; Ptemp_机器人继续 : Bool; 清错PLC_TEMP : Bool; Ptmp_一键启动_HOLD : Bool; program_start_step : Int
+
+########## FILE: 02_20_Robot_Control_v3_2__FB_1220.xml ##########
+BLOCK 02_20_Robot_Control_v3_2 [1220] SW.Blocks.FB lang=LAD
+  [Input] 急停_toPLC_BIT0 : Bool; 远程运行_toPLC_BIT1 : Bool; 程序请求_toPLC_BIT2 : Bool; 程序运行_toPLC_BIT3 : Bool; 错误状态_toPLC_BIT4 : Bool; 电机打开状态_toPLC_BIT5 : Bool; 机器人已暂停_toPLC_BIT6 : Bool; 机器人可停止_toPLC_BIT7 : Bool; 需要人工清_toPLC_BIT13 : Bool; 方案ID状态 : DInt; 工作方案ID_REQ : DInt; 人工拖拽_方案ID : DInt; 一键启动_方案ID : DInt; EMG_Btn : Bool; STOP_Btn : Bool; Start_Btn : Bool; Pause_Btn : Bool; Continue_Btn : Bool; 人工拖拽_Btn : Bool; 一键启动_Btn : Bool; 安全信号_机器人启动 : Bool; Online_Start : Bool; Online_CL_Stop : Bool; Online_Stop : Bool; Online_Pause : Bool; Online_Continue : Bool; OP_Mode : Int
+  [Output] 启动程序_toRBT_BIT0 : Bool; 停止程序_toRBT_BIT1 : Bool; 允许运动_toRBT_BIT2 : Bool; 确认程序_toRBT_BIT3 : Bool; 清除错误_toRBT_BIT4 : Bool; 打开电机_toRBT_BIT5 : Bool; 程序暂停_toRBT_BIT6 : Bool; 预停止toRBT_BIT8 : Bool; 请求拖拽_toRBT_BIT15 : Bool; 方案ID_toRBT : DInt; 程序倍率_toRBT : DInt; ROT_Prog_Done : Bool; o_errorCode : Word
+  [Static] 预停止toRBT_HOLD : Bool; PTMP_上电自启动 : Bool; Ptmp_机器人倍率缓存 : DInt; Ptmp_人工拖拽Start : Bool; Ptmp_人工拖拽St_PreStop : Bool; Ptmp_人工拖拽Stop : Bool; 使能on : Bool; SKIP_EMG_BTN : Bool; Ptmp_循环启动_PLC_ctrl : Bool; PLCtemp循环停止_on : Bool; PLCtemp循环启动_on : Bool; Ptemp_立即停止_ON : Bool; 循环启动 : Bool; 程序启动ing : Bool; 程序启动脉冲_on : Bool; PLC_running_flag : Bool; Ptemp_机器人暂停_ST : Bool; Ptemp_机器人继续 : Bool; 清错PLC_TEMP : Bool; Ptmp_一键启动_HOLD : Bool; program_start_step : Int
+
+--- N1 [上电使能] 
+  27 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->28.in out->29.in out->30.in out->31.in out->32.in
+  28 SCoil | IN: in<-27.out operand<-使能on | OUT: 
+  29 RCoil | IN: in<-27.out operand<-循环启动 | OUT: 
+  30 RCoil | IN: in<-27.out operand<-程序启动ing | OUT: 
+  31 RCoil | IN: in<-27.out operand<-108_Fx_HMI_DB.暂停_HMI_btn | OUT: 
+  32 RCoil | IN: in<-27.out operand<-Ptmp_一键启动_HOLD | OUT: 
+
+--- N2 [预停止toRBT_BIT8] 
+  23 Contact | IN: in<-RAIL operand<-预停止toRBT_HOLD | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-预停止toRBT_BIT8 | OUT: 
+
+--- N3 [复位自动启动] 
+  24 Contact | IN: in<-RAIL operand<-程序运行_toPLC_BIT3 | OUT: out->26.in1
+  25 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.停止程序HMI | OUT: out->26.in2
+  26 O | IN: in1<-24.out in2<-25.out | OUT: out->27.in
+  27 RCoil | IN: in<-26.out operand<-02_20_Robot_Control_v2_DB.PTMP_上电自启动 | OUT: 
+
+--- N4 [人工拖拽模式打开+回原模式] 
+  87 Contact NEG | IN: in<-RAIL operand<-FirstScan | OUT: out->88.in out->89.in out->90.in out->118.in
+  88 Contact | IN: in<-87.out operand<-人工拖拽_Btn | OUT: out->91.in1
+  89 Contact | IN: in<-87.out operand<-一键启动_Btn | OUT: out->91.in2
+  90 Contact | IN: in<-87.out operand<-Ptmp_一键启动_HOLD | OUT: out->91.in3
+  91 O | IN: in1<-88.out in2<-89.out in3<-90.out | OUT: out->92.in out->94.in out->96.in out->98.in out->100.pre out->103.pre out->106.pre out->112.pre out->115.pre
+  92 PBox | IN: in<-91.out bit<-02_00_Robot_Public_DB.Plus[1] | OUT: out->93.en
+  93 Move | IN: en<-92.out in<-0 | OUT: out1->02_00_Robot_Public_DB.脉冲计数_10ms[0]
+  94 Contact | IN: in<-91.out operand<-一键启动_Btn | OUT: out->95.in
+  95 SCoil | IN: in<-94.out operand<-Ptmp_一键启动_HOLD | OUT: 
+  96 Contact | IN: in<-91.out operand<-人工拖拽_Btn | OUT: out->97.en
+  97 Move | IN: en<-96.out in<-人工拖拽_方案ID | OUT: out1->方案ID_toRBT
+  98 Contact | IN: in<-91.out operand<-Ptmp_一键启动_HOLD | OUT: out->99.en
+  99 Move | IN: en<-98.out in<-一键启动_方案ID | OUT: out1->方案ID_toRBT
+  100 Gt SrcType=Int | IN: pre<-91.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-0 | OUT: out->101.pre
+  101 Le SrcType=Int | IN: pre<-100.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-10 | OUT: out->102.in
+  102 Coil | IN: in<-101.out operand<-Ptmp_人工拖拽St_PreStop | OUT: 
+  103 Gt SrcType=Int | IN: pre<-91.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-10 | OUT: out->104.pre
+  104 Le SrcType=Int | IN: pre<-103.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-15 | OUT: out->105.en
+  105 Move | IN: en<-104.out in<-108_Fx_HMI_DB.机器人倍率_HMI | OUT: out1->Ptmp_机器人倍率缓存
+  106 Gt SrcType=Int | IN: pre<-91.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-15 | OUT: out->107.pre
+  107 Le SrcType=Int | IN: pre<-106.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-16 | OUT: out->108.in out->110.in
+  108 Contact NEG | IN: in<-107.out operand<-Ptmp_一键启动_HOLD | OUT: out->109.en
+  109 Move | IN: en<-108.out in<-0 | OUT: out1->108_Fx_HMI_DB.机器人倍率_HMI
+  110 Contact | IN: in<-107.out operand<-Ptmp_一键启动_HOLD | OUT: out->111.en
+  111 Move | IN: en<-110.out in<-50 | OUT: out1->108_Fx_HMI_DB.机器人倍率_HMI
+  112 Gt SrcType=Int | IN: pre<-91.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-16 | OUT: out->113.pre
+  113 Le SrcType=Int | IN: pre<-112.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-20 | OUT: out->114.in
+  114 Coil | IN: in<-113.out operand<-Ptmp_人工拖拽Start | OUT: 
+  115 Gt SrcType=Int | IN: pre<-91.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-200 | OUT: out->116.in
+  116 Contact NEG | IN: in<-115.out operand<-程序运行_toPLC_BIT3 | OUT: out->117.in
+  117 RCoil | IN: in<-116.out operand<-Ptmp_一键启动_HOLD | OUT: 
+  118 Contact NEG | IN: in<-87.out operand<-Ptmp_一键启动_HOLD | OUT: out->119.in
+  119 Contact NEG | IN: in<-118.out operand<-人工拖拽_Btn | OUT: out->120.in out->122.pre out->126.pre out->129.in
+  120 PBox | IN: in<-119.out bit<-02_00_Robot_Public_DB.Plus[2] | OUT: out->121.en
+  121 Move | IN: en<-120.out in<-0 | OUT: out1->02_00_Robot_Public_DB.脉冲计数_10ms[0]
+  122 Gt SrcType=Int | IN: pre<-119.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-0 | OUT: out->123.pre
+  123 Le SrcType=Int | IN: pre<-122.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-5 | OUT: out->124.pre
+  124 Eq SrcType=DInt | IN: pre<-123.out in1<-人工拖拽_方案ID in2<-方案ID_toRBT | OUT: out->125.in
+  125 Coil | IN: in<-124.out operand<-Ptmp_人工拖拽Stop | OUT: 
+  126 Gt SrcType=Int | IN: pre<-119.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-5 | OUT: out->127.pre
+  127 Le SrcType=Int | IN: pre<-126.out in1<-02_00_Robot_Public_DB.脉冲计数_10ms[0] in2<-10 | OUT: out->128.en
+  128 Move | IN: en<-127.out in<-Ptmp_机器人倍率缓存 | OUT: out1->108_Fx_HMI_DB.机器人倍率_HMI
+  129 Contact NEG | IN: in<-119.out operand<-Ptmp_一键启动_HOLD | OUT: out->130.en
+  130 Move | IN: en<-129.out in<-工作方案ID_REQ | OUT: out1->方案ID_toRBT
+
+--- N5 [浮动使能（拖拽模式下）] 
+  26 Eq SrcType=DInt | IN: pre<-RAIL in1<-方案ID_toRBT in2<-人工拖拽_方案ID | OUT: out->27.in
+  27 Contact | IN: in<-26.out operand<-程序运行_toPLC_BIT3 | OUT: out->28.in
+  28 Contact | IN: in<-27.out operand<-108_Fx_HMI_DB.浮动使能_HMI_btn | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-请求拖拽_toRBT_BIT15 | OUT: 
+
+--- N6 [拖拽机器人到安全区域判断] 
+
+--- N7 [倍率由HMI上输入，且断电保持] 
+  23 Move | IN: en<-RAIL in<-108_Fx_HMI_DB.机器人倍率_HMI | OUT: out1->程序倍率_toRBT
+
+--- N8 [程序倍率设定错误判断，feedrade =>0] 
+  29 Lt SrcType=DInt | IN: pre<-RAIL in1<-108_Fx_HMI_DB.机器人倍率_HMI in2<-0 | OUT: out->30.en
+  30 Move | IN: en<-29.out in<-0 | OUT: out1->108_Fx_HMI_DB.机器人倍率_HMI
+  31 Gt SrcType=DInt | IN: pre<-RAIL in1<-108_Fx_HMI_DB.机器人倍率_HMI in2<-100 | OUT: out->32.en
+  32 Move | IN: en<-31.out in<-100 | OUT: out1->108_Fx_HMI_DB.机器人倍率_HMI
+
+--- N9 [机器人上使能] 
+  34 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->35.in out->36.in out->39.in out->40.in out->42.in out->46.in
+  35 Contact | IN: in<-34.out operand<-EMG_Btn | OUT: out->37.in1
+  36 Contact | IN: in<-34.out operand<-急停_toPLC_BIT0 | OUT: out->37.in2
+  37 O | IN: in1<-35.out in2<-36.out | OUT: out->38.in
+  38 SCoil | IN: in<-37.out operand<-使能on | OUT: 
+  39 Contact NEG | IN: in<-34.out operand<-急停_toPLC_BIT0 | OUT: out->43.in1
+  40 Contact NEG | IN: in<-34.out operand<-EMG_Btn | OUT: out->41.in
+  41 Contact NEG | IN: in<-40.out operand<-AlwaysTRUE | OUT: out->43.in2
+  42 Contact | IN: in<-34.out operand<-108_Fx_HMI_DB.立即停止_HMI_btn | OUT: out->43.in3
+  43 O | IN: in1<-39.out in2<-41.out in3<-42.out | OUT: out->44.in
+  44 Contact | IN: in<-43.out operand<-使能on | OUT: out->45.in
+  45 RCoil | IN: in<-44.out operand<-使能on | OUT: 
+  46 Contact | IN: in<-34.out operand<-108_Fx_HMI_DB.清除错误HMI | OUT: out->47.in
+  47 PBox | IN: in<-46.out bit<-02_00_Robot_Public_DB.Plus[3] | OUT: out->48.in
+  48 SCoil | IN: in<-47.out operand<-使能on | OUT: 
+
+--- N10 [Step1: PLC设置  “允许运动”、“打开电机” 信号为 1，并保持     _V2更新为脉冲发出使能信号] 
+  28 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->29.in
+  29 Contact | IN: in<-28.out operand<-使能on | OUT: out->30.in out->32.in
+  30 Contact NEG | IN: in<-29.out operand<-电机打开状态_toPLC_BIT5 | OUT: out->31.in
+  31 Contact | IN: in<-30.out operand<-Clock_1Hz | OUT: out->33.in1
+  32 Contact | IN: in<-29.out operand<-电机打开状态_toPLC_BIT5 | OUT: out->33.in2
+  33 O | IN: in1<-31.out in2<-32.out | OUT: out->34.in out->35.in
+  34 Coil | IN: in<-33.out operand<-允许运动_toRBT_BIT2 | OUT: 
+  35 Coil | IN: in<-33.out operand<-打开电机_toRBT_BIT5 | OUT: 
+
+--- N11 [机器人停止信号（HMI 按钮可以无视工作模式）] 
+  51 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->52.in out->53.pre out->56.in out->60.in out->62.in out->66.in out->67.in out->68.in out->69.in out->70.in out->71.in out->72.pre out->79.in
+  52 Contact | IN: in<-51.out operand<-108_Fx_HMI_DB.循环停止HMI_btn | OUT: out->57.in1
+  53 Eq SrcType=Int | IN: pre<-51.out in1<-OP_Mode in2<-2 | OUT: out->54.in out->55.in
+  54 Contact | IN: in<-53.out operand<-Online_Stop | OUT: out->57.in2
+  55 Contact | IN: in<-53.out operand<-Online_CL_Stop | OUT: out->57.in3
+  56 Contact | IN: in<-51.out operand<-Ptemp_立即停止_ON | OUT: out->57.in4
+  57 O | IN: in1<-52.out in2<-54.out in3<-55.out in4<-56.out | OUT: out->58.in out->59.in
+  58 Coil | IN: in<-57.out operand<-PLCtemp循环停止_on | OUT: 
+  59 RCoil | IN: in<-57.out operand<-PLC_running_flag | OUT: 
+  60 Contact | IN: in<-51.out operand<-预停止toRBT_HOLD | OUT: out->61.in
+  61 Contact | IN: in<-60.out operand<-机器人可停止_toPLC_BIT7 | OUT: out->63.in1
+  62 Contact | IN: in<-51.out operand<-Ptemp_立即停止_ON | OUT: out->63.in2
+  63 O | IN: in1<-61.out in2<-62.out | OUT: out->64.in out->65.in
+  64 Coil | IN: in<-63.out operand<-停止程序_toRBT_BIT1 | OUT: 
+  65 RCoil | IN: in<-63.out operand<-确认程序_toRBT_BIT3 | OUT: 
+  66 Contact | IN: in<-51.out operand<-108_Fx_HMI_DB.停止程序HMI | OUT: out->74.in1
+  67 Contact | IN: in<-51.out operand<-需要人工清_toPLC_BIT13 | OUT: out->74.in2
+  68 Contact | IN: in<-51.out operand<-Ptmp_人工拖拽St_PreStop | OUT: out->74.in3
+  69 Contact | IN: in<-51.out operand<-Ptmp_人工拖拽Stop | OUT: out->74.in4
+  70 Contact | IN: in<-51.out operand<-STOP_Btn | OUT: out->74.in5
+  71 Contact | IN: in<-51.out operand<-108_Fx_HMI_DB.AUTO_RUN.Stop | OUT: out->74.in6
+  72 Eq SrcType=Int | IN: pre<-51.out in1<-OP_Mode in2<-2 | OUT: out->73.in
+  73 Contact | IN: in<-72.out operand<-Online_Stop | OUT: out->74.in7
+  74 O | IN: in1<-66.out in2<-67.out in3<-68.out in4<-69.out in5<-70.out in6<-71.out in7<-73.out | OUT: out->75.in
+  75 PBox | IN: in<-74.out bit<-02_00_Robot_Public_DB.Plus[4] | OUT: out->76.in out->77.in out->78.in
+  76 SCoil | IN: in<-75.out operand<-Ptemp_立即停止_ON | OUT: 
+  77 RCoil | IN: in<-75.out operand<-Ptemp_机器人继续 | OUT: 
+  78 RCoil | IN: in<-75.out operand<-程序启动ing | OUT: 
+  79 Contact NEG | IN: in<-51.out operand<-程序运行_toPLC_BIT3 | OUT: out->80.in
+  80 PBox | IN: in<-79.out bit<-02_00_Robot_Public_DB.Plus[5] | OUT: out->81.in
+  81 RCoil | IN: in<-80.out operand<-Ptemp_立即停止_ON | OUT: 
+
+--- N12 [机器人启动信号（HMI 按钮可以无视工作模式）] 
+  41 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->42.in out->43.in out->45.pre out->53.in out->59.in
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.循环启动HMI_btn | OUT: out->51.in1
+  43 Contact | IN: in<-41.out operand<-Start_Btn | OUT: out->44.in
+  44 Contact NEG | IN: in<-43.out operand<-机器人已暂停_toPLC_BIT6 | OUT: out->51.in2
+  45 Eq SrcType=Int | IN: pre<-41.out in1<-OP_Mode in2<-2 | OUT: out->46.in out->48.in
+  46 Contact | IN: in<-45.out operand<-Online_Start | OUT: out->47.in
+  47 Contact NEG | IN: in<-46.out operand<-程序运行_toPLC_BIT3 | OUT: out->51.in3
+  48 Contact NEG | IN: in<-45.out operand<-程序运行_toPLC_BIT3 | OUT: out->49.in
+  49 Contact | IN: in<-48.out operand<-02_20_Robot_Control_v2_DB.PTMP_上电自启动 | OUT: out->50.in
+  50 Contact | IN: in<-49.out operand<-Clock_1Hz | OUT: out->51.in4
+  51 O | IN: in1<-42.out in2<-44.out in3<-47.out in4<-50.out | OUT: out->52.in
+  52 Contact | IN: in<-51.out operand<-安全信号_机器人启动 | OUT: out->54.in1
+  53 Contact | IN: in<-41.out operand<-Ptmp_人工拖拽Start | OUT: out->54.in2
+  54 O | IN: in1<-52.out in2<-53.out | OUT: out->55.in
+  55 Contact | IN: in<-54.out operand<-电机打开状态_toPLC_BIT5 | OUT: out->56.in out->57.in out->58.in
+  56 Coil | IN: in<-55.out operand<-PLCtemp循环启动_on | OUT: 
+  57 SCoil | IN: in<-55.out operand<-PLC_running_flag | OUT: 
+  58 RCoil | IN: in<-55.out operand<-Ptemp_机器人暂停_ST | OUT: 
+  59 Contact | IN: in<-41.out operand<-程序运行_toPLC_BIT3 | OUT: out->60.in
+  60 NBox | IN: in<-59.out bit<-02_00_Robot_Public_DB.Plus[6] | OUT: out->61.in
+  61 RCoil | IN: in<-60.out operand<-PLC_running_flag | OUT: 
+
+--- N13 [机器人暂停信号（HMI 按钮可以无视工作模式）] 
+  41 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->42.in out->43.in out->45.pre out->49.in
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.暂停_HMI_btn | OUT: out->47.in1
+  43 Contact | IN: in<-41.out operand<-Pause_Btn | OUT: out->44.in
+  44 Contact NEG | IN: in<-43.out operand<-机器人已暂停_toPLC_BIT6 | OUT: out->47.in2
+  45 Eq SrcType=Int | IN: pre<-41.out in1<-OP_Mode in2<-2 | OUT: out->46.in
+  46 Contact | IN: in<-45.out operand<-Online_Pause | OUT: out->47.in3
+  47 O | IN: in1<-42.out in2<-44.out in3<-46.out | OUT: out->48.in
+  48 SCoil | IN: in<-47.out operand<-Ptemp_机器人暂停_ST | OUT: 
+  49 Contact | IN: in<-41.out operand<-Ptemp_机器人暂停_ST | OUT: out->50.in out->51.in out->52.in out->53.in out->54.in out->55.pre
+  50 Coil | IN: in<-49.out operand<-程序暂停_toRBT_BIT6 | OUT: 
+  51 Contact | IN: in<-49.out operand<-机器人已暂停_toPLC_BIT6 | OUT: out->59.in1
+  52 Contact | IN: in<-49.out operand<-108_Fx_HMI_DB.循环停止HMI_btn | OUT: out->59.in2
+  53 Contact | IN: in<-49.out operand<-108_Fx_HMI_DB.停止程序HMI | OUT: out->59.in3
+  54 Contact | IN: in<-49.out operand<-Continue_Btn | OUT: out->59.in4
+  55 Eq SrcType=Int | IN: pre<-49.out in1<-OP_Mode in2<-2 | OUT: out->56.in out->57.in out->58.in
+  56 Contact | IN: in<-55.out operand<-Online_Stop | OUT: out->59.in5
+  57 Contact | IN: in<-55.out operand<-Online_Continue | OUT: out->59.in6
+  58 Contact | IN: in<-55.out operand<-Online_CL_Stop | OUT: out->59.in7
+  59 O | IN: in1<-51.out in2<-52.out in3<-53.out in4<-54.out in5<-56.out in6<-57.out in7<-58.out | OUT: out->60.in
+  60 RCoil | IN: in<-59.out operand<-Ptemp_机器人暂停_ST | OUT: 
+
+--- N14 [机器人继续（暂停恢复）] 
+  35 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->36.in out->40.pre out->42.in out->43.in
+  36 Contact | IN: in<-35.out operand<-108_Fx_HMI_DB.暂停_HMI_btn | OUT: out->37.in
+  37 Contact | IN: in<-36.out operand<-机器人已暂停_toPLC_BIT6 | OUT: out->38.in
+  38 NBox | IN: in<-37.out bit<-02_00_Robot_Public_DB.Plus[7] | OUT: out->39.in
+  39 SCoil | IN: in<-38.out operand<-Ptemp_机器人继续 | OUT: 
+  40 Eq SrcType=Int | IN: pre<-35.out in1<-OP_Mode in2<-2 | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-Online_Continue | OUT: out->46.in1
+  42 Contact | IN: in<-35.out operand<-Start_Btn | OUT: out->44.in1
+  43 Contact | IN: in<-35.out operand<-Continue_Btn | OUT: out->44.in2
+  44 O | IN: in1<-42.out in2<-43.out | OUT: out->45.in
+  45 Contact | IN: in<-44.out operand<-机器人已暂停_toPLC_BIT6 | OUT: out->46.in2
+  46 O | IN: in1<-41.out in2<-45.out | OUT: out->47.in
+  47 PBox | IN: in<-46.out bit<-02_00_Robot_Public_DB.Plus[8] | OUT: out->48.in out->49.in
+  48 SCoil | IN: in<-47.out operand<-Ptemp_机器人继续 | OUT: 
+  49 RCoil | IN: in<-47.out operand<-108_Fx_HMI_DB.暂停_HMI_btn | OUT: 
+
+--- N15 [循环启动和循环停止 信号处理] 
+  38 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->39.in out->46.in
+  39 Contact | IN: in<-38.out operand<-PLCtemp循环启动_on | OUT: out->40.in
+  40 PBox | IN: in<-39.out bit<-02_00_Robot_Public_DB.Plus[9] | OUT: out->41.in out->42.in out->43.in out->44.in out->45.en
+  41 SCoil | IN: in<-40.out operand<-循环启动 | OUT: 
+  42 RCoil | IN: in<-40.out operand<-预停止toRBT_HOLD | OUT: 
+  43 RCoil | IN: in<-40.out operand<-Ptemp_立即停止_ON | OUT: 
+  44 RCoil | IN: in<-40.out operand<-确认程序_toRBT_BIT3 | OUT: 
+  45 Move | IN: en<-40.out in<-0 | OUT: out1->program_start_step
+  46 Contact | IN: in<-38.out operand<-PLCtemp循环停止_on | OUT: out->47.in
+  47 PBox | IN: in<-46.out bit<-02_00_Robot_Public_DB.Plus[10] | OUT: out->48.in out->49.in out->50.in out->51.in out->52.in out->53.in
+  48 RCoil | IN: in<-47.out operand<-循环启动 | OUT: 
+  49 SCoil | IN: in<-47.out operand<-预停止toRBT_HOLD | OUT: 
+  50 RCoil | IN: in<-47.out operand<-启动程序_toRBT_BIT0 | OUT: 
+  51 RCoil | IN: in<-47.out operand<-程序启动ing | OUT: 
+  52 RCoil | IN: in<-47.out operand<-PLC_running_flag | OUT: 
+  53 RCoil | IN: in<-47.out operand<-程序启动脉冲_on | OUT: 
+
+--- N16 [ Step2: 机器人设置  “程序请求” 信号为 1，并保持>>Step3: PLC设置  “确认程序” 信号为 1，脉冲200ms] 
+  37 Contact | IN: in<-RAIL operand<-循环启动 | OUT: out->38.in
+  38 Contact | IN: in<-37.out operand<-急停_toPLC_BIT0 | OUT: out->39.in
+  39 Contact | IN: in<-38.out operand<-远程运行_toPLC_BIT1 | OUT: out->40.in
+  40 Contact | IN: in<-39.out operand<-使能on | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-电机打开状态_toPLC_BIT5 | OUT: out->42.IN
+  42 TON inst=02_00_Robot_Public_DB.Timer[1] | IN: IN<-41.out PT<-T#0.5S | OUT: Q->44.in Q->48.pre ET->OPEN
+  44 Contact | IN: in<-42.Q operand<-程序请求_toPLC_BIT2 | OUT: out->45.IN
+  45 TON inst=02_00_Robot_Public_DB.Timer[2] | IN: IN<-44.out PT<-T#0.3S | OUT: Q->47.in ET->OPEN
+  47 SCoil | IN: in<-45.Q operand<-确认程序_toRBT_BIT3 | OUT: 
+  48 Eq SrcType=DInt | IN: pre<-42.Q in1<-方案ID状态 in2<-方案ID_toRBT | OUT: out->49.in
+  49 Contact NEG | IN: in<-48.out operand<-程序请求_toPLC_BIT2 | OUT: out->50.IN
+  50 TON inst=02_00_Robot_Public_DB.Timer[3] | IN: IN<-49.out PT<-T#0.3S | OUT: Q->52.in ET->OPEN
+  52 PBox | IN: in<-50.Q bit<-02_00_Robot_Public_DB.Plus[14] | OUT: out->53.en
+  53 Move | IN: en<-52.out in<-10 | OUT: out1->program_start_step
+
+--- N17 [ Step4: 机器人设置  “程序请求” 信号为 0，并保持>>>>Step5: PLC设置  “启动程序” 信号为 1，脉冲200ms	] 
+  34 Contact | IN: in<-RAIL operand<-循环启动 | OUT: out->35.pre
+  35 Eq SrcType=Int | IN: pre<-34.out in1<-program_start_step in2<-10 | OUT: out->36.in
+  36 Contact NEG | IN: in<-35.out operand<-程序运行_toPLC_BIT3 | OUT: out->37.in
+  37 Contact NEG | IN: in<-36.out operand<-预停止toRBT_HOLD | OUT: out->38.in
+  38 Contact | IN: in<-37.out operand<-循环启动 | OUT: out->39.in
+  39 Contact NEG | IN: in<-38.out operand<-程序请求_toPLC_BIT2 | OUT: out->40.pre
+  40 Eq SrcType=DInt | IN: pre<-39.out in1<-方案ID状态 in2<-方案ID_toRBT | OUT: out->41.IN
+  41 TON inst=02_00_Robot_Public_DB.Timer[4] | IN: IN<-40.out PT<-T#0.1S | OUT: Q->43.in Q->44.en ET->OPEN
+  43 SCoil | IN: in<-41.Q operand<-程序启动ing | OUT: 
+  44 Move | IN: en<-41.Q in<-20 | OUT: out1->program_start_step
+
+--- N18 [复位继续] 
+  24 Contact | IN: in<-RAIL operand<-Ptemp_机器人继续 | OUT: out->25.in
+  25 Contact | IN: in<-24.out operand<-程序运行_toPLC_BIT3 | OUT: out->26.in
+  26 RCoil | IN: in<-25.out operand<-Ptemp_机器人继续 | OUT: 
+
+--- N19 [ 循环启动：（重复发出启动信号脉冲）] 
+  37 Eq SrcType=Int | IN: pre<-RAIL in1<-program_start_step in2<-20 | OUT: out->38.in out->44.in
+  38 Contact NEG | IN: in<-37.out operand<-预停止toRBT_HOLD | OUT: out->39.in
+  39 Contact NEG | IN: in<-38.out operand<-Ptemp_立即停止_ON | OUT: out->40.in
+  40 Contact | IN: in<-39.out operand<-程序启动ing | OUT: out->41.in
+  41 Contact NEG | IN: in<-40.out operand<-程序暂停_toRBT_BIT6 | OUT: out->42.in
+  42 Contact NEG | IN: in<-41.out operand<-机器人已暂停_toPLC_BIT6 | OUT: out->43.in
+  43 Contact NEG | IN: in<-42.out operand<-程序启动脉冲_on | OUT: out->49.in1
+  44 Contact | IN: in<-37.out operand<-程序启动脉冲_on | OUT: out->45.in
+  45 Contact NEG | IN: in<-44.out operand<-程序运行_toPLC_BIT3 | OUT: out->46.in
+  46 Contact | IN: in<-45.out operand<-Clock_1Hz | OUT: out->49.in2
+  47 Contact | IN: in<-RAIL operand<-Ptemp_机器人继续 | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-Clock_1Hz | OUT: out->49.in3
+  49 O | IN: in1<-43.out in2<-46.out in3<-48.out | OUT: out->50.in out->51.in
+  50 Coil | IN: in<-49.out operand<-启动程序_toRBT_BIT0 | OUT: 
+  51 Contact NEG | IN: in<-49.out operand<-程序运行_toPLC_BIT3 | OUT: out->52.in
+  52 SCoil | IN: in<-51.out operand<-程序启动脉冲_on | OUT: 
+
+--- N20 [ 循环启动：程序启动后，复位循环启动脉冲和脉冲前置条件] 
+  30 Eq SrcType=Int | IN: pre<-RAIL in1<-program_start_step in2<-20 | OUT: out->31.in
+  31 Contact | IN: in<-30.out operand<-程序运行_toPLC_BIT3 | OUT: out->32.in out->33.in out->34.in out->35.in out->36.en
+  32 RCoil | IN: in<-31.out operand<-Ptemp_机器人继续 | OUT: 
+  33 RCoil | IN: in<-31.out operand<-程序启动脉冲_on | OUT: 
+  34 RCoil | IN: in<-31.out operand<-程序启动ing | OUT: 
+  35 RCoil | IN: in<-31.out operand<-循环启动 | OUT: 
+  36 Move | IN: en<-31.out in<-30 | OUT: out1->program_start_step
+
+--- N21 [STEP30_程序结束_SET] 
+  34 Eq SrcType=Int | IN: pre<-RAIL in1<-program_start_step in2<-30 | OUT: out->35.in
+  35 Contact NEG | IN: in<-34.out operand<-机器人已暂停_toPLC_BIT6 | OUT: out->36.in
+  36 Contact NEG | IN: in<-35.out operand<-程序运行_toPLC_BIT3 | OUT: out->37.in out->39.in out->42.in
+  37 PBox | IN: in<-36.out bit<-02_00_Robot_Public_DB.Plus[11] | OUT: out->38.in
+  38 RCoil | IN: in<-37.out operand<-预停止toRBT_HOLD | OUT: 
+  39 Contact | IN: in<-36.out operand<-程序请求_toPLC_BIT2 | OUT: out->40.in
+  40 RCoil | IN: in<-39.out operand<-确认程序_toRBT_BIT3 | OUT: out->41.in
+  41 SCoil | IN: in<-40.out operand<-ROT_Prog_Done | OUT: 
+  42 Contact | IN: in<-36.out operand<-ROT_Prog_Done | OUT: out->43.en out->44.in
+  43 Move | IN: en<-42.out in<-40 | OUT: out1->program_start_step
+  44 RCoil | IN: in<-42.out operand<-循环启动 | OUT: 
+
+--- N22 [程序结束_RESET] 
+  26 Eq SrcType=Int | IN: pre<-RAIL in1<-program_start_step in2<-40 | OUT: out->27.in
+  27 Contact | IN: in<-26.out operand<-ROT_Prog_Done | OUT: out->28.IN
+  28 TON inst=02_00_Robot_Public_DB.Timer[5] | IN: IN<-27.out PT<-T#2S | OUT: Q->30.in ET->OPEN
+  30 RCoil | IN: in<-28.Q operand<-ROT_Prog_Done | OUT: 
+
+--- N23 [] 
+
+--- N24 [ 复位机器人错误状态] 
+  30 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->31.in out->33.in out->34.in out->37.in
+  31 Contact | IN: in<-30.out operand<-清错PLC_TEMP | OUT: out->32.in
+  32 Coil | IN: in<-31.out operand<-清除错误_toRBT_BIT4 | OUT: 
+  33 Contact | IN: in<-30.out operand<-108_Fx_HMI_DB.清除错误HMI | OUT: out->35.in1
+  34 Contact | IN: in<-30.out operand<-错误状态_toPLC_BIT4 | OUT: out->35.in2
+  35 O | IN: in1<-33.out in2<-34.out | OUT: out->36.in
+  36 SCoil | IN: in<-35.out operand<-清错PLC_TEMP | OUT: 
+  37 Contact NEG | IN: in<-30.out operand<-错误状态_toPLC_BIT4 | OUT: out->38.in
+  38 Contact NEG | IN: in<-37.out operand<-108_Fx_HMI_DB.清除错误HMI | OUT: out->39.in
+  39 RCoil | IN: in<-38.out operand<-清错PLC_TEMP | OUT: 
+
+--- N25 [errorCode] 0.急停被按下
+1.robot  not in external mode
+2.robot   fault
+3.没有fault时，manual enable 后 motor on 无信号
+4.启动时没有motor on
+5.启动时  程序号为0
+6. 启动时  plan id与设置的id不相等
+7.启动时  速度为0
+8.启动时  request 不为1
+9.启动后 running没有为1
+10.停止后 robot 仍在busy 状态
+11.modbus client 没有连接上robot
+12.busy 超时报警
+
+外部client信号的报警
+
+
+  41 Contact NEG | IN: in<-RAIL operand<-急停_toPLC_BIT0 | OUT: out->42.in
+  42 Coil | IN: in<-41.out operand<-o_errorCode | OUT: 
+  43 Contact NEG | IN: in<-RAIL operand<-远程运行_toPLC_BIT1 | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-o_errorCode | OUT: 
+  45 Contact | IN: in<-RAIL operand<-错误状态_toPLC_BIT4 | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-o_errorCode | OUT: 
+  47 Contact NEG | IN: in<-RAIL operand<-电机打开状态_toPLC_BIT5 | OUT: out->48.IN
+  48 TON inst=02_00_Robot_Public_DB.Timer[6] | IN: IN<-47.out PT<-t#1s | OUT: Q->50.in ET->OPEN
+  50 Coil | IN: in<-48.Q operand<-o_errorCode | OUT: 
+  51 Contact | IN: in<-RAIL operand<-程序启动ing | OUT: out->52.pre
+  52 Ne SrcType=DInt | IN: pre<-51.out in1<-方案ID状态 in2<-方案ID_toRBT | OUT: out->53.IN
+  53 TON inst=02_00_Robot_Public_DB.Timer[7] | IN: IN<-52.out PT<-t#2s | OUT: Q->55.in ET->OPEN
+  55 Coil | IN: in<-53.Q operand<-o_errorCode | OUT: 
+  56 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->57.in
+  57 Contact NEG | IN: in<-56.out operand<-程序启动ing | OUT: out->58.in
+  58 Contact NEG | IN: in<-57.out operand<-Ptemp_机器人暂停_ST | OUT: out->59.in
+  59 Contact NEG | IN: in<-58.out operand<-程序请求_toPLC_BIT2 | OUT: out->60.IN
+  60 TON inst=02_00_Robot_Public_DB.Timer[8] | IN: IN<-59.out PT<-t#3s | OUT: Q->62.in ET->OPEN
+  62 Coil | IN: in<-60.Q operand<-o_errorCode | OUT: 
+
+--- N26 [] 
+
+--- N27 [] 
+
+--- N28 [] 
+
+--- N29 [] 
+
+--- N30 [] 
+
+--- N31 [] 
+
+--- N32 [] 
+
+########## FILE: 03_00_1_SINA_POS__FB_1301.xml ##########
+BLOCK 03_00_1_SINA_POS [1301] SW.Blocks.FB lang=SCL
+  [Input] ModePos : Int; EnableAxis : Bool; CancelTraversing : Bool; IntermediateStop : Bool; Positive : Bool; Negative : Bool; Jog1 : Bool; Jog2 : Bool; FlyRef : Bool; AckError : Bool; ExecuteMode : Bool; Position : DInt; Velocity : DInt; OverV : Int; OverAcc : Int; OverDec : Int; ConfigEPos : DWord; HWIDSTW : HW_IO; HWIDZSW : HW_IO
+  [Output] AxisEnabled : Bool; AxisPosOk : Bool; AxisSpFixed : Bool; AxisRef : Bool; AxisWarn : Bool; AxisError : Bool; Lockout : Bool; ActVelocity : DInt; ActPosition : DInt; ActMode : Int; EPosZSW1 : Word; EPosZSW2 : Word; ActWarn : Word; ActFault : Word; Error : Bool; Status : Word; DiagID : Word
+  [Static] sbOff1Edge : Bool; sbOff1 : Bool; sbExecuteEdge : Bool; sbExecute : Bool; sbRefTypEdge : Bool; sbRefTyp : Bool; sbMdiStart : Bool; sbMdiStartEdge : Bool; sbRefStart : Bool; sbJogInc : Bool; sbReady : Bool; sbIOp : Bool; sbAccel : Bool; sbDecel : Bool; sbAlarm : Bool; sbFault : Bool; sbFWD : Bool; sbBWD : Bool; sbBusy : Bool; swStatus : Word; swEPosZSW1 : Word; swEPosZSW2 : Word; siExecuteCyc : Int; siRefTypCyc : Int; siJogIncCyc : Int; siMdiStartCyc : Int; siRefActRetry : Int; siModePos : Int; siModePosMax : Int; siCycWait : Int; siRetryMax : Int; sbModePos : Bool; sxSendBuf : Struct; sxRecvBuf : Struct
+  [Temp] piRetSFC : Int; piCount : Int; swSendBuf : Array[0..11] of Word; swRecvBuf : Array[0..11] of Word
+
+--- N1 [] 
+
+########## FILE: 03_00_2_V90_INF__FB_1302.xml ##########
+BLOCK 03_00_2_V90_INF [1302] SW.Blocks.FB lang=LAD
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+  [Temp] TMP_ActPos_LU_real : Real; TMP_ActPos_mm_0_1DU_real : Real; TMP_SetPos_mm_Dint : DInt; TMP1_SetPos_mm_real : Real; TMP2_SetPos_mm_real : Real; Temp_Positve_To_V90 : Bool
+
+--- N1 [] 
+
+--- N2 [脉冲计数10ms] 
+  31 Contact NEG | IN: in<-RAIL operand<-Timer[2].Q | OUT: out->32.IN out->34.in out->36.pre
+  32 TON inst=Timer[2] | IN: IN<-31.out PT<-T#10ms | OUT: ET->OPEN
+  34 PBox | IN: in<-31.out bit<-Plus[4] | OUT: out->35.en
+  35 Add | IN: en<-34.out in1<-脉冲计数_10ms[0] in2<-1 | OUT: out->脉冲计数_10ms[0]
+  36 Gt SrcType=Int | IN: pre<-31.out in1<-脉冲计数_10ms[0] in2<-1000 | OUT: out->37.en
+  37 Move | IN: en<-36.out in<-1001 | OUT: out1->脉冲计数_10ms[0]
+
+--- N3 [Safety  Stop Enable] 
+  25 Contact | IN: in<-RAIL operand<-Safety_OK | OUT: out->26.IN
+  26 TOF inst=Timer[0] | IN: IN<-25.out PT<-T#1S | OUT: Q->28.IN ET->OPEN
+  28 TON inst=Timer[1] | IN: IN<-26.Q PT<-T#1S | OUT: Q->30.in ET->OPEN
+  30 Coil | IN: in<-28.Q operand<-ServoControl.Enable_SaftyON | OUT: 
+
+--- N4 [上使能] 
+  26 Contact | IN: in<-RAIL operand<-ServoControl.Enable_SaftyON | OUT: out->27.in out->29.in
+  27 Contact | IN: in<-26.out operand<-Enable_Axis | OUT: out->28.in
+  28 SCoil | IN: in<-27.out operand<-ServoControl.Enable_TEMP | OUT: 
+  29 Contact NEG | IN: in<-26.out operand<-Enable_Axis | OUT: out->30.in
+  30 RCoil | IN: in<-29.out operand<-ServoControl.Enable_TEMP | OUT: 
+
+--- N5 [上使能操作,3秒内上不了使能，就先自动复位，上使能循环] 
+  29 Contact | IN: in<-RAIL operand<-ServoControl.Enable_TEMP | OUT: out->30.in
+  30 Contact NEG | IN: in<-29.out operand<-SINA_POS_Instance.AxisEnabled | OUT: out->31.in
+  31 Contact | IN: in<-30.out operand<-Clock_1Hz | OUT: out->32.in
+  32 PBox | IN: in<-31.out bit<-Plus[0] | OUT: out->36.CU
+  33 Contact | IN: in<-RAIL operand<-SINA_POS_Instance.AxisEnabled | OUT: out->35.in1
+  34 Ge SrcType=Int | IN: pre<-RAIL in1<-IEC_Counter[0].CV in2<-4 | OUT: out->35.in2
+  35 O | IN: in1<-33.out in2<-34.out | OUT: out->36.R
+  36 CTU value_type=Int inst=IEC_Counter[0] | IN: CU<-32.out R<-35.out PV<-5 | OUT: CV->OPEN
+
+--- N6 [不停发出上使能脉冲，直到上使能成功] 
+  31 Contact | IN: in<-RAIL operand<-ServoControl.Enable_TEMP | OUT: out->32.pre out->33.in
+  32 Lt SrcType=Int | IN: pre<-31.out in1<-IEC_Counter[0].CV in2<-3 | OUT: out->34.in1
+  33 Contact | IN: in<-31.out operand<-SINA_POS_Instance.AxisEnabled | OUT: out->34.in2
+  34 O | IN: in1<-32.out in2<-33.out | OUT: out->35.in
+  35 Coil | IN: in<-34.out operand<-SINA_POS_Instance.EnableAxis | OUT: 
+  36 Eq SrcType=Int | IN: pre<-RAIL in1<-IEC_Counter[0].CV in2<-3 | OUT: out->38.in1
+  37 Contact | IN: in<-RAIL operand<-Axis_Reset | OUT: out->38.in2
+  38 O | IN: in1<-36.out in2<-37.out | OUT: out->39.in
+  39 PBox | IN: in<-38.out bit<-Plus[1] | OUT: out->40.in
+  40 Coil | IN: in<-39.out operand<-SINA_POS_Instance.AckError | OUT: 
+
+--- N7 [V90 Mode Switch] 
+  32 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->33.in out->35.in
+  33 Contact NEG | IN: in<-32.out operand<-JOG_Mode_ON | OUT: out->34.en
+  34 Move | IN: en<-33.out in<-2 | OUT: out1->SINA_POS_Instance.ModePos
+  35 Contact | IN: in<-32.out operand<-JOG_Mode_ON | OUT: out->36.in out->38.in
+  36 Contact NEG | IN: in<-35.out operand<-REF_Mode_ON | OUT: out->37.en
+  37 Move | IN: en<-36.out in<-3 | OUT: out1->SINA_POS_Instance.ModePos
+  38 Contact | IN: in<-35.out operand<-REF_Mode_ON | OUT: out->39.en
+  39 Move | IN: en<-38.out in<-5 | OUT: out1->SINA_POS_Instance.ModePos
+
+--- N8 [电机方向控制] 
+  35 Contact NEG | IN: in<-RAIL operand<-JOG_Mode_ON | OUT: out->36.in out->37.in
+  36 SCoil | IN: in<-35.out operand<-SINA_POS_Instance.Positive | OUT: 
+  37 RCoil | IN: in<-35.out operand<-SINA_POS_Instance.Negative | OUT: 
+  38 Contact | IN: in<-RAIL operand<-JOG_Mode_ON | OUT: out->39.in out->41.in out->43.in
+  39 Contact | IN: in<-38.out operand<-JOG+ | OUT: out->40.in
+  40 SCoil | IN: in<-39.out operand<-SINA_POS_Instance.Positive | OUT: 
+  41 Contact | IN: in<-38.out operand<-JOG- | OUT: out->42.in
+  42 SCoil | IN: in<-41.out operand<-SINA_POS_Instance.Negative | OUT: 
+  43 Contact NEG | IN: in<-38.out operand<-JOG+ | OUT: out->44.in
+  44 Contact NEG | IN: in<-43.out operand<-JOG- | OUT: out->45.in out->46.in out->47.in
+  45 RCoil | IN: in<-44.out operand<-SINA_POS_Instance.Positive | OUT: 
+  46 RCoil | IN: in<-44.out operand<-SINA_POS_Instance.Negative | OUT: 
+  47 NBox | IN: in<-44.out bit<-Plus[7] | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-Temp_Positve_To_V90 | OUT: 
+
+--- N9 [MDI_AUTO mode 控制流程启动] 
+  34 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->35.in out->36.in
+  35 Contact | IN: in<-34.out operand<-Auto_Mode_ON | OUT: out->37.in1
+  36 Contact | IN: in<-34.out operand<-MDI_Mode_ON | OUT: out->37.in2
+  37 O | IN: in1<-35.out in2<-36.out | OUT: out->38.in out->42.in
+  38 Contact | IN: in<-37.out operand<-SINA_i_Start_Pi | OUT: out->39.in
+  39 PBox | IN: in<-38.out bit<-Plus[3] | OUT: out->40.in out->41.en
+  40 SCoil | IN: in<-39.out operand<-SINA_POS_Instance.IntermediateStop | OUT: 
+  41 Move | IN: en<-39.out in<-0 | OUT: out1->脉冲计数_10ms[0]
+  42 Contact | IN: in<-37.out operand<-SINA_i_STOP | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-Plus[6] | OUT: out->44.in out->45.in out->46.in
+  44 RCoil | IN: in<-43.out operand<-SINA_POS_Instance.Positive | OUT: 
+  45 RCoil | IN: in<-43.out operand<-SINA_POS_Instance.Negative | OUT: 
+  46 RCoil | IN: in<-43.out operand<-SINA_POS_Instance.IntermediateStop | OUT: 
+
+--- N10 [REF_mode START] 
+  26 Contact | IN: in<-RAIL operand<-JOG_Mode_ON | OUT: out->27.in
+  27 Contact | IN: in<-26.out operand<-REF_Mode_ON | OUT: out->28.in
+  28 Contact | IN: in<-27.out operand<-SINA_i_Start_Pi | OUT: out->29.en
+  29 Move | IN: en<-28.out in<-0 | OUT: out1->脉冲计数_10ms[0]
+
+--- N11 [JOG mode 控制流程启动] 
+  32 Contact | IN: in<-RAIL operand<-JOG_Mode_ON | OUT: out->33.in out->35.in
+  33 Contact | IN: in<-32.out operand<-JOG+ | OUT: out->34.in
+  34 Contact NEG | IN: in<-33.out operand<-SINA_POS_Instance.Negative | OUT: out->37.in1
+  35 Contact | IN: in<-32.out operand<-JOG- | OUT: out->36.in
+  36 Contact NEG | IN: in<-35.out operand<-SINA_POS_Instance.Positive | OUT: out->37.in2
+  37 O | IN: in1<-34.out in2<-36.out | OUT: out->38.in out->40.in
+  38 PBox | IN: in<-37.out bit<-Plus[2] | OUT: out->39.in
+  39 SCoil | IN: in<-38.out operand<-SINA_POS_Instance.IntermediateStop | OUT: 
+  40 NBox | IN: in<-37.out bit<-Plus[5] | OUT: out->41.in out->42.in out->43.in
+  41 RCoil | IN: in<-40.out operand<-SINA_POS_Instance.Positive | OUT: 
+  42 RCoil | IN: in<-40.out operand<-SINA_POS_Instance.Negative | OUT: 
+  43 RCoil | IN: in<-40.out operand<-SINA_POS_Instance.IntermediateStop | OUT: 
+
+--- N12 [Set Tag Position] 
+  27 Contact | IN: in<-RAIL operand<-Auto_Mode_ON | OUT: out->28.en
+  28 Move | IN: en<-27.out in<-SINA_i_AutoPos_mm | OUT: out1->TMP_SetPos_mm_Dint
+  29 Contact | IN: in<-RAIL operand<-MDI_Mode_ON | OUT: out->30.en
+  30 Move | IN: en<-29.out in<-SINA_i_MdiPos_mm | OUT: out1->TMP_SetPos_mm_Dint
+
+--- N13 [Set Pos_temp MM--->LU] 
+  28 Convert SrcType=DInt,DestType=Real | IN: en<-RAIL in<-TMP_SetPos_mm_Dint | OUT: eno->29.en out->TMP1_SetPos_mm_real
+  29 Mul | IN: en<-28.eno in1<-TMP1_SetPos_mm_real in2<-LU_TO_1mm_OR_0_1度_Real | OUT: eno->30.en out->TMP2_SetPos_mm_real
+  30 Convert SrcType=Real,DestType=DInt | IN: en<-29.eno in<-TMP2_SetPos_mm_real | OUT: out->SINA_POS_Instance.Position
+
+--- N14 [延时发送 SINA_POS Start] 
+  27 Ge SrcType=Int | IN: pre<-RAIL in1<-脉冲计数_10ms[0] in2<-10 | OUT: out->28.pre
+  28 Le SrcType=Int | IN: pre<-27.out in1<-脉冲计数_10ms[0] in2<-15 | OUT: out->30.in1
+  29 Contact | IN: in<-RAIL operand<-Temp_Positve_To_V90 | OUT: out->30.in2
+  30 O | IN: in1<-28.out in2<-29.out | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-SINA_POS_Instance.ExecuteMode | OUT: 
+
+--- N15 [CALL V90_SINA_POS] 
+  56 CALL FB 03_00_1_SINA_POS inst=SINA_POS_Instance | IN: en<-RAIL ModePos<-SINA_POS_Instance.ModePos EnableAxis<-SINA_POS_Instance.EnableAxis CancelTraversing<-ServoControl.Enable_SaftyON IntermediateStop<-SINA_POS_Instance.IntermediateStop Positive<-SINA_POS_Instance.Positive Negative<-SINA_POS_Instance.Negative Jog1<-SINA_POS_Instance.Jog1 Jog2<-SINA_POS_Instance.Jog2 FlyRef<-OPEN AckError<-SINA_POS_Instance.AckError ExecuteMode<-SINA_POS_Instance.ExecuteMode Position<-SINA_POS_Instance.Position Velocity<-SINA_i_Vel_1kLU_1min OverV<-100 OverAcc<-100 OverDec<-100 ConfigEPos<-16#7 HWIDSTW<-HWIDSTW HWIDZSW<-HWIDZSW | OUT: AxisEnabled->SINA_POS_Instance.AxisEnabled AxisPosOk->SINA_o_POS_Done AxisSpFixed->SINA_POS_Instance.AxisSpFixed AxisRef->SINA_POS_Instance.AxisRef AxisWarn->SINA_POS_Instance.AxisWarn AxisError->SINA_POS_Instance.AxisError Lockout->SINA_POS_Instance.Lockout ActVelocity->SINA_o_ActVel_1kLU_1min ActPosition->SINA_POS_Instance.ActPosition ActMode->SINA_POS_Instance.ActMode EPosZSW1->SINA_POS_Instance.EPosZSW1 EPosZSW2->SINA_POS_Instance.EPosZSW2 ActWarn->SINA_POS_Instance.ActWarn ActFault->SINA_POS_Instance.ActFault Error->SINA_o_Error Status->SINA_POS_Instance.Status DiagID->SINA_POS_Instance.DiagID
+
+--- N16 [Out Enabled Signal] 
+  23 Contact | IN: in<-RAIL operand<-SINA_POS_Instance.AxisEnabled | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-SINA_o_Enabled | OUT: 
+
+--- N17 [Out AxisRef Signal] 
+  23 Contact | IN: in<-RAIL operand<-SINA_POS_Instance.AxisRef | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-SINA_o_Ref_Done | OUT: 
+
+--- N18 [Current Pos_view  LU--->MM] 
+  28 Convert SrcType=DInt,DestType=Real | IN: en<-RAIL in<-SINA_POS_Instance.ActPosition | OUT: eno->29.en out->TMP_ActPos_LU_real
+  29 Div | IN: en<-28.eno in1<-TMP_ActPos_LU_real in2<-LU_TO_1mm_OR_0_1度_Real | OUT: eno->30.en out->TMP_ActPos_mm_0_1DU_real
+  30 Convert SrcType=Real,DestType=DInt | IN: en<-29.eno in<-TMP_ActPos_mm_0_1DU_real | OUT: out->SINA_o_ActPos_mm_OR_0_1度
+
+--- N19 [] 
+
+--- N20 [] 
+
+--- N21 [] 
+
+########## FILE: 03_00_Public_DB__GlobalDB_1300.xml ##########
+BLOCK 03_00_Public_DB [1300] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER; IEC_Counter : Array[0..7] of IEC_COUNTER; 平移伸出模组 : Struct
+
+########## FILE: 03_00_V90_CALL__FC_1300.xml ##########
+BLOCK 03_00_V90_CALL [1300] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [] 
+
+--- N2 [V90 使能ON (急停 )] 
+  24 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->25.in
+  25 Coil | IN: in<-24.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Enable_Axis | OUT: out->26.in
+  26 Coil | IN: in<-25.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Safety_OK | OUT: 
+
+--- N3 [伸出模组可运行条件] 
+  36 Contact | IN: in<-RAIL operand<-101_INPUT.i0.2_开合门_Opened | OUT: out->45.in1
+  37 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.开合门SIM_ON | OUT: out->38.in
+  38 Contact | IN: in<-37.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Opened | OUT: out->45.in2
+  39 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->40.in out->41.in
+  40 Contact | IN: in<-39.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[8] | OUT: out->42.in1
+  41 Contact | IN: in<-39.out operand<-108_Fx_HMI_DB.平移模组权限toRBT_HMI | OUT: out->42.in2
+  42 O | IN: in1<-40.out in2<-41.out | OUT: out->43.pre out->44.pre
+  43 Eq SrcType=Int | IN: pre<-42.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-20 | OUT: out->45.in3
+  44 Eq SrcType=DInt | IN: pre<-42.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[0] in2<-6 | OUT: out->45.in4
+  45 O | IN: in1<-36.out in2<-38.out in3<-43.out in4<-44.out | OUT: out->46.in out->47.in
+  46 Contact | IN: in<-45.out operand<-101_INPUT.i0.4_卷帘门_Opened | OUT: out->49.in1
+  47 Contact | IN: in<-45.out operand<-108_Fx_HMI_DB.SIMI_I.卷帘门SIM_ON | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Opened | OUT: out->49.in2
+  49 O | IN: in1<-46.out in2<-48.out | OUT: out->50.in
+  50 Coil | IN: in<-49.out operand<-03_00_Public_DB.平移伸出模组.电机可运行 | OUT: 
+
+--- N4 [==========================机器人伸出模组==========================] 
+
+--- N5 [模组定位预设POS TO  v90目标POS] 
+  27 Ge SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.直线模组.目标编号 in2<-0 | OUT: out->28.pre
+  28 Le SrcType=Int | IN: pre<-27.out in1<-01_00_AutoRun_Public_DB.直线模组.目标编号 in2<-99 | OUT: out->29.en
+  29 Move | IN: en<-28.out in<-01_00_AutoRun_Public_DB.直线模组.伸出_POS_mm[01_00_AutoRun_Public_DB.直线模组.目标编号] | OUT: out1->03_00_Public_DB.平移伸出模组.Auto_Pos_mm
+
+--- N6 [AUTO_模组POS to 电机] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Auto_Mode_ON | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-03_00_Public_DB.平移伸出模组.Auto_Pos_mm | OUT: out1->03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_AutoPos_mm
+
+--- N7 [直线模组.位置编号反馈_手动模式] 
+  42 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->43.pre out->45.pre out->47.pre out->49.pre
+  43 Eq SrcType=DInt | IN: pre<-42.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 in2<-01_00_AutoRun_Public_DB.直线模组.伸出_POS_mm[1] | OUT: out->44.en
+  44 Move | IN: en<-43.out in<-1 | OUT: out1->01_00_AutoRun_Public_DB.直线模组.位置编号反馈
+  45 Eq SrcType=DInt | IN: pre<-42.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 in2<-01_00_AutoRun_Public_DB.直线模组.伸出_POS_mm[2] | OUT: out->46.en
+  46 Move | IN: en<-45.out in<-2 | OUT: out1->01_00_AutoRun_Public_DB.直线模组.位置编号反馈
+  47 Eq SrcType=DInt | IN: pre<-42.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 in2<-01_00_AutoRun_Public_DB.直线模组.伸出_POS_mm[3] | OUT: out->48.en
+  48 Move | IN: en<-47.out in<-3 | OUT: out1->01_00_AutoRun_Public_DB.直线模组.位置编号反馈
+  49 Ne SrcType=DInt | IN: pre<-42.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 in2<-01_00_AutoRun_Public_DB.直线模组.伸出_POS_mm[1] | OUT: out->50.pre
+  50 Ne SrcType=DInt | IN: pre<-49.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 in2<-01_00_AutoRun_Public_DB.直线模组.伸出_POS_mm[2] | OUT: out->51.pre
+  51 Ne SrcType=DInt | IN: pre<-50.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 in2<-01_00_AutoRun_Public_DB.直线模组.伸出_POS_mm[3] | OUT: out->52.en
+  52 Move | IN: en<-51.out in<-200 | OUT: out1->01_00_AutoRun_Public_DB.直线模组.位置编号反馈
+
+--- N8 [判断电机是否需要运动+直线模组.位置编号反馈_auto 模式] 电机定位状态标识;
+2:需要定位运动
+5:电机完成定位
+6;电机完成交互
+
+
+
+  48 Contact | IN: in<-RAIL operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Auto_Mode_ON | OUT: out->49.en out->51.pre out->55.pre out->60.pre
+  49 Sub | IN: en<-48.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_AutoPos_mm in2<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 | OUT: eno->50.en out->03_00_Public_DB.平移伸出模组.Auto_Pos_Check_mm
+  50 Abs SrcType=DInt | IN: en<-49.eno in<-03_00_Public_DB.平移伸出模组.Auto_Pos_Check_mm | OUT: out->03_00_Public_DB.平移伸出模组.Auto_Pos_Check_mm
+  51 Gt SrcType=DInt | IN: pre<-48.out in1<-03_00_Public_DB.平移伸出模组.Auto_Pos_Check_mm in2<-1 | OUT: out->52.en out->53.en out->54.in
+  52 Move | IN: en<-51.out in<-2 | OUT: out1->03_00_Public_DB.平移伸出模组.Auto_电机定位状态
+  53 Move | IN: en<-51.out in<-200 | OUT: out1->01_00_AutoRun_Public_DB.直线模组.位置编号反馈
+  54 RCoil | IN: in<-51.out operand<-03_00_Public_DB.平移伸出模组.交互标识 | OUT: 
+  55 Lt SrcType=Int | IN: pre<-48.out in1<-03_00_Public_DB.平移伸出模组.Auto_电机定位状态 in2<-5 | OUT: out->56.in
+  56 Contact | IN: in<-55.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_POS_Done | OUT: out->57.pre
+  57 Le SrcType=DInt | IN: pre<-56.out in1<-03_00_Public_DB.平移伸出模组.Auto_Pos_Check_mm in2<-2 | OUT: out->58.en
+  58 Move | IN: en<-57.out in<-01_00_AutoRun_Public_DB.直线模组.目标编号 | OUT: eno->59.en out1->01_00_AutoRun_Public_DB.直线模组.位置编号反馈
+  59 Move | IN: en<-58.eno in<-5 | OUT: out1->03_00_Public_DB.平移伸出模组.Auto_电机定位状态
+  60 Eq SrcType=Int | IN: pre<-48.out in1<-03_00_Public_DB.平移伸出模组.Auto_电机定位状态 in2<-5 | OUT: out->61.in
+  61 Contact NEG | IN: in<-60.out operand<-03_00_Public_DB.平移伸出模组.交互标识 | OUT: out->62.en
+  62 Move | IN: en<-61.out in<-0 | OUT: out1->03_00_Public_DB.平移伸出模组.Auto_电机定位状态
+
+--- N9 [start 信号] 
+  27 Contact | IN: in<-RAIL operand<-03_00_Public_DB.平移伸出模组.MDI_START | OUT: out->30.in1
+  28 Contact | IN: in<-RAIL operand<-03_00_Public_DB.平移伸出模组.AUTO_START | OUT: out->30.in2
+  29 Contact | IN: in<-RAIL operand<-03_00_Public_DB.平移伸出模组.AUTO_START_持续脉冲 | OUT: out->30.in3
+  30 O | IN: in1<-27.out in2<-28.out in3<-29.out | OUT: out->31.in
+  31 Contact | IN: in<-30.out operand<-03_00_Public_DB.平移伸出模组.电机可运行 | OUT: out->32.in
+  32 Contact NEG | IN: in<-31.out operand<-01_00_AutoRun_Public_DB.系统暂停ing | OUT: out->33.in
+  33 Coil | IN: in<-32.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_Start_Pi | OUT: 
+
+--- N10 [stop 信号] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.平移伸出模组.Run_Stop_安全条件 | OUT: out->26.in1
+  25 Contact | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.系统暂停ing | OUT: out->26.in2
+  26 O | IN: in1<-24.out in2<-25.out | OUT: out->27.in
+  27 Coil | IN: in<-26.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_STOP | OUT: 
+
+--- N11 [AUTO 控制] 
+  46 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.模组平移电机_HMI.i_Auto_ON | OUT: out->47.in
+  47 PBox | IN: in<-46.out bit<-03_00_Public_DB.Plus[36] | OUT: out->49.in1
+  48 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.联机模式_HMI_btn | OUT: out->49.in2
+  49 O | IN: in1<-47.out in2<-48.out | OUT: out->50.in out->51.in out->52.in
+  50 SCoil | IN: in<-49.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Auto_Mode_ON | OUT: 
+  51 RCoil | IN: in<-49.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.MDI_Mode_ON | OUT: 
+  52 RCoil | IN: in<-49.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.JOG_Mode_ON | OUT: 
+  53 Ne SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.直线模组.CMDtoPLC in2<-0 | OUT: out->54.in
+  54 Contact | IN: in<-53.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Auto_Mode_ON | OUT: out->55.in
+  55 Contact | IN: in<-54.out operand<-03_00_Public_DB.平移伸出模组.电机可运行 | OUT: out->56.in
+  56 Contact NEG | IN: in<-55.out operand<-01_00_AutoRun_Public_DB.系统暂停ing | OUT: out->57.pre out->64.in out->68.en
+  57 Eq SrcType=Int | IN: pre<-56.out in1<-03_00_Public_DB.平移伸出模组.Auto_电机定位状态 in2<-2 | OUT: out->58.in out->60.IN
+  58 PBox | IN: in<-57.out bit<-03_00_Public_DB.Plus[37] | OUT: out->59.in
+  59 Coil | IN: in<-58.out operand<-03_00_Public_DB.平移伸出模组.AUTO_START | OUT: 
+  60 TON inst=03_00_Public_DB.Timer[7] | IN: IN<-57.out PT<-T#3S | OUT: Q->62.pre ET->OPEN
+  62 Eq SrcType=DInt | IN: pre<-60.Q in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActVel_1kLU_1min in2<-0 | OUT: out->63.in
+  63 Coil | IN: in<-62.out operand<-03_00_Public_DB.平移伸出模组.AUTO_START_HOLD | OUT: 
+  64 Contact | IN: in<-56.out operand<-03_00_Public_DB.平移伸出模组.AUTO_START_HOLD | OUT: out->65.in
+  65 Contact | IN: in<-64.out operand<-Clock_1Hz | OUT: out->66.in
+  66 PBox | IN: in<-65.out bit<-03_00_Public_DB.Plus[38] | OUT: out->67.in
+  67 Coil | IN: in<-66.out operand<-03_00_Public_DB.平移伸出模组.AUTO_START_持续脉冲 | OUT: 
+  68 Move | IN: en<-56.out in<-108_Fx_HMI_DB.模组平移电机_HMI.i_Auto_Vel_kLU_min | OUT: out1->03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N12 [JOG 控制] 
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.模组平移电机_HMI.i_JOG_ON | OUT: out->37.in
+  37 PBox | IN: in<-36.out bit<-03_00_Public_DB.Plus[39] | OUT: out->38.in out->39.in out->40.in
+  38 RCoil | IN: in<-37.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Auto_Mode_ON | OUT: 
+  39 RCoil | IN: in<-37.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.MDI_Mode_ON | OUT: 
+  40 SCoil | IN: in<-37.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.JOG_Mode_ON | OUT: 
+  41 Contact | IN: in<-RAIL operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.JOG_Mode_ON | OUT: out->42.in
+  42 Contact | IN: in<-41.out operand<-03_00_Public_DB.平移伸出模组.电机可运行 | OUT: out->43.in out->46.in out->49.en
+  43 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.模组平移电机_HMI.i_JOG+ | OUT: out->44.in out->45.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.JOG+ | OUT: 
+  45 RCoil | IN: in<-43.out operand<-108_Fx_HMI_DB.模组平移电机_HMI.i_JOG- | OUT: 
+  46 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.模组平移电机_HMI.i_JOG- | OUT: out->47.in out->48.in
+  47 Coil | IN: in<-46.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.JOG- | OUT: 
+  48 RCoil | IN: in<-46.out operand<-108_Fx_HMI_DB.模组平移电机_HMI.i_JOG+ | OUT: 
+  49 Move | IN: en<-42.out in<-108_Fx_HMI_DB.模组平移电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N13 [MDI 控制] 
+  35 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.模组平移电机_HMI.i_MDI_ON | OUT: out->36.in
+  36 PBox | IN: in<-35.out bit<-03_00_Public_DB.Plus[40] | OUT: out->37.in out->38.in out->39.in
+  37 RCoil | IN: in<-36.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Auto_Mode_ON | OUT: 
+  38 SCoil | IN: in<-36.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.MDI_Mode_ON | OUT: 
+  39 RCoil | IN: in<-36.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.JOG_Mode_ON | OUT: 
+  40 Contact | IN: in<-RAIL operand<-03_00_Public_DB.平移伸出模组.电机_INF.IN.MDI_Mode_ON | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-03_00_Public_DB.平移伸出模组.电机可运行 | OUT: out->42.in out->45.en out->46.en
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.模组平移电机_HMI.i_MDI_START | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-03_00_Public_DB.Plus[41] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.平移伸出模组.MDI_START | OUT: 
+  45 Move | IN: en<-41.out in<-108_Fx_HMI_DB.模组平移电机_HMI.i_MDI_Pos_mm | OUT: out1->03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_MdiPos_mm
+  46 Move | IN: en<-41.out in<-108_Fx_HMI_DB.模组平移电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N14 [CALL 平移伸出模组电机] 
+  45 CALL FB 03_00_2_V90_INF inst=03_10_平移伸出电机_DB | IN: en<-RAIL Enable_Axis<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Enable_Axis Safety_OK<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Safety_OK Axis_Reset<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Axis_Reset HWIDSTW<-?GlobalConstant HWIDZSW<-?GlobalConstant Auto_Mode_ON<-03_00_Public_DB.平移伸出模组.电机_INF.IN.Auto_Mode_ON MDI_Mode_ON<-03_00_Public_DB.平移伸出模组.电机_INF.IN.MDI_Mode_ON JOG_Mode_ON<-03_00_Public_DB.平移伸出模组.电机_INF.IN.JOG_Mode_ON REF_Mode_ON<-OPEN JOG+<-03_00_Public_DB.平移伸出模组.电机_INF.IN.JOG+ JOG-<-03_00_Public_DB.平移伸出模组.电机_INF.IN.JOG- SINA_i_STOP<-03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_STOP SINA_i_Start_Pi<-03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_Start_Pi SINA_i_MdiPos_mm<-03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_MdiPos_mm SINA_i_AutoPos_mm<-03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_AutoPos_mm SINA_i_Vel_1kLU_1min<-03_00_Public_DB.平移伸出模组.电机_INF.IN.SINA_i_Vel_1kLU_1min LU_TO_1mm_OR_0_1度_Real<-03_00_Public_DB.平移伸出模组.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real | OUT: SINA_o_Enabled->03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_Enabled SINA_o_ActVel_1kLU_1min->03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActVel_1kLU_1min SINA_o_ActPos_mm_OR_0_1度->03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 SINA_o_POS_Done->03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_POS_Done SINA_o_Ref_Done->03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_Ref_Done SINA_o_Error->03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_Error
+  47 Move | IN: en<-RAIL in<-4000.0 | OUT: out1->03_00_Public_DB.平移伸出模组.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real
+
+--- N15 [] 
+
+--- N16 [] 
+
+--- N17 [] 
+
+--- N18 [] 
+
+--- N19 [] 
+
+--- N20 [] 
+
+########## FILE: 03_10_平移伸出电机_DB__InstanceDB_1310.xml ##########
+BLOCK 03_10_平移伸出电机_DB [1310] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 05_00_EXD_Control__FC_1500.xml ##########
+BLOCK 05_00_EXD_Control [1500] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [sim 初始化] 
+  36 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->37.in out->41.in out->44.in out->48.in
+  37 Contact | IN: in<-36.out operand<-108_Fx_HMI_DB.SIMI_I.卷帘门SIM_ON | OUT: out->38.in
+  38 PBox | IN: in<-37.out bit<-05_00_Public_DB.Plus[4] | OUT: out->39.in out->40.in
+  39 SCoil | IN: in<-38.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Closed | OUT: 
+  40 RCoil | IN: in<-38.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Opened | OUT: 
+  41 Contact NEG | IN: in<-36.out operand<-108_Fx_HMI_DB.SIMI_I.卷帘门SIM_ON | OUT: out->42.in
+  42 RCoil | IN: in<-41.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Closed | OUT: out->43.in
+  43 RCoil | IN: in<-42.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Opened | OUT: 
+  44 Contact | IN: in<-36.out operand<-108_Fx_HMI_DB.SIMI_I.开合门SIM_ON | OUT: out->45.in
+  45 PBox | IN: in<-44.out bit<-05_00_Public_DB.Plus[5] | OUT: out->46.in out->47.in
+  46 SCoil | IN: in<-45.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Closed | OUT: 
+  47 RCoil | IN: in<-45.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Opened | OUT: 
+  48 Contact NEG | IN: in<-36.out operand<-108_Fx_HMI_DB.SIMI_I.开合门SIM_ON | OUT: out->49.in
+  49 RCoil | IN: in<-48.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Closed | OUT: out->50.in
+  50 RCoil | IN: in<-49.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Opened | OUT: 
+
+--- N2 [SIM_ON] 
+  43 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.开合门SIM_ON | OUT: out->44.in out->50.in
+  44 Contact | IN: in<-43.out operand<-102_OUTPUT.Q0.1_开合门_Open | OUT: out->45.IN out->49.in
+  45 TON inst=05_00_Public_DB.Timer[0] | IN: IN<-44.out PT<-T#2S | OUT: Q->47.in ET->OPEN
+  47 PBox | IN: in<-45.Q bit<-05_00_Public_DB.Plus[0] | OUT: out->48.in
+  48 SCoil | IN: in<-47.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Opened | OUT: 
+  49 RCoil | IN: in<-44.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Closed | OUT: 
+  50 Contact | IN: in<-43.out operand<-102_OUTPUT.Q0.2_开合门_Close | OUT: out->51.IN out->55.in
+  51 TON inst=05_00_Public_DB.Timer[1] | IN: IN<-50.out PT<-T#2S | OUT: Q->53.in ET->OPEN
+  53 PBox | IN: in<-51.Q bit<-05_00_Public_DB.Plus[1] | OUT: out->54.in
+  54 SCoil | IN: in<-53.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Closed | OUT: 
+  55 RCoil | IN: in<-50.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Opened | OUT: 
+  56 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.卷帘门SIM_ON | OUT: out->57.in out->63.in
+  57 Contact | IN: in<-56.out operand<-102_OUTPUT.Q0.4_卷帘门_Open | OUT: out->58.IN out->62.in
+  58 TON inst=05_00_Public_DB.Timer[2] | IN: IN<-57.out PT<-T#2S | OUT: Q->60.in ET->OPEN
+  60 PBox | IN: in<-58.Q bit<-05_00_Public_DB.Plus[2] | OUT: out->61.in
+  61 SCoil | IN: in<-60.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Opened | OUT: 
+  62 RCoil | IN: in<-57.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Closed | OUT: 
+  63 Contact | IN: in<-56.out operand<-102_OUTPUT.Q0.3_卷帘门_Close | OUT: out->64.IN out->68.in
+  64 TON inst=05_00_Public_DB.Timer[3] | IN: IN<-63.out PT<-T#2S | OUT: Q->66.in ET->OPEN
+  66 PBox | IN: in<-64.Q bit<-05_00_Public_DB.Plus[3] | OUT: out->67.in
+  67 SCoil | IN: in<-66.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Closed | OUT: 
+  68 RCoil | IN: in<-63.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Opened | OUT: 
+
+--- N3 [开合门工作条件] 
+  39 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->40.pre out->43.pre out->46.in out->50.in
+  40 Le SrcType=DInt | IN: pre<-39.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 in2<-0 | OUT: out->41.pre out->42.pre
+  41 Eq SrcType=DInt | IN: pre<-40.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-0 | OUT: out->47.in1
+  42 Eq SrcType=DInt | IN: pre<-40.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-103 | OUT: out->47.in2
+  43 Gt SrcType=DInt | IN: pre<-39.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 in2<-0 | OUT: out->44.pre
+  44 Ge SrcType=DInt | IN: pre<-43.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-100 | OUT: out->45.pre
+  45 Le SrcType=DInt | IN: pre<-44.out in1<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[2] in2<-102 | OUT: out->47.in3
+  46 Contact | IN: in<-39.out operand<-108_Fx_HMI_DB.SIMI_I.姿态屏蔽_ON | OUT: out->47.in4
+  47 O | IN: in1<-41.out in2<-42.out in3<-45.out in4<-46.out | OUT: out->48.in
+  48 Contact NEG | IN: in<-47.out operand<-05_00_Public_DB.开合门_Closed | OUT: out->49.in
+  49 Coil | IN: in<-48.out operand<-05_00_Public_DB.开合门可关闭 | OUT: 
+  50 Contact NEG | IN: in<-39.out operand<-05_00_Public_DB.开合门_Opened | OUT: out->51.in
+  51 Coil | IN: in<-50.out operand<-05_00_Public_DB.开合门可打开 | OUT: 
+
+--- N4 [卷帘门工作条件] 
+  29 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->30.pre out->31.in out->35.in
+  30 Le SrcType=DInt | IN: pre<-29.out in1<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 in2<-0 | OUT: out->32.in1
+  31 Contact | IN: in<-29.out operand<-108_Fx_HMI_DB.SIMI_I.姿态屏蔽_ON | OUT: out->32.in2
+  32 O | IN: in1<-30.out in2<-31.out | OUT: out->33.in
+  33 Contact NEG | IN: in<-32.out operand<-05_00_Public_DB.卷帘门_Closed | OUT: out->34.in
+  34 Coil | IN: in<-33.out operand<-05_00_Public_DB.卷帘门可关闭 | OUT: 
+  35 Contact NEG | IN: in<-29.out operand<-05_00_Public_DB.卷帘门_Opened | OUT: out->36.in
+  36 Coil | IN: in<-35.out operand<-05_00_Public_DB.卷帘门可打开 | OUT: 
+
+--- N5 [开合门控制] 
+  45 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->58.ManuMode
+  46 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->58.AutoMode
+  47 Contact | IN: in<-RAIL operand<-05_00_Public_DB.开合门_Close_Auto_i | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-05_00_Public_DB.开合门可关闭 | OUT: out->58.Auto_Home_i
+  49 Contact | IN: in<-RAIL operand<-05_00_Public_DB.开合门_Open_Auto_i | OUT: out->50.in
+  50 Contact | IN: in<-49.out operand<-05_00_Public_DB.开合门可打开 | OUT: out->58.Auto_Work_i
+  51 Contact NEG | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.系统暂停ing | OUT: out->58.Safety_iLockOK_i
+  52 Contact | IN: in<-RAIL operand<-101_INPUT.i0.3_开合门_Closed | OUT: out->54.in1
+  53 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Closed | OUT: out->54.in2
+  54 O | IN: in1<-52.out in2<-53.out | OUT: out->58.Home_Pos_i
+  55 Contact | IN: in<-RAIL operand<-101_INPUT.i0.2_开合门_Opened | OUT: out->57.in1
+  56 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Opened | OUT: out->57.in2
+  57 O | IN: in1<-55.out in2<-56.out | OUT: out->58.Work_Pos_i
+  58 CALL FB 05_01_Valve_Function_V1 inst=05_31_开合门控制_DB | IN: en<-RAIL ManuMode<-45.out AutoMode<-46.out Auto_Home_i<-48.out Auto_Work_i<-50.out Safety_iLockOK_i<-51.out Home_Pos_i<-54.out Work_Pos_i<-57.out HMI_Home_i<-OPEN HMI_Work_i<-OPEN Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-1 Mounted_Real_Work_SENS<-1 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-1 Alarm_Delay0.1S<-3000 Q_Hold<-0 | OUT: Home_OutPut->102_OUTPUT.Q0.2_开合门_Close Work_OutPut->102_OUTPUT.Q0.1_开合门_Open Home_Pos_OK->05_00_Public_DB.开合门_Closed Work_Pos_OK->05_00_Public_DB.开合门_Opened Alarm->OPEN
+
+--- N6 [卷帘门控制] 
+  45 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->58.ManuMode
+  46 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->58.AutoMode
+  47 Contact | IN: in<-RAIL operand<-05_00_Public_DB.卷帘门_Open_Auto_i | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-05_00_Public_DB.卷帘门可打开 | OUT: out->58.Auto_Home_i
+  49 Contact | IN: in<-RAIL operand<-05_00_Public_DB.卷帘门_Close_Auto_i | OUT: out->50.in
+  50 Contact | IN: in<-49.out operand<-05_00_Public_DB.卷帘门可关闭 | OUT: out->58.Auto_Work_i
+  51 Contact NEG | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.系统暂停ing | OUT: out->58.Safety_iLockOK_i
+  52 Contact | IN: in<-RAIL operand<-101_INPUT.i0.4_卷帘门_Opened | OUT: out->54.in1
+  53 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Opened | OUT: out->54.in2
+  54 O | IN: in1<-52.out in2<-53.out | OUT: out->58.Home_Pos_i
+  55 Contact | IN: in<-RAIL operand<-101_INPUT.i0.5_卷帘门_Closed | OUT: out->57.in1
+  56 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Closed | OUT: out->57.in2
+  57 O | IN: in1<-55.out in2<-56.out | OUT: out->58.Work_Pos_i
+  58 CALL FB 05_01_Valve_Function_V1 inst=05_32_卷帘门控制_DB | IN: en<-RAIL ManuMode<-45.out AutoMode<-46.out Auto_Home_i<-48.out Auto_Work_i<-50.out Safety_iLockOK_i<-51.out Home_Pos_i<-54.out Work_Pos_i<-57.out HMI_Home_i<-OPEN HMI_Work_i<-OPEN Home_Pos_OK_Delay0.1s<-2 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-1 Mounted_Real_Work_SENS<-1 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-1 Alarm_Delay0.1S<-3000 Q_Hold<-0 | OUT: Home_OutPut->102_OUTPUT.Q0.4_卷帘门_Open Work_OutPut->102_OUTPUT.Q0.3_卷帘门_Close Home_Pos_OK->05_00_Public_DB.卷帘门_Opened Work_Pos_OK->05_00_Public_DB.卷帘门_Closed Alarm->OPEN
+
+--- N7 [洗碗机门控制] 
+  32 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-1 | OUT: out->33.in
+  33 Contact | IN: in<-32.out operand<-108_Fx_HMI_DB.洗碗机开门_open_hmi_o | OUT: out->37.in1
+  34 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->35.in
+  35 Contact | IN: in<-34.out operand<-01_00_AutoRun_Public_DB.AUTO_洗碗机门open | OUT: out->36.in
+  36 Contact NEG | IN: in<-35.out operand<-108_Fx_HMI_DB.单擦灶台_on | OUT: out->37.in2
+  37 O | IN: in1<-33.out in2<-36.out | OUT: out->38.in
+  38 Coil | IN: in<-37.out operand<-102_OUTPUT.Q0.6_洗碗机开门_P | OUT: 
+  39 Contact | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.AUTO_洗碗机门open | OUT: out->40.IN
+  40 TON inst=01_00_AutoRun_Public_DB.Timer[7] | IN: IN<-39.out PT<-T#1s | OUT: Q->42.in ET->OPEN
+  42 RCoil | IN: in<-40.Q operand<-01_00_AutoRun_Public_DB.AUTO_洗碗机门open | OUT: 
+
+--- N8 [] 
+
+--- N9 [] 
+
+########## FILE: 05_00_Public_DB__GlobalDB_2500.xml ##########
+BLOCK 05_00_Public_DB [2500] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER; IEC_Counter : Array[0..7] of IEC_COUNTER; 开合门_Open_Auto_i : Bool; 开合门_Close_Auto_i : Bool; 卷帘门_Open_Auto_i : Bool; 卷帘门_Close_Auto_i : Bool; 开合门_Opened : Bool; 开合门_Closed : Bool; 卷帘门_Opened : Bool; 卷帘门_Closed : Bool; 开合门可打开 : Bool; 开合门可关闭 : Bool; 卷帘门可打开 : Bool; 卷帘门可关闭 : Bool
+
+########## FILE: 05_01_Valve_Function_V1__FB_1501.xml ##########
+BLOCK 05_01_Valve_Function_V1 [1501] SW.Blocks.FB lang=LAD
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool; Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+--- N1 [初始化] 
+  27 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->28.en
+  28 Move | IN: en<-27.out in<-0 | OUT: out1->HomePos_DelayTimer out2->WorkPos_DelayTimer out3->Not_HomePos_DelayTimer out4->Not_WorkPos_DelayTimer
+
+--- N2 [Home Position] 
+  42 Contact | IN: in<-RAIL operand<-ManuMode | OUT: out->43.in
+  43 Contact | IN: in<-42.out operand<-HMI_Home_i | OUT: out->54.in1
+  44 Contact | IN: in<-RAIL operand<-AutoMode | OUT: out->45.in
+  45 Contact | IN: in<-44.out operand<-Auto_Home_i | OUT: out->46.in
+  46 Contact NEG | IN: in<-45.out operand<-Home_Pos_i | OUT: out->54.in2
+  47 Contact | IN: in<-RAIL operand<-Q_Hold | OUT: out->48.in out->50.in
+  48 Contact | IN: in<-47.out operand<-AutoMode | OUT: out->49.in
+  49 Contact NEG | IN: in<-48.out operand<-Auto_Work_i | OUT: out->52.in1
+  50 Contact | IN: in<-47.out operand<-ManuMode | OUT: out->51.in
+  51 Contact NEG | IN: in<-50.out operand<-HMI_Work_i | OUT: out->52.in2
+  52 O | IN: in1<-49.out in2<-51.out | OUT: out->53.in
+  53 Contact | IN: in<-52.out operand<-Home_doing | OUT: out->54.in3
+  54 O | IN: in1<-43.out in2<-46.out in3<-53.out | OUT: out->55.in
+  55 Contact | IN: in<-54.out operand<-Safety_iLockOK_i | OUT: out->56.in
+  56 Contact | IN: in<-55.out operand<-Home_iLockOK_i | OUT: out->57.in out->58.in
+  57 Contact NEG | IN: in<-56.out operand<-Home_Pos_OK | OUT: out->59.in1
+  58 Contact | IN: in<-56.out operand<-Q_Hold | OUT: out->59.in2
+  59 O | IN: in1<-57.out in2<-58.out | OUT: out->60.in
+  60 Contact NEG | IN: in<-59.out operand<-Work_doing | OUT: out->61.in out->62.in out->63.in
+  61 Coil | IN: in<-60.out operand<-Home_OutPut | OUT: 
+  62 Coil | IN: in<-60.out operand<-Home_doing | OUT: 
+  63 PBox | IN: in<-60.out bit<-Plus[5] | OUT: out->64.en
+  64 Move | IN: en<-63.out in<-0 | OUT: out1->HomePos_DelayTimer
+
+--- N3 [Work Position] 
+  42 Contact | IN: in<-RAIL operand<-ManuMode | OUT: out->43.in
+  43 Contact | IN: in<-42.out operand<-HMI_Work_i | OUT: out->54.in1
+  44 Contact | IN: in<-RAIL operand<-AutoMode | OUT: out->45.in
+  45 Contact | IN: in<-44.out operand<-Auto_Work_i | OUT: out->46.in
+  46 Contact NEG | IN: in<-45.out operand<-Work_Pos_i | OUT: out->54.in2
+  47 Contact | IN: in<-RAIL operand<-Q_Hold | OUT: out->48.in out->50.in
+  48 Contact | IN: in<-47.out operand<-AutoMode | OUT: out->49.in
+  49 Contact NEG | IN: in<-48.out operand<-Auto_Home_i | OUT: out->52.in1
+  50 Contact | IN: in<-47.out operand<-ManuMode | OUT: out->51.in
+  51 Contact NEG | IN: in<-50.out operand<-HMI_Home_i | OUT: out->52.in2
+  52 O | IN: in1<-49.out in2<-51.out | OUT: out->53.in
+  53 Contact | IN: in<-52.out operand<-Work_doing | OUT: out->54.in3
+  54 O | IN: in1<-43.out in2<-46.out in3<-53.out | OUT: out->55.in
+  55 Contact | IN: in<-54.out operand<-Safety_iLockOK_i | OUT: out->56.in
+  56 Contact | IN: in<-55.out operand<-Work_iLockOK_i | OUT: out->57.in out->58.in
+  57 Contact NEG | IN: in<-56.out operand<-Work_Pos_OK | OUT: out->59.in1
+  58 Contact | IN: in<-56.out operand<-Q_Hold | OUT: out->59.in2
+  59 O | IN: in1<-57.out in2<-58.out | OUT: out->60.in
+  60 Contact NEG | IN: in<-59.out operand<-Home_doing | OUT: out->61.in out->62.in out->63.in
+  61 Coil | IN: in<-60.out operand<-Work_OutPut | OUT: 
+  62 Coil | IN: in<-60.out operand<-Work_doing | OUT: 
+  63 PBox | IN: in<-60.out bit<-Plus[6] | OUT: out->64.en
+  64 Move | IN: en<-63.out in<-0 | OUT: out1->WorkPos_DelayTimer
+
+--- N4 [计数器复位] 
+  37 Ge SrcType=Int | IN: pre<-RAIL in1<-HomePos_DelayTimer in2<-2 | OUT: out->38.en
+  38 Move | IN: en<-37.out in<-2 | OUT: out1->HomePos_DelayTimer
+  39 Ge SrcType=Int | IN: pre<-RAIL in1<-WorkPos_DelayTimer in2<-2 | OUT: out->40.en
+  40 Move | IN: en<-39.out in<-2 | OUT: out1->WorkPos_DelayTimer
+  41 Lt SrcType=Int | IN: pre<-RAIL in1<-HomePos_DelayTimer in2<-0 | OUT: out->42.en
+  42 Move | IN: en<-41.out in<-0 | OUT: out1->HomePos_DelayTimer
+  43 Lt SrcType=Int | IN: pre<-RAIL in1<-WorkPos_DelayTimer in2<-0 | OUT: out->44.en
+  44 Move | IN: en<-43.out in<-0 | OUT: out1->WorkPos_DelayTimer
+
+--- N5 [Home_POS_Check] 
+  35 Contact | IN: in<-RAIL operand<-Mounted_Real_Home_SENS | OUT: out->36.in
+  36 Contact | IN: in<-35.out operand<-Home_Pos_i | OUT: out->39.in1
+  37 Contact NEG | IN: in<-RAIL operand<-Mounted_Real_Home_SENS | OUT: out->38.in
+  38 Contact | IN: in<-37.out operand<-Home_doing | OUT: out->39.in2
+  39 O | IN: in1<-36.out in2<-38.out | OUT: out->40.in out->43.in
+  40 Contact | IN: in<-39.out operand<-Clock_10Hz | OUT: out->41.in
+  41 PBox | IN: in<-40.out bit<-Plus[0] | OUT: out->42.en
+  42 Add | IN: en<-41.out in1<-HomePos_DelayTimer in2<-1 | OUT: out->HomePos_DelayTimer
+  43 Not | IN: in<-39.out | OUT: out->44.en
+  44 Move | IN: en<-43.out in<-0 | OUT: out1->HomePos_DelayTimer
+  45 Ge SrcType=Int | IN: pre<-RAIL in1<-HomePos_DelayTimer in2<-Home_Pos_OK_Delay0.1s | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-Home_Pos_OK | OUT: 
+
+--- N6 [Work_POS_Check] 
+  36 Contact | IN: in<-RAIL operand<-Mounted_Real_Work_SENS | OUT: out->37.in
+  37 Contact | IN: in<-36.out operand<-Work_Pos_i | OUT: out->40.in1
+  38 Contact NEG | IN: in<-RAIL operand<-Mounted_Real_Work_SENS | OUT: out->39.in
+  39 Contact | IN: in<-38.out operand<-Work_doing | OUT: out->40.in2
+  40 O | IN: in1<-37.out in2<-39.out | OUT: out->41.in out->45.in
+  41 Contact NEG | IN: in<-40.out operand<-Work_Pos_OK | OUT: out->42.in
+  42 Contact | IN: in<-41.out operand<-Clock_10Hz | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-Plus[1] | OUT: out->44.en
+  44 Add | IN: en<-43.out in1<-WorkPos_DelayTimer in2<-1 | OUT: out->WorkPos_DelayTimer
+  45 Not | IN: in<-40.out | OUT: out->46.en
+  46 Move | IN: en<-45.out in<-0 | OUT: out1->WorkPos_DelayTimer
+  47 Ge SrcType=Int | IN: pre<-RAIL in1<-WorkPos_DelayTimer in2<-Work_Pos_OK_Delay0.1s | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-Work_Pos_OK | OUT: 
+
+--- N7 [Alarm 延时计算] 
+  46 Contact | IN: in<-RAIL operand<-Home_doing | OUT: out->47.in
+  47 Contact NEG | IN: in<-46.out operand<-Home_Pos_OK | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-Clock_10Hz | OUT: out->49.in
+  49 PBox | IN: in<-48.out bit<-Plus[2] | OUT: out->50.en
+  50 Add | IN: en<-49.out in1<-Not_HomePos_DelayTimer in2<-1 | OUT: out->Not_HomePos_DelayTimer
+  51 Contact | IN: in<-RAIL operand<-Work_doing | OUT: out->52.in
+  52 Contact NEG | IN: in<-51.out operand<-Work_Pos_OK | OUT: out->53.in
+  53 Contact | IN: in<-52.out operand<-Clock_10Hz | OUT: out->54.in
+  54 PBox | IN: in<-53.out bit<-Plus[3] | OUT: out->55.en
+  55 Add | IN: en<-54.out in1<-Not_WorkPos_DelayTimer in2<-1 | OUT: out->Not_WorkPos_DelayTimer
+  56 Contact | IN: in<-RAIL operand<-Mounted_Real_Home_SENS | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-Mounted_Real_Work_SENS | OUT: out->58.in out->60.in
+  58 Contact | IN: in<-57.out operand<-Home_Pos_i | OUT: out->59.in
+  59 Contact | IN: in<-58.out operand<-Work_Pos_i | OUT: out->62.in1
+  60 Contact NEG | IN: in<-57.out operand<-Home_Pos_i | OUT: out->61.in
+  61 Contact NEG | IN: in<-60.out operand<-Work_Pos_i | OUT: out->62.in2
+  62 O | IN: in1<-59.out in2<-61.out | OUT: out->63.in
+  63 Contact | IN: in<-62.out operand<-Clock_10Hz | OUT: out->64.in
+  64 PBox | IN: in<-63.out bit<-Plus[4] | OUT: out->65.en
+  65 Add | IN: en<-64.out in1<-Sensor_ERR_DeleyTimer in2<-1 | OUT: out->Sensor_ERR_DeleyTimer
+
+--- N8 [Alarm Out] 报警判断延时=默认为报警延时+HOME位检测延时+WORK位检测延时
+  35 Add | IN: en<-RAIL in1<-Alarm_Delay0.1S in2<-Home_Pos_OK_Delay0.1s in3<-Work_Pos_OK_Delay0.1s | OUT: out->Alarm_Delay_temp
+  36 Ge SrcType=Int | IN: pre<-RAIL in1<-Not_HomePos_DelayTimer in2<-Alarm_Delay_temp | OUT: out->40.in1
+  37 Ge SrcType=Int | IN: pre<-RAIL in1<-Not_HomePos_DelayTimer in2<-Alarm_Delay_temp | OUT: out->40.in2
+  38 Ge SrcType=Int | IN: pre<-RAIL in1<-Sensor_ERR_DeleyTimer in2<-Alarm_Delay_temp | OUT: out->40.in3
+  39 Contact | IN: in<-RAIL operand<-Alarmed | OUT: out->40.in4
+  40 O | IN: in1<-36.out in2<-37.out in3<-38.out in4<-39.out | OUT: out->41.in
+  41 Contact NEG | IN: in<-40.out operand<-Reset_Alarm_i | OUT: out->42.in out->43.in
+  42 Coil | IN: in<-41.out operand<-Alarm | OUT: 
+  43 Coil | IN: in<-41.out operand<-Alarmed | OUT: 
+
+--- N9 [] 
+
+--- N10 [] 
+
+--- N11 [] 
+
+########## FILE: 05_31_开合门控制_DB__InstanceDB_1531.xml ##########
+BLOCK 05_31_开合门控制_DB [1531] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool; Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_32_卷帘门控制_DB__InstanceDB_1532.xml ##########
+BLOCK 05_32_卷帘门控制_DB [1532] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool; Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 06_00_UPC_FxPLC_交互_DB__GlobalDB_1601.xml ##########
+BLOCK 06_00_UPC_FxPLC_交互_DB [1601] SW.Blocks.GlobalDB lang=DB
+  [Static] UPC_to_非夕 : Struct; 非夕_to_UPC : Struct
+
+########## FILE: 06_00_UPC_PLC__FC_1600.xml ##########
+BLOCK 06_00_UPC_PLC [1600] SW.Blocks.FC lang=LAD
+  [Temp] TEST_调整角度 : DInt; TEST_调整扭矩 : Real; index : Int; index_1 : Int; index_2 : Int; index_3 : Int; MIN : DInt
+  [Return] Ret_Val : Void
+
+--- N1 [] 
+
+--- N2 [] 
+
+--- N3 [] 
+
+########## FILE: 06_00_UPC_PLC_Public_DB__GlobalDB_1600.xml ##########
+BLOCK 06_00_UPC_PLC_Public_DB [1600] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..63] of IEC_TIMER; UPC_CMD_Step : Int; CYCYE_ON : Bool; CYCLE_STEP_MAX : Int
+
+########## FILE: 100_Public_DB__GlobalDB_100.xml ##########
+BLOCK 100_Public_DB [100] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER; IEC_Counter : Array[0..7] of IEC_COUNTER; 光栅安全_readyON : Bool; 急停安全_readyON : Bool; 其他安全_readyOn : Bool; ALL_安全_readyON : Bool; 浮动允许 : Bool; 识别盘更换MAUN_ON : Bool; idx1 : Int; HMI_ByteNo : Int; HMI_BitNo : Int
+
+########## FILE: 101_INPUT__GlobalDB_101.xml ##########
+BLOCK 101_INPUT [101] SW.Blocks.GlobalDB lang=DB
+  [Static] i0.0 : Bool; i0.1 : Bool; i0.2_开合门_Opened : Bool; i0.3_开合门_Closed : Bool; i0.4_卷帘门_Opened : Bool; i0.5_卷帘门_Closed : Bool; i0.6_BTN_暂停_i : Bool; i0.7 : Bool; i1.0 : Bool; i1.1 : Bool; i1.2 : Bool; i1.3 : Bool; i1.4 : Bool; i1.5 : Bool; i1.6 : Bool; i1.7 : Bool; i2.0_ : Bool; i2.1_ : Bool; i2.2_ : Bool; i2.3_ : Bool; i2.4_ : Bool; i2.5_ : Bool; i2.6 : Bool; i2.7 : Bool; i3.0 : Bool; i3.1 : Bool; i3.2 : Bool; i3.3 : Bool; i3.4 : Bool; i3.5 : Bool; i3.6 : Bool; i3.7 : Bool
+
+########## FILE: 102_OUTPUT__GlobalDB_102.xml ##########
+BLOCK 102_OUTPUT [102] SW.Blocks.GlobalDB lang=DB
+  [Static] Q0.0 : Bool; Q0.1_开合门_Open : Bool; Q0.2_开合门_Close : Bool; Q0.3_卷帘门_Close : Bool; Q0.4_卷帘门_Open : Bool; Q0.5_机器人EMG_REL : Bool; Q0.6_洗碗机开门_P : Bool; Q0.7_LED_GN : Bool; Q1.0_LED_BU : Bool; Q1.1 : Bool; Q1.2 : Bool; Q1.3 : Bool; Q1.4 : Bool; Q1.5 : Bool; Q1.6 : Bool; Q1.7 : Bool
+
+########## FILE: 103_ALARM__FC_103.xml ##########
+BLOCK 103_ALARM [103] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [] 
+
+--- N2 [] 
+
+--- N3 [ALARM  安全报警被触发] 
+  23 Contact NEG | IN: in<-RAIL operand<-100_Public_DB.ALL_安全_readyON | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-?Address | OUT: 
+
+--- N4 [EMG 信号] 
+  24 Contact NEG | IN: in<-RAIL operand<-100_Public_DB.急停安全_readyON | OUT: out->25.in
+  25 Contact NEG | IN: in<-24.out operand<-AlwaysTRUE | OUT: out->26.in
+  26 Coil | IN: in<-25.out operand<-?Address | OUT: 
+
+--- N5 [机器人故障出错] 
+  23 Contact | IN: in<-RAIL operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[4] | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-?Address | OUT: 
+
+--- N6 [] 
+
+--- N7 [] 
+
+--- N8 [] 
+
+########## FILE: 103_Alarm_DB__GlobalDB_103.xml ##########
+BLOCK 103_Alarm_DB [103] SW.Blocks.GlobalDB lang=DB
+  [Static] 外部变量报警组01 : Word; 外部变量报警组02 : Word; 外部变量报警组03 : Word; 外部变量报警组04 : Word; 外部变量报警组05 : Word; 外部变量报警组06 : Word
+
+########## FILE: 104_安全信号__FC_104.xml ##########
+BLOCK 104_安全信号 [104] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [] 
+
+--- N2 [确认安全(光栅+门+急停)] 
+  24 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.安全确认HMI | OUT: out->25.in
+  25 PBox | IN: in<-24.out bit<-100_Public_DB.Plus[2] | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-100_Public_DB.ALL_安全_readyON | OUT: 
+
+--- N3 [安全条件触发] 
+  27 Contact NEG | IN: in<-RAIL operand<-100_Public_DB.光栅安全_readyON | OUT: out->28.in
+  28 Contact NEG | IN: in<-27.out operand<-AlwaysTRUE | OUT: out->30.in1
+  29 Contact NEG | IN: in<-RAIL operand<-100_Public_DB.其他安全_readyOn | OUT: out->30.in2
+  30 O | IN: in1<-28.out in2<-29.out | OUT: out->31.in
+  31 PBox | IN: in<-30.out bit<-100_Public_DB.Plus[9] | OUT: out->32.in
+  32 Contact NEG | IN: in<-31.out operand<-AlwaysTRUE | OUT: out->33.in
+  33 RCoil | IN: in<-32.out operand<-100_Public_DB.ALL_安全_readyON | OUT: 
+
+--- N4 [光栅安全on] 
+  24 Contact | IN: in<-RAIL operand<-101_INPUT.i2.3_ | OUT: out->25.in
+  25 Contact | IN: in<-24.out operand<-101_INPUT.i2.7 | OUT: out->26.in
+  26 Coil | IN: in<-25.out operand<-100_Public_DB.光栅安全_readyON | OUT: 
+
+--- N5 [安全门LOCKED] 
+  23 Contact | IN: in<-RAIL operand<-101_INPUT.i0.5_卷帘门_Closed | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-100_Public_DB.其他安全_readyOn | OUT: 
+
+--- N6 [急停安全 ON] 
+  24 Contact | IN: in<-RAIL operand<-101_INPUT.i0.0 | OUT: out->25.in
+  25 Contact | IN: in<-24.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[0] | OUT: out->26.in
+  26 Coil | IN: in<-25.out operand<-100_Public_DB.急停安全_readyON | OUT: 
+
+--- N7 [暂停按钮处理] 1、机器人暂停和继续，在机器人程序段处理
+2、自动门动作暂停
+3、平移模组速度变为0
+
+--- N8 [] 
+
+--- N9 [] 
+
+--- N10 [] 
+
+########## FILE: 106_LAMP__FB_106.xml ##########
+BLOCK 106_LAMP [106] SW.Blocks.FB lang=LAD
+  [Output] Q_LED_GN : Bool; Q_LED_RD : Bool; Q_LED_YE : Bool; Q_LED_BU : Bool; Q_LED_WH : Bool; Q_PRE : Bool
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER; BU_ON : Array[0..7] of Bool; GN_ON : Array[0..7] of Bool
+
+--- N1 [] 
+
+--- N2 [LED BU] 
+  26 Contact | IN: in<-RAIL operand<-BU_ON[0] | OUT: out->30.in1
+  27 Contact | IN: in<-RAIL operand<-BU_ON[1] | OUT: out->30.in2
+  28 Contact | IN: in<-RAIL operand<-BU_ON[2] | OUT: out->30.in3
+  29 Contact | IN: in<-RAIL operand<-BU_ON[3] | OUT: out->30.in4
+  30 O | IN: in1<-26.out in2<-27.out in3<-28.out in4<-29.out | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-Q_LED_BU | OUT: 
+
+--- N3 [LED GN] 
+  26 Contact | IN: in<-RAIL operand<-GN_ON[0] | OUT: out->30.in1
+  27 Contact | IN: in<-RAIL operand<-GN_ON[1] | OUT: out->30.in2
+  28 Contact | IN: in<-RAIL operand<-GN_ON[2] | OUT: out->30.in3
+  29 Contact | IN: in<-RAIL operand<-GN_ON[3] | OUT: out->30.in4
+  30 O | IN: in1<-26.out in2<-27.out in3<-28.out in4<-29.out | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-Q_LED_GN | OUT: 
+
+--- N4 [] 
+
+--- N5 [面板按钮灯控制——设备上电待机 STEP=0] 
+  32 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-0 | OUT: out->34.in1
+  33 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-1 | OUT: out->34.in2
+  34 O | IN: in1<-32.out in2<-33.out | OUT: out->35.in out->38.in out->39.in
+  35 Contact | IN: in<-34.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_Enabled | OUT: out->36.in
+  36 Contact | IN: in<-35.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[1] | OUT: out->37.in
+  37 Coil | IN: in<-36.out operand<-BU_ON[0] | OUT: 
+  38 Contact NEG | IN: in<-34.out operand<-03_00_Public_DB.平移伸出模组.电机_INF.OUT.SINA_o_Enabled | OUT: out->40.in1
+  39 Contact NEG | IN: in<-34.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[1] | OUT: out->40.in2
+  40 O | IN: in1<-38.out in2<-39.out | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-Clock_1Hz | OUT: out->42.in
+  42 Coil | IN: in<-41.out operand<-BU_ON[1] | OUT: 
+
+--- N6 [面板按钮灯控制——设备准备工作 STEP=1] 
+  28 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->29.pre
+  29 Eq SrcType=Int | IN: pre<-28.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-1 | OUT: out->30.in
+  30 Contact | IN: in<-29.out operand<-Clock_1Hz | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-BU_ON[2] | OUT: out->32.in
+  32 Coil | IN: in<-31.out operand<-GN_ON[0] | OUT: 
+
+--- N7 [面板按钮灯控制——设备工作中 STEP>1] 
+  26 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->27.pre
+  27 Gt SrcType=Int | IN: pre<-26.out in1<-01_00_AutoRun_Public_DB.AUTO_STEPS in2<-1 | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-GN_ON[1] | OUT: 
+
+--- N8 [] 
+
+--- N9 [] 
+
+--- N10 [] 
+
+########## FILE: 106_LAMP_DB__InstanceDB_106.xml ##########
+BLOCK 106_LAMP_DB [106] SW.Blocks.InstanceDB lang=DB
+  [Output] Q_LED_GN : Bool; Q_LED_RD : Bool; Q_LED_YE : Bool; Q_LED_BU : Bool; Q_LED_WH : Bool; Q_PRE : Bool
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER; BU_ON : Array[0..7] of Bool; GN_ON : Array[0..7] of Bool
+
+########## FILE: 108_Fx_HMI__FC_108.xml ##########
+BLOCK 108_Fx_HMI [108] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [联机_离线模式切换] 
+  31 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->32.in out->34.in
+  32 Contact | IN: in<-31.out operand<-108_Fx_HMI_DB.联机模式_HMI_btn | OUT: out->33.en
+  33 Move | IN: en<-32.out in<-2 | OUT: out1->01_00_AutoRun_Public_DB.WorkMode out2->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.Op_Mode
+  34 Contact NEG | IN: in<-31.out operand<-108_Fx_HMI_DB.联机模式_HMI_btn | OUT: out->35.en out->36.in
+  35 Move | IN: en<-34.out in<-1 | OUT: out1->01_00_AutoRun_Public_DB.WorkMode out2->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.Op_Mode
+  36 SCoil | IN: in<-34.out operand<-102_OUTPUT.Q0.5_机器人EMG_REL | OUT: 
+
+--- N2 [按钮条件] 
+
+--- N3 [开合门手动控制] 
+  41 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-1 | OUT: out->42.in out->45.in
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.开合门控制.Open_HMI_i | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-100_Public_DB.Plus[3] | OUT: out->44.in
+  44 SCoil | IN: in<-43.out operand<-05_00_Public_DB.开合门_Open_Auto_i | OUT: 
+  45 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.开合门控制.Close_HMI_i | OUT: out->46.in
+  46 PBox | IN: in<-45.out bit<-100_Public_DB.Plus[4] | OUT: out->47.in
+  47 SCoil | IN: in<-46.out operand<-05_00_Public_DB.开合门_Close_Auto_i | OUT: 
+  48 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.开合门控制.Close_HMI_i | OUT: out->53.in1
+  49 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.开合门SIM_ON | OUT: out->50.in
+  50 Contact | IN: in<-49.out operand<-101_INPUT.i0.2_开合门_Opened | OUT: out->53.in2
+  51 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.开合门SIM_ON | OUT: out->52.in
+  52 Contact | IN: in<-51.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Opened | OUT: out->53.in3
+  53 O | IN: in1<-48.out in2<-50.out in3<-52.out | OUT: out->54.in
+  54 RCoil | IN: in<-53.out operand<-05_00_Public_DB.开合门_Open_Auto_i | OUT: 
+  55 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.开合门控制.Open_HMI_i | OUT: out->60.in1
+  56 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.开合门SIM_ON | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-101_INPUT.i0.3_开合门_Closed | OUT: out->60.in2
+  58 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.开合门SIM_ON | OUT: out->59.in
+  59 Contact | IN: in<-58.out operand<-108_Fx_HMI_DB.SIMI_I.设备开合门Closed | OUT: out->60.in3
+  60 O | IN: in1<-55.out in2<-57.out in3<-59.out | OUT: out->61.in
+  61 RCoil | IN: in<-60.out operand<-05_00_Public_DB.开合门_Close_Auto_i | OUT: 
+
+--- N4 [卷帘门手动控制] 
+  41 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-1 | OUT: out->42.in out->45.in
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.卷帘门控制.Open_HMI_i | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-100_Public_DB.Plus[5] | OUT: out->44.in
+  44 SCoil | IN: in<-43.out operand<-05_00_Public_DB.卷帘门_Open_Auto_i | OUT: 
+  45 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.卷帘门控制.Close_HMI_i | OUT: out->46.in
+  46 PBox | IN: in<-45.out bit<-100_Public_DB.Plus[6] | OUT: out->47.in
+  47 SCoil | IN: in<-46.out operand<-05_00_Public_DB.卷帘门_Close_Auto_i | OUT: 
+  48 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.卷帘门控制.Close_HMI_i | OUT: out->53.in1
+  49 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.卷帘门SIM_ON | OUT: out->50.in
+  50 Contact | IN: in<-49.out operand<-101_INPUT.i0.4_卷帘门_Opened | OUT: out->53.in2
+  51 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.卷帘门SIM_ON | OUT: out->52.in
+  52 Contact | IN: in<-51.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Opened | OUT: out->53.in3
+  53 O | IN: in1<-48.out in2<-50.out in3<-52.out | OUT: out->54.in
+  54 RCoil | IN: in<-53.out operand<-05_00_Public_DB.卷帘门_Open_Auto_i | OUT: 
+  55 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.卷帘门控制.Open_HMI_i | OUT: out->60.in1
+  56 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.卷帘门SIM_ON | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-101_INPUT.i0.5_卷帘门_Closed | OUT: out->60.in2
+  58 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SIMI_I.卷帘门SIM_ON | OUT: out->59.in
+  59 Contact | IN: in<-58.out operand<-108_Fx_HMI_DB.SIMI_I.设备卷帘门Closed | OUT: out->60.in3
+  60 O | IN: in1<-55.out in2<-57.out in3<-59.out | OUT: out->61.in
+  61 RCoil | IN: in<-60.out operand<-05_00_Public_DB.卷帘门_Close_Auto_i | OUT: 
+
+--- N5 [洗碗机门手动] 
+  29 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-1 | OUT: out->30.in
+  30 Contact | IN: in<-29.out operand<-108_Fx_HMI_DB.洗碗机开门_open | OUT: out->31.in
+  31 PBox | IN: in<-30.out bit<-100_Public_DB.Plus[10] | OUT: out->32.in
+  32 SCoil | IN: in<-31.out operand<-108_Fx_HMI_DB.洗碗机开门_open_hmi_o | OUT: 
+  33 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.洗碗机开门_open_hmi_o | OUT: out->34.IN
+  34 TON inst=100_Public_DB.Timer[0] | IN: IN<-33.out PT<-T#1s | OUT: Q->36.in ET->OPEN
+  36 RCoil | IN: in<-34.Q operand<-108_Fx_HMI_DB.洗碗机开门_open_hmi_o | OUT: 
+
+--- N6 [开关门到位信号 to HMI] 
+  29 Contact | IN: in<-RAIL operand<-05_00_Public_DB.开合门_Opened | OUT: out->30.in
+  30 Coil | IN: in<-29.out operand<-108_Fx_HMI_DB.开合门控制.Opened_HMI_o | OUT: 
+  31 Contact | IN: in<-RAIL operand<-05_00_Public_DB.开合门_Closed | OUT: out->32.in
+  32 Coil | IN: in<-31.out operand<-108_Fx_HMI_DB.开合门控制.Closed_HMI_o | OUT: 
+  33 Contact | IN: in<-RAIL operand<-05_00_Public_DB.卷帘门_Opened | OUT: out->34.in
+  34 Coil | IN: in<-33.out operand<-108_Fx_HMI_DB.卷帘门控制.Opened_HMI_o | OUT: 
+  35 Contact | IN: in<-RAIL operand<-05_00_Public_DB.卷帘门_Closed | OUT: out->36.in
+  36 Coil | IN: in<-35.out operand<-108_Fx_HMI_DB.卷帘门控制.Closed_HMI_o | OUT: 
+
+--- N7 [] 
+
+--- N8 [] 
+
+--- N9 [] 
+
+--- N10 [] 
+
+########## FILE: 108_Fx_HMI_DB__GlobalDB_108.xml ##########
+BLOCK 108_Fx_HMI_DB [108] SW.Blocks.GlobalDB lang=DB
+  [Static] 联机模式_HMI_btn : Bool; 离线模式_HMI_btn : Bool; 循环启动HMI_btn : Bool; 循环停止HMI_btn : Bool; 停止程序HMI : Bool; 暂停_HMI_btn : Bool; 继续_HMI_btn : Bool; 清除错误HMI : Bool; 立即停止_HMI_btn : Bool; RESET_HMI_btn : Bool; 主程序切换_HMI_btn : Bool; 单擦灶台_HMI_btn : Bool; 单擦灶台_on : Bool; 单收杯碗_HMI_btn : Bool; 单收杯碗_on : Bool; 人工拖拽ON_HMI_btn : Bool; 浮动使能_HMI_btn : Bool; 夹爪打开_HMI_btn : Bool; 一键回原_HMI_btn : Bool; 安全确认HMI : Bool; 机器人倍率_HMI : DInt; 机器人倍率_jog+ : Bool; 机器人倍率_jog- : Bool; 洗碗机开门_open : Bool; 洗碗机开门_open_hmi_o : Bool; 平移模组权限toRBT_HMI : Bool; OffLine_CMDtoPLC : Int; SIMI_I : Struct; 模组平移电机_HMI : "V90_HMI_INF"; HMI_变量 : Struct; 卷帘门控制 : Struct; 开合门控制 : Struct; AUTO_RUN : Struct
+
+########## FILE: Main__OB_1.xml ##########
+BLOCK Main [1] SW.Blocks.OB lang=LAD
+  [Input] Initial_Call : Bool; Remanence : Bool
+
+--- N1 [初始化] 
+  26 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->27.in out->28.in out->29.in
+  27 SCoil | IN: in<-26.out operand<-100_Public_DB.ALL_安全_readyON | OUT: 
+  28 SCoil | IN: in<-26.out operand<-102_OUTPUT.Q0.5_机器人EMG_REL | OUT: 
+  29 Contact | IN: in<-26.out operand<-101_INPUT.i0.6_BTN_暂停_i | OUT: out->30.in
+  30 RCoil | IN: in<-29.out operand<-01_00_AutoRun_Public_DB.系统暂停ing | OUT: 
+
+--- N2 [PLC  INPUT TO DB101 32BIT ] 
+  23 Move | IN: en<-RAIL in<-PLC_ID0 | OUT: out1->?Address
+
+--- N3 [ DB102 TO PLC OUTPUT 32BIT+16BIT] 
+  23 Move | IN: en<-RAIL in<-?Address | OUT: out1->PLC_QW0
+
+--- N4 [CALL V90] 
+  21 CALL FC 03_00_V90_CALL inst= | IN: en<-RAIL | OUT: 
+
+--- N5 [CALL AUTORUN] 
+  21 CALL FC 01_00_AutoRun inst= | IN: en<-RAIL | OUT: 
+
+--- N6 [CALL ROBOT] 
+  21 CALL FC 02_00_ROBOT inst= | IN: en<-RAIL | OUT: 
+
+--- N7 [CALL FX_HMI] 
+  21 CALL FC 108_Fx_HMI inst= | IN: en<-RAIL | OUT: 
+
+--- N8 [CALL Valve_Control（自动门控制）] 
+  21 CALL FC 05_00_EXD_Control inst= | IN: en<-RAIL | OUT: 
+
+--- N9 [CALL ALARM] 
+  22 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->23.en
+  23 CALL FC 103_ALARM inst= | IN: en<-22.out | OUT: 
+
+--- N10 [CALL 安全信号] 
+  22 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->23.en
+  23 CALL FC 104_安全信号 inst= | IN: en<-22.out | OUT: 
+
+--- N11 [CALL LAMP] 
+  23 CALL FB 106_LAMP inst=106_LAMP_DB | IN: en<-RAIL | OUT: Q_LED_GN->102_OUTPUT.Q0.7_LED_GN Q_LED_RD->OPEN Q_LED_YE->OPEN Q_LED_BU->102_OUTPUT.Q1.0_LED_BU Q_LED_WH->OPEN Q_PRE->OPEN
+
+--- N12 [] 
+
+--- N13 [] 
+
+--- N14 [] 
+
+--- N15 [] 
+
+--- N16 [] 
+
+--- N17 [] 

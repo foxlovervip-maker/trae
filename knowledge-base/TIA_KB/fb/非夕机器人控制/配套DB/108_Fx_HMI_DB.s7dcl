@@ -1,0 +1,147 @@
+{
+    S7_BlockNumber := "108";
+    S7_Culture := "zh-CN";
+    S7_Optimized := "TRUE";
+    S7_StandardRetain := "FALSE";
+    S7_Version := "0.1"
+}
+DATA_BLOCK "108_Fx_HMI_DB"
+    VAR
+        联机模式_HMI_btn : Bool;
+        离线模式_HMI_btn : Bool;
+        循环启动HMI_btn : Bool;
+        循环停止HMI_btn : Bool;
+        停止程序HMI : Bool;
+        暂停_HMI_btn : Bool;
+        继续_HMI_btn : Bool;
+        清除错误HMI : Bool;
+        立即停止_HMI_btn : Bool;
+        RESET_HMI_btn : Bool;
+    END_VAR
+
+    VAR RETAIN
+        主程序切换_HMI_btn : Bool;
+        {
+            S7_Comment := "PLAN ID 11";
+            S7_MLC := "MLC_38q"
+        }
+        单擦灶台_HMI_btn : Bool;
+    END_VAR
+
+    VAR
+        单擦灶台_on : Bool;
+    END_VAR
+
+    VAR RETAIN
+        {
+            S7_Comment := "PLAN ID 12";
+            S7_MLC := "MLC_43Z"
+        }
+        单收杯碗_HMI_btn : Bool;
+    END_VAR
+
+    VAR
+        单收杯碗_on : Bool;
+        人工拖拽ON_HMI_btn : Bool;
+        浮动使能_HMI_btn : Bool;
+        夹爪打开_HMI_btn : Bool;
+        一键回原_HMI_btn : Bool;
+        安全确认HMI : Bool;
+    END_VAR
+
+    VAR RETAIN
+        机器人倍率_HMI : DInt;
+    END_VAR
+
+    VAR
+        "机器人倍率_jog+" : Bool;
+        "机器人倍率_jog-" : Bool;
+        洗碗机开门_open : Bool;
+        洗碗机开门_open_hmi_o : Bool;
+        {
+            S7_Comment := "在自动模式下，跳过流程STEP，直接将控制权给机器人";
+            S7_MLC := "MLC_3KT"
+        }
+        平移模组权限toRBT_HMI : Bool;
+        OffLine_CMDtoPLC : Int;
+        SIMI_I : STRUCT
+            开合门SIM_ON : Bool;
+            设备开合门Opened : Bool;
+            设备开合门Closed : Bool;
+            卷帘门SIM_ON : Bool;
+            设备卷帘门Opened : Bool;
+            设备卷帘门Closed : Bool;
+            姿态屏蔽_ON : Bool;
+        END_STRUCT;
+    END_VAR
+
+    VAR RETAIN
+        { S7_Setpoint := "False" }
+        模组平移电机_HMI : _.V90_HMI_INF;
+    END_VAR
+
+    VAR
+        HMI_变量 : STRUCT
+            移栽开始BTN_条件 : Int;
+        END_STRUCT;
+        卷帘门控制 : STRUCT
+            Open_HMI_i : Bool;
+            Close_HMI_i : Bool;
+            Opened_HMI_o : Bool;
+            Closed_HMI_o : Bool;
+        END_STRUCT;
+        开合门控制 : STRUCT
+            Open_HMI_i : Bool;
+            Close_HMI_i : Bool;
+            Opened_HMI_o : Bool;
+            Closed_HMI_o : Bool;
+        END_STRUCT;
+        AUTO_RUN : STRUCT
+            Ready : Bool;
+            Start : Bool;
+            Stop : Bool;
+            Holding : Bool;
+        END_STRUCT;
+    END_VAR
+
+    联机模式_HMI_btn := FALSE;
+    离线模式_HMI_btn := FALSE;
+    循环启动HMI_btn := FALSE;
+    循环停止HMI_btn := FALSE;
+    停止程序HMI := FALSE;
+    暂停_HMI_btn := FALSE;
+    清除错误HMI := FALSE;
+    立即停止_HMI_btn := FALSE;
+    RESET_HMI_btn := FALSE;
+    主程序切换_HMI_btn := FALSE;
+    人工拖拽ON_HMI_btn := FALSE;
+    浮动使能_HMI_btn := FALSE;
+    一键回原_HMI_btn := FALSE;
+    安全确认HMI := FALSE;
+    机器人倍率_HMI := 0;
+    "机器人倍率_jog+" := FALSE;
+    "机器人倍率_jog-" := FALSE;
+    OffLine_CMDtoPLC := 0;
+        模组平移电机_HMI."i_JOG+" := FALSE;
+        模组平移电机_HMI."i_JOG-" := FALSE;
+        模组平移电机_HMI.i_JOG_ON := FALSE;
+        模组平移电机_HMI.i_MDI_ON := FALSE;
+        模组平移电机_HMI.i_Auto_ON := FALSE;
+        模组平移电机_HMI.i_REF_ON := FALSE;
+        模组平移电机_HMI.i_REF_Start := FALSE;
+        模组平移电机_HMI.i_MDI_START := FALSE;
+        模组平移电机_HMI.i_AUTO_MDI_STOP := FALSE;
+        模组平移电机_HMI.i_MDI_Pos_mm := 160;
+        模组平移电机_HMI.i_MDI_JOG_Vel_kLU_min := 1000;
+        模组平移电机_HMI.i_Auto_Vel_kLU_min := 1000;
+    HMI_变量.移栽开始BTN_条件 := 0;
+    卷帘门控制.Open_HMI_i := FALSE;
+    卷帘门控制.Close_HMI_i := FALSE;
+    卷帘门控制.Opened_HMI_o := FALSE;
+    卷帘门控制.Closed_HMI_o := FALSE;
+    开合门控制.Open_HMI_i := FALSE;
+    开合门控制.Close_HMI_i := FALSE;
+    开合门控制.Opened_HMI_o := TRUE;
+    开合门控制.Closed_HMI_o := FALSE;
+
+END_DATA_BLOCK

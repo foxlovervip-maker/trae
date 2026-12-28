@@ -1,0 +1,86 @@
+
+########## FILE: 01_00_AutoRun_Public_DB__GlobalDB_1100.xml ##########
+BLOCK 01_00_AutoRun_Public_DB [1100] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..255] of Bool; Timer : Array[0..63] of IEC_TIMER; WorkMode : Int; PRE1_agvSation_Auto : Int; PRE1_rotPlan_Auto : Int; ACT_agvSation_Auto : Int; ACT_rotPlan_Auto : Int; PRE2_agvSation_Auto : Int; PRE2_rotPlan_Auto : Int; 部署计算 : Struct; 自动部署_ON : Bool; autoCycle_ST_on : Bool
+
+########## FILE: 02_00_Robot_Public_DB__GlobalDB_2200.xml ##########
+BLOCK 02_00_Robot_Public_DB [2200] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..255] of Bool; Timer : Array[0..63] of IEC_TIMER; 脉冲计数_10ms : Array[0..31] of Int; MBUS_Start : Bool; Auto_ROT_Prog_Done : Bool; ROT_connected_o : Bool; ROT_sts_errorCode : Word; ROT_ERR_Pause : Bool
+
+########## FILE: 04_00_ARM_Public_DB__GlobalDB_1400.xml ##########
+BLOCK 04_00_ARM_Public_DB [1400] SW.Blocks.GlobalDB lang=DB
+  [Static] client : Struct; agvData : Struct; navi : Struct; Timer : Array[0..63] of IEC_TIMER; Plus : Array[0..255] of Bool; agv_在充电位置 : Bool; agv_重新充电ON : Bool; agv_导航到充电位 : Bool; AMR_重定位ON_UPC : Bool; AMR_at重定位点 : Bool
+
+########## FILE: 06_00_UPC_PLC_Public_DB__GlobalDB_2600.xml ##########
+BLOCK 06_00_UPC_PLC_Public_DB [2600] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..255] of Bool; Timer : Array[0..63] of IEC_TIMER; readyToWork : Bool; PTMP_指令接口上电初始化 : Bool; CMD_Checked : Bool; CMD_PLCtoROT : UInt; 当前指令反馈_toPLC : UInt; PTMP_指令滤波_ing : Array[0..20] of UInt; PTMP_指令滤波_end : UInt; PTMP_指令滤波_IDX : Int; CMD_P1P2 : Int; CMD_P1 : Int; CMD_P2 : Int; CMD_P3 : Int; CMD_P4 : Int; CMD_P5 : Int; CMDtoPLC_接口 : UInt; CMD_P3P4P5 : Int; UPC_立即停止_on : Bool; index1 : Int; 自动任务_ActNum : Array[0..5] of Int
+
+########## FILE: 09_00_AI_TEST_Public_DB__GlobalDB_1902.xml ##########
+BLOCK 09_00_AI_TEST_Public_DB [1902] SW.Blocks.GlobalDB lang=DB
+  [Static] iEnable : Bool; iReset : Bool; iForce : Bool; qRun : Bool; qLamp : Bool
+
+########## FILE: 101_INPUT__GlobalDB_101.xml ##########
+BLOCK 101_INPUT [101] SW.Blocks.GlobalDB lang=DB
+  [Static] i0.0_急停_BTN : Bool; i0.1_循环启动_BTN : Bool; i0.2_循环停止_BTN : Bool; i0.3_复位_BTN : Bool; i0.4_ : Bool; i0.5_ : Bool; i0.6_ : Bool; i0.7_ : Bool; i1.0_ : Bool; i1.1_ : Bool; i1.2_ : Bool; i1.3_ : Bool; i1.4 : Bool; i1.5 : Bool
+
+########## FILE: 111_SMC_Remot__GlobalDB_111.xml ##########
+BLOCK 111_SMC_Remot [111] SW.Blocks.GlobalDB lang=DB
+  [Static] DI : Array[0..7] of Bool; DO : Array[0..7] of Bool
+
+########## FILE: 116_BYTEtoDO_DItoBYTE__FB_116.xml ##########
+BLOCK 116_BYTEtoDO_DItoBYTE [116] SW.Blocks.FB lang=LAD
+  [Input] DO_PLC : Array[0..7] of Bool; DI_Byte_SMC : Byte
+  [Output] DO_Byte_SMC : Byte; DI_bit_PLC : Array[0..7] of Bool
+
+--- N1 [DO_PLC  TO DO_Byte_SMC] 
+  37 Contact | IN: in<-RAIL operand<-DO_PLC[0] | OUT: out->38.in
+  38 Coil | IN: in<-37.out operand<-DO_Byte_SMC | OUT: 
+  39 Contact | IN: in<-RAIL operand<-DO_PLC[1] | OUT: out->40.in
+  40 Coil | IN: in<-39.out operand<-DO_Byte_SMC | OUT: 
+  41 Contact | IN: in<-RAIL operand<-DO_PLC[2] | OUT: out->42.in
+  42 Coil | IN: in<-41.out operand<-DO_Byte_SMC | OUT: 
+  43 Contact | IN: in<-RAIL operand<-DO_PLC[3] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-DO_Byte_SMC | OUT: 
+  45 Contact | IN: in<-RAIL operand<-DO_PLC[4] | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-DO_Byte_SMC | OUT: 
+  47 Contact | IN: in<-RAIL operand<-DO_PLC[5] | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-DO_Byte_SMC | OUT: 
+  49 Contact | IN: in<-RAIL operand<-DO_PLC[6] | OUT: out->50.in
+  50 Coil | IN: in<-49.out operand<-DO_Byte_SMC | OUT: 
+  51 Contact | IN: in<-RAIL operand<-DO_PLC[7] | OUT: out->52.in
+  52 Coil | IN: in<-51.out operand<-DO_Byte_SMC | OUT: 
+
+--- N2 [DI_Byte_SMC TO DI_bit_PLC] 
+  37 Contact | IN: in<-RAIL operand<-DI_Byte_SMC | OUT: out->38.in
+  38 Coil | IN: in<-37.out operand<-DI_bit_PLC[0] | OUT: 
+  39 Contact | IN: in<-RAIL operand<-DI_Byte_SMC | OUT: out->40.in
+  40 Coil | IN: in<-39.out operand<-DI_bit_PLC[1] | OUT: 
+  41 Contact | IN: in<-RAIL operand<-DI_Byte_SMC | OUT: out->42.in
+  42 Coil | IN: in<-41.out operand<-DI_bit_PLC[2] | OUT: 
+  43 Contact | IN: in<-RAIL operand<-DI_Byte_SMC | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-DI_bit_PLC[3] | OUT: 
+  45 Contact | IN: in<-RAIL operand<-DI_Byte_SMC | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-DI_bit_PLC[4] | OUT: 
+  47 Contact | IN: in<-RAIL operand<-DI_Byte_SMC | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-DI_bit_PLC[5] | OUT: 
+  49 Contact | IN: in<-RAIL operand<-DI_Byte_SMC | OUT: out->50.in
+  50 Coil | IN: in<-49.out operand<-DI_bit_PLC[6] | OUT: 
+  51 Contact | IN: in<-RAIL operand<-DI_Byte_SMC | OUT: out->52.in
+  52 Coil | IN: in<-51.out operand<-DI_bit_PLC[7] | OUT: 
+
+--- N3 [] 
+
+--- N4 [] 
+
+########## FILE: 116_SMC_EXW1_RDM_1__InstanceDB_116.xml ##########
+BLOCK 116_SMC_EXW1_RDM_1 [116] SW.Blocks.InstanceDB lang=DB
+  [Input] DO_PLC : Array[0..7] of Bool; DI_Byte_SMC : Byte
+  [Output] DO_Byte_SMC : Byte; DI_bit_PLC : Array[0..7] of Bool
+
+########## FILE: cmdSku__GlobalDB_200.xml ##########
+BLOCK cmdSku [200] SW.Blocks.GlobalDB lang=DB
+  [Static] PRE1_agvSation : Array[0..512] of Int; PRE1_rotPlan : Array[0..64] of Int; ACT_agvSation : Array[0..512] of Int; ACT_rotPlan : Array[0..64] of Int; PRE2_agvSation : Array[0..512] of Int; PRE2_rotPlan : Array[0..64] of Int; ACT_agvSt_IDX : Int; ACT_rotPl_IDX : Int; agvStation_部署 : Array[0..512] of Int; ACT_rotPlan_部署 : Array[0..64] of Int; 部署坐标 : Array[0..512] of Int; ACT_agvSt_IDX1_部署 : Int; ACT_rotPl_IDX1_部署 : Int; ACT_agvSt_IDX2_部署 : Int; ACT_rotPl_IDX2_部署 : Int
+
+########## FILE: public__GlobalDB_38.xml ##########
+BLOCK public [38] SW.Blocks.GlobalDB lang=DB
+  [Static] Timer : Array[0..7] of IEC_TIMER; ini : Struct; status : Struct; auto : Struct; alarm : Array[0..7] of Word; hmi : Struct; aDint : DInt; aDint_shl : DInt; bDint : DInt; cReal : Real; Plus : Array[0..31] of Bool; Now_ActNum : Int; Now_Step : Int; autoTest : Struct; End_Check : Int; 1_Cycle : Bool; CmdIDX : Int; CMD超时报警 : Bool; PLC_Ver : Real

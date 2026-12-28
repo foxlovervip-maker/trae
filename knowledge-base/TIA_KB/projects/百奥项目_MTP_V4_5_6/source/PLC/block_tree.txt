@@ -1,0 +1,42 @@
+﻿===== BLOCK TREE =====
+[GROUP] 程序块
+  Main | OB | 1
+  public | GlobalDB | 38
+  Flexiv_Teset_FB | FB | 5
+  108_Fx_HMI_DB | GlobalDB | 108
+  09_out | FC | 3
+  02_alarm | FC | 2
+  101_INPUT | GlobalDB | 101
+  cmdSku | GlobalDB | 200
+  105_FX_HMI | FC | 105
+  [GROUP] 02_Robot
+    02_10_FxRobot_MbusTcp_V2_2 | FB | 1210
+    02_00_Robot_Public_DB | GlobalDB | 2200
+    02_10_FxRobot_MbusTcp_DB | InstanceDB | 2210
+    02_20_Robot_Control_v2_DB | InstanceDB | 2220
+    02_11_PLC_RoT_Mbus交互_DB | GlobalDB | 2211
+    02_00_ROBOT | FC | 1200
+    02_20_Robot_Control_v2_1 | FB | 1220
+  [GROUP] 06_UPC_FxPLC
+    06_00_UPC_PLC_Public_DB | GlobalDB | 2600
+    06_10_PLC_MbusServ_DB | InstanceDB | 2610
+    06_00_UPC_PLC | FC | 1600
+    06_20_CMD_UPC_PLC_ROT | FC | 1620
+    06_10_PLC_MbusServ | FB | 1610
+    06_11_PLC_UPC_交互_DB | GlobalDB | 2611
+  [GROUP] 01_AutoRun
+    01_auto | FC | 1100
+    01_10_CALL_Robot_AGV_autoRun_DB | InstanceDB | 1101
+    01_10_Rot_AGV_AutoRun | GlobalDB | 1110
+    01_00_AutoRun_Public_DB | GlobalDB | 1100
+    01_10_robot_agv_AutoRun_backup | FB | 1198
+    01_01_CALL_Robot_AGV_autoRun | FB | 1101
+    01_10_robot_agv_AutoRun | FB | 1110
+  [GROUP] 04_AMR
+    04_02_ARM_HMI | FC | 1408
+    04_03_navigationFB | FB | 1420
+    04_10_ARM_MbusTcp_V1 | FB | 1410
+    04_03_navigationFB_DB | InstanceDB | 1420
+    04_10_ARM_MbusTcp_V1_DB | InstanceDB | 1410
+    04_00_ARM | FC | 1400
+    04_00_ARM_Public_DB | GlobalDB | 1400

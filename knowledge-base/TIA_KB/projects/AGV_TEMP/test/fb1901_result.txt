@@ -1,0 +1,22 @@
+[VER1] S7 verify FB1901 09_10_AI_TEST  DB1902 target=192.168.2.150 at 18:32:50
+DB1902 layout: bit0=iEnable bit1=iReset bit2=iForce bit3=qRun bit4=qLamp
+connect: COTP + S7 setup OK
+baseline after reset: iEnable=0 iReset=0 iForce=0 qRun=0 qLamp=0
+TC01 all inputs 0 | write=0x00 rc=0xFF => iEnable=0 iReset=0 iForce=0 qRun=0 qLamp=0 | expect qRun=0 qLamp=0 | PASS
+TC02 iEnable=1 | write=0x01 rc=0xFF => iEnable=1 iReset=0 iForce=0 qRun=1 qLamp=1 | expect qRun=1 qLamp=1 | PASS
+TC03 iEnable released (hold) | write=0x00 rc=0xFF => iEnable=0 iReset=0 iForce=0 qRun=1 qLamp=1 | expect qRun=1 qLamp=1 | PASS
+TC04 iReset=1 | write=0x02 rc=0xFF => iEnable=0 iReset=1 iForce=0 qRun=0 qLamp=0 | expect qRun=0 qLamp=0 | PASS
+TC05 iReset released | write=0x00 rc=0xFF => iEnable=0 iReset=0 iForce=0 qRun=0 qLamp=0 | expect qRun=0 qLamp=0 | PASS
+TC06 iForce=1 | write=0x04 rc=0xFF => iEnable=0 iReset=0 iForce=1 qRun=1 qLamp=0 | expect qRun=1 qLamp=0 | PASS
+TC07 iForce released (hold) | write=0x00 rc=0xFF => iEnable=0 iReset=0 iForce=0 qRun=1 qLamp=0 | expect qRun=1 qLamp=0 | PASS
+TC08 iReset=1 with iForce=1 | write=0x06 rc=0xFF => iEnable=0 iReset=1 iForce=1 qRun=0 qLamp=0 | expect qRun=0 qLamp=0 | PASS
+TC09 iEnable=1 with iReset=1 | write=0x03 rc=0xFF => iEnable=1 iReset=1 iForce=0 qRun=0 qLamp=0 | expect qRun=0 qLamp=0 | PASS
+TC10 after reset, iEnable=1 | write=0x01 rc=0xFF => iEnable=1 iReset=0 iForce=0 qRun=1 qLamp=1 | expect qRun=1 qLamp=1 | PASS
+TC11 iEnable released (hold) | write=0x00 rc=0xFF => iEnable=0 iReset=0 iForce=0 qRun=1 qLamp=1 | expect qRun=1 qLamp=1 | PASS
+TC12 iForce=1 while normal hold | write=0x04 rc=0xFF => iEnable=0 iReset=0 iForce=1 qRun=1 qLamp=0 | expect qRun=1 qLamp=0 | PASS
+TC13 iForce released (hold) | write=0x00 rc=0xFF => iEnable=0 iReset=0 iForce=0 qRun=1 qLamp=0 | expect qRun=1 qLamp=0 | PASS
+TC14 iReset=1 | write=0x02 rc=0xFF => iEnable=0 iReset=1 iForce=0 qRun=0 qLamp=0 | expect qRun=0 qLamp=0 | PASS
+TC15 iReset released | write=0x00 rc=0xFF => iEnable=0 iReset=0 iForce=0 qRun=0 qLamp=0 | expect qRun=0 qLamp=0 | PASS
+final state (expect all 0): iEnable=0 iReset=0 iForce=0 qRun=0 qLamp=0
+SUMMARY pass=15/15
+verify done

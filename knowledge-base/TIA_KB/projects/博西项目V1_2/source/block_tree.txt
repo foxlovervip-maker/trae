@@ -1,0 +1,40 @@
+﻿===== BLOCK TREE =====
+[GROUP] 程序块
+  101_INPUT | GlobalDB | 101
+  102_OUTPUT | GlobalDB | 102
+  103_Alarm_DB | GlobalDB | 103
+  106_LAMP | FB | 106
+  106_LAMP_DB | InstanceDB | 106
+  100_Public_DB | GlobalDB | 100
+  108_Fx_HMI_DB | GlobalDB | 108
+  103_ALARM | FC | 103
+  104_安全信号 | FC | 104
+  108_Fx_HMI | FC | 108
+  Main | OB | 1
+  [GROUP] 01_AutoRun
+    01_00_AutoRun_Public_DB | GlobalDB | 1100
+    01_00_AutoRun | FC | 1100
+  [GROUP] 02_Robot
+    02_10_FxRobot_MbusTcp_V2_2 | FB | 1210
+    02_00_Robot_Public_DB | GlobalDB | 2200
+    02_10_FxRobot_MbusTcp_DB | InstanceDB | 2210
+    02_20_Robot_Control_v2_DB | InstanceDB | 2220
+    02_11_PLC_RoT_Mbus交互_DB | GlobalDB | 2211
+    02_20_Robot_Control_v3_2 | FB | 1220
+    02_00_ROBOT | FC | 1200
+  [GROUP] 03_V90_Control
+    03_00_1_SINA_POS | FB | 1301
+    03_00_2_V90_INF | FB | 1302
+    03_00_Public_DB | GlobalDB | 1300
+    03_10_平移伸出电机_DB | InstanceDB | 1310
+    03_00_V90_CALL | FC | 1300
+  [GROUP] 06_UPC_FxPLC
+    06_00_UPC_PLC_Public_DB | GlobalDB | 1600
+    06_00_UPC_FxPLC_交互_DB | GlobalDB | 1601
+    06_00_UPC_PLC | FC | 1600
+  [GROUP] 05_EXD_Control
+    05_01_Valve_Function_V1 | FB | 1501
+    05_00_Public_DB | GlobalDB | 2500
+    05_31_开合门控制_DB | InstanceDB | 1531
+    05_00_EXD_Control | FC | 1500
+    05_32_卷帘门控制_DB | InstanceDB | 1532

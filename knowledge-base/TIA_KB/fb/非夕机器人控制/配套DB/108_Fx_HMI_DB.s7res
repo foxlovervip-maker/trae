@@ -1,0 +1,7 @@
+MultiLingualTexts:
+  - id: MLC_38q
+    zh-CN: PLAN ID 11
+  - id: MLC_43Z
+    zh-CN: PLAN ID 12
+  - id: MLC_3KT
+    zh-CN: 在自动模式下，跳过流程STEP，直接将控制权给机器人

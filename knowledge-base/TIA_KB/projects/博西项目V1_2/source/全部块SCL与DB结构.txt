@@ -1,0 +1,1857 @@
+
+########## 01_00_AutoRun [1100] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 01_00_AutoRun_Public_DB [1100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  index1 : Int
+  index2 : Int
+  index3 : Int
+  WorkMode : Int
+  BTN_ST : Bool
+  BTN_CFM_ON : Bool
+  AUTO_ReadyOn : Bool
+  AUTO_Start : Bool
+  AUTO_Running : Bool
+  AUTO_Stop : Bool
+  AUTO_洗碗机门open : Bool
+  系统暂停ing : Bool
+  AUTO_STEPS : Int
+  机器人姿态反馈 : Int
+  模组位置RBT_CMD : Int
+  模组位置AUTO_CMD : Int
+  直线模组 : Struct
+    CMDtoPLC : Int
+    目标编号 : Int
+    位置编号反馈 : Int
+    伸出_POS_mm : Array[0..99] of DInt
+
+########## 02_00_ROBOT [1200] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 02_00_Robot_Public_DB [2200] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  脉冲计数_10ms : Array[0..31] of Int
+  MBUS_Start : Bool
+  home_pos : Bool
+  TCP_X_mm : Real
+  TCP_Y_mm : Real
+  TCP_Z_mm : Real
+  TCP_RX_mm : Real
+  TCP_RY_mm : Real
+  TCP_RZ_mm : Real
+  mainPlanID : DInt
+  homePlanID : DInt
+
+########## 02_10_FxRobot_MbusTcp_DB [2210] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  targetAddr1 : Byte
+  targetAddr2 : Byte
+  targetAddr3 : Byte
+  targetAddr4 : Byte
+  connectId : CONN_OUC
+[Output]
+  connected_o : Bool
+  error_o : Bool
+[InOut]
+[Static]
+  MB_CLIENT_Instance : MB_CLIENT
+  connectIp : TCON_IP_v4
+  req : Struct
+    byte1 : Byte
+    byte2 : Byte
+    byte3 : Byte
+    byte4 : Byte
+    byte5 : Byte
+    byte6 : Byte
+    byte7 : Byte
+    byte8 : Byte
+    status1 : Word
+    status2 : Word
+    status3 : Word
+    status4 : Word
+    status5 : Word
+    status6 : Word
+    status7 : Word
+    status8 : Word
+  up : Array[0..9] of Bool
+  index : Int
+  index2 : Int
+  index3 : Int
+
+########## 02_10_FxRobot_MbusTcp_V2_2 [1210] SW.Blocks.FB MemoryLayout=Optimized
+
+--- N1 [SCL][]
+connectIp.RemoteAddress.ADDR[1] := targetAddr1;
+connectIp.RemoteAddress.ADDR[2] := targetAddr2;
+connectIp.RemoteAddress.ADDR[3] := targetAddr3;
+connectIp.RemoteAddress.ADDR[4] := targetAddr4;
+connectIp.ID := connectId;
+
+--- N12 [SCL][高低位转换地址（PLC读取）]
+PLC read Dint and Float
+FOR index := 0 TO 63 DO
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_DintToPlc[index], N :=  := 16));
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.FloatToPlc[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_FloatToPlc[index], N :=  := 16));
+END_FOR;
+------------------------------------
+PLC read ROT Joint
+FOR index := 0 TO 20 DO
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.JointToPlc[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_JointToPlc[index], N :=  := 16));
+END_FOR;
+------------------------------------
+PLC read ROT TCP
+FOR index := 0 TO 18 DO
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.TcpToPlc[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.unTr_TcpToPlc[index], N :=  := 16));
+END_FOR;
+
+--- N13 [SCL][高低位转换地址（PLC写入）]
+PLC write Dint and Float
+FOR index := 0 TO 63 DO
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.Tr_DintToRot[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[index], N :=  := 16));
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Transfer_中间变量.Tr_FloatToBot[index] := ROL((IN :=  := 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.FloatToBot[index], N :=  := 16));
+END_FOR;
+------------------------------------
+
+--- N15 [SCL][FLOAT 读写接口]
+FOR index2 := 0 TO 63 DO
+ RotToPlc_Float
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.RotToPlc[index2] := DWORD_TO_REAL((02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.FloatToPlc[index2]));
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.JointToPlc[index2] := DWORD_TO_REAL((02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.JointToPlc[index2]));
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[index2] := DWORD_TO_REAL((02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.TcpToPlc[index2]));
+ 
+ PlcToRot_Float
+ 02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.FloatToBot[index2] := REAL_TO_DWORD((02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.PlcToRot[index2]));
+END_FOR;
+
+########## 02_11_PLC_RoT_Mbus交互_DB [2211] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  FX_MBUS_TCP : "FX_MBUS_TCP_v2"
+
+########## 02_20_Robot_Control_v2_DB [2220] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  急停_toPLC_BIT0 : Bool
+  远程运行_toPLC_BIT1 : Bool
+  程序请求_toPLC_BIT2 : Bool
+  程序运行_toPLC_BIT3 : Bool
+  错误状态_toPLC_BIT4 : Bool
+  电机打开状态_toPLC_BIT5 : Bool
+  机器人已暂停_toPLC_BIT6 : Bool
+  机器人可停止_toPLC_BIT7 : Bool
+  需要人工清_toPLC_BIT13 : Bool
+  方案ID状态 : DInt
+  工作方案ID_REQ : DInt
+  人工拖拽_方案ID : DInt
+  一键启动_方案ID : DInt
+  EMG_Btn : Bool
+  STOP_Btn : Bool
+  Start_Btn : Bool
+  Pause_Btn : Bool
+  Continue_Btn : Bool
+  人工拖拽_Btn : Bool
+  一键启动_Btn : Bool
+  安全信号_机器人启动 : Bool
+  Online_Start : Bool
+  Online_CL_Stop : Bool
+  Online_Stop : Bool
+  Online_Pause : Bool
+  Online_Continue : Bool
+  OP_Mode : Int
+[Output]
+  启动程序_toRBT_BIT0 : Bool
+  停止程序_toRBT_BIT1 : Bool
+  允许运动_toRBT_BIT2 : Bool
+  确认程序_toRBT_BIT3 : Bool
+  清除错误_toRBT_BIT4 : Bool
+  打开电机_toRBT_BIT5 : Bool
+  程序暂停_toRBT_BIT6 : Bool
+  预停止toRBT_BIT8 : Bool
+  请求拖拽_toRBT_BIT15 : Bool
+  方案ID_toRBT : DInt
+  程序倍率_toRBT : DInt
+  ROT_Prog_Done : Bool
+  o_errorCode : Word
+[InOut]
+[Static]
+  预停止toRBT_HOLD : Bool
+  PTMP_上电自启动 : Bool
+  Ptmp_机器人倍率缓存 : DInt
+  Ptmp_人工拖拽Start : Bool
+  Ptmp_人工拖拽St_PreStop : Bool
+  Ptmp_人工拖拽Stop : Bool
+  使能on : Bool
+  SKIP_EMG_BTN : Bool
+  Ptmp_循环启动_PLC_ctrl : Bool
+  PLCtemp循环停止_on : Bool
+  PLCtemp循环启动_on : Bool
+  Ptemp_立即停止_ON : Bool
+  循环启动 : Bool
+  程序启动ing : Bool
+  程序启动脉冲_on : Bool
+  PLC_running_flag : Bool
+  Ptemp_机器人暂停_ST : Bool
+  Ptemp_机器人继续 : Bool
+  清错PLC_TEMP : Bool
+  Ptmp_一键启动_HOLD : Bool
+  program_start_step : Int
+
+########## 02_20_Robot_Control_v3_2 [1220] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 03_00_1_SINA_POS [1301] SW.Blocks.FB MemoryLayout=Optimized
+
+--- N1 [SCL][]
+=============================================================================
+SIEMENS AG
+(c)Copyright 2019 All Rights Reserved
+-----------------------------------------------------------------------------
+ Library: DriveLib
+ Tested with: -
+ Engineering: TIA Portal V15.1
+ Restrictions: -
+ Requirements: S7-1200 / S7-1500
+ Functionality: cyclic communication between a SINAMICS (Basic positioner)and a PLC
+                If in HWConfig Std.TLG 111 is projected 12 PZD-words are exchanged
+                in every bus cycle.
+                The parametrisation of these words is described in the manual of the
+                SINAMICS
+=============================================================================
+ Betriebsart ermitteln
+IF ModePos > siModePosMax THEN
+ 
+ sbModePos := FALSE;
+ Error := True;
+ swStatus := 16#8202;
+ELSIF ModePos < 1 THEN
+ 
+ sbModePos := FALSE;
+ Error := True;
+ swStatus := 16#8202;
+ELSE
+  Betriebsartenwechsel ist nur möglich, wenn die Achse nicht beschleunigt oder nicht verzögert 
+  und die Geschwindigkeit Null ist
+ IF NOT sbFWD AND NOT sbBWD AND NOT sbAccel AND NOT sbDecel THEN
+ 
+ sbModePos := TRUE;
+ siModePos := ModePos;
+ 
+  Fehler wieder zurücknehmen, wenn er mal ausgelöst wurde
+ IF swStatus = 16#8202 THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ END_IF;
+END_IF;
+ Überprüfung der analogen Eingabewerte, ob sie innerhalb des möglichen Bereiches liegen
+ Geschwindigkeitsoverride (0% - 199%, 100% => W#16#4000)
+IF (OverV < 0) OR (OverV > 199) THEN
+ swStatus := 16#8203;
+ Error := True;
+ELSE
+  Geschwindigkeitsoverride in den Sendepuffer eintragen
+ sxSendBuf.OverrideV := INT_TO_WORD((REAL_TO_INT((16384.0 * (INT_TO_REAL((OverV)) / 100.0)))));
+END_IF;
+ Beschleunigungsoverride (0% - 100%, 100% => W#16#4000)
+IF (OverAcc < 0) OR (OverAcc > 100) THEN
+ swStatus := 16#8203;
+ Error := True;
+ELSE
+  Beschleunigungsoverride in den Sendepuffer eintragen
+ sxSendBuf.OverrideA := INT_TO_WORD((REAL_TO_INT((16384.0 * (INT_TO_REAL((OverAcc)) / 100.0)))));
+END_IF;
+ Verzögerungsoverride (0% - 100%, 100% => W#16#4000)
+IF (OverDec < 0) OR (OverDec > 100) THEN
+ swStatus := 16#8203;
+ Error := True;
+ELSE
+  Verzögerungsoverride in den Sendepuffer eintragen
+ sxSendBuf.OverrideD := INT_TO_WORD((REAL_TO_INT((16384.0 * (INT_TO_REAL((OverDec)) / 100.0)))));
+END_IF;
+ Fehler wieder zurücknehmen, wenn er mal ausgelöst wurde
+IF NOT (OverV < 0) AND NOT (OverV > 199) AND NOT (OverAcc < 0) AND NOT (OverAcc > 100) AND
+ NOT (OverDec < 0) AND NOT (OverDec > 100) THEN
+ IF swStatus = 16#8203 THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+END_IF;
+ Positionssollwert
+ Positionssollwert in den Sendepuffer eintragen
+sxSendBuf.Position := DINT_TO_DWORD((Position));
+ Geschwindigkeitssollwert (Begrenzung / Überwachung
+ Geschwindigkeitssollwert in den Sendepuffer eintragen
+sxSendBuf.Velocity := DINT_TO_DWORD((Velocity));
+ Einschalten bzw. Ausschalten des Antriebes erkennen
+IF EnableAxis AND NOT sbOff1Edge AND NOT sbBusy AND sbModePos THEN
+ sbOff1 := True;
+END_IF;
+ Einschalten bzw. Ausschalten des Antriebes Flanke merken
+sbOff1Edge := EnableAxis AND NOT sbBusy;
+ Einschaltflankenmerker wieder zurücksetzen
+IF NOT EnableAxis THEN
+ sbOff1 := False;
+END_IF;
+ Fliegendes Referenzieren aktivieren erkennen
+IF FlyRef AND NOT sbRefTypEdge THEN
+ sbRefTyp := True;
+END_IF;
+ Fliegendes Referenzieren aktivieren Flanke merken
+sbRefTypEdge := FlyRef;
+ Fliegendes Referenzieren Flankenmerker wieder zurücksetzen
+IF NOT FlyRef THEN
+ sbRefTyp := False;
+ siRefTypCyc := 0;
+END_IF;
+ Betriebsart aktivieren erkennen (RQ 3901129, RQ 4094299)
+IF ExecuteMode AND NOT sbExecuteEdge THEN
+ sbExecute := True;
+ siExecuteCyc := 0;
+ELSIF ActMode <> ModePos THEN
+ sbExecute := FALSE;
+ELSIF siExecuteCyc > (2 * siCycWait) THEN
+ IF ModePos <> 4 THEN
+ sbExecute := FALSE;
+ ELSE
+ IF sxRecvBuf.ZSW1.%X11 OR NOT ExecuteMode THEN
+ sbExecute := FALSE;
+ END_IF;
+ END_IF;
+ELSE
+ ;  not used
+END_IF;
+IF siExecuteCyc > 100 THEN
+ siExecuteCyc := 0;
+ELSE
+ siExecuteCyc := siExecuteCyc + 1;
+END_IF;
+ Verfahrauftrag aktivieren Flanke merken
+sbExecuteEdge := ExecuteMode;
+ Betriebsart MDI / Sollwertdirektvorgabe Flanke merken
+IF #sxSendBuf.sxEPosSTW1.MdiStart AND NOT #sbMdiStartEdge THEN
+          #sbMdiStart := True;
+      END_IF;
+      // Betriebsart MDI / Sollwertdirektvorgabe Flanke merken
+      #sbMdiStartEdge := #sxSendBuf.sxEPosSTW1.MdiStart AND NOT #Busy;
+ Verfahrauftragflankenmerker wieder zurücksetzen
+IF NOT #sxSendBuf.sxEPosSTW1.MdiStart THEN
+          #sbMdiStart := False;
+          #siMdiStartCyc := 0;
+      END_IF;
+IF sxSendBuf.EPosSTW1.%X15 AND NOT sbMdiStartEdge THEN
+ sbMdiStart := True;
+END_IF;
+ Betriebsart MDI / Sollwertdirektvorgabe Flanke merken
+sbMdiStartEdge := sxSendBuf.EPosSTW1.%X15 AND NOT sbBusy;
+ Verfahrauftragflankenmerker wieder zurücksetzen
+IF NOT sxSendBuf.EPosSTW1.%X15 THEN
+ sbMdiStart := False;
+ siMdiStartCyc := 0;
+END_IF;
+ Schreibdaten zusammenstellen
+ Steuerword STW1 für alle Betriebsart aufbereiten
+#sxSendBuf.sxSTW1.RejTrvTsk        := #RejTrvTsk;
+      #sxSendBuf.sxSTW1.IntMStop         := #IntMStop;
+      #sxSendBuf.sxSTW1.AckFault         := #AckFlt;
+sxSendBuf.STW1.%X4 := CancelTraversing;
+sxSendBuf.STW1.%X5 := IntermediateStop;
+sxSendBuf.STW1.%X7 := AckError;
+sxSendBuf.STW1.%X1 := TRUE;
+sxSendBuf.STW1.%X2 := TRUE;
+sxSendBuf.STW1.%X3 := TRUE;
+sxSendBuf.STW1.%X10 := TRUE;
+ Hauptbetriebsart "Positionieren / manueller Sollwertvorgabe (MDI)" 
+ Betriebsart "Positionieren Relativ positiv" oder "Positionieren Relativ negativ"
+IF (siModePos = 1 AND sbModePos) THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1          := False;
+          #sxSendBuf.sxSTW1.Jog2          := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp    := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos    := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg    := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup  := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+          #sxSendBuf.sxEPosSTW2.JogInc    := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi   := False;
+          #sxSendBuf.sxSTW1.RefStart      := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp    := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart  := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ 
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Betriebsart MDI / Sollwertdirektvorgabe setzen
+ #sxSendBuf.sxEPosSTW1.MdiStart := True;
+ sxSendBuf.EPosSTW1.%X15 := True;
+ 
+  Positioniertyp auf relatives Positionieren stellen 
+ #sxSendBuf.sxEPosSTW1.MdiTyp := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ 
+  die Richtungswahl für das Positionieren auf positive Richtung oder negative Richtung einstellen
+ IF Positive AND NOT Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := True;
+ sxSendBuf.EPosSTW1.%X9 := True;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+  die Richtungswahl für das Positionieren auf negative Richtung einstellen                
+ ELSIF NOT Positive AND Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := True;
+ sxSendBuf.EPosSTW1.%X10 := True;
+ 
+  die Richtungswahl für das Positionieren auf keine Richtung einstellen                
+ ELSE
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+ END_IF;
+ 
+  Nach dem Einschalten des Antriebes und dem Betriebsart MDI / Sollwertvorgabe starten, 
+  ein Paar Zyklen warten bevor die Flanke für die Sollwertübernahme MDI gesetzt werden kann
+ IF sbMdiStart AND (siMdiStartCyc < siCycWait) THEN
+ siMdiStartCyc := siMdiStartCyc + 1;
+ ELSE
+  Flanke Sollwertübernahme MDI
+ #sxSendBuf.sxSTW1.TrvStart := #Execute;
+ sxSendBuf.STW1.%X6 := sbExecute;
+ 
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ 
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Betriebsart "Positionieren Absolut" oder "Positonieren Absolut positiv" oder "Positionieren Absolut negativ"
+ELSIF siModePos = 2 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1         := False;
+          #sxSendBuf.sxSTW1.Jog2         := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp   := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos   := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg   := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt := False;
+          #sxSendBuf.sxEPosSTW2.JogInc   := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi  := False;
+          #sxSendBuf.sxSTW1.RefStart     := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp   := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Betriebsart MDI / Sollwertdirektvorgabe setzen
+ #sxSendBuf.sxEPosSTW1.MdiStart := True;
+ sxSendBuf.EPosSTW1.%X15 := True;
+ 
+  Positioniertyp auf absolutes Positionieren stellen 
+ #sxSendBuf.sxEPosSTW1.MdiTyp := True;
+ sxSendBuf.EPosSTW1.%X8 := True;
+ 
+  die Richtungswahl für das Positionieren auf positive Richtung oder negative Richtung einstellen
+ IF Positive AND NOT Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := True;
+ sxSendBuf.EPosSTW1.%X9 := True;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+  die Richtungswahl für das Positionieren auf negative Richtung einstellen                
+ ELSIF NOT Positive AND Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := True;
+ sxSendBuf.EPosSTW1.%X10 := True;
+ 
+  die Richtungswahl für das Positionieren auf keine Richtung einstellen                
+ ELSE
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+ END_IF;
+ 
+  Nach dem Einschalten des Antriebes und dem Betriebsart MDI / Sollwertvorgabe starten, 
+  ein Paar Zyklen warten bevor die Flanke für die Sollwertübernahme MDI gesetzt werden kann
+ IF sbMdiStart AND (siMdiStartCyc < siCycWait) THEN
+ siMdiStartCyc := siMdiStartCyc + 1;
+ ELSE
+  Flanke Sollwertübernahme MDI
+ #sxSendBuf.sxSTW1.TrvStart := #Execute;
+ sxSendBuf.STW1.%X6 := sbExecute;
+ 
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ 
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Betriebsart "Positionieren als Einrichten positiv" oder "Positionieren als Einrichten negativ"
+ELSIF siModePos = 3 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1           := False;
+          #sxSendBuf.sxSTW1.Jog2           := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp     := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos     := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg     := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup   := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt   := False;
+          #sxSendBuf.sxEPosSTW2.JogInc     := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi    := False;
+          #sxSendBuf.sxSTW1.RefStart       := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp     := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart   := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Betriebsart MDI / Sollwertdirektvorgabe setzen
+ #sxSendBuf.sxEPosSTW1.MdiStart := True;
+ sxSendBuf.EPosSTW1.%X15 := True;
+ 
+  Positioniertyp auf absolutes Positionieren stellen 
+ #sxSendBuf.sxEPosSTW1.MdiTyp := True;
+ sxSendBuf.EPosSTW1.%X8 := True;
+ 
+  die Anwahl für MDI Modus auf Einrichten einstellen
+ #sxSendBuf.sxEPosSTW1.MdiSetup := True;
+ sxSendBuf.EPosSTW1.%X14 := True;
+ 
+  die Richtungswahl für das Positionieren auf positive Richtung oder negative Richtung einstellen
+ IF Positive AND NOT Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := True;
+ sxSendBuf.EPosSTW1.%X9 := True;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+  die Richtungswahl für das Positionieren auf negative Richtung einstellen                
+ ELSIF NOT Positive AND Negative THEN
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := True;
+ sxSendBuf.EPosSTW1.%X10 := True;
+ 
+  die Richtungswahl für das Positionieren auf keine Richtung einstellen                
+ ELSE
+ 
+  positive Richtung
+ #sxSendBuf.sxEPosSTW1.MdiPos := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ 
+  negative Richtung
+ #sxSendBuf.sxEPosSTW1.MdiNeg := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ 
+ END_IF;
+ 
+  Nach dem Einschalten des Antriebes und dem Betriebsart MDI / Sollwertvorgabe starten, 
+  ein Paar Zyklen warten bevor die Flanke für die Sollwertübernahme MDI gesetzt werden kann
+ IF sbMdiStart AND (siMdiStartCyc < siCycWait) THEN
+ siMdiStartCyc := siMdiStartCyc + 1;
+ ELSE
+  Flanke Sollwertübernahme MDI
+ #sxSendBuf.sxSTW1.TrvStart := #Execute;
+ sxSendBuf.STW1.%X6 := sbExecute;
+ 
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ 
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Hauptbetriebsart "Referenzieren" (Reference)
+  Betriebsart "Referenzieren - Referenzpunktfahrt positiv" oder "Referenzieren - Referenzpunktfahrt negativ"
+ELSIF siModePos = 4 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1         := False;
+          #sxSendBuf.sxSTW1.Jog2         := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt := False;
+          #sxSendBuf.sxEPosSTW2.JogInc   := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp   := False;
+          #sxSendBuf.sxSTW1.RefStart     := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi  := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := #Execute;
+ sxSendBuf.STW1.%X11 := sbExecute;
+ 
+  die Richtungswahl für das Referenzpunktfahrt positiv einstellen
+ IF Positive AND NOT Negative THEN
+ 
+  positive Referenzpunktfahrt
+ #sxSendBuf.sxEPosSTW2.RefStDi := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ 
+  die Richtungswahl für das Referenzpunktfahrt negativ einstellen                
+ ELSIF NOT Positive AND Negative THEN
+ 
+  negative Referenzpunktfahrt
+ #sxSendBuf.sxEPosSTW2.RefStDi := True;
+ sxSendBuf.EPosSTW2.%X9 := True;
+ 
+ END_IF;
+ END_IF;
+ 
+  Betriebsart "Referenzieren - Referenzpunkt setzen"
+ELSIF siModePos = 5 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1          := False;
+          #sxSendBuf.sxSTW1.Jog2          := False;
+          #sxSendBuf.sxSTW1.RefStart      := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart  := False;
+          #sxSendBuf.sxEPosSTW2.JogInc    := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp    := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi   := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF NOT sbFault THEN
+ 
+  Referenzpunktfahrt negativ
+ #sxSendBuf.sxEPosSTW2.SetRefPt := #Execute;
+ sxSendBuf.EPosSTW2.%X1 := sbExecute;
+ 
+ END_IF;
+ 
+  Hauptbetriebsart "Verfahrsätze" (Traversing Blocks)
+ELSIF siModePos = 6 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxSTW1.Jog1          := False;
+          #sxSendBuf.sxSTW1.Jog2          := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp    := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos    := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg    := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup  := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+          #sxSendBuf.sxEPosSTW2.JogInc    := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi   := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp    := False;
+          #sxSendBuf.sxSTW1.RefStart      := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit0   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit1   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit2   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit3   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit4   := False;
+          #sxSendBuf.sxEPosSTW1.TrvBit5   := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart  := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW1.%X0 := False;
+ sxSendBuf.EPosSTW1.%X1 := False;
+ sxSendBuf.EPosSTW1.%X2 := False;
+ sxSendBuf.EPosSTW1.%X3 := False;
+ sxSendBuf.EPosSTW1.%X4 := False;
+ sxSendBuf.EPosSTW1.%X5 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ 
+  Bei der Auswahl der Verfahrsätze entspricht die Position der Verfahrensatznummer 
+  Verfahrsatznummer aus der Position ermitteln und in die einzelnen Bit's aufteilen
+  Es sind die Verfahrsatznummern 0 - 63 möglich
+ IF (DINT_TO_INT((Position)) < 0) OR (DINT_TO_INT((Position)) > 63) THEN
+  Fehler, ungültiger Verfahrsatznummer
+ swStatus := 16#8204;
+ Error := True;
+ ELSE
+  Fehler wieder zurücknehmen, wenn er mal ausgelöst wurde
+ IF swStatus = 16#8204 THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 0 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#01) = W#16#01 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit0 := True;
+ sxSendBuf.EPosSTW1.%X0 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 1 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#02) = W#16#02 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit1 := True;
+ sxSendBuf.EPosSTW1.%X1 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 2 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#04) = W#16#04 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit2 := True;
+ sxSendBuf.EPosSTW1.%X2 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 3 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#08) = W#16#08 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit3 := True;
+ sxSendBuf.EPosSTW1.%X3 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 4 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#10) = W#16#10 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit4 := True;
+ sxSendBuf.EPosSTW1.%X4 := True;
+ END_IF;
+ 
+  Verfahrsatznummer Bit 5 ermitteln
+ IF (DINT_TO_WORD((Position)) AND W#16#20) = W#16#20 THEN
+ #sxSendBuf.sxEPosSTW1.TrvBit5 := True;
+ sxSendBuf.EPosSTW1.%X5 := True;
+ END_IF;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann die Betriebsart MDI / Sollwertvorgabe Start gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+ sxSendBuf.STW1.%X6 := sbExecute;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ END_IF;
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Hauptbetriebsart "Tippen" (Jogging)
+  Betriebsart "Tippen positiv" oder "Tippen negativ" angewählt 
+ELSIF siModePos = 7 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.Off1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxEPosSTW1.MdiStart := False;
+          #sxSendBuf.sxEPosSTW2.JogInc   := False;
+          #sxSendBuf.sxSTW1.Jog1         := False;
+          #sxSendBuf.sxSTW1.Jog2         := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp   := False;
+          #sxSendBuf.sxSTW1.RefStart     := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+ 
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ 
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann kann Tippen positiv oder negativ gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Tippen positiv
+ IF Jog1 AND NOT Jog2 THEN
+ #sxSendBuf.sxSTW1.Jog1 := True;
+ sxSendBuf.STW1.%X8 := True;
+ END_IF;
+ 
+  Tippen negativ
+ IF Jog2 AND NOT Jog1 THEN
+ #sxSendBuf.sxSTW1.Jog2 := True;
+ sxSendBuf.STW1.%X9 := True;
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := #FlyRef;
+ sxSendBuf.EPosSTW2.%X8 := FlyRef;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ END_IF;
+ END_IF;
+ END_IF;
+ 
+  Betriebsart "Tippen positiv / Tippen negativ inkrementell" 
+ELSIF siModePos = 8 AND sbModePos THEN
+ 
+  Antrieb einschalten
+ #sxSendBuf.sxSTW1.OFF1 := #sbOff1;
+ sxSendBuf.STW1.%X0 := sbOff1;
+ 
+  nicht verwendete Signale für den 1. Schritt und eventuell weitere Schritte
+ #sxSendBuf.sxEPosSTW1.MdiStart := False;
+          #sxSendBuf.sxEPosSTW2.JogInc   := False;
+          #sxSendBuf.sxSTW1.Jog1         := False;
+          #sxSendBuf.sxSTW1.Jog2         := False;
+          #sxSendBuf.sxSTW1.RefStart     := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp   := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+ 
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.STW1.%X11 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ 
+  Nach dem Einschalten des Antriebes, ein Paar Zyklen warten bevor Tippen negativ gesetzt werden kann
+  Nach dem Einschalten des Antriebes, prüfen ob der Antrieb betriebsbereit, in Operation ohne Fehler und Warnung ist, 
+  dann kann Tippen positiv oder negativ gesetzt werden
+ IF sbOff1 AND sbReady AND sbIOp AND NOT sbFault THEN
+ 
+  Tippen inkrementell einstellen
+ #sxSendBuf.sxEPosSTW2.JogInc := True;
+ sxSendBuf.EPosSTW2.%X5 := True;
+ 
+ sbJogInc := True;
+ 
+  Nach dem Einstellen des Antriebes, ein Paar Zyklen warten bevor Tippen negativ oder Tippen positiv gesetz werden kann
+ IF sbJogInc AND (siJogIncCyc = 0) THEN
+ siJogIncCyc := siJogIncCyc + 1;
+ ELSE
+ 
+  Tippen positiv oder negativ inkrementell zulassen
+ IF Jog1 XOR Jog2 THEN
+ 
+ #sxSendBuf.sxSTW1.Jog1 := #Jog1;
+ #sxSendBuf.sxSTW1.Jog2 := #Jog2;
+ sxSendBuf.STW1.%X8 := Jog1;
+ sxSendBuf.STW1.%X9 := Jog2;
+ END_IF;
+ END_IF;
+ 
+  "Fliegendes Referentieren" aktivieren
+  "Fliegendes Referenzieren" erst nach Einschalten des Antriebes möglich
+ IF sbRefTyp THEN
+ 
+  Referenziertyp auf "Fliegendes Referenzieren" einstellen
+ #sxSendBuf.sxEPosSTW2.RefTyp := True;
+ sxSendBuf.EPosSTW2.%X8 := True;
+ 
+  Nach der Anwahl des Referenziertyps "Fliegendes Referenzieren", 
+  ein Zyklus später kann das Referenzieren gestartet
+ IF (siRefTypCyc = 0) THEN
+ siRefTypCyc := siRefTypCyc + 1;
+ ELSE
+  Referenzieren starten
+ #sxSendBuf.sxSTW1.RefStart := True;
+ sxSendBuf.STW1.%X11 := True;
+ END_IF;
+ END_IF;
+ END_IF;
+ELSE
+  Werte wieder zurücknehmen
+ #sxSendBuf.sxSTW1.Off1          := #Off1;
+          #sxSendBuf.sxSTW1.RejTrvTsk     := False;
+          #sxSendBuf.sxSTW1.TrvStart      := False;
+          #sxSendBuf.sxEPosSTW1.MdiStart  := False;
+          #sxSendBuf.sxSTW1.Jog1          := False;
+          #sxSendBuf.sxSTW1.Jog2          := False;
+          #sxSendBuf.sxEPosSTW1.MdiTyp    := False;
+          #sxSendBuf.sxEPosSTW1.MdiPos    := False;
+          #sxSendBuf.sxEPosSTW1.MdiNeg    := False;
+          #sxSendBuf.sxEPosSTW1.MdiTrTyp  := False;
+          #sxSendBuf.sxEPosSTW1.MdiSetup  := False;
+          #sxSendBuf.sxEPosSTW2.SetRefPt  := False;
+          #sxSendBuf.sxEPosSTW2.RefTyp    := False;
+          #sxSendBuf.sxEPosSTW2.RefStDi   := False;
+          #sxSendBuf.sxEPosSTW2.JogInc    := False;
+          #sxSendBuf.sxSTW1.RefStart      := False;
+ 
+ sxSendBuf.STW1.%X0 := EnableAxis;
+ sxSendBuf.STW1.%X4 := False;
+ sxSendBuf.STW1.%X6 := False;
+ sxSendBuf.EPosSTW1.%X15 := False;
+ sxSendBuf.STW1.%X8 := False;
+ sxSendBuf.STW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X8 := False;
+ sxSendBuf.EPosSTW1.%X9 := False;
+ sxSendBuf.EPosSTW1.%X10 := False;
+ sxSendBuf.EPosSTW1.%X12 := False;
+ sxSendBuf.EPosSTW1.%X14 := False;
+ sxSendBuf.EPosSTW2.%X1 := False;
+ sxSendBuf.EPosSTW2.%X8 := False;
+ sxSendBuf.EPosSTW2.%X9 := False;
+ sxSendBuf.EPosSTW2.%X5 := False;
+ sxSendBuf.STW1.%X11 := False;
+END_IF;  Hauptbetriebsart "Verfahrsätze" (Traversing Blocks)
+Den Eingang ConfigEPos auf die einzelnen Bits im Telegramm verschalten
+sxSendBuf.STW1.%X1 := ConfigEPos.%X0;
+sxSendBuf.STW1.%X2 := ConfigEPos.%X1;
+sxSendBuf.EPosSTW2.%X14 := ConfigEPos.%X2;
+sxSendBuf.EPosSTW2.%X15 := ConfigEPos.%X3;
+sxSendBuf.EPosSTW2.%X11 := ConfigEPos.%X4;
+sxSendBuf.EPosSTW2.%X10 := ConfigEPos.%X5;
+sxSendBuf.EPosSTW2.%X2 := ConfigEPos.%X6;
+sxSendBuf.STW1.%X13 := ConfigEPos.%X7;
+sxSendBuf.EPosSTW1.%X12 := ConfigEPos.%X8;
+sxSendBuf.STW2.%X0 := ConfigEPos.%X9;
+sxSendBuf.STW2.%X1 := ConfigEPos.%X10;
+sxSendBuf.STW2.%X2 := ConfigEPos.%X11;
+sxSendBuf.STW2.%X3 := ConfigEPos.%X12;
+sxSendBuf.STW2.%X4 := ConfigEPos.%X13;
+sxSendBuf.STW2.%X7 := ConfigEPos.%X14;
+sxSendBuf.STW1.%X12 := ConfigEPos.%X15;
+sxSendBuf.STW1.%X14 := ConfigEPos.%X16;
+sxSendBuf.STW1.%X15 := ConfigEPos.%X17;
+sxSendBuf.EPosSTW1.%X6 := ConfigEPos.%X18;
+sxSendBuf.EPosSTW1.%X7 := ConfigEPos.%X19;
+sxSendBuf.EPosSTW1.%X11 := ConfigEPos.%X20;
+sxSendBuf.EPosSTW1.%X13 := ConfigEPos.%X21;
+sxSendBuf.EPosSTW2.%X3 := ConfigEPos.%X22;
+sxSendBuf.EPosSTW2.%X4 := ConfigEPos.%X23;
+sxSendBuf.EPosSTW2.%X6 := ConfigEPos.%X24;
+sxSendBuf.EPosSTW2.%X7 := ConfigEPos.%X25;
+sxSendBuf.EPosSTW2.%X12 := ConfigEPos.%X26;
+sxSendBuf.EPosSTW2.%X13 := ConfigEPos.%X27;
+sxSendBuf.STW2.%X5 := ConfigEPos.%X28;
+sxSendBuf.STW2.%X6 := ConfigEPos.%X29;
+sxSendBuf.STW2.%X8 := ConfigEPos.%X30;
+sxSendBuf.STW2.%X9 := ConfigEPos.%X31;
+swSendBuf[0] := sxSendBuf.STW1;
+swSendBuf[1] := sxSendBuf.EPosSTW1;
+swSendBuf[2] := sxSendBuf.EPosSTW2;
+swSendBuf[3] := sxSendBuf.STW2;
+swSendBuf[4] := sxSendBuf.OverrideV;
+swSendBuf[5] := sxSendBuf.Position.%W1;
+swSendBuf[6] := sxSendBuf.Position.%W0;
+swSendBuf[7] := sxSendBuf.Velocity.%W1;
+swSendBuf[8] := sxSendBuf.Velocity.%W0;
+swSendBuf[9] := sxSendBuf.OverrideA;
+swSendBuf[10] := sxSendBuf.OverrideD;
+swSendBuf[11] := sxSendBuf.Reserve;
+Prozessdaten zur Signalbaugruppe schreiben
+piRetSFC := DPWR_DAT((LADDR :=  := HWIDSTW,
+ RECORD :=  := swSendBuf));
+ Fehler der Rückmeldung ausgeben
+DiagID := INT_TO_WORD((piRetSFC));
+kein Fehler beim Schreiben
+IF piRetSFC = 0 THEN
+ 
+  Fehler wieder zurück nehmen
+ IF (swStatus = 16#8601) THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ 
+ Prozessdaten von der Signalbaugruppe lesen
+ piRetSFC := DPRD_DAT((LADDR :=  := HWIDZSW,
+ RECORD :=  => swRecvBuf));
+ 
+  Fehlermeldung der Rückmeldung ausgeben
+ DiagID := INT_TO_WORD((piRetSFC));
+ 
+ Fehler beim Lesen (Profibus-Kommunikation unterbrochen)
+ IF piRetSFC <> 0 THEN
+ 
+  Fehler
+ Error := TRUE;
+ swStatus := 16#8600;
+ 
+  Zustandsworte löschen
+ sxRecvBuf.ZSW1 := W#16#0;
+ sxRecvBuf.EPosZSW1 := W#16#0;
+ sxRecvBuf.EPosZSW2 := W#16#0;
+ sxRecvBuf.ZSW2 := W#16#0;
+ sxRecvBuf.NotUsed := W#16#00;
+ sxRecvBuf.Position := DW#16#00;
+ sxRecvBuf.Velocity := DW#16#00;
+ sxRecvBuf.ErrNr := W#16#00;
+ sxRecvBuf.WarnNr := W#16#00;
+ sxRecvBuf.Reserve := W#16#00;
+ 
+  Werte auslesen
+ ELSE
+ 
+  Fehler wieder zurück nehmen
+ IF (swStatus = 16#8600) THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ 
+ sxRecvBuf.ZSW1 := swRecvBuf[0];
+ sxRecvBuf.EPosZSW1 := swRecvBuf[1];
+ sxRecvBuf.EPosZSW2 := swRecvBuf[2];
+ sxRecvBuf.ZSW2 := swRecvBuf[3];
+ sxRecvBuf.NotUsed := swRecvBuf[4];
+ sxRecvBuf.Position.%W1 := swRecvBuf[5];
+ sxRecvBuf.Position.%W0 := swRecvBuf[6];
+ sxRecvBuf.Velocity.%W1 := swRecvBuf[7];
+ sxRecvBuf.Velocity.%W0 := swRecvBuf[8];
+ sxRecvBuf.ErrNr := swRecvBuf[9];
+ sxRecvBuf.WarnNr := swRecvBuf[10];
+ sxRecvBuf.Reserve := swRecvBuf[11];
+ 
+  ZSW1 aufbereiten
+ #Busy := #sxRecvBuf.sxZSW1.IOp;
+ sbBusy := sxRecvBuf.ZSW1.%X2;
+ 
+  Fehler auswerten
+ IF sxRecvBuf.ZSW1.%X3 THEN
+ swStatus := 16#8401;
+ Error := True;
+ ELSIF sxRecvBuf.ZSW1.%X6 THEN
+ swStatus := 16#8402;
+ Error := True;
+ ELSE
+  Fehler wieder zurück nehmen
+ IF (swStatus = 16#8401) OR (swStatus = 16#8402) THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+ END_IF;
+ 
+  EPOS_ZSW1            
+  EPOS-Wort-1 BIT 00 --> 1 = Active traversing block bit 0
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit0 THEN
+ IF sxRecvBuf.EPosZSW1.%X0 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#01;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFFE;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 01 --> 1 = Active traversing block bit 1
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit1 THEN
+ IF sxRecvBuf.EPosZSW1.%X1 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#02;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFFD;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 02 --> 1 = Active traversing block bit 2
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit2 THEN
+ IF sxRecvBuf.EPosZSW1.%X2 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#04;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFFB;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 03 --> 1 = Active traversing block bit 3
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit3 THEN
+ IF sxRecvBuf.EPosZSW1.%X3 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#08;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFF7;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 04 --> 1 = Active traversing block bit 4 
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit4 THEN
+ IF sxRecvBuf.EPosZSW1.%X4 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#10;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFEF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 05 --> 1 = Active traversing block bit 5
+ IF #sxRecvBuf.sxEPosZSW1.ActTrvBit5 THEN
+ IF sxRecvBuf.EPosZSW1.%X5 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#20;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FFDF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 08 --> 1 = STOP cam minus active
+ IF #sxRecvBuf.sxEPosZSW1.StpCamMinAct THEN
+ IF sxRecvBuf.EPosZSW1.%X8 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#100;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FEFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 09 --> 1 = STOP cam plus active
+ IF #sxRecvBuf.sxEPosZSW1.StpCamPlsAct THEN
+ IF sxRecvBuf.EPosZSW1.%X9 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#200;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FDFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 10 --> 1 = Jogging active
+ IF #sxRecvBuf.sxEPosZSW1.JogAct THEN
+ IF sxRecvBuf.EPosZSW1.%X10 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#400;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#FBFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 11 --> 1 = Reference point approach active
+ IF #sxRecvBuf.sxEPosZSW1.RefAct THEN
+ IF sxRecvBuf.EPosZSW1.%X11 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#800;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#F7FF;
+ END_IF;
+ 
+  Anstossen des fliegenden Referenzieren prüfen, wenn die Rückmeldung fehlt dann wiederholen
+ IF NOT #sxRecvBuf.sxEPosZSW1.FlyRefAct AND #sbRefTyp AND #sxSendBuf.sxSTW1.RefStart THEN
+ IF NOT sxRecvBuf.EPosZSW1.%X12 AND sbRefTyp AND sxSendBuf.STW1.%X11 THEN
+ 
+  Wiederholung anstossen 
+ IF siRefActRetry < siRetryMax THEN
+ siRefActRetry := siRefActRetry + 1;
+ 
+  Referenzieren starten wieder wegnehmen
+ #sxSendBuf.sxSTW1.RefStart := False;
+ sxSendBuf.STW1.%X11 := False;
+ ELSE
+ 
+  Fehlermeldung
+ swStatus := 16#8403;
+ Error := True;
+ END_IF;
+ ELSE
+ 
+  Fehler wieder zurücknehmen, wenn er mal ausgelöst wurde
+ IF swStatus = 16#8403 THEN
+ swStatus := 16#7002;
+ Error := False;
+ END_IF;
+  Zähler zurücksetzen bei Rückmeldung fliegendes Referenzieren jetzt aktiviert oder bei Abwahl der Funktion
+ IF (sxRecvBuf.EPosZSW1.%X12 AND sbRefTyp AND sxSendBuf.STW1.%X11) OR NOT FlyRef THEN
+ siRefActRetry := 0;
+ END_IF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 12 --> 1 = Flying referencing active
+ IF #sxRecvBuf.sxEPosZSW1.FlyRefAct THEN
+ IF sxRecvBuf.EPosZSW1.%X12 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#1000;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#EFFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 13 --> 1 = Traversing block active
+ IF #sxRecvBuf.sxEPosZSW1.TrvBlAct THEN
+ IF sxRecvBuf.EPosZSW1.%X13 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#2000;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#DFFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 14 --> 1 = MDI setup active
+ IF #sxRecvBuf.sxEPosZSW1.MdiStupAct THEN
+ IF sxRecvBuf.EPosZSW1.%X14 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#4000;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#BFFF;
+ END_IF;
+ 
+  EPOS-Wort-1 Bit 15 --> 1 = MDI positing active
+ IF #sxRecvBuf.sxEPosZSW1.MdiPosAct THEN
+ IF sxRecvBuf.EPosZSW1.%X15 THEN
+ swEPosZSW1 := swEPosZSW1 OR W#16#8000;
+ ELSE
+ swEPosZSW1 := swEPosZSW1 AND W#16#7FFF;
+ END_IF;
+ 
+  EPOS_ZSW2 
+  EPOS-Wort-2 Bit 00 --> 1 = Tracking mode active
+ IF #sxRecvBuf.sxEPosZSW2.TrkModeAct THEN
+ IF sxRecvBuf.EPosZSW2.%X0 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#01;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFFE;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 01 --> 1 = Velocity limit active
+ IF #sxRecvBuf.sxEPosZSW2.VeloLimAct THEN
+ IF sxRecvBuf.EPosZSW2.%X1 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#02;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFFD;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 02 --> 1 = Setpoint static
+ IF #sxRecvBuf.sxEPosZSW2.SetPStat THEN
+ IF sxRecvBuf.EPosZSW2.%X2 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#04;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFFB;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 03 --> 1 = Printmark outside outer window
+ IF #sxRecvBuf.sxEPosZSW2.PrnMrkOut THEN
+ IF sxRecvBuf.EPosZSW2.%X3 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#08;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFF7;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 04 --> 1 = Axis forwards
+ IF #sxRecvBuf.sxEPosZSW2.FWD THEN
+ IF sxRecvBuf.EPosZSW2.%X4 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#10;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFEF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 05 --> 1 = Axis backwards
+ IF #sxRecvBuf.sxEPosZSW2.BWD THEN
+ IF sxRecvBuf.EPosZSW2.%X5 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#20;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFDF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 06 --> 1 = Software limit switch minus active
+ IF #sxRecvBuf.sxEPosZSW2.SftSwMinAct THEN
+ IF sxRecvBuf.EPosZSW2.%X6 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#40;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FFBF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 07 --> 1 = Software limit switch plus active
+ IF #sxRecvBuf.sxEPosZSW2.SftSwPlsAct THEN
+ IF sxRecvBuf.EPosZSW2.%X7 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#80;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FF7F;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 08 --> 1 = Position actual value <= cam position 1
+ IF #sxRecvBuf.sxEPosZSW2.PosSmCam1 THEN
+ IF sxRecvBuf.EPosZSW2.%X8 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#100;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FEFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 09 --> 1 = Position actual value <= cam position 2
+ IF #sxRecvBuf.sxEPosZSW2.PosSmCam2 THEN
+ IF sxRecvBuf.EPosZSW2.%X9 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#200;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FDFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 10 --> 1 = Direct output 1 via traversing block
+ IF #sxRecvBuf.sxEPosZSW2.TrvOut1 THEN
+ IF sxRecvBuf.EPosZSW2.%X10 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#400;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#FBFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 11 --> 1 = Direct output 2 via traversing block
+ IF #sxRecvBuf.sxEPosZSW2.TrvOut2 THEN
+ IF sxRecvBuf.EPosZSW2.%X11 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#800;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#F7FF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 12 --> 1 = Fixed STOP reached
+ IF #sxRecvBuf.sxEPosZSW2.FxStpRd THEN
+ IF sxRecvBuf.EPosZSW2.%X12 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#1000;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#EFFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 13 --> 1 = Fixed STOP clamping torque reached
+ IF #sxRecvBuf.sxEPosZSW2.FxStpTrRd THEN
+ IF sxRecvBuf.EPosZSW2.%X13 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#2000;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#DFFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 14 --> 1 = Traversing fixed STOP active
+ IF #sxRecvBuf.sxEPosZSW2.TrvFxStpAct THEN
+ IF sxRecvBuf.EPosZSW2.%X14 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#4000;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#BFFF;
+ END_IF;
+ 
+  EPOS-Wort-2 Bit 15 --> 1 = Traversing command active
+ IF #sxRecvBuf.sxEPosZSW2.CmdAct THEN
+ IF sxRecvBuf.EPosZSW2.%X15 THEN
+ swEPosZSW2 := swEPosZSW2 OR W#16#8000;
+ ELSE
+ swEPosZSW2 := swEPosZSW2 AND W#16#7FFF;
+ END_IF;
+ 
+ sbReady := sxRecvBuf.ZSW1.%X1;
+ 
+ AxisEnabled := sxRecvBuf.ZSW1.%X2;
+ sbIOp := sxRecvBuf.ZSW1.%X2;
+ 
+ AxisError := sxRecvBuf.ZSW1.%X3;
+ sbFault := sxRecvBuf.ZSW1.%X3;
+ 
+ AxisWarn := sxRecvBuf.ZSW1.%X7;
+ sbAlarm := sxRecvBuf.ZSW1.%X7;
+ 
+ AxisPosOk := sxRecvBuf.ZSW1.%X10;
+ AxisRef := sxRecvBuf.ZSW1.%X11;
+ AxisSpFixed := sxRecvBuf.ZSW1.%X13;
+ 
+ sbAccel := sxRecvBuf.ZSW1.%X14;
+ sbDecel := sxRecvBuf.ZSW1.%X15;
+ 
+ ActVelocity := DWORD_TO_DINT((sxRecvBuf.Velocity));
+ ActPosition := DWORD_TO_DINT((sxRecvBuf.Position));
+ ActMode := ModePos;
+ ActWarn := sxRecvBuf.WarnNr;
+ ActFault := sxRecvBuf.ErrNr;
+ 
+ Lockout := sxRecvBuf.ZSW1.%X6;
+ END_IF;
+ELSE
+ 
+  Fehler
+ Error := TRUE;
+ swStatus := 16#8601;
+ 
+END_IF;
+ Initialisierung von Ausg㭧en
+Status := swStatus;
+EPosZSW1 := swEPosZSW1;
+EPosZSW2 := swEPosZSW2;
+
+########## 03_00_2_V90_INF [1302] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 03_00_Public_DB [1300] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  平移伸出模组 : Struct
+    电机_INF : "V90_CALL_INF"
+    电机可运行 : Bool
+    交互标识 : Bool
+    Auto_电机定位状态 : Int
+    Auto_Pos_mm : DInt
+    Auto_Pos_Check_mm : DInt
+    MDI_START : Bool
+    AUTO_START : Bool
+    AUTO_START_持续脉冲 : Bool
+    AUTO_START_HOLD : Bool
+    Run_Stop_安全条件 : Bool
+    Run_Stop_操作 : Bool
+    Run_Stop3 : Bool
+    Run_Stop4 : Bool
+
+########## 03_00_V90_CALL [1300] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 03_10_平移伸出电机_DB [1310] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  Enable_Axis : Bool
+  Safety_OK : Bool
+  Axis_Reset : Bool
+  HWIDSTW : HW_IO
+  HWIDZSW : HW_IO
+  Auto_Mode_ON : Bool
+  MDI_Mode_ON : Bool
+  JOG_Mode_ON : Bool
+  REF_Mode_ON : Bool
+  JOG+ : Bool
+  JOG- : Bool
+  SINA_i_STOP : Bool
+  SINA_i_Start_Pi : Bool
+  SINA_i_MdiPos_mm : DInt
+  SINA_i_AutoPos_mm : DInt
+  SINA_i_Vel_1kLU_1min : DInt
+  LU_TO_1mm_OR_0_1度_Real : Real
+[Output]
+  SINA_o_Enabled : Bool
+  SINA_o_ActVel_1kLU_1min : DInt
+  SINA_o_ActPos_mm_OR_0_1度 : DInt
+  SINA_o_POS_Done : Bool
+  SINA_o_Ref_Done : Bool
+  SINA_o_Error : Bool
+[InOut]
+[Static]
+  SINA_POS_Instance : "03_00_1_SINA_POS"
+  ServoControl : Struct
+    Enable_SaftyON : Bool
+    Enable_TEMP : Bool
+  IEC_Counter : Array[0..3] of IEC_COUNTER
+  Plus : Array[0..31] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  脉冲计数_10ms : Array[0..7] of Int
+
+########## 05_00_EXD_Control [1500] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 05_00_Public_DB [2500] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  开合门_Open_Auto_i : Bool
+  开合门_Close_Auto_i : Bool
+  卷帘门_Open_Auto_i : Bool
+  卷帘门_Close_Auto_i : Bool
+  开合门_Opened : Bool
+  开合门_Closed : Bool
+  卷帘门_Opened : Bool
+  卷帘门_Closed : Bool
+  开合门可打开 : Bool
+  开合门可关闭 : Bool
+  卷帘门可打开 : Bool
+  卷帘门可关闭 : Bool
+
+########## 05_01_Valve_Function_V1 [1501] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 05_31_开合门控制_DB [1531] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 05_32_卷帘门控制_DB [1532] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  ManuMode : Bool
+  AutoMode : Bool
+  Auto_Home_i : Bool
+  Auto_Work_i : Bool
+  HMI_Home_i : Bool
+  HMI_Work_i : Bool
+  Home_Pos_OK_Delay0.1s : Int
+  Work_Pos_OK_Delay0.1s : Int
+  Mounted_Real_Home_SENS : Bool
+  Mounted_Real_Work_SENS : Bool
+  Home_iLockOK_i : Bool
+  Work_iLockOK_i : Bool
+  Reset_Alarm_i : Bool
+  Safety_iLockOK_i : Bool
+  Alarm_Delay0.1S : Int
+  Q_Hold : Bool
+  Home_Pos_i : Bool
+  Work_Pos_i : Bool
+[Output]
+  Home_OutPut : Bool
+  Work_OutPut : Bool
+  Home_Pos_OK : Bool
+  Work_Pos_OK : Bool
+  Alarm : Bool
+[InOut]
+[Static]
+  Plus : Array[0..7] of Bool
+  Home_doing : Bool
+  Work_doing : Bool
+  HomePos_DelayTimer : Int
+  WorkPos_DelayTimer : Int
+  Not_HomePos_DelayTimer : Int
+  Not_WorkPos_DelayTimer : Int
+  Sensor_ERR_DeleyTimer : Int
+  Alarm_Delay_temp : Int
+  Alarmed : Bool
+
+########## 06_00_UPC_FxPLC_交互_DB [1601] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  UPC_to_非夕 : Struct
+    上位机指令 : Int
+    穴孔识别数据 : Array[1..256] of Bool
+    预留 : DInt
+  非夕_to_UPC : Struct
+    Op_Mode : Int
+    指令反馈 : Int
+    苗盘选择 : Int
+    识别数据clear : Array[0..255] of Bool
+
+########## 06_00_UPC_PLC [1600] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 06_00_UPC_PLC_Public_DB [1600] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  UPC_CMD_Step : Int
+  CYCYE_ON : Bool
+  CYCLE_STEP_MAX : Int
+
+########## 100_Public_DB [100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  IEC_Counter : Array[0..7] of IEC_COUNTER
+  光栅安全_readyON : Bool
+  急停安全_readyON : Bool
+  其他安全_readyOn : Bool
+  ALL_安全_readyON : Bool
+  浮动允许 : Bool
+  识别盘更换MAUN_ON : Bool
+  idx1 : Int
+  HMI_ByteNo : Int
+  HMI_BitNo : Int
+
+########## 101_INPUT [101] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  i0.0 : Bool
+  i0.1 : Bool
+  i0.2_开合门_Opened : Bool
+  i0.3_开合门_Closed : Bool
+  i0.4_卷帘门_Opened : Bool
+  i0.5_卷帘门_Closed : Bool
+  i0.6_BTN_暂停_i : Bool
+  i0.7 : Bool
+  i1.0 : Bool
+  i1.1 : Bool
+  i1.2 : Bool
+  i1.3 : Bool
+  i1.4 : Bool
+  i1.5 : Bool
+  i1.6 : Bool
+  i1.7 : Bool
+  i2.0_ : Bool
+  i2.1_ : Bool
+  i2.2_ : Bool
+  i2.3_ : Bool
+  i2.4_ : Bool
+  i2.5_ : Bool
+  i2.6 : Bool
+  i2.7 : Bool
+  i3.0 : Bool
+  i3.1 : Bool
+  i3.2 : Bool
+  i3.3 : Bool
+  i3.4 : Bool
+  i3.5 : Bool
+  i3.6 : Bool
+  i3.7 : Bool
+
+########## 102_OUTPUT [102] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  Q0.0 : Bool
+  Q0.1_开合门_Open : Bool
+  Q0.2_开合门_Close : Bool
+  Q0.3_卷帘门_Close : Bool
+  Q0.4_卷帘门_Open : Bool
+  Q0.5_机器人EMG_REL : Bool
+  Q0.6_洗碗机开门_P : Bool
+  Q0.7_LED_GN : Bool
+  Q1.0_LED_BU : Bool
+  Q1.1 : Bool
+  Q1.2 : Bool
+  Q1.3 : Bool
+  Q1.4 : Bool
+  Q1.5 : Bool
+  Q1.6 : Bool
+  Q1.7 : Bool
+
+########## 103_ALARM [103] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 103_Alarm_DB [103] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  外部变量报警组01 : Word
+  外部变量报警组02 : Word
+  外部变量报警组03 : Word
+  外部变量报警组04 : Word
+  外部变量报警组05 : Word
+  外部变量报警组06 : Word
+
+########## 104_安全信号 [104] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 106_LAMP [106] SW.Blocks.FB MemoryLayout=Optimized
+
+########## 106_LAMP_DB [106] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+[Output]
+  Q_LED_GN : Bool
+  Q_LED_RD : Bool
+  Q_LED_YE : Bool
+  Q_LED_BU : Bool
+  Q_LED_WH : Bool
+  Q_PRE : Bool
+[InOut]
+[Static]
+  Plus : Array[0..63] of Bool
+  Timer : Array[0..15] of IEC_TIMER
+  BU_ON : Array[0..7] of Bool
+  GN_ON : Array[0..7] of Bool
+
+########## 108_Fx_HMI [108] SW.Blocks.FC MemoryLayout=Optimized
+
+########## 108_Fx_HMI_DB [108] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  联机模式_HMI_btn : Bool
+  离线模式_HMI_btn : Bool
+  循环启动HMI_btn : Bool
+  循环停止HMI_btn : Bool
+  停止程序HMI : Bool
+  暂停_HMI_btn : Bool
+  继续_HMI_btn : Bool
+  清除错误HMI : Bool
+  立即停止_HMI_btn : Bool
+  RESET_HMI_btn : Bool
+  主程序切换_HMI_btn : Bool
+  单擦灶台_HMI_btn : Bool
+  单擦灶台_on : Bool
+  单收杯碗_HMI_btn : Bool
+  单收杯碗_on : Bool
+  人工拖拽ON_HMI_btn : Bool
+  浮动使能_HMI_btn : Bool
+  夹爪打开_HMI_btn : Bool
+  一键回原_HMI_btn : Bool
+  安全确认HMI : Bool
+  机器人倍率_HMI : DInt
+  机器人倍率_jog+ : Bool
+  机器人倍率_jog- : Bool
+  洗碗机开门_open : Bool
+  洗碗机开门_open_hmi_o : Bool
+  平移模组权限toRBT_HMI : Bool
+  OffLine_CMDtoPLC : Int
+  SIMI_I : Struct
+    开合门SIM_ON : Bool
+    设备开合门Opened : Bool
+    设备开合门Closed : Bool
+    卷帘门SIM_ON : Bool
+    设备卷帘门Opened : Bool
+    设备卷帘门Closed : Bool
+    姿态屏蔽_ON : Bool
+  模组平移电机_HMI : "V90_HMI_INF"
+  HMI_变量 : Struct
+    移栽开始BTN_条件 : Int
+  卷帘门控制 : Struct
+    Open_HMI_i : Bool
+    Close_HMI_i : Bool
+    Opened_HMI_o : Bool
+    Closed_HMI_o : Bool
+  开合门控制 : Struct
+    Open_HMI_i : Bool
+    Close_HMI_i : Bool
+    Opened_HMI_o : Bool
+    Closed_HMI_o : Bool
+  AUTO_RUN : Struct
+    Ready : Bool
+    Start : Bool
+    Stop : Bool
+    Holding : Bool
+
+########## Main [1] SW.Blocks.OB MemoryLayout=Optimized

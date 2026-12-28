@@ -1,0 +1,270 @@
+########## 01_00_AutoRun_Public_DB [1100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  WorkMode : Int
+  PRE1_agvSation_Auto : Int
+  PRE1_rotPlan_Auto : Int
+  ACT_agvSation_Auto : Int
+  ACT_rotPlan_Auto : Int
+  PRE2_agvSation_Auto : Int
+  PRE2_rotPlan_Auto : Int
+  部署计算 : Struct
+    Now_ActNum : Int
+    ActNum_1 : Int
+    NextNum_1 : Int
+    ActNum_2 : Int
+    NextNum_2 : Int
+    Now_Step : Int
+    ACT_agvSation_部署1_i : Int
+    ACT_rotPlan_部署1_i : Int
+    ACT_agvSation_部署2_i : Int
+    ACT_rotPlan_部署2_i : Int
+  自动部署_ON : Bool
+
+########## 01_10_Rot_AGV_AutoRun [1110] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  001 : "Rot_AGV_AutoRun"
+
+########## 02_00_Robot_Public_DB [2200] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  脉冲计数_10ms : Array[0..31] of Int
+  MBUS_Start : Bool
+  Auto_ROT_Prog_Done : Bool
+  ROT_connected_o : Bool
+  ROT_sts_errorCode : Word
+  ROT_ERR_Pause : Bool
+
+########## 02_11_PLC_RoT_Mbus交互_DB [2211] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  FX_MBUS_TCP : "FX_MBUS_TCP_v2"
+
+########## 06_00_UPC_PLC_Public_DB [2600] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  readyToWork : Bool
+  PTMP_指令接口上电初始化 : Bool
+  CMD_Checked : Bool
+  CMD_PLCtoROT : UInt
+  当前指令反馈_toPLC : UInt
+  PTMP_指令滤波_ing : Array[0..20] of UInt
+  PTMP_指令滤波_end : UInt
+  PTMP_指令滤波_IDX : Int
+  CMD_P1P2 : Int
+  CMD_P1 : Int
+  CMD_P2 : Int
+  CMD_P3 : Int
+  CMD_P4 : Int
+  CMD_P5 : Int
+  CMDtoPLC_接口 : UInt
+  CMD_P3P4P5 : Int
+  UPC_立即停止_on : Bool
+  index1 : Int
+
+########## 06_11_PLC_UPC_交互_DB [2611] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  to_FxPLC : Struct
+    上位机指令 : UInt
+    上位机指令2_预留 : Int
+    复位报警信息 : Int
+    地图编号 : Int
+    重定位 : Int
+    循环启动 : Int
+    循环停止 : Int
+    立即停止 : Int
+    暂停 : Int
+    继续 : Int
+    AD_40011 : Int
+    AD_40012 : Int
+    AD_40013 : Int
+    AD_40014 : Int
+    AD_40015 : Int
+    AD_40016 : Int
+    AD_40017 : Int
+    AD_40018 : Int
+    AD_40019 : Int
+    AD_40020 : Int
+    AD_40021 : Int
+    AD_40022 : Int
+    AD_40023 : Int
+    AD_40024 : Int
+    AD_40025 : Int
+    AD_40026 : Int
+    AD_40027 : Int
+    AD_40028 : Int
+    AD_40029 : Int
+    AD_40030 : Int
+    AD_40031 : Int
+    AD_40032 : Int
+    AD_40033 : Int
+    AD_40034 : Int
+    AD_40035 : Int
+    AD_40036 : Int
+    AD_40037 : Int
+    AD_40038 : Int
+    AD_40039 : Int
+    AD_40040 : Int
+    AD_40041 : Int
+    AD_40042 : Int
+    AD_40043 : Int
+    AD_40044 : Int
+    AD_40045 : Int
+    AD_40046 : Int
+    AD_40047 : Int
+    AD_40048 : Int
+    AD_40049 : Int
+    AD_40050 : Int
+    AD_40051 : Int
+    AD_40052 : Int
+    AD_40053 : Int
+    AD_40054 : Int
+    AD_40055 : Int
+    AD_40056 : Int
+    AD_40057 : Int
+    AD_40058 : Int
+    AD_40059 : Int
+    AD_40060 : Int
+    AD_40061 : Int
+    AD_40062 : Int
+    AD_40063 : Int
+    AD_40064 : Int
+    AD_40065 : Int
+    AD_40066 : Int
+    AD_40067 : Int
+    AD_40068 : Int
+    AD_40069 : Int
+    AD_40070 : Int
+    AD_40071 : Int
+    AD_40072 : Int
+    AD_40073 : Int
+    AD_40074 : Int
+    AD_40075 : Int
+    AD_40076 : Int
+    AD_40077 : Int
+    AD_40078 : Int
+    AD_40079 : Int
+    AD_40080 : Int
+    AD_40081 : Int
+    AD_40082 : Int
+    AD_40083 : Int
+    AD_40084 : Int
+    AD_40085 : Int
+    AD_40086 : Int
+    AD_40087 : Int
+    AD_40088 : Int
+    AD_40089 : Int
+    AD_40090 : Int
+    AD_40091 : Int
+    AD_40092 : Int
+    AD_40093 : Int
+    AD_40094 : Int
+    AD_40095 : Int
+    AD_40096 : Int
+    AD_40097 : Int
+    AD_40098 : Int
+    AD_40099 : Int
+    AD_40100 : Int
+  to_UPC : Struct
+    Er_Code_40101 : Int
+    Op_Mode_40102 : Int
+    AD_40103 : Int
+    机器人状态_40104 : Int
+    指令反馈_40105 : UInt
+    AMR.batteryInfo.elecQuantity : Int
+    AGV当前站点号 : Int
+    电池循环次数40108 : Int
+    电池循环次数40109 : Int
+    电池充电状态40110 : Int
+    地图编号反馈40111 : Int
+    agv定位状态40112 : Int
+    AD_40113 : Int
+    AD_40114 : Int
+    AD_40115 : Int
+    AD_40116 : Int
+    AD_40117 : Int
+    AD_40118 : Int
+    AD_40119 : Int
+    AD_40120 : Int
+    AD_40121 : Int
+    AD_40122 : Int
+    AD_40123 : Int
+    AD_40124 : Int
+    AD_40125 : Int
+    AD_40126 : Int
+    AD_40127 : Int
+    AD_40128 : Int
+    AD_40129 : Int
+    AD_40130 : Int
+    AD_40131 : Int
+    AD_40132 : Int
+
+########## 101_INPUT [101] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  i0.0_急停_BTN : Bool
+  i0.1_循环启动_BTN : Bool
+  i0.2_循环停止_BTN : Bool
+  i0.3_复位_BTN : Bool
+  i0.4_ : Bool
+  i0.5_ : Bool
+  i0.6_ : Bool
+  i0.7_ : Bool
+  i1.0_ : Bool
+  i1.1_ : Bool
+  i1.2_ : Bool
+  i1.3_ : Bool
+  i1.4 : Bool
+  i1.5 : Bool
+
+########## 108_Fx_HMI_DB [108] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  联机模式_HMI_btn : Bool
+  离线模式_HMI_btn : Bool
+  循环启动HMI_btn : Bool
+  循环停止HMI_btn : Bool
+  停止程序HMI : Bool
+  暂停_HMI_btn : Bool
+  清除错误HMI : Bool
+  软急停_HMI_btn : Bool
+  RESET_HMI_btn : Bool
+  关门确认_HMI_btn : Bool
+  人工拖拽ON_HMI_btn : Bool
+  浮动使能_HMI_btn : Bool
+  一键回原_HMI_btn : Bool
+  安全确认HMI : Bool
+  清除报警信息HMI : Bool
+  机器人倍率_HMI : DInt
+  机器人倍率_jog+ : Bool
+  机器人倍率_jog- : Bool
+  autoWork_PLAN_ID : DInt
+  人工拖拽_PLAN_ID : DInt
+  一键启动_PLAN_ID : DInt
+  OffLine_CMDtoPLC : UInt
+  Charge_ReST_HMI_i : Int
+  置信度判断阈值_HMI_i : Real
+  ARM_STOP_HMI : Bool
+  ARM_PUSH_HMI : Bool
+  ARM_continue_HMI : Bool
+  AMR_offline_地图编号 : Int
+  HMI_变量 : Struct
+    移栽开始BTN_条件 : Int
+
+########## cmdSku [200] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  PRE1_agvSation : Array[0..512] of Int
+  PRE1_rotPlan : Array[0..64] of Int
+  ACT_agvSation : Array[0..512] of Int
+  ACT_rotPlan : Array[0..64] of Int
+  PRE2_agvSation : Array[0..512] of Int
+  PRE2_rotPlan : Array[0..64] of Int
+  ACT_agvSt_IDX : Int
+  ACT_rotPl_IDX : Int
+  agvStation_部署 : Array[0..512] of Int
+  ACT_rotPlan_部署 : Array[0..64] of Int
+  部署坐标 : Array[0..512] of Int
+  ACT_agvSt_IDX1_部署 : Int
+  ACT_rotPl_IDX1_部署 : Int
+  ACT_agvSt_IDX2_部署 : Int
+  ACT_rotPl_IDX2_部署 : Int

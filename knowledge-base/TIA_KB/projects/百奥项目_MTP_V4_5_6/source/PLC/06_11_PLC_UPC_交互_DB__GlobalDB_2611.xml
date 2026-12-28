@@ -1,0 +1,398 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T13:51:46.3618375Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="to_FxPLC" Datatype="Struct">
+      <Member Name="上位机指令" Datatype="UInt">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40001</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="上位机指令2_预留" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40002</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="复位报警信息" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40003</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="地图编号" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40004</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="重定位" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40005</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="循环启动" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40006</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="循环停止" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40007</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="立即停止" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40008</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="暂停" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40009</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="继续" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40010</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40011" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40012" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40012</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40013" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40013</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40014" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40014</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40015" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40015</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40016" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40016</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40017" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40017</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40018" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40019" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">机器人复位（暂定）</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40020" Datatype="Int" />
+      <Member Name="AD_40021" Datatype="Int" />
+      <Member Name="AD_40022" Datatype="Int" />
+      <Member Name="AD_40023" Datatype="Int" />
+      <Member Name="AD_40024" Datatype="Int" />
+      <Member Name="AD_40025" Datatype="Int" />
+      <Member Name="AD_40026" Datatype="Int" />
+      <Member Name="AD_40027" Datatype="Int" />
+      <Member Name="AD_40028" Datatype="Int" />
+      <Member Name="AD_40029" Datatype="Int" />
+      <Member Name="AD_40030" Datatype="Int" />
+      <Member Name="AD_40031" Datatype="Int" />
+      <Member Name="AD_40032" Datatype="Int" />
+      <Member Name="AD_40033" Datatype="Int" />
+      <Member Name="AD_40034" Datatype="Int" />
+      <Member Name="AD_40035" Datatype="Int" />
+      <Member Name="AD_40036" Datatype="Int" />
+      <Member Name="AD_40037" Datatype="Int" />
+      <Member Name="AD_40038" Datatype="Int" />
+      <Member Name="AD_40039" Datatype="Int" />
+      <Member Name="AD_40040" Datatype="Int" />
+      <Member Name="AD_40041" Datatype="Int" />
+      <Member Name="AD_40042" Datatype="Int" />
+      <Member Name="AD_40043" Datatype="Int" />
+      <Member Name="AD_40044" Datatype="Int" />
+      <Member Name="AD_40045" Datatype="Int" />
+      <Member Name="AD_40046" Datatype="Int" />
+      <Member Name="AD_40047" Datatype="Int" />
+      <Member Name="AD_40048" Datatype="Int" />
+      <Member Name="AD_40049" Datatype="Int" />
+      <Member Name="AD_40050" Datatype="Int" />
+      <Member Name="AD_40051" Datatype="Int" />
+      <Member Name="AD_40052" Datatype="Int" />
+      <Member Name="AD_40053" Datatype="Int" />
+      <Member Name="AD_40054" Datatype="Int" />
+      <Member Name="AD_40055" Datatype="Int" />
+      <Member Name="AD_40056" Datatype="Int" />
+      <Member Name="AD_40057" Datatype="Int" />
+      <Member Name="AD_40058" Datatype="Int" />
+      <Member Name="AD_40059" Datatype="Int" />
+      <Member Name="AD_40060" Datatype="Int" />
+      <Member Name="AD_40061" Datatype="Int" />
+      <Member Name="AD_40062" Datatype="Int" />
+      <Member Name="AD_40063" Datatype="Int" />
+      <Member Name="AD_40064" Datatype="Int" />
+      <Member Name="AD_40065" Datatype="Int" />
+      <Member Name="AD_40066" Datatype="Int" />
+      <Member Name="AD_40067" Datatype="Int" />
+      <Member Name="AD_40068" Datatype="Int" />
+      <Member Name="AD_40069" Datatype="Int" />
+      <Member Name="AD_40070" Datatype="Int" />
+      <Member Name="AD_40071" Datatype="Int" />
+      <Member Name="AD_40072" Datatype="Int" />
+      <Member Name="AD_40073" Datatype="Int" />
+      <Member Name="AD_40074" Datatype="Int" />
+      <Member Name="AD_40075" Datatype="Int" />
+      <Member Name="AD_40076" Datatype="Int" />
+      <Member Name="AD_40077" Datatype="Int" />
+      <Member Name="AD_40078" Datatype="Int" />
+      <Member Name="AD_40079" Datatype="Int" />
+      <Member Name="AD_40080" Datatype="Int" />
+      <Member Name="AD_40081" Datatype="Int" />
+      <Member Name="AD_40082" Datatype="Int" />
+      <Member Name="AD_40083" Datatype="Int" />
+      <Member Name="AD_40084" Datatype="Int" />
+      <Member Name="AD_40085" Datatype="Int" />
+      <Member Name="AD_40086" Datatype="Int" />
+      <Member Name="AD_40087" Datatype="Int" />
+      <Member Name="AD_40088" Datatype="Int" />
+      <Member Name="AD_40089" Datatype="Int" />
+      <Member Name="AD_40090" Datatype="Int" />
+      <Member Name="AD_40091" Datatype="Int" />
+      <Member Name="AD_40092" Datatype="Int" />
+      <Member Name="AD_40093" Datatype="Int" />
+      <Member Name="AD_40094" Datatype="Int" />
+      <Member Name="AD_40095" Datatype="Int" />
+      <Member Name="AD_40096" Datatype="Int" />
+      <Member Name="AD_40097" Datatype="Int" />
+      <Member Name="AD_40098" Datatype="Int" />
+      <Member Name="AD_40099" Datatype="Int" />
+      <Member Name="AD_40100" Datatype="Int" />
+    </Member>
+    <Member Name="to_UPC" Datatype="Struct">
+      <Member Name="Er_Code_40101" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">设备错误代码</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="Op_Mode_40102" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">工作模式反馈</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40103" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">PLAN_ID 反馈</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="机器人状态_40104" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">机器人状态反馈</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="指令反馈_40105" Datatype="UInt">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">机器人指令反馈</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AMR.batteryInfo.elecQuantity" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">AGV实时电量反馈</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AGV当前站点号" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">40107</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="电池循环次数40108" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">电池循环次数</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="电池循环次数40109" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">电池循环次数</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="电池充电状态40110" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">电池充电状态</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="地图编号反馈40111" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">地图编号反馈</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="agv定位状态40112" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">agv定位状态</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40113" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40114" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40115" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40116" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40117" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40118" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40119" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40120" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40121" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40122" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40123" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40124" Datatype="Int">
+        <Comment>
+          <MultiLanguageText Lang="zh-CN">预留</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="AD_40125" Datatype="Int" />
+      <Member Name="AD_40126" Datatype="Int" />
+      <Member Name="AD_40127" Datatype="Int" />
+      <Member Name="AD_40128" Datatype="Int" />
+      <Member Name="AD_40129" Datatype="Int" />
+      <Member Name="AD_40130" Datatype="Int" />
+      <Member Name="AD_40131" Datatype="Int" />
+      <Member Name="AD_40132" Datatype="Int" />
+    </Member>
+  </Section>
+</Sections></Interface>
+      <MemoryLayout>Standard</MemoryLayout>
+      <Name>06_11_PLC_UPC_交互_DB</Name>
+      <Namespace />
+      <Number>2611</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

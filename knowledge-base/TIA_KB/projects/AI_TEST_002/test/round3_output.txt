@@ -1,0 +1,35 @@
+S7 verify FB_AI_Test DB1 target=192.168.2.151 at 12:03:41
+connect: COTP + S7 setup OK
+[VER4] script revision 4 (run bit at 0.3)
+[VER4] db before: 0C 00 00 02
+[VER4] write rc=0xFF s7=0x0000 db after: 0C 00 00 02
+probe DB38: 1B rc= dl= | 4B rc= dl=
+probe DB200: 1B rc= dl= | 4B rc= dl=
+probe DB2990: 1B rc= dl= | 4B rc= dl=
+probe DB2991: 1B rc= dl= | 4B rc= dl=
+[VER4] reset try 1: before=2 after_long_press=0
+TC01 baseline          : btn1=False btn2=False output=False statState=0
+TC01 pass(f=F f=F out=F state=0): True
+TC02 btn1 short press  : btn1=True btn2=False output=True statState=1
+TC02 pass(in=TRUE out=TRUE state=1): True
+TC03 btn1 released     : btn1=False btn2=False output=True statState=1
+TC03 pass(state stays 1 out=TRUE): True
+TC04 btn2 short press, samples: 0011110001
+TC04 state             : btn1=False btn2=False output=True statState=2
+TC04 pass(state=2 and output toggles): True
+TC05 btn2 pressed again: btn1=False btn2=False output=False statState=2
+TC05 pass(state stays 2): True
+TC06 btn1 in blink mode: btn1=False btn2=False output=True statState=1
+TC06 pass(state=1 out=TRUE steady): True
+TC07 btn1 held 3.2s    : btn1=True btn2=False output=False statState=0
+TC07 pass(state=0 out=FALSE): True
+TC08 still held        : btn1=True btn2=False output=False statState=0
+TC08 pass(state still 0): True
+TC09 released after long press: btn1=False btn2=False output=False statState=0
+TC09 pass(state stays 0): True
+TC10 output edges(ms)  : 305, 865, 1325, 1848, 2360, 2881
+TC10 state             : btn1=False btn2=False output=False statState=2
+TC10 half periods(ms)  : 560, 460, 523, 512, 521
+TC10 pass(~500ms half period): True
+cleanup: btn1/btn2 = 0
+EXITCODE=0 

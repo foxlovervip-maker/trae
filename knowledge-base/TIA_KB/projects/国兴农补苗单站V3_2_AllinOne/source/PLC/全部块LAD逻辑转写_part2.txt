@@ -1,0 +1,1652 @@
+  40 Contact | IN: in<-39.out operand<-程序启动ing | OUT: out->41.in
+  41 Contact NEG | IN: in<-40.out operand<-程序暂停_toRBT_BIT6 | OUT: out->42.in
+  42 Contact NEG | IN: in<-41.out operand<-机器人已暂停_toPLC_BIT6 | OUT: out->43.in
+  43 Contact NEG | IN: in<-42.out operand<-程序启动脉冲_on | OUT: out->49.in1
+  44 Contact | IN: in<-37.out operand<-程序启动脉冲_on | OUT: out->45.in
+  45 Contact NEG | IN: in<-44.out operand<-程序运行_toPLC_BIT3 | OUT: out->46.in
+  46 Contact | IN: in<-45.out operand<-Clock_1Hz | OUT: out->49.in2
+  47 Contact | IN: in<-37.out operand<-Ptemp_机器人继续 | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-Clock_1Hz | OUT: out->49.in3
+  49 O | IN: in1<-43.out in2<-46.out in3<-48.out | OUT: out->50.in out->51.in
+  50 Coil | IN: in<-49.out operand<-启动程序_toRBT_BIT0 | OUT: 
+  51 Contact NEG | IN: in<-49.out operand<-程序运行_toPLC_BIT3 | OUT: out->52.in
+  52 SCoil | IN: in<-51.out operand<-程序启动脉冲_on | OUT: 
+
+--- N20 [ 循环启动：程序启动后，复位循环启动脉冲和脉冲前置条件] 
+  30 Eq SrcType=Int | IN: pre<-RAIL in1<-program_start_step in2<-20 | OUT: out->31.in
+  31 Contact | IN: in<-30.out operand<-程序运行_toPLC_BIT3 | OUT: out->32.in out->33.in out->34.in out->35.in out->36.en
+  32 RCoil | IN: in<-31.out operand<-Ptemp_机器人继续 | OUT: 
+  33 RCoil | IN: in<-31.out operand<-程序启动脉冲_on | OUT: 
+  34 RCoil | IN: in<-31.out operand<-程序启动ing | OUT: 
+  35 RCoil | IN: in<-31.out operand<-循环启动 | OUT: 
+  36 Move | IN: en<-31.out in<-30 | OUT: out1->program_start_step
+
+--- N21 [STEP30_程序结束_SET] 
+  32 Eq SrcType=Int | IN: pre<-RAIL in1<-program_start_step in2<-30 | OUT: out->33.in
+  33 Contact NEG | IN: in<-32.out operand<-程序运行_toPLC_BIT3 | OUT: out->34.in out->36.in out->39.in
+  34 PBox | IN: in<-33.out bit<-02_00_Robot_Public_DB.Plus[11] | OUT: out->35.in
+  35 RCoil | IN: in<-34.out operand<-预停止toRBT_HOLD | OUT: 
+  36 Contact | IN: in<-33.out operand<-程序请求_toPLC_BIT2 | OUT: out->37.in
+  37 RCoil | IN: in<-36.out operand<-确认程序_toRBT_BIT3 | OUT: out->38.in
+  38 SCoil | IN: in<-37.out operand<-ROT_Prog_Done | OUT: 
+  39 Contact | IN: in<-33.out operand<-ROT_Prog_Done | OUT: out->40.en
+  40 Move | IN: en<-39.out in<-40 | OUT: out1->program_start_step
+
+--- N22 [程序结束_RESET] 
+  26 Eq SrcType=Int | IN: pre<-RAIL in1<-program_start_step in2<-40 | OUT: out->27.in
+  27 Contact | IN: in<-26.out operand<-ROT_Prog_Done | OUT: out->28.IN
+  28 TON inst=02_00_Robot_Public_DB.Timer[5] | IN: IN<-27.out PT<-T#2S | OUT: Q->30.in ET->OPEN
+  30 RCoil | IN: in<-28.Q operand<-ROT_Prog_Done | OUT: 
+
+--- N23 [] 
+
+--- N24 [ 复位机器人错误状态] 
+  29 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->30.in out->32.in out->34.in
+  30 Contact | IN: in<-29.out operand<-清错PLC_TEMP | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-清除错误_toRBT_BIT4 | OUT: 
+  32 Contact | IN: in<-29.out operand<-108_Fx_HMI_DB.清除错误HMI | OUT: out->33.in
+  33 SCoil | IN: in<-32.out operand<-清错PLC_TEMP | OUT: 
+  34 Contact NEG | IN: in<-29.out operand<-错误状态_toPLC_BIT4 | OUT: out->35.in
+  35 Contact NEG | IN: in<-34.out operand<-108_Fx_HMI_DB.清除错误HMI | OUT: out->36.in
+  36 RCoil | IN: in<-35.out operand<-清错PLC_TEMP | OUT: 
+
+--- N25 [errorCode] 0.急停被按下
+1.robot  not in external mode
+2.robot   fault
+3.没有fault时，manual enable 后 motor on 无信号
+4.启动时没有motor on
+5.启动时  程序号为0
+6. 启动时  plan id与设置的id不相等
+7.启动时  速度为0
+8.启动时  request 不为1
+9.启动后 running没有为1
+10.停止后 robot 仍在busy 状态
+11.modbus client 没有连接上robot
+12.busy 超时报警
+
+外部client信号的报警
+
+
+  41 Contact NEG | IN: in<-RAIL operand<-急停_toPLC_BIT0 | OUT: out->42.in
+  42 Coil | IN: in<-41.out operand<-o_errorCode | OUT: 
+  43 Contact NEG | IN: in<-RAIL operand<-远程运行_toPLC_BIT1 | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-o_errorCode | OUT: 
+  45 Contact | IN: in<-RAIL operand<-错误状态_toPLC_BIT4 | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-o_errorCode | OUT: 
+  47 Contact NEG | IN: in<-RAIL operand<-电机打开状态_toPLC_BIT5 | OUT: out->48.IN
+  48 TON inst=02_00_Robot_Public_DB.Timer[6] | IN: IN<-47.out PT<-t#1s | OUT: Q->50.in ET->OPEN
+  50 Coil | IN: in<-48.Q operand<-o_errorCode | OUT: 
+  51 Contact | IN: in<-RAIL operand<-程序启动ing | OUT: out->52.pre
+  52 Ne SrcType=DInt | IN: pre<-51.out in1<-方案ID状态 in2<-方案ID_toRBT | OUT: out->53.IN
+  53 TON inst=02_00_Robot_Public_DB.Timer[7] | IN: IN<-52.out PT<-t#2s | OUT: Q->55.in ET->OPEN
+  55 Coil | IN: in<-53.Q operand<-o_errorCode | OUT: 
+  56 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->57.in
+  57 Contact NEG | IN: in<-56.out operand<-程序启动ing | OUT: out->58.in
+  58 Contact NEG | IN: in<-57.out operand<-Ptemp_机器人暂停_ST | OUT: out->59.in
+  59 Contact NEG | IN: in<-58.out operand<-程序请求_toPLC_BIT2 | OUT: out->60.IN
+  60 TON inst=02_00_Robot_Public_DB.Timer[8] | IN: IN<-59.out PT<-t#3s | OUT: Q->62.in ET->OPEN
+  62 Coil | IN: in<-60.Q operand<-o_errorCode | OUT: 
+
+--- N26 [] 
+
+--- N27 [] 
+
+--- N28 [] 
+
+--- N29 [] 
+
+--- N30 [] 
+
+--- N31 [] 
+
+--- N32 [] 
+
+########## FILE: 03_00_1_SINA_POS__FB_1301.xml ##########
+BLOCK 03_00_1_SINA_POS [1301] SW.Blocks.FB lang=SCL
+  [Input] ModePos : Int; EnableAxis : Bool; CancelTraversing : Bool; IntermediateStop : Bool; Positive : Bool; Negative : Bool; Jog1 : Bool; Jog2 : Bool; FlyRef : Bool; AckError : Bool; ExecuteMode : Bool; Position : DInt; Velocity : DInt; OverV : Int; OverAcc : Int; OverDec : Int; ConfigEPos : DWord; HWIDSTW : HW_IO; HWIDZSW : HW_IO
+  [Output] AxisEnabled : Bool; AxisPosOk : Bool; AxisSpFixed : Bool; AxisRef : Bool; AxisWarn : Bool; AxisError : Bool; Lockout : Bool; ActVelocity : DInt; ActPosition : DInt; ActMode : Int; EPosZSW1 : Word; EPosZSW2 : Word; ActWarn : Word; ActFault : Word; Error : Bool; Status : Word; DiagID : Word
+  [Static] sbOff1Edge : Bool; sbOff1 : Bool; sbExecuteEdge : Bool; sbExecute : Bool; sbRefTypEdge : Bool; sbRefTyp : Bool; sbMdiStart : Bool; sbMdiStartEdge : Bool; sbRefStart : Bool; sbJogInc : Bool; sbReady : Bool; sbIOp : Bool; sbAccel : Bool; sbDecel : Bool; sbAlarm : Bool; sbFault : Bool; sbFWD : Bool; sbBWD : Bool; sbBusy : Bool; swStatus : Word; swEPosZSW1 : Word; swEPosZSW2 : Word; siExecuteCyc : Int; siRefTypCyc : Int; siJogIncCyc : Int; siMdiStartCyc : Int; siRefActRetry : Int; siModePos : Int; siModePosMax : Int; siCycWait : Int; siRetryMax : Int; sbModePos : Bool; sxSendBuf : Struct; sxRecvBuf : Struct
+  [Temp] piRetSFC : Int; piCount : Int; swSendBuf : Array[0..11] of Word; swRecvBuf : Array[0..11] of Word
+
+--- N1 [] 
+
+########## FILE: 03_00_2_V90_INF__FB_1302.xml ##########
+BLOCK 03_00_2_V90_INF [1302] SW.Blocks.FB lang=LAD
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+  [Temp] TMP_ActPos_LU_real : Real; TMP_ActPos_mm_0_1DU_real : Real; TMP_SetPos_mm_Dint : DInt; TMP1_SetPos_mm_real : Real; TMP2_SetPos_mm_real : Real; Temp_Positve_To_V90 : Bool
+
+--- N1 [] 
+
+--- N2 [脉冲计数10ms] 
+  31 Contact NEG | IN: in<-RAIL operand<-Timer[2].Q | OUT: out->32.IN out->34.in out->36.pre
+  32 TON inst=Timer[2] | IN: IN<-31.out PT<-T#10ms | OUT: ET->OPEN
+  34 PBox | IN: in<-31.out bit<-Plus[4] | OUT: out->35.en
+  35 Add | IN: en<-34.out in1<-脉冲计数_10ms[0] in2<-1 | OUT: out->脉冲计数_10ms[0]
+  36 Gt SrcType=Int | IN: pre<-31.out in1<-脉冲计数_10ms[0] in2<-1000 | OUT: out->37.en
+  37 Move | IN: en<-36.out in<-1001 | OUT: out1->脉冲计数_10ms[0]
+
+--- N3 [Safety  Stop Enable] 
+  25 Contact | IN: in<-RAIL operand<-Safety_OK | OUT: out->26.IN
+  26 TOF inst=Timer[0] | IN: IN<-25.out PT<-T#1S | OUT: Q->28.IN ET->OPEN
+  28 TON inst=Timer[1] | IN: IN<-26.Q PT<-T#1S | OUT: Q->30.in ET->OPEN
+  30 Coil | IN: in<-28.Q operand<-ServoControl.Enable_SaftyON | OUT: 
+
+--- N4 [上使能] 
+  26 Contact | IN: in<-RAIL operand<-ServoControl.Enable_SaftyON | OUT: out->27.in out->29.in
+  27 Contact | IN: in<-26.out operand<-Enable_Axis | OUT: out->28.in
+  28 SCoil | IN: in<-27.out operand<-ServoControl.Enable_TEMP | OUT: 
+  29 Contact NEG | IN: in<-26.out operand<-Enable_Axis | OUT: out->30.in
+  30 RCoil | IN: in<-29.out operand<-ServoControl.Enable_TEMP | OUT: 
+
+--- N5 [上使能操作,3秒内上不了使能，就先自动复位，上使能循环] 
+  29 Contact | IN: in<-RAIL operand<-ServoControl.Enable_TEMP | OUT: out->30.in
+  30 Contact NEG | IN: in<-29.out operand<-SINA_POS_Instance.AxisEnabled | OUT: out->31.in
+  31 Contact | IN: in<-30.out operand<-Clock_1Hz | OUT: out->32.in
+  32 PBox | IN: in<-31.out bit<-Plus[0] | OUT: out->36.CU
+  33 Contact | IN: in<-RAIL operand<-SINA_POS_Instance.AxisEnabled | OUT: out->35.in1
+  34 Ge SrcType=Int | IN: pre<-RAIL in1<-IEC_Counter[0].CV in2<-4 | OUT: out->35.in2
+  35 O | IN: in1<-33.out in2<-34.out | OUT: out->36.R
+  36 CTU value_type=Int inst=IEC_Counter[0] | IN: CU<-32.out R<-35.out PV<-5 | OUT: CV->OPEN
+
+--- N6 [不停发出上使能脉冲，直到上使能成功] 
+  31 Contact | IN: in<-RAIL operand<-ServoControl.Enable_TEMP | OUT: out->32.pre out->33.in
+  32 Lt SrcType=Int | IN: pre<-31.out in1<-IEC_Counter[0].CV in2<-3 | OUT: out->34.in1
+  33 Contact | IN: in<-31.out operand<-SINA_POS_Instance.AxisEnabled | OUT: out->34.in2
+  34 O | IN: in1<-32.out in2<-33.out | OUT: out->35.in
+  35 Coil | IN: in<-34.out operand<-SINA_POS_Instance.EnableAxis | OUT: 
+  36 Eq SrcType=Int | IN: pre<-RAIL in1<-IEC_Counter[0].CV in2<-3 | OUT: out->38.in1
+  37 Contact | IN: in<-RAIL operand<-Axis_Reset | OUT: out->38.in2
+  38 O | IN: in1<-36.out in2<-37.out | OUT: out->39.in
+  39 PBox | IN: in<-38.out bit<-Plus[1] | OUT: out->40.in
+  40 Coil | IN: in<-39.out operand<-SINA_POS_Instance.AckError | OUT: 
+
+--- N7 [V90 Mode Switch] 
+  32 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->33.in out->35.in
+  33 Contact NEG | IN: in<-32.out operand<-JOG_Mode_ON | OUT: out->34.en
+  34 Move | IN: en<-33.out in<-2 | OUT: out1->SINA_POS_Instance.ModePos
+  35 Contact | IN: in<-32.out operand<-JOG_Mode_ON | OUT: out->36.in out->38.in
+  36 Contact NEG | IN: in<-35.out operand<-REF_Mode_ON | OUT: out->37.en
+  37 Move | IN: en<-36.out in<-3 | OUT: out1->SINA_POS_Instance.ModePos
+  38 Contact | IN: in<-35.out operand<-REF_Mode_ON | OUT: out->39.en
+  39 Move | IN: en<-38.out in<-5 | OUT: out1->SINA_POS_Instance.ModePos
+
+--- N8 [电机方向控制] 
+  35 Contact NEG | IN: in<-RAIL operand<-JOG_Mode_ON | OUT: out->36.in out->37.in
+  36 SCoil | IN: in<-35.out operand<-SINA_POS_Instance.Positive | OUT: 
+  37 RCoil | IN: in<-35.out operand<-SINA_POS_Instance.Negative | OUT: 
+  38 Contact | IN: in<-RAIL operand<-JOG_Mode_ON | OUT: out->39.in out->41.in out->43.in
+  39 Contact | IN: in<-38.out operand<-JOG+ | OUT: out->40.in
+  40 SCoil | IN: in<-39.out operand<-SINA_POS_Instance.Positive | OUT: 
+  41 Contact | IN: in<-38.out operand<-JOG- | OUT: out->42.in
+  42 SCoil | IN: in<-41.out operand<-SINA_POS_Instance.Negative | OUT: 
+  43 Contact NEG | IN: in<-38.out operand<-JOG+ | OUT: out->44.in
+  44 Contact NEG | IN: in<-43.out operand<-JOG- | OUT: out->45.in out->46.in out->47.in
+  45 RCoil | IN: in<-44.out operand<-SINA_POS_Instance.Positive | OUT: 
+  46 RCoil | IN: in<-44.out operand<-SINA_POS_Instance.Negative | OUT: 
+  47 NBox | IN: in<-44.out bit<-Plus[7] | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-Temp_Positve_To_V90 | OUT: 
+
+--- N9 [MDI_AUTO mode 控制流程启动] 
+  34 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->35.in out->36.in
+  35 Contact | IN: in<-34.out operand<-Auto_Mode_ON | OUT: out->37.in1
+  36 Contact | IN: in<-34.out operand<-MDI_Mode_ON | OUT: out->37.in2
+  37 O | IN: in1<-35.out in2<-36.out | OUT: out->38.in out->42.in
+  38 Contact | IN: in<-37.out operand<-SINA_i_Start_Pi | OUT: out->39.in
+  39 PBox | IN: in<-38.out bit<-Plus[3] | OUT: out->40.in out->41.en
+  40 SCoil | IN: in<-39.out operand<-SINA_POS_Instance.IntermediateStop | OUT: 
+  41 Move | IN: en<-39.out in<-0 | OUT: out1->脉冲计数_10ms[0]
+  42 Contact | IN: in<-37.out operand<-SINA_i_STOP | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-Plus[6] | OUT: out->44.in out->45.in out->46.in
+  44 RCoil | IN: in<-43.out operand<-SINA_POS_Instance.Positive | OUT: 
+  45 RCoil | IN: in<-43.out operand<-SINA_POS_Instance.Negative | OUT: 
+  46 RCoil | IN: in<-43.out operand<-SINA_POS_Instance.IntermediateStop | OUT: 
+
+--- N10 [REF_mode START] 
+  26 Contact | IN: in<-RAIL operand<-JOG_Mode_ON | OUT: out->27.in
+  27 Contact | IN: in<-26.out operand<-REF_Mode_ON | OUT: out->28.in
+  28 Contact | IN: in<-27.out operand<-SINA_i_Start_Pi | OUT: out->29.en
+  29 Move | IN: en<-28.out in<-0 | OUT: out1->脉冲计数_10ms[0]
+
+--- N11 [JOG mode 控制流程启动] 
+  32 Contact | IN: in<-RAIL operand<-JOG_Mode_ON | OUT: out->33.in out->35.in
+  33 Contact | IN: in<-32.out operand<-JOG+ | OUT: out->34.in
+  34 Contact NEG | IN: in<-33.out operand<-SINA_POS_Instance.Negative | OUT: out->37.in1
+  35 Contact | IN: in<-32.out operand<-JOG- | OUT: out->36.in
+  36 Contact NEG | IN: in<-35.out operand<-SINA_POS_Instance.Positive | OUT: out->37.in2
+  37 O | IN: in1<-34.out in2<-36.out | OUT: out->38.in out->40.in
+  38 PBox | IN: in<-37.out bit<-Plus[2] | OUT: out->39.in
+  39 SCoil | IN: in<-38.out operand<-SINA_POS_Instance.IntermediateStop | OUT: 
+  40 NBox | IN: in<-37.out bit<-Plus[5] | OUT: out->41.in out->42.in out->43.in
+  41 RCoil | IN: in<-40.out operand<-SINA_POS_Instance.Positive | OUT: 
+  42 RCoil | IN: in<-40.out operand<-SINA_POS_Instance.Negative | OUT: 
+  43 RCoil | IN: in<-40.out operand<-SINA_POS_Instance.IntermediateStop | OUT: 
+
+--- N12 [Set Tag Position] 
+  27 Contact | IN: in<-RAIL operand<-Auto_Mode_ON | OUT: out->28.en
+  28 Move | IN: en<-27.out in<-SINA_i_AutoPos_mm | OUT: out1->TMP_SetPos_mm_Dint
+  29 Contact | IN: in<-RAIL operand<-MDI_Mode_ON | OUT: out->30.en
+  30 Move | IN: en<-29.out in<-SINA_i_MdiPos_mm | OUT: out1->TMP_SetPos_mm_Dint
+
+--- N13 [Set Pos_temp MM--->LU] 
+  28 Convert SrcType=DInt,DestType=Real | IN: en<-RAIL in<-TMP_SetPos_mm_Dint | OUT: eno->29.en out->TMP1_SetPos_mm_real
+  29 Mul | IN: en<-28.eno in1<-TMP1_SetPos_mm_real in2<-LU_TO_1mm_OR_0_1度_Real | OUT: eno->30.en out->TMP2_SetPos_mm_real
+  30 Convert SrcType=Real,DestType=DInt | IN: en<-29.eno in<-TMP2_SetPos_mm_real | OUT: out->SINA_POS_Instance.Position
+
+--- N14 [延时发送 SINA_POS Start] 
+  27 Ge SrcType=Int | IN: pre<-RAIL in1<-脉冲计数_10ms[0] in2<-10 | OUT: out->28.pre
+  28 Le SrcType=Int | IN: pre<-27.out in1<-脉冲计数_10ms[0] in2<-15 | OUT: out->30.in1
+  29 Contact | IN: in<-RAIL operand<-Temp_Positve_To_V90 | OUT: out->30.in2
+  30 O | IN: in1<-28.out in2<-29.out | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-SINA_POS_Instance.ExecuteMode | OUT: 
+
+--- N15 [CALL V90_SINA_POS] 
+  56 CALL FB 03_00_1_SINA_POS inst=SINA_POS_Instance | IN: en<-RAIL ModePos<-SINA_POS_Instance.ModePos EnableAxis<-SINA_POS_Instance.EnableAxis CancelTraversing<-ServoControl.Enable_SaftyON IntermediateStop<-SINA_POS_Instance.IntermediateStop Positive<-SINA_POS_Instance.Positive Negative<-SINA_POS_Instance.Negative Jog1<-SINA_POS_Instance.Jog1 Jog2<-SINA_POS_Instance.Jog2 FlyRef<-OPEN AckError<-SINA_POS_Instance.AckError ExecuteMode<-SINA_POS_Instance.ExecuteMode Position<-SINA_POS_Instance.Position Velocity<-SINA_i_Vel_1kLU_1min OverV<-100 OverAcc<-100 OverDec<-100 ConfigEPos<-16#7 HWIDSTW<-HWIDSTW HWIDZSW<-HWIDZSW | OUT: AxisEnabled->SINA_POS_Instance.AxisEnabled AxisPosOk->SINA_o_POS_Done AxisSpFixed->SINA_POS_Instance.AxisSpFixed AxisRef->SINA_POS_Instance.AxisRef AxisWarn->SINA_POS_Instance.AxisWarn AxisError->SINA_POS_Instance.AxisError Lockout->SINA_POS_Instance.Lockout ActVelocity->SINA_o_ActVel_1kLU_1min ActPosition->SINA_POS_Instance.ActPosition ActMode->SINA_POS_Instance.ActMode EPosZSW1->SINA_POS_Instance.EPosZSW1 EPosZSW2->SINA_POS_Instance.EPosZSW2 ActWarn->SINA_POS_Instance.ActWarn ActFault->SINA_POS_Instance.ActFault Error->SINA_o_Error Status->SINA_POS_Instance.Status DiagID->SINA_POS_Instance.DiagID
+
+--- N16 [Out Enabled Signal] 
+  23 Contact | IN: in<-RAIL operand<-SINA_POS_Instance.AxisEnabled | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-SINA_o_Enabled | OUT: 
+
+--- N17 [Out AxisRef Signal] 
+  23 Contact | IN: in<-RAIL operand<-SINA_POS_Instance.AxisRef | OUT: out->24.in
+  24 Coil | IN: in<-23.out operand<-SINA_o_Ref_Done | OUT: 
+
+--- N18 [Current Pos_view  LU--->MM] 
+  28 Convert SrcType=DInt,DestType=Real | IN: en<-RAIL in<-SINA_POS_Instance.ActPosition | OUT: eno->29.en out->TMP_ActPos_LU_real
+  29 Div | IN: en<-28.eno in1<-TMP_ActPos_LU_real in2<-LU_TO_1mm_OR_0_1度_Real | OUT: eno->30.en out->TMP_ActPos_mm_0_1DU_real
+  30 Convert SrcType=Real,DestType=DInt | IN: en<-29.eno in<-TMP_ActPos_mm_0_1DU_real | OUT: out->SINA_o_ActPos_mm_OR_0_1度
+
+--- N19 [] 
+
+--- N20 [] 
+
+--- N21 [] 
+
+########## FILE: 03_00_Public_DB__GlobalDB_1300.xml ##########
+BLOCK 03_00_Public_DB [1300] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER; IEC_Counter : Array[0..7] of IEC_COUNTER; 输送线 : Struct; 供苗线提升 : Struct; 栽苗线提升 : Struct; 供苗线阻挡 : Struct; 末端变距电机 : Struct; 相机模组_X轴 : Struct; 相机模组_Y轴 : Struct; 末端变距ACT_ON : Bool
+
+########## FILE: 03_00_V90_CALL__FC_1300.xml ##########
+BLOCK 03_00_V90_CALL [1300] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [] 
+
+--- N2 [V90 使能ON (急停 )] 
+  47 Contact NEG | IN: in<-RAIL operand<-?Address | OUT: out->48.in out->51.in out->54.in out->56.in out->58.in out->61.in out->64.in out->67.in out->70.in
+  48 Coil | IN: in<-47.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Enable_Axis | OUT: out->49.in
+  49 Coil | IN: in<-48.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Safety_OK | OUT: out->50.in
+  50 Coil | IN: in<-49.out operand<-03_00_Public_DB.输送线.供苗线输送可运行 | OUT: 
+  51 Coil | IN: in<-47.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Enable_Axis | OUT: out->52.in
+  52 Coil | IN: in<-51.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Safety_OK | OUT: out->53.in
+  53 Coil | IN: in<-52.out operand<-03_00_Public_DB.输送线.栽苗线输送可运行 | OUT: 
+  54 Coil | IN: in<-47.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.Enable_Axis | OUT: out->55.in
+  55 Coil | IN: in<-54.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.Safety_OK | OUT: 
+  56 Coil | IN: in<-47.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Enable_Axis | OUT: out->57.in
+  57 Coil | IN: in<-56.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Safety_OK | OUT: 
+  58 Coil | IN: in<-47.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Enable_Axis | OUT: out->59.in
+  59 Coil | IN: in<-58.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Safety_OK | OUT: out->60.in
+  60 Coil | IN: in<-59.out operand<-03_00_Public_DB.供苗线阻挡.电机可运行 | OUT: 
+  61 Coil | IN: in<-47.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.Enable_Axis | OUT: out->62.in
+  62 Coil | IN: in<-61.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.Safety_OK | OUT: out->63.in
+  63 Coil | IN: in<-62.out operand<-03_00_Public_DB.末端变距电机.电机可运行 | OUT: 
+  64 Coil | IN: in<-47.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Enable_Axis | OUT: out->65.in
+  65 Coil | IN: in<-64.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Safety_OK | OUT: out->66.in
+  66 Coil | IN: in<-65.out operand<-03_00_Public_DB.相机模组_X轴.电机可运行 | OUT: 
+  67 Coil | IN: in<-47.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Enable_Axis | OUT: out->68.in
+  68 Coil | IN: in<-67.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Safety_OK | OUT: out->69.in
+  69 Coil | IN: in<-68.out operand<-03_00_Public_DB.相机模组_Y轴.电机可运行 | OUT: 
+  70 Coil | IN: in<-47.out operand<-03_00_Public_DB.输送线.识别进料线电机_INF.IN.Enable_Axis | OUT: out->71.in
+  71 Coil | IN: in<-70.out operand<-03_00_Public_DB.输送线.识别进料线电机_INF.IN.Safety_OK | OUT: out->72.in
+  72 Coil | IN: in<-71.out operand<-03_00_Public_DB.输送线.识别进料线可运行 | OUT: 
+
+--- N3 [提升电机刹车控制] 
+  31 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_Enabled | OUT: out->32.IN
+  32 TON inst=03_00_Public_DB.Timer[4] | IN: IN<-31.out PT<-T#1s | OUT: Q->34.in Q->35.in ET->OPEN
+  34 Coil | IN: in<-32.Q operand<-bDO_FeedConv.Lift_ MBK | OUT: 
+  35 Contact | IN: in<-32.Q operand<-bDO_FeedConv.Lift_ MBK | OUT: out->36.in
+  36 Coil | IN: in<-35.out operand<-03_00_Public_DB.供苗线提升.电机可运行 | OUT: 
+  37 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_Enabled | OUT: out->38.IN
+  38 TON inst=03_00_Public_DB.Timer[5] | IN: IN<-37.out PT<-T#1s | OUT: Q->40.in Q->41.in ET->OPEN
+  40 Coil | IN: in<-38.Q operand<-bDO_TransConv.Lift_ MBK | OUT: 
+  41 Contact | IN: in<-38.Q operand<-bDO_TransConv.Lift_ MBK | OUT: out->42.in
+  42 Coil | IN: in<-41.out operand<-03_00_Public_DB.栽苗线提升.电机可运行 | OUT: 
+
+--- N4 [=========================供苗线输送==========================] 
+
+--- N5 [供苗输送电机运动控制（auto+jog）] 
+  43 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗输送电机_HMI.i_JOG_ON | OUT: out->44.in
+  44 PBox | IN: in<-43.out bit<-03_00_Public_DB.Plus[0] | OUT: out->45.in out->46.in
+  45 SCoil | IN: in<-44.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.JOG_Mode_ON | OUT: 
+  46 RCoil | IN: in<-44.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Auto_Mode_ON | OUT: 
+  47 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗输送电机_HMI.i_Auto_ON | OUT: out->49.in1
+  48 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->49.in2
+  49 O | IN: in1<-47.out in2<-48.out | OUT: out->50.in
+  50 PBox | IN: in<-49.out bit<-03_00_Public_DB.Plus[1] | OUT: out->51.in out->52.in
+  51 SCoil | IN: in<-50.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Auto_Mode_ON | OUT: 
+  52 RCoil | IN: in<-50.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.JOG_Mode_ON | OUT: 
+  53 Contact | IN: in<-RAIL operand<-03_00_Public_DB.输送线.供苗线输送可运行 | OUT: out->54.in out->56.in out->61.in out->63.in
+  54 Contact | IN: in<-53.out operand<-108_Fx_HMI_DB.供苗输送电机_HMI.i_JOG+ | OUT: out->55.in
+  55 Contact | IN: in<-54.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.JOG_Mode_ON | OUT: out->58.in1
+  56 Contact | IN: in<-53.out operand<-03_00_Public_DB.输送线.供苗线输送_auto_+ | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Auto_Mode_ON | OUT: out->58.in2
+  58 O | IN: in1<-55.out in2<-57.out | OUT: out->59.in out->60.in
+  59 Coil | IN: in<-58.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.JOG+ | OUT: 
+  60 RCoil | IN: in<-58.out operand<-108_Fx_HMI_DB.供苗输送电机_HMI.i_JOG- | OUT: 
+  61 Contact | IN: in<-53.out operand<-108_Fx_HMI_DB.供苗输送电机_HMI.i_JOG- | OUT: out->62.in
+  62 Contact | IN: in<-61.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.JOG_Mode_ON | OUT: out->65.in1
+  63 Contact | IN: in<-53.out operand<-03_00_Public_DB.输送线.供苗线输送_auto_- | OUT: out->64.in
+  64 Contact | IN: in<-63.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Auto_Mode_ON | OUT: out->65.in2
+  65 O | IN: in1<-62.out in2<-64.out | OUT: out->66.in out->67.in
+  66 Coil | IN: in<-65.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.JOG- | OUT: 
+  67 RCoil | IN: in<-65.out operand<-108_Fx_HMI_DB.供苗输送电机_HMI.i_JOG+ | OUT: 
+
+--- N6 [ 供苗输送电机速度] 
+  24 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-108_Fx_HMI_DB.供苗输送电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.输送线.供苗线电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N7 [CALL 供苗输送电机] 
+  39 CALL FB 03_00_2_V90_INF inst=03_11_供苗输送电机_DB | IN: en<-RAIL Enable_Axis<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Enable_Axis Safety_OK<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Safety_OK Axis_Reset<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Axis_Reset HWIDSTW<-?GlobalConstant HWIDZSW<-?GlobalConstant Auto_Mode_ON<-OPEN MDI_Mode_ON<-OPEN JOG_Mode_ON<-AlwaysTRUE REF_Mode_ON<-OPEN JOG+<-03_00_Public_DB.输送线.供苗线电机_INF.IN.JOG+ JOG-<-03_00_Public_DB.输送线.供苗线电机_INF.IN.JOG- SINA_i_STOP<-03_00_Public_DB.输送线.供苗线电机_INF.IN.SINA_i_STOP SINA_i_Start_Pi<-03_00_Public_DB.输送线.供苗线电机_INF.IN.SINA_i_Start_Pi SINA_i_MdiPos_mm<-OPEN SINA_i_AutoPos_mm<-OPEN SINA_i_Vel_1kLU_1min<-03_00_Public_DB.输送线.供苗线电机_INF.IN.SINA_i_Vel_1kLU_1min LU_TO_1mm_OR_0_1度_Real<-03_00_Public_DB.输送线.供苗线电机_INF.IN.LU_TO_1mm_OR_0_1度_Real | OUT: SINA_o_Enabled->03_00_Public_DB.输送线.供苗线电机_INF.OUT.SINA_o_Enabled SINA_o_ActVel_1kLU_1min->03_00_Public_DB.输送线.供苗线电机_INF.OUT.SINA_o_ActVel_1kLU_1min SINA_o_ActPos_mm_OR_0_1度->03_00_Public_DB.输送线.供苗线电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 SINA_o_POS_Done->03_00_Public_DB.输送线.供苗线电机_INF.OUT.SINA_o_POS_Done SINA_o_Ref_Done->03_00_Public_DB.输送线.供苗线电机_INF.OUT.SINA_o_Ref_Done SINA_o_Error->03_00_Public_DB.输送线.供苗线电机_INF.OUT.SINA_o_Error
+
+--- N8 [==========================栽苗线输送==========================] 
+
+--- N9 [栽苗输送电机运动控制（auto+jog）] 
+  43 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗输送电机_HMI.i_JOG_ON | OUT: out->44.in
+  44 PBox | IN: in<-43.out bit<-03_00_Public_DB.Plus[2] | OUT: out->45.in out->46.in
+  45 SCoil | IN: in<-44.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.JOG_Mode_ON | OUT: 
+  46 RCoil | IN: in<-44.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Auto_Mode_ON | OUT: 
+  47 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗输送电机_HMI.i_Auto_ON | OUT: out->49.in1
+  48 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->49.in2
+  49 O | IN: in1<-47.out in2<-48.out | OUT: out->50.in
+  50 PBox | IN: in<-49.out bit<-03_00_Public_DB.Plus[3] | OUT: out->51.in out->52.in
+  51 SCoil | IN: in<-50.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Auto_Mode_ON | OUT: 
+  52 RCoil | IN: in<-50.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.JOG_Mode_ON | OUT: 
+  53 Contact | IN: in<-RAIL operand<-03_00_Public_DB.输送线.栽苗线输送可运行 | OUT: out->54.in out->56.in out->61.in out->63.in
+  54 Contact | IN: in<-53.out operand<-108_Fx_HMI_DB.栽苗输送电机_HMI.i_JOG+ | OUT: out->55.in
+  55 Contact | IN: in<-54.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.JOG_Mode_ON | OUT: out->58.in1
+  56 Contact | IN: in<-53.out operand<-03_00_Public_DB.输送线.栽苗线输送_auto_+ | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Auto_Mode_ON | OUT: out->58.in2
+  58 O | IN: in1<-55.out in2<-57.out | OUT: out->59.in out->60.in
+  59 Coil | IN: in<-58.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.JOG+ | OUT: 
+  60 RCoil | IN: in<-58.out operand<-108_Fx_HMI_DB.栽苗输送电机_HMI.i_JOG- | OUT: 
+  61 Contact | IN: in<-53.out operand<-108_Fx_HMI_DB.栽苗输送电机_HMI.i_JOG- | OUT: out->62.in
+  62 Contact | IN: in<-61.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.JOG_Mode_ON | OUT: out->65.in1
+  63 Contact | IN: in<-53.out operand<-03_00_Public_DB.输送线.栽苗线输送_auto_- | OUT: out->64.in
+  64 Contact | IN: in<-63.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Auto_Mode_ON | OUT: out->65.in2
+  65 O | IN: in1<-62.out in2<-64.out | OUT: out->66.in out->67.in
+  66 Coil | IN: in<-65.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.JOG- | OUT: 
+  67 RCoil | IN: in<-65.out operand<-108_Fx_HMI_DB.栽苗输送电机_HMI.i_JOG+ | OUT: 
+
+--- N10 [栽苗输送电机速度] 
+  24 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-108_Fx_HMI_DB.栽苗输送电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.输送线.栽苗线电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N11 [CALL 栽苗输送电机] 
+  39 CALL FB 03_00_2_V90_INF inst=03_21_栽苗输送电机_DB | IN: en<-RAIL Enable_Axis<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Enable_Axis Safety_OK<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Safety_OK Axis_Reset<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Axis_Reset HWIDSTW<-?GlobalConstant HWIDZSW<-?GlobalConstant Auto_Mode_ON<-OPEN MDI_Mode_ON<-OPEN JOG_Mode_ON<-AlwaysTRUE REF_Mode_ON<-OPEN JOG+<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.JOG+ JOG-<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.JOG- SINA_i_STOP<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.SINA_i_STOP SINA_i_Start_Pi<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.SINA_i_Start_Pi SINA_i_MdiPos_mm<-OPEN SINA_i_AutoPos_mm<-OPEN SINA_i_Vel_1kLU_1min<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.SINA_i_Vel_1kLU_1min LU_TO_1mm_OR_0_1度_Real<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.LU_TO_1mm_OR_0_1度_Real | OUT: SINA_o_Enabled->03_00_Public_DB.输送线.栽苗线电机_INF.OUT.SINA_o_Enabled SINA_o_ActVel_1kLU_1min->03_00_Public_DB.输送线.栽苗线电机_INF.OUT.SINA_o_ActVel_1kLU_1min SINA_o_ActPos_mm_OR_0_1度->03_00_Public_DB.输送线.栽苗线电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 SINA_o_POS_Done->03_00_Public_DB.输送线.栽苗线电机_INF.OUT.SINA_o_POS_Done SINA_o_Ref_Done->03_00_Public_DB.输送线.栽苗线电机_INF.OUT.SINA_o_Ref_Done SINA_o_Error->03_00_Public_DB.输送线.栽苗线电机_INF.OUT.SINA_o_Error
+
+--- N12 [==========================供苗线提升==========================] 
+
+--- N13 [AUTO_供苗线提升位置 to 电机] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-03_00_Public_DB.供苗线提升.Auto_Pos_mm | OUT: out1->03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_AutoPos_mm
+
+--- N14 [判断电机是否需要运动+电机定位状态判断] 
+  47 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: out->48.en out->50.pre out->52.pre out->56.pre out->59.pre
+  48 Sub | IN: en<-47.out in1<-03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_AutoPos_mm in2<-03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 | OUT: eno->49.en out->03_00_Public_DB.供苗线提升.Auto_Pos_Check_mm
+  49 Abs SrcType=DInt | IN: en<-48.eno in<-03_00_Public_DB.供苗线提升.Auto_Pos_Check_mm | OUT: out->03_00_Public_DB.供苗线提升.Auto_Pos_Check_mm
+  50 Gt SrcType=DInt | IN: pre<-47.out in1<-03_00_Public_DB.供苗线提升.Auto_Pos_Check_mm in2<-2 | OUT: out->51.en
+  51 Move | IN: en<-50.out in<-2 | OUT: out1->03_00_Public_DB.供苗线提升.Auto_电机定位状态
+  52 Lt SrcType=Int | IN: pre<-47.out in1<-03_00_Public_DB.供苗线提升.Auto_电机定位状态 in2<-5 | OUT: out->53.in
+  53 Contact | IN: in<-52.out operand<-03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_POS_Done | OUT: out->54.pre
+  54 Le SrcType=DInt | IN: pre<-53.out in1<-03_00_Public_DB.供苗线提升.Auto_Pos_Check_mm in2<-2 | OUT: out->55.en
+  55 Move | IN: en<-54.out in<-5 | OUT: out1->03_00_Public_DB.供苗线提升.Auto_电机定位状态
+  56 Eq SrcType=Int | IN: pre<-47.out in1<-03_00_Public_DB.供苗线提升.Auto_电机定位状态 in2<-5 | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-03_00_Public_DB.供苗线提升.交互标识 | OUT: out->58.en
+  58 Move | IN: en<-57.out in<-6 | OUT: out1->03_00_Public_DB.供苗线提升.Auto_电机定位状态
+  59 Ne SrcType=Int | IN: pre<-47.out in1<-03_00_Public_DB.供苗线提升.Auto_电机定位状态 in2<-5 | OUT: out->60.in
+  60 PBox | IN: in<-59.out bit<-03_00_Public_DB.Plus[11] | OUT: out->61.in
+  61 RCoil | IN: in<-60.out operand<-03_00_Public_DB.供苗线提升.交互标识 | OUT: 
+
+--- N15 [start 信号] 
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.MDI_START | OUT: out->28.in1
+  26 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.AUTO_START | OUT: out->28.in2
+  27 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.AUTO_START_持续脉冲 | OUT: out->28.in3
+  28 O | IN: in1<-25.out in2<-26.out in3<-27.out | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_Start_Pi | OUT: 
+
+--- N16 [stop 信号] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.Run_Stop_安全条件 | OUT: out->26.in1
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.Run_Stop_操作 | OUT: out->26.in2
+  26 O | IN: in1<-24.out in2<-25.out | OUT: out->27.in
+  27 Coil | IN: in<-26.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_STOP | OUT: 
+
+--- N17 [AUTO 控制] 
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗提升电机_HMI.i_Auto_ON | OUT: out->47.in1
+  45 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->46.in
+  46 Contact NEG | IN: in<-45.out operand<-AlwaysTRUE | OUT: out->47.in2
+  47 O | IN: in1<-44.out in2<-46.out | OUT: out->48.in
+  48 PBox | IN: in<-47.out bit<-03_00_Public_DB.Plus[4] | OUT: out->49.in out->50.in out->51.in
+  49 SCoil | IN: in<-48.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: 
+  50 RCoil | IN: in<-48.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.MDI_Mode_ON | OUT: 
+  51 RCoil | IN: in<-48.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.JOG_Mode_ON | OUT: 
+  52 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: out->53.in
+  53 Contact | IN: in<-52.out operand<-03_00_Public_DB.供苗线提升.电机可运行 | OUT: out->54.pre out->61.in out->65.en
+  54 Eq SrcType=Int | IN: pre<-53.out in1<-03_00_Public_DB.供苗线提升.Auto_电机定位状态 in2<-2 | OUT: out->55.in out->57.IN
+  55 PBox | IN: in<-54.out bit<-03_00_Public_DB.Plus[5] | OUT: out->56.in
+  56 Coil | IN: in<-55.out operand<-03_00_Public_DB.供苗线提升.AUTO_START | OUT: 
+  57 TON inst=03_00_Public_DB.Timer[1] | IN: IN<-54.out PT<-T#3S | OUT: Q->59.pre ET->OPEN
+  59 Eq SrcType=DInt | IN: pre<-57.Q in1<-03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_ActVel_1kLU_1min in2<-0 | OUT: out->60.in
+  60 Coil | IN: in<-59.out operand<-03_00_Public_DB.供苗线提升.AUTO_START_HOLD | OUT: 
+  61 Contact | IN: in<-53.out operand<-03_00_Public_DB.供苗线提升.AUTO_START_HOLD | OUT: out->62.in
+  62 Contact | IN: in<-61.out operand<-Clock_1Hz | OUT: out->63.in
+  63 PBox | IN: in<-62.out bit<-03_00_Public_DB.Plus[6] | OUT: out->64.in
+  64 Coil | IN: in<-63.out operand<-03_00_Public_DB.供苗线提升.AUTO_START_持续脉冲 | OUT: 
+  65 Move | IN: en<-53.out in<-108_Fx_HMI_DB.供苗提升电机_HMI.i_Auto_Vel_kLU_min | OUT: out1->03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N18 [JOG 控制] 
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗提升电机_HMI.i_JOG_ON | OUT: out->37.in
+  37 PBox | IN: in<-36.out bit<-03_00_Public_DB.Plus[8] | OUT: out->38.in out->39.in out->40.in
+  38 RCoil | IN: in<-37.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: 
+  39 RCoil | IN: in<-37.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.MDI_Mode_ON | OUT: 
+  40 SCoil | IN: in<-37.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.JOG_Mode_ON | OUT: 
+  41 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.JOG_Mode_ON | OUT: out->42.in
+  42 Contact | IN: in<-41.out operand<-03_00_Public_DB.供苗线提升.电机可运行 | OUT: out->43.in out->46.in out->49.en
+  43 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.供苗提升电机_HMI.i_JOG+ | OUT: out->44.in out->45.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.JOG+ | OUT: 
+  45 RCoil | IN: in<-43.out operand<-108_Fx_HMI_DB.供苗提升电机_HMI.i_JOG- | OUT: 
+  46 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.供苗提升电机_HMI.i_JOG- | OUT: out->47.in out->48.in
+  47 Coil | IN: in<-46.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.JOG- | OUT: 
+  48 RCoil | IN: in<-46.out operand<-108_Fx_HMI_DB.供苗提升电机_HMI.i_JOG+ | OUT: 
+  49 Move | IN: en<-42.out in<-108_Fx_HMI_DB.供苗提升电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N19 [MDI 控制] 
+  35 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗提升电机_HMI.i_MDI_ON | OUT: out->36.in
+  36 PBox | IN: in<-35.out bit<-03_00_Public_DB.Plus[9] | OUT: out->37.in out->38.in out->39.in
+  37 RCoil | IN: in<-36.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: 
+  38 SCoil | IN: in<-36.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.MDI_Mode_ON | OUT: 
+  39 RCoil | IN: in<-36.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.JOG_Mode_ON | OUT: 
+  40 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.MDI_Mode_ON | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-03_00_Public_DB.供苗线提升.电机可运行 | OUT: out->42.in out->45.en out->46.en
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.供苗提升电机_HMI.i_MDI_START | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-03_00_Public_DB.Plus[10] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.供苗线提升.MDI_START | OUT: 
+  45 Move | IN: en<-41.out in<-108_Fx_HMI_DB.供苗提升电机_HMI.i_MDI_Pos_mm | OUT: out1->03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_MdiPos_mm
+  46 Move | IN: en<-41.out in<-108_Fx_HMI_DB.供苗提升电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N20 [CALL 供苗线提升电机] 
+  45 CALL FB 03_00_2_V90_INF inst=03_12_供苗线提升电机_DB | IN: en<-RAIL Enable_Axis<-03_00_Public_DB.供苗线提升.电机_INF.IN.Enable_Axis Safety_OK<-03_00_Public_DB.供苗线提升.电机_INF.IN.Safety_OK Axis_Reset<-03_00_Public_DB.供苗线提升.电机_INF.IN.Axis_Reset HWIDSTW<-?GlobalConstant HWIDZSW<-?GlobalConstant Auto_Mode_ON<-03_00_Public_DB.供苗线提升.电机_INF.IN.Auto_Mode_ON MDI_Mode_ON<-03_00_Public_DB.供苗线提升.电机_INF.IN.MDI_Mode_ON JOG_Mode_ON<-03_00_Public_DB.供苗线提升.电机_INF.IN.JOG_Mode_ON REF_Mode_ON<-OPEN JOG+<-03_00_Public_DB.供苗线提升.电机_INF.IN.JOG+ JOG-<-03_00_Public_DB.供苗线提升.电机_INF.IN.JOG- SINA_i_STOP<-03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_STOP SINA_i_Start_Pi<-03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_Start_Pi SINA_i_MdiPos_mm<-03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_MdiPos_mm SINA_i_AutoPos_mm<-03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_AutoPos_mm SINA_i_Vel_1kLU_1min<-03_00_Public_DB.供苗线提升.电机_INF.IN.SINA_i_Vel_1kLU_1min LU_TO_1mm_OR_0_1度_Real<-03_00_Public_DB.供苗线提升.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real | OUT: SINA_o_Enabled->03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_Enabled SINA_o_ActVel_1kLU_1min->03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_ActVel_1kLU_1min SINA_o_ActPos_mm_OR_0_1度->03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 SINA_o_POS_Done->03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_POS_Done SINA_o_Ref_Done->03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_Ref_Done SINA_o_Error->03_00_Public_DB.供苗线提升.电机_INF.OUT.SINA_o_Error
+  47 Move | IN: en<-RAIL in<-3980.892 | OUT: out1->03_00_Public_DB.供苗线提升.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real
+
+--- N21 [==========================栽苗线提升==========================] 
+
+--- N22 [AUTO_栽苗线提升位置 to 电机] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-03_00_Public_DB.栽苗线提升.Auto_Pos_mm | OUT: out1->03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_AutoPos_mm
+
+--- N23 [判断电机是否需要运动+电机定位状态判断] 
+  47 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: out->48.en out->50.pre out->52.pre out->56.pre out->59.pre
+  48 Sub | IN: en<-47.out in1<-03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_AutoPos_mm in2<-03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 | OUT: eno->49.en out->03_00_Public_DB.栽苗线提升.Auto_Pos_Check_mm
+  49 Abs SrcType=DInt | IN: en<-48.eno in<-03_00_Public_DB.栽苗线提升.Auto_Pos_Check_mm | OUT: out->03_00_Public_DB.栽苗线提升.Auto_Pos_Check_mm
+  50 Gt SrcType=DInt | IN: pre<-47.out in1<-03_00_Public_DB.栽苗线提升.Auto_Pos_Check_mm in2<-2 | OUT: out->51.en
+  51 Move | IN: en<-50.out in<-2 | OUT: out1->03_00_Public_DB.栽苗线提升.Auto_电机定位状态
+  52 Lt SrcType=Int | IN: pre<-47.out in1<-03_00_Public_DB.栽苗线提升.Auto_电机定位状态 in2<-5 | OUT: out->53.in
+  53 Contact | IN: in<-52.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_POS_Done | OUT: out->54.pre
+  54 Le SrcType=DInt | IN: pre<-53.out in1<-03_00_Public_DB.栽苗线提升.Auto_Pos_Check_mm in2<-2 | OUT: out->55.en
+  55 Move | IN: en<-54.out in<-5 | OUT: out1->03_00_Public_DB.栽苗线提升.Auto_电机定位状态
+  56 Eq SrcType=Int | IN: pre<-47.out in1<-03_00_Public_DB.栽苗线提升.Auto_电机定位状态 in2<-5 | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-03_00_Public_DB.栽苗线提升.交互标识 | OUT: out->58.en
+  58 Move | IN: en<-57.out in<-6 | OUT: out1->03_00_Public_DB.栽苗线提升.Auto_电机定位状态
+  59 Ne SrcType=Int | IN: pre<-47.out in1<-03_00_Public_DB.栽苗线提升.Auto_电机定位状态 in2<-5 | OUT: out->60.in
+  60 PBox | IN: in<-59.out bit<-03_00_Public_DB.Plus[12] | OUT: out->61.in
+  61 RCoil | IN: in<-60.out operand<-03_00_Public_DB.栽苗线提升.交互标识 | OUT: 
+
+--- N24 [start 信号] 
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.MDI_START | OUT: out->28.in1
+  26 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.AUTO_START | OUT: out->28.in2
+  27 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.AUTO_START_持续脉冲 | OUT: out->28.in3
+  28 O | IN: in1<-25.out in2<-26.out in3<-27.out | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_Start_Pi | OUT: 
+
+--- N25 [stop 信号] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.Run_Stop_安全条件 | OUT: out->26.in1
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.Run_Stop_操作 | OUT: out->26.in2
+  26 O | IN: in1<-24.out in2<-25.out | OUT: out->27.in
+  27 Coil | IN: in<-26.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_STOP | OUT: 
+
+--- N26 [AUTO 控制] 
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_Auto_ON | OUT: out->47.in1
+  45 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->46.in
+  46 Contact NEG | IN: in<-45.out operand<-AlwaysTRUE | OUT: out->47.in2
+  47 O | IN: in1<-44.out in2<-46.out | OUT: out->48.in
+  48 PBox | IN: in<-47.out bit<-03_00_Public_DB.Plus[15] | OUT: out->49.in out->50.in out->51.in
+  49 SCoil | IN: in<-48.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: 
+  50 RCoil | IN: in<-48.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.MDI_Mode_ON | OUT: 
+  51 RCoil | IN: in<-48.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.JOG_Mode_ON | OUT: 
+  52 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: out->53.in
+  53 Contact | IN: in<-52.out operand<-03_00_Public_DB.栽苗线提升.电机可运行 | OUT: out->54.pre out->61.in out->65.en
+  54 Eq SrcType=Int | IN: pre<-53.out in1<-03_00_Public_DB.栽苗线提升.Auto_电机定位状态 in2<-2 | OUT: out->55.in out->57.IN
+  55 PBox | IN: in<-54.out bit<-03_00_Public_DB.Plus[16] | OUT: out->56.in
+  56 Coil | IN: in<-55.out operand<-03_00_Public_DB.栽苗线提升.AUTO_START | OUT: 
+  57 TON inst=03_00_Public_DB.Timer[3] | IN: IN<-54.out PT<-T#3S | OUT: Q->59.pre ET->OPEN
+  59 Eq SrcType=DInt | IN: pre<-57.Q in1<-03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_ActVel_1kLU_1min in2<-0 | OUT: out->60.in
+  60 Coil | IN: in<-59.out operand<-03_00_Public_DB.栽苗线提升.AUTO_START_HOLD | OUT: 
+  61 Contact | IN: in<-53.out operand<-03_00_Public_DB.栽苗线提升.AUTO_START_HOLD | OUT: out->62.in
+  62 Contact | IN: in<-61.out operand<-Clock_1Hz | OUT: out->63.in
+  63 PBox | IN: in<-62.out bit<-03_00_Public_DB.Plus[17] | OUT: out->64.in
+  64 Coil | IN: in<-63.out operand<-03_00_Public_DB.栽苗线提升.AUTO_START_持续脉冲 | OUT: 
+  65 Move | IN: en<-53.out in<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_Auto_Vel_kLU_min | OUT: out1->03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N27 [JOG 控制] 
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_JOG_ON | OUT: out->37.in
+  37 PBox | IN: in<-36.out bit<-03_00_Public_DB.Plus[7] | OUT: out->38.in out->39.in out->40.in
+  38 RCoil | IN: in<-37.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: 
+  39 RCoil | IN: in<-37.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.MDI_Mode_ON | OUT: 
+  40 SCoil | IN: in<-37.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.JOG_Mode_ON | OUT: 
+  41 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.JOG_Mode_ON | OUT: out->42.in
+  42 Contact | IN: in<-41.out operand<-03_00_Public_DB.栽苗线提升.电机可运行 | OUT: out->43.in out->46.in out->49.en
+  43 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_JOG+ | OUT: out->44.in out->45.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.JOG+ | OUT: 
+  45 RCoil | IN: in<-43.out operand<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_JOG- | OUT: 
+  46 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_JOG- | OUT: out->47.in out->48.in
+  47 Coil | IN: in<-46.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.JOG- | OUT: 
+  48 RCoil | IN: in<-46.out operand<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_JOG+ | OUT: 
+  49 Move | IN: en<-42.out in<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N28 [MDI 控制] 
+  35 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_MDI_ON | OUT: out->36.in
+  36 PBox | IN: in<-35.out bit<-03_00_Public_DB.Plus[18] | OUT: out->37.in out->38.in out->39.in
+  37 RCoil | IN: in<-36.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: 
+  38 SCoil | IN: in<-36.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.MDI_Mode_ON | OUT: 
+  39 RCoil | IN: in<-36.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.JOG_Mode_ON | OUT: 
+  40 Contact | IN: in<-RAIL operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.MDI_Mode_ON | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-03_00_Public_DB.栽苗线提升.电机可运行 | OUT: out->42.in out->45.en out->46.en
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_MDI_START | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-03_00_Public_DB.Plus[19] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.栽苗线提升.MDI_START | OUT: 
+  45 Move | IN: en<-41.out in<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_MDI_Pos_mm | OUT: out1->03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_MdiPos_mm
+  46 Move | IN: en<-41.out in<-108_Fx_HMI_DB.栽苗提升电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N29 [CALL栽苗线提升电机] 
+  45 CALL FB 03_00_2_V90_INF inst=03_22_栽苗线提升电机_DB | IN: en<-RAIL Enable_Axis<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Enable_Axis Safety_OK<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Safety_OK Axis_Reset<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Axis_Reset HWIDSTW<-?GlobalConstant HWIDZSW<-?GlobalConstant Auto_Mode_ON<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Auto_Mode_ON MDI_Mode_ON<-03_00_Public_DB.栽苗线提升.电机_INF.IN.MDI_Mode_ON JOG_Mode_ON<-03_00_Public_DB.栽苗线提升.电机_INF.IN.JOG_Mode_ON REF_Mode_ON<-OPEN JOG+<-03_00_Public_DB.栽苗线提升.电机_INF.IN.JOG+ JOG-<-03_00_Public_DB.栽苗线提升.电机_INF.IN.JOG- SINA_i_STOP<-03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_STOP SINA_i_Start_Pi<-03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_Start_Pi SINA_i_MdiPos_mm<-03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_MdiPos_mm SINA_i_AutoPos_mm<-03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_AutoPos_mm SINA_i_Vel_1kLU_1min<-03_00_Public_DB.栽苗线提升.电机_INF.IN.SINA_i_Vel_1kLU_1min LU_TO_1mm_OR_0_1度_Real<-03_00_Public_DB.栽苗线提升.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real | OUT: SINA_o_Enabled->03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_Enabled SINA_o_ActVel_1kLU_1min->03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_ActVel_1kLU_1min SINA_o_ActPos_mm_OR_0_1度->03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 SINA_o_POS_Done->03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_POS_Done SINA_o_Ref_Done->03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_Ref_Done SINA_o_Error->03_00_Public_DB.栽苗线提升.电机_INF.OUT.SINA_o_Error
+  47 Move | IN: en<-RAIL in<-3980.892 | OUT: out1->03_00_Public_DB.栽苗线提升.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real
+
+--- N30 [==========================供苗线取苗防提阻挡==========================] 
+
+--- N31 [AUTO_供苗线取苗阻挡位 to 电机] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Auto_Mode_ON | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-03_00_Public_DB.供苗线阻挡.Auto_Pos_mm | OUT: out1->03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_AutoPos_mm
+
+--- N32 [判断电机是否需要运动+电机定位状态判断] 
+  49 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Auto_Mode_ON | OUT: out->50.in out->51.in out->52.in
+  50 Contact | IN: in<-49.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[8] | OUT: out->53.in1
+  51 Contact | IN: in<-49.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.允许末端运动 | OUT: out->53.in2
+  52 Contact | IN: in<-49.out operand<-108_Fx_HMI_DB.移栽开始_HMI | OUT: out->53.in3
+  53 O | IN: in1<-50.out in2<-51.out in3<-52.out | OUT: out->54.en out->56.pre out->59.pre out->64.pre
+  54 Sub | IN: en<-53.out in1<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_AutoPos_mm in2<-03_00_Public_DB.供苗线阻挡.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 | OUT: eno->55.en out->03_00_Public_DB.供苗线阻挡.Auto_Pos_Check_mm
+  55 Abs SrcType=DInt | IN: en<-54.eno in<-03_00_Public_DB.供苗线阻挡.Auto_Pos_Check_mm | OUT: out->03_00_Public_DB.供苗线阻挡.Auto_Pos_Check_mm
+  56 Gt SrcType=DInt | IN: pre<-53.out in1<-03_00_Public_DB.供苗线阻挡.Auto_Pos_Check_mm in2<-2 | OUT: out->57.en out->58.en
+  57 Move | IN: en<-56.out in<-2 | OUT: out1->03_00_Public_DB.供苗线阻挡.Auto_电机定位状态
+  58 Move | IN: en<-56.out in<-200 | OUT: out1->01_00_AutoRun_Public_DB.当前阻挡列号反馈
+  59 Lt SrcType=Int | IN: pre<-53.out in1<-03_00_Public_DB.供苗线阻挡.Auto_电机定位状态 in2<-5 | OUT: out->60.in
+  60 Contact | IN: in<-59.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.OUT.SINA_o_POS_Done | OUT: out->61.pre
+  61 Le SrcType=DInt | IN: pre<-60.out in1<-03_00_Public_DB.供苗线阻挡.Auto_Pos_Check_mm in2<-2 | OUT: out->62.en
+  62 Move | IN: en<-61.out in<-01_00_AutoRun_Public_DB.当前取苗列号 | OUT: eno->63.en out1->01_00_AutoRun_Public_DB.当前阻挡列号反馈
+  63 Move | IN: en<-62.eno in<-5 | OUT: out1->03_00_Public_DB.供苗线阻挡.Auto_电机定位状态
+  64 Eq SrcType=Int | IN: pre<-53.out in1<-03_00_Public_DB.供苗线阻挡.Auto_电机定位状态 in2<-5 | OUT: out->65.en
+  65 Move | IN: en<-64.out in<-0 | OUT: out1->03_00_Public_DB.供苗线阻挡.Auto_电机定位状态
+
+--- N33 [start 信号] 
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.MDI_START | OUT: out->28.in1
+  26 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.AUTO_START | OUT: out->28.in2
+  27 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.AUTO_START_持续脉冲 | OUT: out->28.in3
+  28 O | IN: in1<-25.out in2<-26.out in3<-27.out | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_Start_Pi | OUT: 
+
+--- N34 [stop 信号] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.Run_Stop_安全条件 | OUT: out->26.in1
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.Run_Stop_操作 | OUT: out->26.in2
+  26 O | IN: in1<-24.out in2<-25.out | OUT: out->27.in
+  27 Coil | IN: in<-26.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_STOP | OUT: 
+
+--- N35 [AUTO 控制] 
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_Auto_ON | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-03_00_Public_DB.Plus[14] | OUT: out->44.in out->45.in out->46.in
+  44 SCoil | IN: in<-43.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Auto_Mode_ON | OUT: 
+  45 RCoil | IN: in<-43.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.MDI_Mode_ON | OUT: 
+  46 RCoil | IN: in<-43.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.JOG_Mode_ON | OUT: 
+  47 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Auto_Mode_ON | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-03_00_Public_DB.供苗线阻挡.电机可运行 | OUT: out->49.pre out->56.in out->60.en
+  49 Eq SrcType=Int | IN: pre<-48.out in1<-03_00_Public_DB.供苗线阻挡.Auto_电机定位状态 in2<-2 | OUT: out->50.in out->52.IN
+  50 PBox | IN: in<-49.out bit<-03_00_Public_DB.Plus[20] | OUT: out->51.in
+  51 Coil | IN: in<-50.out operand<-03_00_Public_DB.供苗线阻挡.AUTO_START | OUT: 
+  52 TON inst=03_00_Public_DB.Timer[0] | IN: IN<-49.out PT<-T#3S | OUT: Q->54.pre ET->OPEN
+  54 Eq SrcType=DInt | IN: pre<-52.Q in1<-03_00_Public_DB.供苗线阻挡.电机_INF.OUT.SINA_o_ActVel_1kLU_1min in2<-0 | OUT: out->55.in
+  55 Coil | IN: in<-54.out operand<-03_00_Public_DB.供苗线阻挡.AUTO_START_HOLD | OUT: 
+  56 Contact | IN: in<-48.out operand<-03_00_Public_DB.供苗线阻挡.AUTO_START_HOLD | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-Clock_1Hz | OUT: out->58.in
+  58 PBox | IN: in<-57.out bit<-03_00_Public_DB.Plus[21] | OUT: out->59.in
+  59 Coil | IN: in<-58.out operand<-03_00_Public_DB.供苗线阻挡.AUTO_START_持续脉冲 | OUT: 
+  60 Move | IN: en<-48.out in<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_Auto_Vel_kLU_min | OUT: out1->03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N36 [JOG 控制] 
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_JOG_ON | OUT: out->37.in
+  37 PBox | IN: in<-36.out bit<-03_00_Public_DB.Plus[22] | OUT: out->38.in out->39.in out->40.in
+  38 RCoil | IN: in<-37.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Auto_Mode_ON | OUT: 
+  39 RCoil | IN: in<-37.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.MDI_Mode_ON | OUT: 
+  40 SCoil | IN: in<-37.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.JOG_Mode_ON | OUT: 
+  41 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.JOG_Mode_ON | OUT: out->42.in
+  42 Contact | IN: in<-41.out operand<-03_00_Public_DB.供苗线阻挡.电机可运行 | OUT: out->43.in out->46.in out->49.en
+  43 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_JOG+ | OUT: out->44.in out->45.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.JOG+ | OUT: 
+  45 RCoil | IN: in<-43.out operand<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_JOG- | OUT: 
+  46 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_JOG- | OUT: out->47.in out->48.in
+  47 Coil | IN: in<-46.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.JOG- | OUT: 
+  48 RCoil | IN: in<-46.out operand<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_JOG+ | OUT: 
+  49 Move | IN: en<-42.out in<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N37 [MDI 控制] 
+  35 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_MDI_ON | OUT: out->36.in
+  36 PBox | IN: in<-35.out bit<-03_00_Public_DB.Plus[23] | OUT: out->37.in out->38.in out->39.in
+  37 RCoil | IN: in<-36.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Auto_Mode_ON | OUT: 
+  38 SCoil | IN: in<-36.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.MDI_Mode_ON | OUT: 
+  39 RCoil | IN: in<-36.out operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.JOG_Mode_ON | OUT: 
+  40 Contact | IN: in<-RAIL operand<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.MDI_Mode_ON | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-03_00_Public_DB.供苗线阻挡.电机可运行 | OUT: out->42.in out->45.en out->46.en
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_MDI_START | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-03_00_Public_DB.Plus[24] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.供苗线阻挡.MDI_START | OUT: 
+  45 Move | IN: en<-41.out in<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_MDI_Pos_mm | OUT: out1->03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_MdiPos_mm
+  46 Move | IN: en<-41.out in<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N38 [CALL 供苗线阻挡电机] 
+  45 CALL FB 03_00_2_V90_INF inst=03_13_供苗线阻挡电机_DB | IN: en<-RAIL Enable_Axis<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Enable_Axis Safety_OK<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Safety_OK Axis_Reset<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Axis_Reset HWIDSTW<-?GlobalConstant HWIDZSW<-?GlobalConstant Auto_Mode_ON<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.Auto_Mode_ON MDI_Mode_ON<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.MDI_Mode_ON JOG_Mode_ON<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.JOG_Mode_ON REF_Mode_ON<-OPEN JOG+<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.JOG+ JOG-<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.JOG- SINA_i_STOP<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_STOP SINA_i_Start_Pi<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_Start_Pi SINA_i_MdiPos_mm<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_MdiPos_mm SINA_i_AutoPos_mm<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_AutoPos_mm SINA_i_Vel_1kLU_1min<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.SINA_i_Vel_1kLU_1min LU_TO_1mm_OR_0_1度_Real<-03_00_Public_DB.供苗线阻挡.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real | OUT: SINA_o_Enabled->03_00_Public_DB.供苗线阻挡.电机_INF.OUT.SINA_o_Enabled SINA_o_ActVel_1kLU_1min->03_00_Public_DB.供苗线阻挡.电机_INF.OUT.SINA_o_ActVel_1kLU_1min SINA_o_ActPos_mm_OR_0_1度->03_00_Public_DB.供苗线阻挡.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 SINA_o_POS_Done->03_00_Public_DB.供苗线阻挡.电机_INF.OUT.SINA_o_POS_Done SINA_o_Ref_Done->03_00_Public_DB.供苗线阻挡.电机_INF.OUT.SINA_o_Ref_Done SINA_o_Error->03_00_Public_DB.供苗线阻挡.电机_INF.OUT.SINA_o_Error
+  47 Move | IN: en<-RAIL in<-2000.0 | OUT: out1->03_00_Public_DB.供苗线阻挡.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real
+
+--- N39 [==========================末端变距电机==========================] 
+
+--- N40 [AUTO_末端变距 to 电机] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.Auto_Mode_ON | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-03_00_Public_DB.末端变距电机.Auto_Pos_mm | OUT: out1->03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_AutoPos_mm
+
+--- N41 [判断电机是否需要运动+电机定位状态判断] 电机定位状态标识;
+2:需要定位运动
+5:电机完成定位
+6;电机完成交互
+
+
+
+  61 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.Auto_Mode_ON | OUT: out->62.in out->63.in
+  62 Contact | IN: in<-61.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[8] | OUT: out->64.in1
+  63 Contact | IN: in<-61.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.允许末端运动 | OUT: out->64.in2
+  64 O | IN: in1<-62.out in2<-63.out | OUT: out->65.en out->67.pre out->70.pre out->75.pre out->76.in out->77.in out->85.pre
+  65 Sub | IN: en<-64.out in1<-03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_AutoPos_mm in2<-03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 | OUT: eno->66.en out->03_00_Public_DB.末端变距电机.Auto_Pos_Check_mm
+  66 Abs SrcType=DInt | IN: en<-65.eno in<-03_00_Public_DB.末端变距电机.Auto_Pos_Check_mm | OUT: out->03_00_Public_DB.末端变距电机.Auto_Pos_Check_mm
+  67 Ge SrcType=Int | IN: pre<-64.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-110 | OUT: out->68.pre
+  68 Ne SrcType=DInt | IN: pre<-67.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[15] | OUT: out->69.in
+  69 Coil | IN: in<-68.out operand<-03_00_Public_DB.末端变距ACT_ON | OUT: 
+  70 Ne SrcType=Int | IN: pre<-64.out in1<-03_00_Public_DB.末端变距电机.Auto_电机定位状态 in2<-2 | OUT: out->71.in
+  71 Contact | IN: in<-70.out operand<-03_00_Public_DB.末端变距ACT_ON | OUT: out->72.pre
+  72 Gt SrcType=DInt | IN: pre<-71.out in1<-03_00_Public_DB.末端变距电机.Auto_Pos_Check_mm in2<-1 | OUT: out->73.en out->74.en
+  73 Move | IN: en<-72.out in<-2 | OUT: out1->03_00_Public_DB.末端变距电机.Auto_电机定位状态
+  74 Move | IN: en<-72.out in<-200 | OUT: out1->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[15]
+  75 Eq SrcType=Int | IN: pre<-64.out in1<-03_00_Public_DB.末端变距电机.Auto_电机定位状态 in2<-2 | OUT: out->78.in1
+  76 Contact | IN: in<-64.out operand<-03_00_Public_DB.末端变距ACT_ON | OUT: out->78.in2
+  77 Contact | IN: in<-64.out operand<-01_00_AutoRun_Public_DB.初次开始 | OUT: out->78.in3
+  78 O | IN: in1<-75.out in2<-76.out in3<-77.out | OUT: out->79.pre
+  79 Le SrcType=DInt | IN: pre<-78.out in1<-03_00_Public_DB.末端变距电机.Auto_Pos_Check_mm in2<-1 | OUT: out->80.IN
+  80 TON inst=03_00_Public_DB.Timer[8] | IN: IN<-79.out PT<-T#100MS | OUT: Q->82.in ET->OPEN
+  82 Contact | IN: in<-80.Q operand<-03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_POS_Done | OUT: out->83.en
+  83 Move | IN: en<-82.out in<-01_00_AutoRun_Public_DB.机器人移栽STEP | OUT: eno->84.en out1->02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[15]
+  84 Move | IN: en<-83.eno in<-5 | OUT: out1->03_00_Public_DB.末端变距电机.Auto_电机定位状态
+  85 Eq SrcType=Int | IN: pre<-64.out in1<-03_00_Public_DB.末端变距电机.Auto_电机定位状态 in2<-5 | OUT: out->86.in
+  86 Contact | IN: in<-85.out operand<-03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_POS_Done | OUT: out->87.in
+  87 PBox | IN: in<-86.out bit<-03_00_Public_DB.Plus[44] | OUT: out->88.en
+  88 Move | IN: en<-87.out in<-0 | OUT: out1->03_00_Public_DB.末端变距电机.Auto_电机定位状态
+
+--- N42 [start 信号] 
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.MDI_START | OUT: out->28.in1
+  26 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.AUTO_START | OUT: out->28.in2
+  27 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.AUTO_START_持续脉冲 | OUT: out->28.in3
+  28 O | IN: in1<-25.out in2<-26.out in3<-27.out | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_Start_Pi | OUT: 
+
+--- N43 [stop 信号] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.Run_Stop_安全条件 | OUT: out->26.in1
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.Run_Stop_操作 | OUT: out->26.in2
+  26 O | IN: in1<-24.out in2<-25.out | OUT: out->27.in
+  27 Coil | IN: in<-26.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_STOP | OUT: 
+
+--- N44 [AUTO 控制] 
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.末端变距电机_HMI.i_Auto_ON | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-03_00_Public_DB.Plus[26] | OUT: out->44.in out->45.in out->46.in
+  44 SCoil | IN: in<-43.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.Auto_Mode_ON | OUT: 
+  45 RCoil | IN: in<-43.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.MDI_Mode_ON | OUT: 
+  46 RCoil | IN: in<-43.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.JOG_Mode_ON | OUT: 
+  47 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.Auto_Mode_ON | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-03_00_Public_DB.末端变距电机.电机可运行 | OUT: out->49.pre out->56.in out->60.en
+  49 Eq SrcType=Int | IN: pre<-48.out in1<-03_00_Public_DB.末端变距电机.Auto_电机定位状态 in2<-2 | OUT: out->50.in out->52.IN
+  50 PBox | IN: in<-49.out bit<-03_00_Public_DB.Plus[27] | OUT: out->51.in
+  51 Coil | IN: in<-50.out operand<-03_00_Public_DB.末端变距电机.AUTO_START | OUT: 
+  52 TON inst=03_00_Public_DB.Timer[2] | IN: IN<-49.out PT<-T#3S | OUT: Q->54.pre ET->OPEN
+  54 Eq SrcType=DInt | IN: pre<-52.Q in1<-03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_ActVel_1kLU_1min in2<-0 | OUT: out->55.in
+  55 Coil | IN: in<-54.out operand<-03_00_Public_DB.末端变距电机.AUTO_START_HOLD | OUT: 
+  56 Contact | IN: in<-48.out operand<-03_00_Public_DB.末端变距电机.AUTO_START_HOLD | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-Clock_1Hz | OUT: out->58.in
+  58 PBox | IN: in<-57.out bit<-03_00_Public_DB.Plus[28] | OUT: out->59.in
+  59 Coil | IN: in<-58.out operand<-03_00_Public_DB.末端变距电机.AUTO_START_持续脉冲 | OUT: 
+  60 Move | IN: en<-48.out in<-108_Fx_HMI_DB.末端变距电机_HMI.i_Auto_Vel_kLU_min | OUT: out1->03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N45 [JOG 控制] 
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.末端变距电机_HMI.i_JOG_ON | OUT: out->37.in
+  37 PBox | IN: in<-36.out bit<-03_00_Public_DB.Plus[29] | OUT: out->38.in out->39.in out->40.in
+  38 RCoil | IN: in<-37.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.Auto_Mode_ON | OUT: 
+  39 RCoil | IN: in<-37.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.MDI_Mode_ON | OUT: 
+  40 SCoil | IN: in<-37.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.JOG_Mode_ON | OUT: 
+  41 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.JOG_Mode_ON | OUT: out->42.in
+  42 Contact | IN: in<-41.out operand<-03_00_Public_DB.末端变距电机.电机可运行 | OUT: out->43.in out->46.in out->49.en
+  43 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.末端变距电机_HMI.i_JOG+ | OUT: out->44.in out->45.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.JOG+ | OUT: 
+  45 RCoil | IN: in<-43.out operand<-108_Fx_HMI_DB.末端变距电机_HMI.i_JOG- | OUT: 
+  46 Contact | IN: in<-42.out operand<-108_Fx_HMI_DB.末端变距电机_HMI.i_JOG- | OUT: out->47.in out->48.in
+  47 Coil | IN: in<-46.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.JOG- | OUT: 
+  48 RCoil | IN: in<-46.out operand<-108_Fx_HMI_DB.末端变距电机_HMI.i_JOG+ | OUT: 
+  49 Move | IN: en<-42.out in<-108_Fx_HMI_DB.末端变距电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N46 [MDI 控制] 
+  35 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.末端变距电机_HMI.i_MDI_ON | OUT: out->36.in
+  36 PBox | IN: in<-35.out bit<-03_00_Public_DB.Plus[30] | OUT: out->37.in out->38.in out->39.in
+  37 RCoil | IN: in<-36.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.Auto_Mode_ON | OUT: 
+  38 SCoil | IN: in<-36.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.MDI_Mode_ON | OUT: 
+  39 RCoil | IN: in<-36.out operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.JOG_Mode_ON | OUT: 
+  40 Contact | IN: in<-RAIL operand<-03_00_Public_DB.末端变距电机.电机_INF.IN.MDI_Mode_ON | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-03_00_Public_DB.末端变距电机.电机可运行 | OUT: out->42.in out->45.en out->46.en
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.末端变距电机_HMI.i_MDI_START | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-03_00_Public_DB.Plus[31] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.末端变距电机.MDI_START | OUT: 
+  45 Move | IN: en<-41.out in<-108_Fx_HMI_DB.末端变距电机_HMI.i_MDI_Pos_mm | OUT: out1->03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_MdiPos_mm
+  46 Move | IN: en<-41.out in<-108_Fx_HMI_DB.末端变距电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N47 [CALL 末端变距电机] 
+  45 CALL FB 03_00_2_V90_INF inst=03_30_末端变距电机_DB | IN: en<-RAIL Enable_Axis<-03_00_Public_DB.末端变距电机.电机_INF.IN.Enable_Axis Safety_OK<-03_00_Public_DB.末端变距电机.电机_INF.IN.Safety_OK Axis_Reset<-03_00_Public_DB.末端变距电机.电机_INF.IN.Axis_Reset HWIDSTW<-?GlobalConstant HWIDZSW<-?GlobalConstant Auto_Mode_ON<-03_00_Public_DB.末端变距电机.电机_INF.IN.Auto_Mode_ON MDI_Mode_ON<-03_00_Public_DB.末端变距电机.电机_INF.IN.MDI_Mode_ON JOG_Mode_ON<-03_00_Public_DB.末端变距电机.电机_INF.IN.JOG_Mode_ON REF_Mode_ON<-OPEN JOG+<-03_00_Public_DB.末端变距电机.电机_INF.IN.JOG+ JOG-<-03_00_Public_DB.末端变距电机.电机_INF.IN.JOG- SINA_i_STOP<-03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_STOP SINA_i_Start_Pi<-03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_Start_Pi SINA_i_MdiPos_mm<-03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_MdiPos_mm SINA_i_AutoPos_mm<-03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_AutoPos_mm SINA_i_Vel_1kLU_1min<-03_00_Public_DB.末端变距电机.电机_INF.IN.SINA_i_Vel_1kLU_1min LU_TO_1mm_OR_0_1度_Real<-03_00_Public_DB.末端变距电机.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real | OUT: SINA_o_Enabled->03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_Enabled SINA_o_ActVel_1kLU_1min->03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_ActVel_1kLU_1min SINA_o_ActPos_mm_OR_0_1度->03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 SINA_o_POS_Done->03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_POS_Done SINA_o_Ref_Done->03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_Ref_Done SINA_o_Error->03_00_Public_DB.末端变距电机.电机_INF.OUT.SINA_o_Error
+  47 Move | IN: en<-RAIL in<-500.0 | OUT: out1->03_00_Public_DB.末端变距电机.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real
+
+--- N48 [==========================相机模组_X轴==========================] 
+
+--- N49 [AUTO_模组X轴POS to 电机] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Auto_Mode_ON | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-03_00_Public_DB.相机模组_X轴.Auto_Pos_mm | OUT: out1->03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_AutoPos_mm
+
+--- N50 [判断电机是否需要运动+电机定位状态判断] 电机定位状态标识;
+2:需要定位运动
+5:电机完成定位
+6;电机完成交互
+
+
+
+  48 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Auto_Mode_ON | OUT: out->49.en out->51.pre out->55.pre out->60.pre
+  49 Sub | IN: en<-48.out in1<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_AutoPos_mm in2<-03_00_Public_DB.相机模组_X轴.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 | OUT: eno->50.en out->03_00_Public_DB.相机模组_X轴.Auto_Pos_Check_mm
+  50 Abs SrcType=DInt | IN: en<-49.eno in<-03_00_Public_DB.相机模组_X轴.Auto_Pos_Check_mm | OUT: out->03_00_Public_DB.相机模组_X轴.Auto_Pos_Check_mm
+  51 Gt SrcType=DInt | IN: pre<-48.out in1<-03_00_Public_DB.相机模组_X轴.Auto_Pos_Check_mm in2<-2 | OUT: out->52.en out->53.en out->54.in
+  52 Move | IN: en<-51.out in<-2 | OUT: out1->03_00_Public_DB.相机模组_X轴.Auto_电机定位状态
+  53 Move | IN: en<-51.out in<-200 | OUT: out1->01_00_AutoRun_Public_DB.相机模组.X位置编号反馈
+  54 RCoil | IN: in<-51.out operand<-03_00_Public_DB.相机模组_X轴.交互标识 | OUT: 
+  55 Lt SrcType=Int | IN: pre<-48.out in1<-03_00_Public_DB.相机模组_X轴.Auto_电机定位状态 in2<-5 | OUT: out->56.in
+  56 Contact | IN: in<-55.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.OUT.SINA_o_POS_Done | OUT: out->57.pre
+  57 Le SrcType=DInt | IN: pre<-56.out in1<-03_00_Public_DB.相机模组_X轴.Auto_Pos_Check_mm in2<-2 | OUT: out->58.en
+  58 Move | IN: en<-57.out in<-01_00_AutoRun_Public_DB.相机模组.X目标编号 | OUT: eno->59.en out1->01_00_AutoRun_Public_DB.相机模组.X位置编号反馈
+  59 Move | IN: en<-58.eno in<-5 | OUT: out1->03_00_Public_DB.相机模组_X轴.Auto_电机定位状态
+  60 Eq SrcType=Int | IN: pre<-48.out in1<-03_00_Public_DB.相机模组_X轴.Auto_电机定位状态 in2<-5 | OUT: out->61.in
+  61 Contact NEG | IN: in<-60.out operand<-03_00_Public_DB.相机模组_X轴.交互标识 | OUT: out->62.en
+  62 Move | IN: en<-61.out in<-0 | OUT: out1->03_00_Public_DB.相机模组_X轴.Auto_电机定位状态
+
+--- N51 [start 信号] 
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_X轴.MDI_START | OUT: out->28.in1
+  26 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_X轴.AUTO_START | OUT: out->28.in2
+  27 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_X轴.AUTO_START_持续脉冲 | OUT: out->28.in3
+  28 O | IN: in1<-25.out in2<-26.out in3<-27.out | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_Start_Pi | OUT: 
+
+--- N52 [stop 信号] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_X轴.Run_Stop_安全条件 | OUT: out->26.in1
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_X轴.Run_Stop_操作 | OUT: out->26.in2
+  26 O | IN: in1<-24.out in2<-25.out | OUT: out->27.in
+  27 Coil | IN: in<-26.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_STOP | OUT: 
+
+--- N53 [AUTO 控制] 
+  46 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.模组X轴电机_HMI.i_Auto_ON | OUT: out->47.in
+  47 PBox | IN: in<-46.out bit<-03_00_Public_DB.Plus[13] | OUT: out->50.in1
+  48 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.移栽开始_HMI | OUT: out->49.in
+  49 PBox | IN: in<-48.out bit<-03_00_Public_DB.Plus[45] | OUT: out->50.in2
+  50 O | IN: in1<-47.out in2<-49.out | OUT: out->51.in out->52.in out->53.in
+  51 SCoil | IN: in<-50.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Auto_Mode_ON | OUT: 
+  52 RCoil | IN: in<-50.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.MDI_Mode_ON | OUT: 
+  53 RCoil | IN: in<-50.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.JOG_Mode_ON | OUT: 
+  54 Ne SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-0 | OUT: out->55.in
+  55 Contact | IN: in<-54.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Auto_Mode_ON | OUT: out->56.in
+  56 Contact | IN: in<-55.out operand<-03_00_Public_DB.相机模组_X轴.电机可运行 | OUT: out->57.pre out->64.in out->68.en
+  57 Eq SrcType=Int | IN: pre<-56.out in1<-03_00_Public_DB.相机模组_X轴.Auto_电机定位状态 in2<-2 | OUT: out->58.in out->60.IN
+  58 PBox | IN: in<-57.out bit<-03_00_Public_DB.Plus[25] | OUT: out->59.in
+  59 Coil | IN: in<-58.out operand<-03_00_Public_DB.相机模组_X轴.AUTO_START | OUT: 
+  60 TON inst=03_00_Public_DB.Timer[6] | IN: IN<-57.out PT<-T#3S | OUT: Q->62.pre ET->OPEN
+  62 Eq SrcType=DInt | IN: pre<-60.Q in1<-03_00_Public_DB.相机模组_X轴.电机_INF.OUT.SINA_o_ActVel_1kLU_1min in2<-0 | OUT: out->63.in
+  63 Coil | IN: in<-62.out operand<-03_00_Public_DB.相机模组_X轴.AUTO_START_HOLD | OUT: 
+  64 Contact | IN: in<-56.out operand<-03_00_Public_DB.相机模组_X轴.AUTO_START_HOLD | OUT: out->65.in
+  65 Contact | IN: in<-64.out operand<-Clock_1Hz | OUT: out->66.in
+  66 PBox | IN: in<-65.out bit<-03_00_Public_DB.Plus[32] | OUT: out->67.in
+  67 Coil | IN: in<-66.out operand<-03_00_Public_DB.相机模组_X轴.AUTO_START_持续脉冲 | OUT: 
+  68 Move | IN: en<-56.out in<-108_Fx_HMI_DB.模组X轴电机_HMI.i_Auto_Vel_kLU_min | OUT: out1->03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N54 [JOG 控制] 
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.模组X轴电机_HMI.i_JOG_ON | OUT: out->39.in
+  39 PBox | IN: in<-38.out bit<-03_00_Public_DB.Plus[33] | OUT: out->42.in1
+  40 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->41.in
+  41 PBox | IN: in<-40.out bit<-03_00_Public_DB.Plus[42] | OUT: out->42.in2
+  42 O | IN: in1<-39.out in2<-41.out | OUT: out->43.in out->44.in out->45.in
+  43 RCoil | IN: in<-42.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Auto_Mode_ON | OUT: 
+  44 RCoil | IN: in<-42.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.MDI_Mode_ON | OUT: 
+  45 SCoil | IN: in<-42.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.JOG_Mode_ON | OUT: 
+  46 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.JOG_Mode_ON | OUT: out->47.in
+  47 Contact | IN: in<-46.out operand<-03_00_Public_DB.相机模组_X轴.电机可运行 | OUT: out->48.in out->51.in out->54.en
+  48 Contact | IN: in<-47.out operand<-108_Fx_HMI_DB.模组X轴电机_HMI.i_JOG+ | OUT: out->49.in out->50.in
+  49 Coil | IN: in<-48.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.JOG+ | OUT: 
+  50 RCoil | IN: in<-48.out operand<-108_Fx_HMI_DB.模组X轴电机_HMI.i_JOG- | OUT: 
+  51 Contact | IN: in<-47.out operand<-108_Fx_HMI_DB.模组X轴电机_HMI.i_JOG- | OUT: out->52.in out->53.in
+  52 Coil | IN: in<-51.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.JOG- | OUT: 
+  53 RCoil | IN: in<-51.out operand<-108_Fx_HMI_DB.模组X轴电机_HMI.i_JOG+ | OUT: 
+  54 Move | IN: en<-47.out in<-108_Fx_HMI_DB.模组X轴电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N55 [MDI 控制] 
+  35 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.模组X轴电机_HMI.i_MDI_ON | OUT: out->36.in
+  36 PBox | IN: in<-35.out bit<-03_00_Public_DB.Plus[34] | OUT: out->37.in out->38.in out->39.in
+  37 RCoil | IN: in<-36.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Auto_Mode_ON | OUT: 
+  38 SCoil | IN: in<-36.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.MDI_Mode_ON | OUT: 
+  39 RCoil | IN: in<-36.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.JOG_Mode_ON | OUT: 
+  40 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.MDI_Mode_ON | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-03_00_Public_DB.相机模组_X轴.电机可运行 | OUT: out->42.in out->45.en out->46.en
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.模组X轴电机_HMI.i_MDI_START | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-03_00_Public_DB.Plus[35] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.相机模组_X轴.MDI_START | OUT: 
+  45 Move | IN: en<-41.out in<-108_Fx_HMI_DB.模组X轴电机_HMI.i_MDI_Pos_mm | OUT: out1->03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_MdiPos_mm
+  46 Move | IN: en<-41.out in<-108_Fx_HMI_DB.模组X轴电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N56 [CALL 模组X轴电机] 
+  45 CALL FB 03_00_2_V90_INF inst=03_42_模组X电机_DB | IN: en<-RAIL Enable_Axis<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Enable_Axis Safety_OK<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Safety_OK Axis_Reset<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Axis_Reset HWIDSTW<-?GlobalConstant HWIDZSW<-?GlobalConstant Auto_Mode_ON<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Auto_Mode_ON MDI_Mode_ON<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.MDI_Mode_ON JOG_Mode_ON<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.JOG_Mode_ON REF_Mode_ON<-OPEN JOG+<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.JOG+ JOG-<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.JOG- SINA_i_STOP<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_STOP SINA_i_Start_Pi<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_Start_Pi SINA_i_MdiPos_mm<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_MdiPos_mm SINA_i_AutoPos_mm<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_AutoPos_mm SINA_i_Vel_1kLU_1min<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.SINA_i_Vel_1kLU_1min LU_TO_1mm_OR_0_1度_Real<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real | OUT: SINA_o_Enabled->03_00_Public_DB.相机模组_X轴.电机_INF.OUT.SINA_o_Enabled SINA_o_ActVel_1kLU_1min->03_00_Public_DB.相机模组_X轴.电机_INF.OUT.SINA_o_ActVel_1kLU_1min SINA_o_ActPos_mm_OR_0_1度->03_00_Public_DB.相机模组_X轴.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 SINA_o_POS_Done->03_00_Public_DB.相机模组_X轴.电机_INF.OUT.SINA_o_POS_Done SINA_o_Ref_Done->03_00_Public_DB.相机模组_X轴.电机_INF.OUT.SINA_o_Ref_Done SINA_o_Error->03_00_Public_DB.相机模组_X轴.电机_INF.OUT.SINA_o_Error
+  47 Move | IN: en<-RAIL in<-500.0 | OUT: out1->03_00_Public_DB.相机模组_X轴.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real
+
+--- N57 [==========================相机模组_Y轴==========================] 
+
+--- N58 [AUTO_模组X轴POS to 电机] 
+  24 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Auto_Mode_ON | OUT: out->25.en
+  25 Move | IN: en<-24.out in<-03_00_Public_DB.相机模组_Y轴.Auto_Pos_mm | OUT: out1->03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_AutoPos_mm
+
+--- N59 [判断电机是否需要运动+电机定位状态判断] 电机定位状态标识;
+2:需要定位运动
+5:电机完成定位
+6;电机完成交互
+
+
+
+  48 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Auto_Mode_ON | OUT: out->49.en out->51.pre out->55.pre out->60.pre
+  49 Sub | IN: en<-48.out in1<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_AutoPos_mm in2<-03_00_Public_DB.相机模组_Y轴.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 | OUT: eno->50.en out->03_00_Public_DB.相机模组_Y轴.Auto_Pos_Check_mm
+  50 Abs SrcType=DInt | IN: en<-49.eno in<-03_00_Public_DB.相机模组_Y轴.Auto_Pos_Check_mm | OUT: out->03_00_Public_DB.相机模组_Y轴.Auto_Pos_Check_mm
+  51 Gt SrcType=DInt | IN: pre<-48.out in1<-03_00_Public_DB.相机模组_Y轴.Auto_Pos_Check_mm in2<-2 | OUT: out->52.en out->53.en out->54.in
+  52 Move | IN: en<-51.out in<-2 | OUT: out1->03_00_Public_DB.相机模组_Y轴.Auto_电机定位状态
+  53 Move | IN: en<-51.out in<-200 | OUT: out1->01_00_AutoRun_Public_DB.相机模组.Y位置编号反馈
+  54 RCoil | IN: in<-51.out operand<-03_00_Public_DB.相机模组_Y轴.交互标识 | OUT: 
+  55 Lt SrcType=Int | IN: pre<-48.out in1<-03_00_Public_DB.相机模组_Y轴.Auto_电机定位状态 in2<-5 | OUT: out->56.in
+  56 Contact | IN: in<-55.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.OUT.SINA_o_POS_Done | OUT: out->57.pre
+  57 Le SrcType=DInt | IN: pre<-56.out in1<-03_00_Public_DB.相机模组_Y轴.Auto_Pos_Check_mm in2<-2 | OUT: out->58.en
+  58 Move | IN: en<-57.out in<-01_00_AutoRun_Public_DB.相机模组.Y目标编号 | OUT: eno->59.en out1->01_00_AutoRun_Public_DB.相机模组.Y位置编号反馈
+  59 Move | IN: en<-58.eno in<-5 | OUT: out1->03_00_Public_DB.相机模组_Y轴.Auto_电机定位状态
+  60 Eq SrcType=Int | IN: pre<-48.out in1<-03_00_Public_DB.相机模组_Y轴.Auto_电机定位状态 in2<-5 | OUT: out->61.in
+  61 Contact NEG | IN: in<-60.out operand<-03_00_Public_DB.相机模组_Y轴.交互标识 | OUT: out->62.en
+  62 Move | IN: en<-61.out in<-0 | OUT: out1->03_00_Public_DB.相机模组_Y轴.Auto_电机定位状态
+
+--- N60 [start 信号] 
+  25 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_Y轴.MDI_START | OUT: out->28.in1
+  26 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_Y轴.AUTO_START | OUT: out->28.in2
+  27 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_Y轴.AUTO_START_持续脉冲 | OUT: out->28.in3
+  28 O | IN: in1<-25.out in2<-26.out in3<-27.out | OUT: out->29.in
+  29 Coil | IN: in<-28.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_Start_Pi | OUT: 
+
+--- N61 [AUTO 控制] 
+  46 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_Auto_ON | OUT: out->47.in
+  47 PBox | IN: in<-46.out bit<-03_00_Public_DB.Plus[36] | OUT: out->50.in1
+  48 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.移栽开始_HMI | OUT: out->49.in
+  49 PBox | IN: in<-48.out bit<-03_00_Public_DB.Plus[46] | OUT: out->50.in2
+  50 O | IN: in1<-47.out in2<-49.out | OUT: out->51.in out->52.in out->53.in
+  51 SCoil | IN: in<-50.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Auto_Mode_ON | OUT: 
+  52 RCoil | IN: in<-50.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.MDI_Mode_ON | OUT: 
+  53 RCoil | IN: in<-50.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.JOG_Mode_ON | OUT: 
+  54 Ne SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-0 | OUT: out->55.in
+  55 Contact | IN: in<-54.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Auto_Mode_ON | OUT: out->56.in
+  56 Contact | IN: in<-55.out operand<-03_00_Public_DB.相机模组_Y轴.电机可运行 | OUT: out->57.pre out->64.in out->68.en
+  57 Eq SrcType=Int | IN: pre<-56.out in1<-03_00_Public_DB.相机模组_Y轴.Auto_电机定位状态 in2<-2 | OUT: out->58.in out->60.IN
+  58 PBox | IN: in<-57.out bit<-03_00_Public_DB.Plus[37] | OUT: out->59.in
+  59 Coil | IN: in<-58.out operand<-03_00_Public_DB.相机模组_Y轴.AUTO_START | OUT: 
+  60 TON inst=03_00_Public_DB.Timer[7] | IN: IN<-57.out PT<-T#3S | OUT: Q->62.pre ET->OPEN
+  62 Eq SrcType=DInt | IN: pre<-60.Q in1<-03_00_Public_DB.相机模组_Y轴.电机_INF.OUT.SINA_o_ActVel_1kLU_1min in2<-0 | OUT: out->63.in
+  63 Coil | IN: in<-62.out operand<-03_00_Public_DB.相机模组_Y轴.AUTO_START_HOLD | OUT: 
+  64 Contact | IN: in<-56.out operand<-03_00_Public_DB.相机模组_Y轴.AUTO_START_HOLD | OUT: out->65.in
+  65 Contact | IN: in<-64.out operand<-Clock_1Hz | OUT: out->66.in
+  66 PBox | IN: in<-65.out bit<-03_00_Public_DB.Plus[38] | OUT: out->67.in
+  67 Coil | IN: in<-66.out operand<-03_00_Public_DB.相机模组_Y轴.AUTO_START_持续脉冲 | OUT: 
+  68 Move | IN: en<-56.out in<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_Auto_Vel_kLU_min | OUT: out1->03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N62 [JOG 控制] 
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_JOG_ON | OUT: out->39.in
+  39 PBox | IN: in<-38.out bit<-03_00_Public_DB.Plus[39] | OUT: out->42.in1
+  40 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->41.in
+  41 PBox | IN: in<-40.out bit<-03_00_Public_DB.Plus[43] | OUT: out->42.in2
+  42 O | IN: in1<-39.out in2<-41.out | OUT: out->43.in out->44.in out->45.in
+  43 RCoil | IN: in<-42.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Auto_Mode_ON | OUT: 
+  44 RCoil | IN: in<-42.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.MDI_Mode_ON | OUT: 
+  45 SCoil | IN: in<-42.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.JOG_Mode_ON | OUT: 
+  46 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.JOG_Mode_ON | OUT: out->47.in
+  47 Contact | IN: in<-46.out operand<-03_00_Public_DB.相机模组_Y轴.电机可运行 | OUT: out->48.in out->51.in out->54.en
+  48 Contact | IN: in<-47.out operand<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_JOG+ | OUT: out->49.in out->50.in
+  49 Coil | IN: in<-48.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.JOG+ | OUT: 
+  50 RCoil | IN: in<-48.out operand<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_JOG- | OUT: 
+  51 Contact | IN: in<-47.out operand<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_JOG- | OUT: out->52.in out->53.in
+  52 Coil | IN: in<-51.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.JOG- | OUT: 
+  53 RCoil | IN: in<-51.out operand<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_JOG+ | OUT: 
+  54 Move | IN: en<-47.out in<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N63 [MDI 控制] 
+  35 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_MDI_ON | OUT: out->36.in
+  36 PBox | IN: in<-35.out bit<-03_00_Public_DB.Plus[40] | OUT: out->37.in out->38.in out->39.in
+  37 RCoil | IN: in<-36.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Auto_Mode_ON | OUT: 
+  38 SCoil | IN: in<-36.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.MDI_Mode_ON | OUT: 
+  39 RCoil | IN: in<-36.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.JOG_Mode_ON | OUT: 
+  40 Contact | IN: in<-RAIL operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.MDI_Mode_ON | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-03_00_Public_DB.相机模组_Y轴.电机可运行 | OUT: out->42.in out->45.en out->46.en
+  42 Contact | IN: in<-41.out operand<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_MDI_START | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-03_00_Public_DB.Plus[41] | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-03_00_Public_DB.相机模组_Y轴.MDI_START | OUT: 
+  45 Move | IN: en<-41.out in<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_MDI_Pos_mm | OUT: out1->03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_MdiPos_mm
+  46 Move | IN: en<-41.out in<-108_Fx_HMI_DB.模组Y轴电机_HMI.i_MDI_JOG_Vel_kLU_min | OUT: out1->03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_Vel_1kLU_1min
+
+--- N64 [CALL 模组Y轴电机] 
+  45 CALL FB 03_00_2_V90_INF inst=03_43_模组Y电机_DB | IN: en<-RAIL Enable_Axis<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Enable_Axis Safety_OK<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Safety_OK Axis_Reset<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Axis_Reset HWIDSTW<-?GlobalConstant HWIDZSW<-?GlobalConstant Auto_Mode_ON<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Auto_Mode_ON MDI_Mode_ON<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.MDI_Mode_ON JOG_Mode_ON<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.JOG_Mode_ON REF_Mode_ON<-OPEN JOG+<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.JOG+ JOG-<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.JOG- SINA_i_STOP<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_STOP SINA_i_Start_Pi<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_Start_Pi SINA_i_MdiPos_mm<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_MdiPos_mm SINA_i_AutoPos_mm<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_AutoPos_mm SINA_i_Vel_1kLU_1min<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.SINA_i_Vel_1kLU_1min LU_TO_1mm_OR_0_1度_Real<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real | OUT: SINA_o_Enabled->03_00_Public_DB.相机模组_Y轴.电机_INF.OUT.SINA_o_Enabled SINA_o_ActVel_1kLU_1min->03_00_Public_DB.相机模组_Y轴.电机_INF.OUT.SINA_o_ActVel_1kLU_1min SINA_o_ActPos_mm_OR_0_1度->03_00_Public_DB.相机模组_Y轴.电机_INF.OUT.SINA_o_ActPos_mm_OR_0_1度 SINA_o_POS_Done->03_00_Public_DB.相机模组_Y轴.电机_INF.OUT.SINA_o_POS_Done SINA_o_Ref_Done->03_00_Public_DB.相机模组_Y轴.电机_INF.OUT.SINA_o_Ref_Done SINA_o_Error->03_00_Public_DB.相机模组_Y轴.电机_INF.OUT.SINA_o_Error
+  47 Move | IN: en<-RAIL in<-500.0 | OUT: out1->03_00_Public_DB.相机模组_Y轴.电机_INF.IN.LU_TO_1mm_OR_0_1度_Real
+
+--- N65 [] 
+
+--- N66 [] 
+
+--- N67 [] 
+
+--- N68 [] 
+
+--- N69 [] 
+
+--- N70 [] 
+
+--- N71 [] 
+
+########## FILE: 03_11_供苗输送电机_DB__InstanceDB_1311.xml ##########
+BLOCK 03_11_供苗输送电机_DB [1311] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 03_12_供苗线提升电机_DB__InstanceDB_1312.xml ##########
+BLOCK 03_12_供苗线提升电机_DB [1312] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 03_13_供苗线阻挡电机_DB__InstanceDB_1313.xml ##########
+BLOCK 03_13_供苗线阻挡电机_DB [1313] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 03_21_栽苗输送电机_DB__InstanceDB_1321.xml ##########
+BLOCK 03_21_栽苗输送电机_DB [1321] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 03_22_栽苗线提升电机_DB__InstanceDB_1322.xml ##########
+BLOCK 03_22_栽苗线提升电机_DB [1322] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 03_30_末端变距电机_DB__InstanceDB_1330.xml ##########
+BLOCK 03_30_末端变距电机_DB [1330] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 03_41_识别进料输送电机_DB__InstanceDB_1341.xml ##########
+BLOCK 03_41_识别进料输送电机_DB [1341] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 03_42_模组X电机_DB__InstanceDB_1342.xml ##########
+BLOCK 03_42_模组X电机_DB [1342] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 03_43_模组Y电机_DB__InstanceDB_1343.xml ##########
+BLOCK 03_43_模组Y电机_DB [1343] SW.Blocks.InstanceDB lang=DB
+  [Input] Enable_Axis : Bool; Safety_OK : Bool; Axis_Reset : Bool; HWIDSTW : HW_IO; HWIDZSW : HW_IO; Auto_Mode_ON : Bool; MDI_Mode_ON : Bool; JOG_Mode_ON : Bool; REF_Mode_ON : Bool; JOG+ : Bool; JOG- : Bool; SINA_i_STOP : Bool; SINA_i_Start_Pi : Bool; SINA_i_MdiPos_mm : DInt; SINA_i_AutoPos_mm : DInt; SINA_i_Vel_1kLU_1min : DInt; LU_TO_1mm_OR_0_1度_Real : Real
+  [Output] SINA_o_Enabled : Bool; SINA_o_ActVel_1kLU_1min : DInt; SINA_o_ActPos_mm_OR_0_1度 : DInt; SINA_o_POS_Done : Bool; SINA_o_Ref_Done : Bool; SINA_o_Error : Bool
+  [Static] SINA_POS_Instance : "03_00_1_SINA_POS"; ServoControl : Struct; IEC_Counter : Array[0..3] of IEC_COUNTER; Plus : Array[0..31] of Bool; Timer : Array[0..15] of IEC_TIMER; 脉冲计数_10ms : Array[0..7] of Int
+
+########## FILE: 05_00_Public_DB__GlobalDB_2500.xml ##########
+BLOCK 05_00_Public_DB [2500] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER; IEC_Counter : Array[0..7] of IEC_COUNTER; 夹爪伸出_Auto_i : Array[0..10] of Bool; 夹爪顶压_Auto_i : Array[0..10] of Bool; 夹爪HomePos_OK : Array[0..10] of Bool; 夹爪WorkPos_OK : Array[0..10] of Bool; 供苗线阻挡_Open : Struct; 栽苗线阻挡_Open : Struct; 吹气清理_ON : Struct
+
+########## FILE: 05_00_Valve_Control__FC_1500.xml ##########
+BLOCK 05_00_Valve_Control [1500] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [] 
+
+--- N2 [供苗线入口阻挡] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.入口位_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.入口位_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.入口位 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.入口位 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_31_供苗线入口阻挡_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q4.4_供苗线入口阻挡 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N3 [供苗线识别固定] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.识别固定_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.识别固定_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.识别固定 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.识别固定 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_32_供苗线识别固定_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q5.4_供苗线识别位固定 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N4 [供苗线识别阻挡] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.识别位_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.识别位_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.识别位 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.识别位 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_33_供苗线识别阻挡_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q4.5_供苗线识别阻挡 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N5 [供苗线缓存阻挡] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.缓存位_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.缓存位_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.缓存位 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.缓存位 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_34_供苗线缓存阻挡_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q4.6_供苗线缓存阻挡 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N6 [供苗线取苗固定] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.取苗固定_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.取苗固定_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.取苗固定 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.取苗固定 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_35_供苗线取苗固定_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q5.5_供苗线取苗位固定 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N7 [供苗线取苗出口阻挡] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.取苗位_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.取苗位_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.取苗位 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.供苗线阻挡Open_HMI.取苗位 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_36_供苗线取苗阻挡_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q4.7_供苗线取苗出口阻挡 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N8 [=============================================================================] 
+
+--- N9 [栽苗线入口阻挡] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.入口位_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.入口位_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.入口位 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.入口位 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_41_栽苗线入口阻挡_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q5.0_栽苗线入口阻挡 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N10 [栽苗线识别固定] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.识别固定_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.识别固定_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.识别固定 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.识别固定 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_42_栽苗线识别固定_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q5.6_栽苗线识别位固定 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N11 [栽苗线识别阻挡] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.识别位_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.识别位_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.识别位 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.识别位 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_43_栽苗线识别阻挡_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q5.1_栽苗线识别阻挡 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N12 [栽苗线缓存阻挡] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.缓存位_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.缓存位_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.缓存位 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.缓存位 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_44_栽苗线缓存阻挡_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q5.2_栽苗线缓存阻挡 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N13 [栽苗线栽苗固定] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.栽苗固定_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.栽苗固定_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.栽苗固定 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.栽苗固定 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_45_栽苗线栽苗固定_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q5.7_栽苗线栽苗位固定 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N14 [栽苗线栽苗出口阻挡] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.栽苗位_Auto_i | OUT: out->43.Auto_Home_i
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.栽苗位_Auto_i | OUT: out->43.Auto_Work_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.栽苗位 | OUT: out->43.HMI_Home_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.栽苗线阻挡Open_HMI.栽苗位 | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_46_栽苗线栽苗阻挡_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-2 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q5.3_栽苗线栽苗出口阻挡 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N15 [============================================================================] 
+
+--- N16 [供苗线吹气清理] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.吹气清理_ON.供苗线 | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.吹气清理_ON.供苗线 | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.吹气清理HMI.供苗线手动ON | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.吹气清理HMI.供苗线手动ON | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_50_供苗线吹气清理_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q0.4_供苗线吹气 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N17 [栽苗线吹气清理] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.吹气清理_ON.栽苗线 | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.吹气清理_ON.栽苗线 | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.吹气清理HMI.栽苗线手动ON | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.吹气清理HMI.栽苗线手动ON | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_51_栽苗线吹气清理_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q0.5_栽苗线吹气 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N18 [========================================================================] 
+
+--- N19 [夹爪1  伸出] 
+  39 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.ManuMode
+  40 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.AutoMode
+  41 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[1] | OUT: out->45.Auto_Home_i
+  42 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[1] | OUT: out->45.Auto_Work_i
+  43 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[1] | OUT: out->45.HMI_Home_i
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[1] | OUT: out->45.HMI_Work_i
+  45 CALL FB 05_01_Valve_Function_V1 inst=05_11_夹爪01_DB | IN: en<-RAIL ManuMode<-39.out AutoMode<-40.out Auto_Home_i<-41.out Auto_Work_i<-42.out HMI_Home_i<-43.out HMI_Work_i<-44.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q2.1_夹爪02_伸出 Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[1] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[1] Alarm->OPEN
+
+--- N20 [夹爪2  伸出] 
+  39 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.ManuMode
+  40 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.AutoMode
+  41 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[2] | OUT: out->45.Auto_Home_i
+  42 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[2] | OUT: out->45.Auto_Work_i
+  43 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[2] | OUT: out->45.HMI_Home_i
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[2] | OUT: out->45.HMI_Work_i
+  45 CALL FB 05_01_Valve_Function_V1 inst=05_12_夹爪02_DB | IN: en<-RAIL ManuMode<-39.out AutoMode<-40.out Auto_Home_i<-41.out Auto_Work_i<-42.out HMI_Home_i<-43.out HMI_Work_i<-44.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q2.2_夹爪03_伸出 Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[2] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[2] Alarm->OPEN
+
+--- N21 [夹爪3  伸出] 
+  39 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.ManuMode
+  40 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.AutoMode
+  41 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[3] | OUT: out->45.Auto_Home_i
+  42 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[3] | OUT: out->45.Auto_Work_i
+  43 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[3] | OUT: out->45.HMI_Home_i
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[3] | OUT: out->45.HMI_Work_i
+  45 CALL FB 05_01_Valve_Function_V1 inst=05_13_夹爪03_DB | IN: en<-RAIL ManuMode<-39.out AutoMode<-40.out Auto_Home_i<-41.out Auto_Work_i<-42.out HMI_Home_i<-43.out HMI_Work_i<-44.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q2.3_夹爪04_伸出 Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[3] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[3] Alarm->OPEN
+
+--- N22 [夹爪4  伸出] 
+  39 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.ManuMode
+  40 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.AutoMode
+  41 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[4] | OUT: out->45.Auto_Home_i
+  42 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[4] | OUT: out->45.Auto_Work_i
+  43 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[4] | OUT: out->45.HMI_Home_i
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[4] | OUT: out->45.HMI_Work_i
+  45 CALL FB 05_01_Valve_Function_V1 inst=05_14_夹爪04_DB | IN: en<-RAIL ManuMode<-39.out AutoMode<-40.out Auto_Home_i<-41.out Auto_Work_i<-42.out HMI_Home_i<-43.out HMI_Work_i<-44.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q2.4_夹爪05_伸出 Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[4] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[4] Alarm->OPEN
+
+--- N23 [夹爪5  伸出] 
+  39 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.ManuMode
+  40 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.AutoMode
+  41 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[5] | OUT: out->45.Auto_Home_i
+  42 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[5] | OUT: out->45.Auto_Work_i
+  43 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[5] | OUT: out->45.HMI_Home_i
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[5] | OUT: out->45.HMI_Work_i
+  45 CALL FB 05_01_Valve_Function_V1 inst=05_15_夹爪05_DB | IN: en<-RAIL ManuMode<-39.out AutoMode<-40.out Auto_Home_i<-41.out Auto_Work_i<-42.out HMI_Home_i<-43.out HMI_Work_i<-44.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q2.5_夹爪06_伸出 Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[5] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[5] Alarm->OPEN
+
+--- N24 [夹爪6  伸出] 
+  39 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.ManuMode
+  40 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.AutoMode
+  41 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[6] | OUT: out->45.Auto_Home_i
+  42 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[6] | OUT: out->45.Auto_Work_i
+  43 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[6] | OUT: out->45.HMI_Home_i
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[6] | OUT: out->45.HMI_Work_i
+  45 CALL FB 05_01_Valve_Function_V1 inst=05_16_夹爪06_DB | IN: en<-RAIL ManuMode<-39.out AutoMode<-40.out Auto_Home_i<-41.out Auto_Work_i<-42.out HMI_Home_i<-43.out HMI_Work_i<-44.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q2.6_夹爪07_伸出 Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[6] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[6] Alarm->OPEN
+
+--- N25 [夹爪7  伸出] 
+  39 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.ManuMode
+  40 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.AutoMode
+  41 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[7] | OUT: out->45.Auto_Home_i
+  42 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[7] | OUT: out->45.Auto_Work_i
+  43 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[7] | OUT: out->45.HMI_Home_i
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[7] | OUT: out->45.HMI_Work_i
+  45 CALL FB 05_01_Valve_Function_V1 inst=05_17_夹爪07_DB | IN: en<-RAIL ManuMode<-39.out AutoMode<-40.out Auto_Home_i<-41.out Auto_Work_i<-42.out HMI_Home_i<-43.out HMI_Work_i<-44.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q2.7_夹爪08_伸出 Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[7] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[7] Alarm->OPEN
+
+--- N26 [夹爪8  伸出] 
+  39 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.ManuMode
+  40 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->45.AutoMode
+  41 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[8] | OUT: out->45.Auto_Home_i
+  42 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[8] | OUT: out->45.Auto_Work_i
+  43 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[8] | OUT: out->45.HMI_Home_i
+  44 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[8] | OUT: out->45.HMI_Work_i
+  45 CALL FB 05_01_Valve_Function_V1 inst=05_18_夹爪08_DB | IN: en<-RAIL ManuMode<-39.out AutoMode<-40.out Auto_Home_i<-41.out Auto_Work_i<-42.out HMI_Home_i<-43.out HMI_Work_i<-44.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q3.0_夹爪09_伸出 Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[8] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[8] Alarm->OPEN
+
+--- N27 [夹爪9  伸出] 
+  38 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->44.ManuMode
+  39 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->44.AutoMode
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[9] | OUT: out->44.Auto_Home_i
+  41 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[9] | OUT: out->44.Auto_Work_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[9] | OUT: out->44.HMI_Home_i
+  43 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[9] | OUT: out->44.HMI_Work_i
+  44 CALL FB 05_01_Valve_Function_V1 inst=05_19_夹爪09_DB | IN: en<-RAIL ManuMode<-38.out AutoMode<-39.out Auto_Home_i<-40.out Auto_Work_i<-41.out HMI_Home_i<-42.out HMI_Work_i<-43.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->OPEN Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[9] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[9] Alarm->OPEN
+
+--- N28 [夹爪10  伸出] 
+  38 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->44.ManuMode
+  39 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->44.AutoMode
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[10] | OUT: out->44.Auto_Home_i
+  41 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪伸出_Auto_i[10] | OUT: out->44.Auto_Work_i
+  42 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[10] | OUT: out->44.HMI_Home_i
+  43 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_伸出[10] | OUT: out->44.HMI_Work_i
+  44 CALL FB 05_01_Valve_Function_V1 inst=05_20_夹爪10_DB | IN: en<-RAIL ManuMode<-38.out AutoMode<-39.out Auto_Home_i<-40.out Auto_Work_i<-41.out HMI_Home_i<-42.out HMI_Work_i<-43.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->OPEN Home_Pos_OK->05_00_Public_DB.夹爪HomePos_OK[10] Work_Pos_OK->05_00_Public_DB.夹爪WorkPos_OK[10] Alarm->OPEN
+
+--- N29 [夹爪1  顶压] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[1] | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[1] | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[1] | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[1] | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_21_顶压01_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q3.3_夹爪02_顶压 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N30 [夹爪2  顶压] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[2] | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[2] | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[2] | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[2] | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_22_顶压02_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q3.4_夹爪03_顶压 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N31 [夹爪3  顶压] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[3] | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[3] | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[3] | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[3] | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_23_顶压03_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q3.5_夹爪04_顶压 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N32 [夹爪4  顶压] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[4] | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[4] | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[4] | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[4] | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_24_顶压04_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q3.6_夹爪05_顶压 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N33 [夹爪5  顶压] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[5] | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[5] | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[5] | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[5] | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_25_顶压05_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q3.7_夹爪06_顶压 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N34 [夹爪6  顶压] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[6] | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[6] | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[6] | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[6] | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_26_顶压06_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q4.0_夹爪07_顶压 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N35 [夹爪7  顶压] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[7] | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[7] | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[7] | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[7] | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_27_顶压07_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q4.1_夹爪08_顶压 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N36 [夹爪8  顶压] 
+  37 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.ManuMode
+  38 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->43.AutoMode
+  39 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[8] | OUT: out->43.Auto_Home_i
+  40 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[8] | OUT: out->43.Auto_Work_i
+  41 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[8] | OUT: out->43.HMI_Home_i
+  42 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[8] | OUT: out->43.HMI_Work_i
+  43 CALL FB 05_01_Valve_Function_V1 inst=05_28_顶压08_DB | IN: en<-RAIL ManuMode<-37.out AutoMode<-38.out Auto_Home_i<-39.out Auto_Work_i<-40.out HMI_Home_i<-41.out HMI_Work_i<-42.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->102_OUTPUT.Q4.2_夹爪09_顶压 Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N37 [夹爪9  顶压] 
+  36 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->42.ManuMode
+  37 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->42.AutoMode
+  38 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[9] | OUT: out->42.Auto_Home_i
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[9] | OUT: out->42.Auto_Work_i
+  40 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[9] | OUT: out->42.HMI_Home_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[9] | OUT: out->42.HMI_Work_i
+  42 CALL FB 05_01_Valve_Function_V1 inst=05_29_顶压09_DB | IN: en<-RAIL ManuMode<-36.out AutoMode<-37.out Auto_Home_i<-38.out Auto_Work_i<-39.out HMI_Home_i<-40.out HMI_Work_i<-41.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->OPEN Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N38 [夹爪10  顶压] 
+  36 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->42.ManuMode
+  37 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->42.AutoMode
+  38 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[10] | OUT: out->42.Auto_Home_i
+  39 Contact | IN: in<-RAIL operand<-05_00_Public_DB.夹爪顶压_Auto_i[10] | OUT: out->42.Auto_Work_i
+  40 Contact NEG | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[10] | OUT: out->42.HMI_Home_i
+  41 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.夹爪手动.夹爪_顶压[10] | OUT: out->42.HMI_Work_i
+  42 CALL FB 05_01_Valve_Function_V1 inst=05_30_顶压30_DB | IN: en<-RAIL ManuMode<-36.out AutoMode<-37.out Auto_Home_i<-38.out Auto_Work_i<-39.out HMI_Home_i<-40.out HMI_Work_i<-41.out Home_Pos_OK_Delay0.1s<-1 Work_Pos_OK_Delay0.1s<-1 Mounted_Real_Home_SENS<-0 Mounted_Real_Work_SENS<-0 Home_iLockOK_i<-1 Work_iLockOK_i<-1 Reset_Alarm_i<-OPEN Safety_iLockOK_i<-1 Alarm_Delay0.1S<-1 Q_Hold<-1 Home_Pos_i<-OPEN Work_Pos_i<-OPEN | OUT: Home_OutPut->OPEN Work_OutPut->OPEN Home_Pos_OK->OPEN Work_Pos_OK->OPEN Alarm->OPEN
+
+--- N39 [] 
+
+--- N40 [] 
+
+--- N41 [] 
+
+--- N42 [] 
+
+########## FILE: 05_01_Valve_Function_V1__FB_1501.xml ##########
+BLOCK 05_01_Valve_Function_V1 [1501] SW.Blocks.FB lang=LAD
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+--- N1 [初始化] 
+  27 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->28.en
+  28 Move | IN: en<-27.out in<-0 | OUT: out1->HomePos_DelayTimer out2->WorkPos_DelayTimer out3->Not_HomePos_DelayTimer out4->Not_WorkPos_DelayTimer
+
+--- N2 [Home Position] 
+  38 Contact | IN: in<-RAIL operand<-ManuMode | OUT: out->39.in
+  39 Contact | IN: in<-38.out operand<-HMI_Home_i | OUT: out->49.in1
+  40 Contact | IN: in<-RAIL operand<-AutoMode | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-Auto_Home_i | OUT: out->49.in2
+  42 Contact | IN: in<-RAIL operand<-Q_Hold | OUT: out->43.in out->45.in
+  43 Contact | IN: in<-42.out operand<-AutoMode | OUT: out->44.in
+  44 Contact NEG | IN: in<-43.out operand<-Auto_Work_i | OUT: out->47.in1
+  45 Contact | IN: in<-42.out operand<-ManuMode | OUT: out->46.in
+  46 Contact NEG | IN: in<-45.out operand<-HMI_Work_i | OUT: out->47.in2
+  47 O | IN: in1<-44.out in2<-46.out | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-Home_doing | OUT: out->49.in3
+  49 O | IN: in1<-39.out in2<-41.out in3<-48.out | OUT: out->50.in
+  50 Contact | IN: in<-49.out operand<-Safety_iLockOK_i | OUT: out->51.in
+  51 Contact | IN: in<-50.out operand<-Home_iLockOK_i | OUT: out->52.in out->53.in
+  52 Contact NEG | IN: in<-51.out operand<-Home_Pos_OK | OUT: out->54.in1
+  53 Contact | IN: in<-51.out operand<-Q_Hold | OUT: out->54.in2
+  54 O | IN: in1<-52.out in2<-53.out | OUT: out->55.in
+  55 Contact NEG | IN: in<-54.out operand<-Work_doing | OUT: out->56.in out->57.in
+  56 Coil | IN: in<-55.out operand<-Home_OutPut | OUT: 
+  57 Coil | IN: in<-55.out operand<-Home_doing | OUT: 
+
+--- N3 [Work Position] 
+  38 Contact | IN: in<-RAIL operand<-ManuMode | OUT: out->39.in
+  39 Contact | IN: in<-38.out operand<-HMI_Work_i | OUT: out->49.in1
+  40 Contact | IN: in<-RAIL operand<-AutoMode | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-Auto_Work_i | OUT: out->49.in2
+  42 Contact | IN: in<-RAIL operand<-Q_Hold | OUT: out->43.in out->45.in
+  43 Contact | IN: in<-42.out operand<-AutoMode | OUT: out->44.in
+  44 Contact NEG | IN: in<-43.out operand<-Auto_Home_i | OUT: out->47.in1
+  45 Contact | IN: in<-42.out operand<-ManuMode | OUT: out->46.in
+  46 Contact NEG | IN: in<-45.out operand<-HMI_Home_i | OUT: out->47.in2
+  47 O | IN: in1<-44.out in2<-46.out | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-Work_doing | OUT: out->49.in3
+  49 O | IN: in1<-39.out in2<-41.out in3<-48.out | OUT: out->50.in
+  50 Contact | IN: in<-49.out operand<-Safety_iLockOK_i | OUT: out->51.in
+  51 Contact | IN: in<-50.out operand<-Work_iLockOK_i | OUT: out->52.in out->53.in
+  52 Contact NEG | IN: in<-51.out operand<-Work_Pos_OK | OUT: out->54.in1
+  53 Contact | IN: in<-51.out operand<-Q_Hold | OUT: out->54.in2
+  54 O | IN: in1<-52.out in2<-53.out | OUT: out->55.in
+  55 Contact NEG | IN: in<-54.out operand<-Home_doing | OUT: out->56.in out->57.in
+  56 Coil | IN: in<-55.out operand<-Work_OutPut | OUT: 
+  57 Coil | IN: in<-55.out operand<-Work_doing | OUT: 
+
+--- N4 [Home_POS_Check] 
+  35 Contact | IN: in<-RAIL operand<-Mounted_Real_Home_SENS | OUT: out->36.in
+  36 Contact | IN: in<-35.out operand<-Home_Pos_i | OUT: out->39.in1
+  37 Contact NEG | IN: in<-RAIL operand<-Mounted_Real_Home_SENS | OUT: out->38.in
+  38 Contact | IN: in<-37.out operand<-Home_doing | OUT: out->39.in2
+  39 O | IN: in1<-36.out in2<-38.out | OUT: out->40.in out->43.in
+  40 Contact | IN: in<-39.out operand<-Clock_10Hz | OUT: out->41.in
+  41 PBox | IN: in<-40.out bit<-Plus[0] | OUT: out->42.en
+  42 Add | IN: en<-41.out in1<-HomePos_DelayTimer in2<-1 | OUT: out->HomePos_DelayTimer
+  43 Not | IN: in<-39.out | OUT: out->44.en
+  44 Move | IN: en<-43.out in<-0 | OUT: out1->HomePos_DelayTimer
+  45 Ge SrcType=Int | IN: pre<-RAIL in1<-HomePos_DelayTimer in2<-Home_Pos_OK_Delay0.1s | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-Home_Pos_OK | OUT: 
+
+--- N5 [Work_POS_Check] 
+  35 Contact | IN: in<-RAIL operand<-Mounted_Real_Work_SENS | OUT: out->36.in
+  36 Contact | IN: in<-35.out operand<-Work_Pos_i | OUT: out->39.in1
+  37 Contact NEG | IN: in<-RAIL operand<-Mounted_Real_Work_SENS | OUT: out->38.in
+  38 Contact | IN: in<-37.out operand<-Work_doing | OUT: out->39.in2
+  39 O | IN: in1<-36.out in2<-38.out | OUT: out->40.in out->43.in
+  40 Contact | IN: in<-39.out operand<-Clock_10Hz | OUT: out->41.in
+  41 PBox | IN: in<-40.out bit<-Plus[1] | OUT: out->42.en
+  42 Add | IN: en<-41.out in1<-WorkPos_DelayTimer in2<-1 | OUT: out->WorkPos_DelayTimer
+  43 Not | IN: in<-39.out | OUT: out->44.en
+  44 Move | IN: en<-43.out in<-0 | OUT: out1->WorkPos_DelayTimer
+  45 Ge SrcType=Int | IN: pre<-RAIL in1<-WorkPos_DelayTimer in2<-Work_Pos_OK_Delay0.1s | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-Work_Pos_OK | OUT: 
+
+--- N6 [Alarm 延时计算] 
+  46 Contact | IN: in<-RAIL operand<-Home_doing | OUT: out->47.in
+  47 Contact NEG | IN: in<-46.out operand<-Home_Pos_OK | OUT: out->48.in
+  48 Contact | IN: in<-47.out operand<-Clock_10Hz | OUT: out->49.in
+  49 PBox | IN: in<-48.out bit<-Plus[2] | OUT: out->50.en
+  50 Add | IN: en<-49.out in1<-Not_HomePos_DelayTimer in2<-1 | OUT: out->Not_HomePos_DelayTimer
+  51 Contact | IN: in<-RAIL operand<-Work_doing | OUT: out->52.in
+  52 Contact NEG | IN: in<-51.out operand<-Work_Pos_OK | OUT: out->53.in
+  53 Contact | IN: in<-52.out operand<-Clock_10Hz | OUT: out->54.in
+  54 PBox | IN: in<-53.out bit<-Plus[3] | OUT: out->55.en
+  55 Add | IN: en<-54.out in1<-Not_WorkPos_DelayTimer in2<-1 | OUT: out->Not_WorkPos_DelayTimer
+  56 Contact | IN: in<-RAIL operand<-Mounted_Real_Home_SENS | OUT: out->57.in
+  57 Contact | IN: in<-56.out operand<-Mounted_Real_Work_SENS | OUT: out->58.in out->60.in
+  58 Contact | IN: in<-57.out operand<-Home_Pos_i | OUT: out->59.in
+  59 Contact | IN: in<-58.out operand<-Work_Pos_i | OUT: out->62.in1
+  60 Contact NEG | IN: in<-57.out operand<-Home_Pos_i | OUT: out->61.in
+  61 Contact NEG | IN: in<-60.out operand<-Work_Pos_i | OUT: out->62.in2
+  62 O | IN: in1<-59.out in2<-61.out | OUT: out->63.in
+  63 Contact | IN: in<-62.out operand<-Clock_10Hz | OUT: out->64.in
+  64 PBox | IN: in<-63.out bit<-Plus[4] | OUT: out->65.en
+  65 Add | IN: en<-64.out in1<-Sensor_ERR_DeleyTimer in2<-1 | OUT: out->Sensor_ERR_DeleyTimer
+
+--- N7 [Alarm Out] 报警判断延时=默认为报警延时+HOME位检测延时+WORK位检测延时
+  35 Add | IN: en<-RAIL in1<-Alarm_Delay0.1S in2<-Home_Pos_OK_Delay0.1s in3<-Work_Pos_OK_Delay0.1s | OUT: out->Alarm_Delay_temp
+  36 Ge SrcType=Int | IN: pre<-RAIL in1<-Not_HomePos_DelayTimer in2<-Alarm_Delay_temp | OUT: out->40.in1
+  37 Ge SrcType=Int | IN: pre<-RAIL in1<-Not_HomePos_DelayTimer in2<-Alarm_Delay_temp | OUT: out->40.in2
+  38 Ge SrcType=Int | IN: pre<-RAIL in1<-Sensor_ERR_DeleyTimer in2<-Alarm_Delay_temp | OUT: out->40.in3
+  39 Contact | IN: in<-RAIL operand<-Alarmed | OUT: out->40.in4
+  40 O | IN: in1<-36.out in2<-37.out in3<-38.out in4<-39.out | OUT: out->41.in
+  41 Contact NEG | IN: in<-40.out operand<-Reset_Alarm_i | OUT: out->42.in out->43.in
+  42 Coil | IN: in<-41.out operand<-Alarm | OUT: 
+  43 Coil | IN: in<-41.out operand<-Alarmed | OUT: 
+
+--- N8 [] 
+
+--- N9 [] 
+
+--- N10 [] 
+
+########## FILE: 05_11_夹爪01_DB__InstanceDB_1511.xml ##########
+BLOCK 05_11_夹爪01_DB [1511] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_12_夹爪02_DB__InstanceDB_1512.xml ##########
+BLOCK 05_12_夹爪02_DB [1512] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_13_夹爪03_DB__InstanceDB_1513.xml ##########
+BLOCK 05_13_夹爪03_DB [1513] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_14_夹爪04_DB__InstanceDB_1514.xml ##########
+BLOCK 05_14_夹爪04_DB [1514] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_15_夹爪05_DB__InstanceDB_1515.xml ##########
+BLOCK 05_15_夹爪05_DB [1515] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_16_夹爪06_DB__InstanceDB_1516.xml ##########
+BLOCK 05_16_夹爪06_DB [1516] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_17_夹爪07_DB__InstanceDB_1517.xml ##########
+BLOCK 05_17_夹爪07_DB [1517] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_18_夹爪08_DB__InstanceDB_1518.xml ##########
+BLOCK 05_18_夹爪08_DB [1518] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_19_夹爪09_DB__InstanceDB_1519.xml ##########
+BLOCK 05_19_夹爪09_DB [1519] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_20_夹爪10_DB__InstanceDB_1520.xml ##########
+BLOCK 05_20_夹爪10_DB [1520] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_21_顶压01_DB__InstanceDB_1521.xml ##########
+BLOCK 05_21_顶压01_DB [1521] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_22_顶压02_DB__InstanceDB_1522.xml ##########
+BLOCK 05_22_顶压02_DB [1522] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_23_顶压03_DB__InstanceDB_1523.xml ##########
+BLOCK 05_23_顶压03_DB [1523] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_24_顶压04_DB__InstanceDB_1524.xml ##########
+BLOCK 05_24_顶压04_DB [1524] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_25_顶压05_DB__InstanceDB_1525.xml ##########
+BLOCK 05_25_顶压05_DB [1525] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_26_顶压06_DB__InstanceDB_1526.xml ##########
+BLOCK 05_26_顶压06_DB [1526] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_27_顶压07_DB__InstanceDB_1527.xml ##########
+BLOCK 05_27_顶压07_DB [1527] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_28_顶压08_DB__InstanceDB_1528.xml ##########
+BLOCK 05_28_顶压08_DB [1528] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_29_顶压09_DB__InstanceDB_1529.xml ##########
+BLOCK 05_29_顶压09_DB [1529] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_30_顶压30_DB__InstanceDB_1530.xml ##########
+BLOCK 05_30_顶压30_DB [1530] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_31_供苗线入口阻挡_DB__InstanceDB_1531.xml ##########
+BLOCK 05_31_供苗线入口阻挡_DB [1531] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_32_供苗线识别固定_DB__InstanceDB_1532.xml ##########
+BLOCK 05_32_供苗线识别固定_DB [1532] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_33_供苗线识别阻挡_DB__InstanceDB_1533.xml ##########
+BLOCK 05_33_供苗线识别阻挡_DB [1533] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool

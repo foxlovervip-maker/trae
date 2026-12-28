@@ -1,0 +1,1067 @@
+{
+    S7_Author := "fengfanli";
+    S7_BlockNumber := "1220";
+    S7_Culture := "zh-CN";
+    S7_Optimized := "TRUE";
+    S7_PreferredLanguage := "LAD";
+    S7_Version := "0.3"
+}
+FUNCTION_BLOCK "02_20_Robot_Control_v3_2"
+    VAR_INPUT
+        急停_toPLC_BIT0 : Bool;
+        远程运行_toPLC_BIT1 : Bool;
+        程序请求_toPLC_BIT2 : Bool;
+        程序运行_toPLC_BIT3 : Bool;
+        错误状态_toPLC_BIT4 : Bool;
+        电机打开状态_toPLC_BIT5 : Bool;
+        机器人已暂停_toPLC_BIT6 : Bool;
+        机器人可停止_toPLC_BIT7 : Bool;
+        需要人工清_toPLC_BIT13 : Bool;
+        方案ID状态 : DInt;
+        工作方案ID_REQ : DInt;
+        人工拖拽_方案ID : DInt;
+        一键启动_方案ID : DInt;
+        EMG_Btn : Bool;
+        STOP_Btn : Bool;
+        Start_Btn : Bool;
+        Pause_Btn : Bool;
+        Continue_Btn : Bool;
+        {
+            S7_Comment := "人工拖拽，停止程序为人工复位按钮";
+            S7_MLC := "MLC_3y7"
+        }
+        人工拖拽_Btn : Bool;
+        {
+            S7_Comment := "一键启动，停止程序为自动";
+            S7_MLC := "MLC_5BP"
+        }
+        一键启动_Btn : Bool;
+        安全信号_机器人启动 : Bool;
+        Online_Start : Bool;
+        Online_CL_Stop : Bool;
+        Online_Stop : Bool;
+        Online_Pause : Bool;
+        Online_Continue : Bool;
+        OP_Mode : Int;
+    END_VAR
+    VAR_OUTPUT
+        启动程序_toRBT_BIT0 : Bool;
+        停止程序_toRBT_BIT1 : Bool;
+        允许运动_toRBT_BIT2 : Bool;
+        确认程序_toRBT_BIT3 : Bool;
+        清除错误_toRBT_BIT4 : Bool;
+        打开电机_toRBT_BIT5 : Bool;
+        程序暂停_toRBT_BIT6 : Bool;
+        预停止toRBT_BIT8 : Bool;
+        请求拖拽_toRBT_BIT15 : Bool;
+        方案ID_toRBT : DInt;
+        程序倍率_toRBT : DInt;
+        ROT_Prog_Done : Bool;
+        o_errorCode : Word;
+    END_VAR
+    VAR RETAIN
+        预停止toRBT_HOLD : Bool;
+        PTMP_上电自启动 : Bool;
+        Ptmp_机器人倍率缓存 : DInt;
+        Ptmp_人工拖拽Start : Bool;
+        Ptmp_人工拖拽St_PreStop : Bool;
+        Ptmp_人工拖拽Stop : Bool;
+        使能on : Bool;
+        SKIP_EMG_BTN : Bool;
+        Ptmp_循环启动_PLC_ctrl : Bool;
+        PLCtemp循环停止_on : Bool;
+        PLCtemp循环启动_on : Bool;
+        Ptemp_立即停止_ON : Bool;
+        循环启动 : Bool;
+        程序启动ing : Bool;
+        程序启动脉冲_on : Bool;
+        PLC_running_flag : Bool;
+        Ptemp_机器人暂停_ST : Bool;
+        Ptemp_机器人继续 : Bool;
+        清错PLC_TEMP : Bool;
+    END_VAR
+    VAR
+        Ptmp_一键启动_HOLD : Bool;
+        program_start_step : Int;
+    END_VAR
+
+    {
+        S7_Language := "LAD";
+        S7_Title := "上电使能";
+        S7_TitleMLC := "MLC_46Q"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "FirstScan" )
+            wire#w1
+            S_Coil( #使能on )
+        END_RUNG
+        RUNG wire#w1
+            R_Coil( #循环启动 )
+        END_RUNG
+        RUNG wire#w1
+            R_Coil( #程序启动ing )
+        END_RUNG
+        RUNG wire#w1
+            R_Coil( "108_Fx_HMI_DB".暂停_HMI_btn )
+        END_RUNG
+        RUNG wire#w1
+            R_Coil( #Ptmp_一键启动_HOLD )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "预停止toRBT_BIT8";
+        S7_TitleMLC := "MLC_398"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #预停止toRBT_HOLD )
+            Coil( #预停止toRBT_BIT8 )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "复位自动启动";
+        S7_TitleMLC := "MLC_4pq"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #程序运行_toPLC_BIT3 )
+            wire#w1
+            R_Coil( "02_20_Robot_Control_v2_DB".PTMP_上电自启动 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "108_Fx_HMI_DB".停止程序HMI )
+        END_RUNG wire#w1
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "人工拖拽模式打开+回原模式";
+        S7_TitleMLC := "MLC_YR"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            I_Contact( "FirstScan" )
+            wire#w1
+            Contact( #人工拖拽_Btn )
+            wire#w2
+            P_Trig( "02_00_Robot_Public_DB".Plus[1] )
+            Move(
+                in := 0,
+                out1 => "02_00_Robot_Public_DB".脉冲计数_10ms[0]
+            )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #一键启动_Btn )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            Contact( #Ptmp_一键启动_HOLD )
+        END_RUNG wire#w2
+        RUNG wire#w2
+            Contact( #一键启动_Btn )
+            S_Coil( #Ptmp_一键启动_HOLD )
+        END_RUNG
+        RUNG wire#w2
+            Contact( #人工拖拽_Btn )
+            Move(
+                in := #人工拖拽_方案ID,
+                out1 => #方案ID_toRBT
+            )
+        END_RUNG
+        RUNG wire#w2
+            Contact( #Ptmp_一键启动_HOLD )
+            Move(
+                in := #一键启动_方案ID,
+                out1 => #方案ID_toRBT
+            )
+        END_RUNG
+        RUNG wire#w2
+            { S7_Templates := "SrcType := Int" }
+            GT_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 0
+            )
+            { S7_Templates := "SrcType := Int" }
+            LE_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 10
+            )
+            Coil( #Ptmp_人工拖拽St_PreStop )
+        END_RUNG
+        RUNG wire#w2
+            { S7_Templates := "SrcType := Int" }
+            GT_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 10
+            )
+            { S7_Templates := "SrcType := Int" }
+            LE_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 15
+            )
+            Move(
+                in := "108_Fx_HMI_DB".机器人倍率_HMI,
+                out1 => #Ptmp_机器人倍率缓存
+            )
+        END_RUNG
+        RUNG wire#w2
+            { S7_Templates := "SrcType := Int" }
+            GT_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 15
+            )
+            { S7_Templates := "SrcType := Int" }
+            LE_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 16
+            )
+            wire#w3
+            I_Contact( #Ptmp_一键启动_HOLD )
+            Move(
+                in := 0,
+                out1 => "108_Fx_HMI_DB".机器人倍率_HMI
+            )
+        END_RUNG
+        RUNG wire#w3
+            Contact( #Ptmp_一键启动_HOLD )
+            Move(
+                in := 50,
+                out1 => "108_Fx_HMI_DB".机器人倍率_HMI
+            )
+        END_RUNG
+        RUNG wire#w2
+            { S7_Templates := "SrcType := Int" }
+            GT_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 16
+            )
+            { S7_Templates := "SrcType := Int" }
+            LE_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 20
+            )
+            Coil( #Ptmp_人工拖拽Start )
+        END_RUNG
+        RUNG wire#w2
+            { S7_Templates := "SrcType := Int" }
+            GT_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 200
+            )
+            I_Contact( #程序运行_toPLC_BIT3 )
+            R_Coil( #Ptmp_一键启动_HOLD )
+        END_RUNG
+        RUNG wire#w1
+            I_Contact( #Ptmp_一键启动_HOLD )
+            I_Contact( #人工拖拽_Btn )
+            wire#w4
+            P_Trig( "02_00_Robot_Public_DB".Plus[2] )
+            Move(
+                in := 0,
+                out1 => "02_00_Robot_Public_DB".脉冲计数_10ms[0]
+            )
+        END_RUNG
+        RUNG wire#w4
+            { S7_Templates := "SrcType := Int" }
+            GT_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 0
+            )
+            { S7_Templates := "SrcType := Int" }
+            LE_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 5
+            )
+            { S7_Templates := "SrcType := DInt" }
+            EQ_Contact(
+                in1 := #人工拖拽_方案ID,
+                in2 := #方案ID_toRBT
+            )
+            Coil( #Ptmp_人工拖拽Stop )
+        END_RUNG
+        RUNG wire#w4
+            { S7_Templates := "SrcType := Int" }
+            GT_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 5
+            )
+            { S7_Templates := "SrcType := Int" }
+            LE_Contact(
+                in1 := "02_00_Robot_Public_DB".脉冲计数_10ms[0],
+                in2 := 10
+            )
+            Move(
+                in := #Ptmp_机器人倍率缓存,
+                out1 => "108_Fx_HMI_DB".机器人倍率_HMI
+            )
+        END_RUNG
+        RUNG wire#w4
+            I_Contact( #Ptmp_一键启动_HOLD )
+            Move(
+                in := #工作方案ID_REQ,
+                out1 => #方案ID_toRBT
+            )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "浮动使能（拖拽模式下）";
+        S7_TitleMLC := "MLC_vR"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := DInt" }
+            EQ_Contact(
+                in1 := #方案ID_toRBT,
+                in2 := #人工拖拽_方案ID
+            )
+            Contact( #程序运行_toPLC_BIT3 )
+            Contact( "108_Fx_HMI_DB".浮动使能_HMI_btn )
+            Coil( #请求拖拽_toRBT_BIT15 )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "拖拽机器人到安全区域判断";
+        S7_TitleMLC := "MLC_3zu"
+    }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "倍率由HMI上输入，且断电保持";
+        S7_TitleMLC := "MLC_3RW"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Move(
+                in := "108_Fx_HMI_DB".机器人倍率_HMI,
+                out1 => #程序倍率_toRBT
+            )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "程序倍率设定错误判断，feedrade =>0";
+        S7_TitleMLC := "MLC_4rC"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := DInt" }
+            LT_Contact(
+                in1 := "108_Fx_HMI_DB".机器人倍率_HMI,
+                in2 := 0
+            )
+            Move(
+                in := 0,
+                out1 => "108_Fx_HMI_DB".机器人倍率_HMI
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := DInt" }
+            GT_Contact(
+                in1 := "108_Fx_HMI_DB".机器人倍率_HMI,
+                in2 := 100
+            )
+            Move(
+                in := 100,
+                out1 => "108_Fx_HMI_DB".机器人倍率_HMI
+            )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "机器人上使能";
+        S7_TitleMLC := "MLC_3LK"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "AlwaysTRUE" )
+            wire#w1
+            Contact( #EMG_Btn )
+            wire#w2
+            S_Coil( #使能on )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #急停_toPLC_BIT0 )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            I_Contact( #急停_toPLC_BIT0 )
+            wire#w3
+            Contact( #使能on )
+            R_Coil( #使能on )
+        END_RUNG
+        RUNG wire#w1
+            I_Contact( #EMG_Btn )
+            I_Contact( "AlwaysTRUE" )
+        END_RUNG wire#w3
+        RUNG wire#w1
+            Contact( "108_Fx_HMI_DB".立即停止_HMI_btn )
+        END_RUNG wire#w3
+        RUNG wire#w1
+            Contact( "108_Fx_HMI_DB".清除错误HMI )
+            P_Trig( "02_00_Robot_Public_DB".Plus[3] )
+            S_Coil( #使能on )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "Step1: PLC设置  “允许运动”、“打开电机” 信号为 1，并保持     _V2更新为脉冲发出使能信号";
+        S7_TitleMLC := "MLC_4DJ"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "AlwaysTRUE" )
+            Contact( #使能on )
+            wire#w1
+            I_Contact( #电机打开状态_toPLC_BIT5 )
+            Contact( "Clock_1Hz" )
+            wire#w2
+            Coil( #允许运动_toRBT_BIT2 )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #电机打开状态_toPLC_BIT5 )
+        END_RUNG wire#w2
+        RUNG wire#w2
+            Coil( #打开电机_toRBT_BIT5 )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "机器人停止信号（HMI 按钮可以无视工作模式）";
+        S7_TitleMLC := "MLC_5Bq"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "AlwaysTRUE" )
+            wire#w1
+            Contact( "108_Fx_HMI_DB".循环停止HMI_btn )
+            wire#w2
+            Coil( #PLCtemp循环停止_on )
+        END_RUNG
+        RUNG wire#w1
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #OP_Mode,
+                in2 := 2
+            )
+            wire#w3
+            Contact( #Online_Stop )
+        END_RUNG wire#w2
+        RUNG wire#w3
+            Contact( #Online_CL_Stop )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            Contact( #Ptemp_立即停止_ON )
+        END_RUNG wire#w2
+        RUNG wire#w2
+            R_Coil( #PLC_running_flag )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #预停止toRBT_HOLD )
+            Contact( #机器人可停止_toPLC_BIT7 )
+            wire#w4
+            Coil( #停止程序_toRBT_BIT1 )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #Ptemp_立即停止_ON )
+        END_RUNG wire#w4
+        RUNG wire#w4
+            R_Coil( #确认程序_toRBT_BIT3 )
+        END_RUNG
+        RUNG wire#w1
+            Contact( "108_Fx_HMI_DB".停止程序HMI )
+            wire#w5
+            P_Trig( "02_00_Robot_Public_DB".Plus[4] )
+            wire#w6
+            S_Coil( #Ptemp_立即停止_ON )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #需要人工清_toPLC_BIT13 )
+        END_RUNG wire#w5
+        RUNG wire#w1
+            Contact( #Ptmp_人工拖拽St_PreStop )
+        END_RUNG wire#w5
+        RUNG wire#w1
+            Contact( #Ptmp_人工拖拽Stop )
+        END_RUNG wire#w5
+        RUNG wire#w1
+            Contact( #STOP_Btn )
+        END_RUNG wire#w5
+        RUNG wire#w1
+            Contact( "108_Fx_HMI_DB".AUTO_RUN.Stop )
+        END_RUNG wire#w5
+        RUNG wire#w1
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #OP_Mode,
+                in2 := 2
+            )
+            Contact( #Online_Stop )
+        END_RUNG wire#w5
+        RUNG wire#w6
+            R_Coil( #Ptemp_机器人继续 )
+        END_RUNG
+        RUNG wire#w6
+            R_Coil( #程序启动ing )
+        END_RUNG
+        RUNG wire#w1
+            I_Contact( #程序运行_toPLC_BIT3 )
+            P_Trig( "02_00_Robot_Public_DB".Plus[5] )
+            R_Coil( #Ptemp_立即停止_ON )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "机器人启动信号（HMI 按钮可以无视工作模式）";
+        S7_TitleMLC := "MLC_4Sc"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "AlwaysTRUE" )
+            wire#w1
+            Contact( "108_Fx_HMI_DB".循环启动HMI_btn )
+            wire#w2
+            Contact( #安全信号_机器人启动 )
+            wire#w4
+            Contact( #电机打开状态_toPLC_BIT5 )
+            wire#w5
+            Coil( #PLCtemp循环启动_on )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #Start_Btn )
+            I_Contact( #机器人已暂停_toPLC_BIT6 )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #OP_Mode,
+                in2 := 2
+            )
+            wire#w3
+            Contact( #Online_Start )
+            I_Contact( #程序运行_toPLC_BIT3 )
+        END_RUNG wire#w2
+        RUNG wire#w3
+            I_Contact( #程序运行_toPLC_BIT3 )
+            Contact( "02_20_Robot_Control_v2_DB".PTMP_上电自启动 )
+            Contact( "Clock_1Hz" )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            Contact( #Ptmp_人工拖拽Start )
+        END_RUNG wire#w4
+        RUNG wire#w5
+            S_Coil( #PLC_running_flag )
+        END_RUNG
+        RUNG wire#w5
+            R_Coil( #Ptemp_机器人暂停_ST )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #程序运行_toPLC_BIT3 )
+            N_Trig( "02_00_Robot_Public_DB".Plus[6] )
+            R_Coil( #PLC_running_flag )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "机器人暂停信号（HMI 按钮可以无视工作模式）";
+        S7_TitleMLC := "MLC_3kz"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "AlwaysTRUE" )
+            wire#w1
+            Contact( "108_Fx_HMI_DB".暂停_HMI_btn )
+            wire#w2
+            S_Coil( #Ptemp_机器人暂停_ST )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #Pause_Btn )
+            I_Contact( #机器人已暂停_toPLC_BIT6 )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #OP_Mode,
+                in2 := 2
+            )
+            Contact( #Online_Pause )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            Contact( #Ptemp_机器人暂停_ST )
+            wire#w3
+            Coil( #程序暂停_toRBT_BIT6 )
+        END_RUNG
+        RUNG wire#w3
+            Contact( #机器人已暂停_toPLC_BIT6 )
+            wire#w4
+            R_Coil( #Ptemp_机器人暂停_ST )
+        END_RUNG
+        RUNG wire#w3
+            Contact( "108_Fx_HMI_DB".循环停止HMI_btn )
+        END_RUNG wire#w4
+        RUNG wire#w3
+            Contact( "108_Fx_HMI_DB".停止程序HMI )
+        END_RUNG wire#w4
+        RUNG wire#w3
+            Contact( #Continue_Btn )
+        END_RUNG wire#w4
+        RUNG wire#w3
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #OP_Mode,
+                in2 := 2
+            )
+            wire#w5
+            Contact( #Online_Stop )
+        END_RUNG wire#w4
+        RUNG wire#w5
+            Contact( #Online_Continue )
+        END_RUNG wire#w4
+        RUNG wire#w5
+            Contact( #Online_CL_Stop )
+        END_RUNG wire#w4
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "机器人继续（暂停恢复）";
+        S7_TitleMLC := "MLC_52g"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "AlwaysTRUE" )
+            wire#w1
+            Contact( "108_Fx_HMI_DB".暂停_HMI_btn )
+            Contact( #机器人已暂停_toPLC_BIT6 )
+            N_Trig( "02_00_Robot_Public_DB".Plus[7] )
+            S_Coil( #Ptemp_机器人继续 )
+        END_RUNG
+        RUNG wire#w1
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #OP_Mode,
+                in2 := 2
+            )
+            Contact( #Online_Continue )
+            wire#w2
+            P_Trig( "02_00_Robot_Public_DB".Plus[8] )
+            wire#w4
+            S_Coil( #Ptemp_机器人继续 )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #Start_Btn )
+            wire#w3
+            Contact( #机器人已暂停_toPLC_BIT6 )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            Contact( #Continue_Btn )
+        END_RUNG wire#w3
+        RUNG wire#w4
+            R_Coil( "108_Fx_HMI_DB".暂停_HMI_btn )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "循环启动和循环停止 信号处理";
+        S7_TitleMLC := "MLC_gA"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "AlwaysTRUE" )
+            wire#w1
+            Contact( #PLCtemp循环启动_on )
+            P_Trig( "02_00_Robot_Public_DB".Plus[9] )
+            wire#w2
+            S_Coil( #循环启动 )
+        END_RUNG
+        RUNG wire#w2
+            R_Coil( #预停止toRBT_HOLD )
+        END_RUNG
+        RUNG wire#w2
+            R_Coil( #Ptemp_立即停止_ON )
+        END_RUNG
+        RUNG wire#w2
+            R_Coil( #确认程序_toRBT_BIT3 )
+        END_RUNG
+        RUNG wire#w2
+            Move(
+                in := 0,
+                out1 => #program_start_step
+            )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #PLCtemp循环停止_on )
+            P_Trig( "02_00_Robot_Public_DB".Plus[10] )
+            wire#w3
+            R_Coil( #循环启动 )
+        END_RUNG
+        RUNG wire#w3
+            S_Coil( #预停止toRBT_HOLD )
+        END_RUNG
+        RUNG wire#w3
+            R_Coil( #启动程序_toRBT_BIT0 )
+        END_RUNG
+        RUNG wire#w3
+            R_Coil( #程序启动ing )
+        END_RUNG
+        RUNG wire#w3
+            R_Coil( #PLC_running_flag )
+        END_RUNG
+        RUNG wire#w3
+            R_Coil( #程序启动脉冲_on )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := " Step2: 机器人设置  “程序请求” 信号为 1，并保持>>Step3: PLC设置  “确认程序” 信号为 1，脉冲200ms";
+        S7_TitleMLC := "MLC_4Cz"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #循环启动 )
+            Contact( #急停_toPLC_BIT0 )
+            Contact( #远程运行_toPLC_BIT1 )
+            Contact( #使能on )
+            Contact( #电机打开状态_toPLC_BIT5 )
+            "02_00_Robot_Public_DB".Timer[1].TON(
+                pt := T#0.5S,
+                et =>  
+            )
+            wire#w1
+            Contact( #程序请求_toPLC_BIT2 )
+            "02_00_Robot_Public_DB".Timer[2].TON(
+                pt := T#0.3S,
+                et =>  
+            )
+            S_Coil( #确认程序_toRBT_BIT3 )
+        END_RUNG
+        RUNG wire#w1
+            { S7_Templates := "SrcType := DInt" }
+            EQ_Contact(
+                in1 := #方案ID状态,
+                in2 := #方案ID_toRBT
+            )
+            I_Contact( #程序请求_toPLC_BIT2 )
+            "02_00_Robot_Public_DB".Timer[3].TON(
+                pt := T#0.3S,
+                et =>  
+            )
+            P_Trig( "02_00_Robot_Public_DB".Plus[14] )
+            Move(
+                in := 10,
+                out1 => #program_start_step
+            )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := " Step4: 机器人设置  “程序请求” 信号为 0，并保持>>>>Step5: PLC设置  “启动程序” 信号为 1，脉冲200ms	";
+        S7_TitleMLC := "MLC_58v"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #循环启动 )
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #program_start_step,
+                in2 := 10
+            )
+            I_Contact( #程序运行_toPLC_BIT3 )
+            I_Contact( #预停止toRBT_HOLD )
+            Contact( #循环启动 )
+            I_Contact( #程序请求_toPLC_BIT2 )
+            { S7_Templates := "SrcType := DInt" }
+            EQ_Contact(
+                in1 := #方案ID状态,
+                in2 := #方案ID_toRBT
+            )
+            "02_00_Robot_Public_DB".Timer[4].TON(
+                pt := T#0.1S,
+                et =>  
+            )
+            wire#w1
+            S_Coil( #程序启动ing )
+        END_RUNG
+        RUNG wire#w1
+            Move(
+                in := 20,
+                out1 => #program_start_step
+            )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "复位继续";
+        S7_TitleMLC := "MLC_4NC"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #Ptemp_机器人继续 )
+            Contact( #程序运行_toPLC_BIT3 )
+            R_Coil( #Ptemp_机器人继续 )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := " 循环启动：（重复发出启动信号脉冲）";
+        S7_TitleMLC := "MLC_4VE"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #program_start_step,
+                in2 := 20
+            )
+            wire#w1
+            I_Contact( #预停止toRBT_HOLD )
+            I_Contact( #Ptemp_立即停止_ON )
+            Contact( #程序启动ing )
+            I_Contact( #程序暂停_toRBT_BIT6 )
+            I_Contact( #机器人已暂停_toPLC_BIT6 )
+            I_Contact( #程序启动脉冲_on )
+            wire#w2
+            Coil( #启动程序_toRBT_BIT0 )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #程序启动脉冲_on )
+            I_Contact( #程序运行_toPLC_BIT3 )
+            Contact( "Clock_1Hz" )
+        END_RUNG wire#w2
+        RUNG wire#powerrail
+            Contact( #Ptemp_机器人继续 )
+            Contact( "Clock_1Hz" )
+        END_RUNG wire#w2
+        RUNG wire#w2
+            I_Contact( #程序运行_toPLC_BIT3 )
+            S_Coil( #程序启动脉冲_on )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := " 循环启动：程序启动后，复位循环启动脉冲和脉冲前置条件";
+        S7_TitleMLC := "MLC_dR"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #program_start_step,
+                in2 := 20
+            )
+            Contact( #程序运行_toPLC_BIT3 )
+            wire#w1
+            R_Coil( #Ptemp_机器人继续 )
+        END_RUNG
+        RUNG wire#w1
+            R_Coil( #程序启动脉冲_on )
+        END_RUNG
+        RUNG wire#w1
+            R_Coil( #程序启动ing )
+        END_RUNG
+        RUNG wire#w1
+            R_Coil( #循环启动 )
+        END_RUNG
+        RUNG wire#w1
+            Move(
+                in := 30,
+                out1 => #program_start_step
+            )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "STEP30_程序结束_SET";
+        S7_TitleMLC := "MLC_3Wn"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #program_start_step,
+                in2 := 30
+            )
+            I_Contact( #机器人已暂停_toPLC_BIT6 )
+            I_Contact( #程序运行_toPLC_BIT3 )
+            wire#w1
+            P_Trig( "02_00_Robot_Public_DB".Plus[11] )
+            R_Coil( #预停止toRBT_HOLD )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #程序请求_toPLC_BIT2 )
+            R_Coil( #确认程序_toRBT_BIT3 )
+            S_Coil( #ROT_Prog_Done )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #ROT_Prog_Done )
+            wire#w2
+            Move(
+                in := 40,
+                out1 => #program_start_step
+            )
+        END_RUNG
+        RUNG wire#w2
+            R_Coil( #循环启动 )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := "程序结束_RESET";
+        S7_TitleMLC := "MLC_aZ"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            { S7_Templates := "SrcType := Int" }
+            EQ_Contact(
+                in1 := #program_start_step,
+                in2 := 40
+            )
+            Contact( #ROT_Prog_Done )
+            "02_00_Robot_Public_DB".Timer[5].TON(
+                pt := T#2S,
+                et =>  
+            )
+            R_Coil( #ROT_Prog_Done )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Language := "LAD";
+        S7_Title := " 复位机器人错误状态";
+        S7_TitleMLC := "MLC_49P"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "AlwaysTRUE" )
+            wire#w1
+            Contact( #清错PLC_TEMP )
+            Coil( #清除错误_toRBT_BIT4 )
+        END_RUNG
+        RUNG wire#w1
+            Contact( "108_Fx_HMI_DB".清除错误HMI )
+            wire#w2
+            S_Coil( #清错PLC_TEMP )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #错误状态_toPLC_BIT4 )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            I_Contact( #错误状态_toPLC_BIT4 )
+            I_Contact( "108_Fx_HMI_DB".清除错误HMI )
+            R_Coil( #清错PLC_TEMP )
+        END_RUNG
+    END_NETWORK
+    {
+        S7_Comment := S7_CommentBegin
+0.急停被按下
+1.robot  not in external mode
+2.robot   fault
+3.没有fault时，manual enable 后 motor on 无信号
+4.启动时没有motor on
+5.启动时  程序号为0
+6. 启动时  plan id与设置的id不相等
+7.启动时  速度为0
+8.启动时  request 不为1
+9.启动后 running没有为1
+10.停止后 robot 仍在busy 状态
+11.modbus client 没有连接上robot
+12.busy 超时报警
+
+外部client信号的报警
+
+
+        S7_CommentEnd;
+        S7_Language := "LAD";
+        S7_MLC := "MLC_3zT";
+        S7_Title := "errorCode";
+        S7_TitleMLC := "MLC_3ZS"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            I_Contact( #急停_toPLC_BIT0 )
+            Coil( #o_errorCode.%X0 )
+        END_RUNG
+        RUNG wire#powerrail
+            I_Contact( #远程运行_toPLC_BIT1 )
+            Coil( #o_errorCode.%X1 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #错误状态_toPLC_BIT4 )
+            Coil( #o_errorCode.%X2 )
+        END_RUNG
+        RUNG wire#powerrail
+            I_Contact( #电机打开状态_toPLC_BIT5 )
+            "02_00_Robot_Public_DB".Timer[6].TON(
+                pt := t#1s,
+                et =>  
+            )
+            Coil( #o_errorCode.%X3 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #程序启动ing )
+            { S7_Templates := "SrcType := DInt" }
+            NE_Contact(
+                in1 := #方案ID状态,
+                in2 := #方案ID_toRBT
+            )
+            "02_00_Robot_Public_DB".Timer[7].TON(
+                pt := t#2s,
+                et =>  
+            )
+            Coil( #o_errorCode.%X4 )
+        END_RUNG
+        RUNG wire#powerrail
+            I_Contact( "AlwaysTRUE" )
+            I_Contact( #程序启动ing )
+            I_Contact( #Ptemp_机器人暂停_ST )
+            I_Contact( #程序请求_toPLC_BIT2 )
+            "02_00_Robot_Public_DB".Timer[8].TON(
+                pt := t#3s,
+                et =>  
+            )
+            Coil( #o_errorCode.%X5 )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+        END_RUNG
+    END_NETWORK
+END_FUNCTION_BLOCK

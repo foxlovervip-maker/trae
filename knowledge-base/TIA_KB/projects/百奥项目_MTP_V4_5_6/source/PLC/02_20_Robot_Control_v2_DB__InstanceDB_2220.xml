@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T13:51:45.8467037Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.InstanceDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <HeaderVersion>0.2</HeaderVersion>
+      <InstanceOfName>02_20_Robot_Control_v2_1</InstanceOfName>
+      <InstanceOfType>FB</InstanceOfType>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="急停_toPLC_BIT0" Datatype="Bool" />
+    <Member Name="远程运行_toPLC_BIT1" Datatype="Bool" />
+    <Member Name="程序请求_toPLC_BIT2" Datatype="Bool" />
+    <Member Name="程序运行_toPLC_BIT3" Datatype="Bool" />
+    <Member Name="错误状态_toPLC_BIT4" Datatype="Bool" />
+    <Member Name="电机打开状态_toPLC_BIT5" Datatype="Bool" />
+    <Member Name="机器人已暂停_toPLC_BIT6" Datatype="Bool" />
+    <Member Name="机器人可停止_toPLC_BIT7" Datatype="Bool" />
+    <Member Name="需要人工清_toPLC_BIT13" Datatype="Bool" />
+    <Member Name="方案ID状态" Datatype="DInt" />
+    <Member Name="工作方案ID_REQ" Datatype="DInt" />
+    <Member Name="人工拖拽_方案ID" Datatype="DInt" />
+    <Member Name="一键启动_方案ID" Datatype="DInt" />
+    <Member Name="EMG_Btn" Datatype="Bool" />
+    <Member Name="STOP_Btn" Datatype="Bool" />
+    <Member Name="Start_Btn" Datatype="Bool" />
+    <Member Name="Pause_Btn" Datatype="Bool" />
+    <Member Name="人工拖拽_Btn" Datatype="Bool" />
+    <Member Name="一键启动_Btn" Datatype="Bool" />
+    <Member Name="安全信号_机器人启动" Datatype="Bool" />
+    <Member Name="Online_Start" Datatype="Bool" />
+    <Member Name="Online_CL_Stop" Datatype="Bool" />
+    <Member Name="Online_Stop" Datatype="Bool" />
+    <Member Name="Online_Pause" Datatype="Bool" />
+    <Member Name="Online_Continue" Datatype="Bool" />
+    <Member Name="OP_Mode" Datatype="Int" />
+  </Section>
+  <Section Name="Output">
+    <Member Name="启动程序_toRBT_BIT0" Datatype="Bool" />
+    <Member Name="停止程序_toRBT_BIT1" Datatype="Bool" />
+    <Member Name="允许运动_toRBT_BIT2" Datatype="Bool" />
+    <Member Name="确认程序_toRBT_BIT3" Datatype="Bool" />
+    <Member Name="清除错误_toRBT_BIT4" Datatype="Bool" />
+    <Member Name="打开电机_toRBT_BIT5" Datatype="Bool" />
+    <Member Name="程序暂停_toRBT_BIT6" Datatype="Bool" />
+    <Member Name="预停止toRBT_BIT8" Datatype="Bool" />
+    <Member Name="请求拖拽_toRBT_BIT15" Datatype="Bool" />
+    <Member Name="方案ID_toRBT" Datatype="DInt" />
+    <Member Name="程序倍率_toRBT" Datatype="DInt" />
+    <Member Name="ROT_Prog_Done" Datatype="Bool" />
+    <Member Name="o_errorCode" Datatype="Word" />
+  </Section>
+  <Section Name="InOut" />
+  <Section Name="Static">
+    <Member Name="预停止toRBT_HOLD" Datatype="Bool" Remanence="Retain" />
+    <Member Name="PTMP_上电自启动" Datatype="Bool" Remanence="Retain" />
+    <Member Name="Ptmp_机器人倍率缓存" Datatype="DInt" Remanence="Retain" />
+    <Member Name="Ptmp_人工拖拽Start" Datatype="Bool" Remanence="Retain" />
+    <Member Name="Ptmp_人工拖拽St_PreStop" Datatype="Bool" Remanence="Retain" />
+    <Member Name="Ptmp_人工拖拽Stop" Datatype="Bool" Remanence="Retain" />
+    <Member Name="使能on" Datatype="Bool" Remanence="Retain" />
+    <Member Name="SKIP_EMG_BTN" Datatype="Bool" Remanence="Retain" />
+    <Member Name="Ptmp_循环启动_PLC_ctrl" Datatype="Bool" Remanence="Retain" />
+    <Member Name="PLCtemp循环停止_on" Datatype="Bool" Remanence="Retain" />
+    <Member Name="PLCtemp循环启动_on" Datatype="Bool" Remanence="Retain" />
+    <Member Name="Ptemp_立即停止_ON" Datatype="Bool" Remanence="Retain" />
+    <Member Name="循环启动" Datatype="Bool" Remanence="Retain" />
+    <Member Name="程序启动ing" Datatype="Bool" Remanence="Retain" />
+    <Member Name="程序启动脉冲_on" Datatype="Bool" Remanence="Retain" />
+    <Member Name="PLC_running_flag" Datatype="Bool" Remanence="Retain" />
+    <Member Name="Ptemp_机器人暂停_ST" Datatype="Bool" Remanence="Retain" />
+    <Member Name="Ptemp_机器人继续" Datatype="Bool" Remanence="Retain" />
+    <Member Name="清错PLC_TEMP" Datatype="Bool" Remanence="Retain" />
+    <Member Name="Ptmp_一键启动_HOLD" Datatype="Bool" />
+    <Member Name="program_start_step" Datatype="Int" />
+    <Member Name="状态" Datatype="Array[0..10] of Int" />
+    <Member Name="时间" Datatype="Array[0..10] of DTL" Version="1.0" />
+  </Section>
+</Sections></Interface>
+      <Name>02_20_Robot_Control_v2_DB</Name>
+      <Namespace />
+      <Number>2220</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.InstanceDB>
+</Document>

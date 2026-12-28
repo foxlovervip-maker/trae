@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T13:00:22.6206357Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.InstanceDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <InstanceOfName>01_01_补苗计算</InstanceOfName>
+      <InstanceOfType>FB</InstanceOfType>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="初次开始" Datatype="Bool" />
+    <Member Name="Stop_Reset" Datatype="Bool" />
+    <Member Name="机器人已完成指令" Datatype="Int" />
+    <Member Name="供苗盘换盘结束" Datatype="Bool" />
+    <Member Name="栽苗盘换盘结束" Datatype="Bool" />
+    <Member Name="供苗盘每列穴数" Datatype="Int" />
+    <Member Name="供苗盘总列数" Datatype="Int" />
+    <Member Name="栽苗盘每列穴数" Datatype="Int" />
+    <Member Name="栽苗盘总列数" Datatype="Int" />
+    <Member Name="夹爪激活选择" Datatype="Array[0..12] of Bool" />
+  </Section>
+  <Section Name="Output">
+    <Member Name="当前取苗列号" Datatype="Int" />
+    <Member Name="当前取苗起始穴号" Datatype="Int" />
+    <Member Name="当前取苗起始爪号" Datatype="Int" />
+    <Member Name="当前栽苗列号" Datatype="Int" />
+    <Member Name="当前栽苗起始穴号" Datatype="Int" />
+    <Member Name="当前栽苗爪号" Datatype="Int" />
+    <Member Name="申请更换供苗盘" Datatype="Bool" />
+    <Member Name="申请更换栽苗盘" Datatype="Bool" />
+    <Member Name="当前动作选用夹爪_o" Datatype="Array[0..12] of Bool" />
+    <Member Name="CMDtoROT" Datatype="Int" />
+  </Section>
+  <Section Name="InOut">
+    <Member Name="机器人移栽STEP" Datatype="Int" />
+  </Section>
+  <Section Name="Static">
+    <Member Name="Plus" Datatype="Array[0..63] of Bool" />
+    <Member Name="Timer" Datatype="Array[0..15] of IEC_TIMER" Version="1.0" />
+    <Member Name="Temp" Datatype="Struct">
+      <Member Name="first_start" Datatype="Bool" />
+      <Member Name="idx0" Datatype="Int" />
+      <Member Name="tmp1" Datatype="Int" />
+      <Member Name="idx1" Datatype="Int">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+      <Member Name="Start1" Datatype="Int">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+      <Member Name="end1" Datatype="Int">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+      <Member Name="idx2" Datatype="Int">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+      <Member Name="idx3" Datatype="Int" />
+      <Member Name="Start3" Datatype="Int" />
+      <Member Name="栽苗盘穴孔序号ST" Datatype="Int" />
+      <Member Name="末端夹爪为空" Datatype="Bool" />
+    </Member>
+    <Member Name="当前取苗用夹爪" Datatype="Array[0..11] of Bool" />
+    <Member Name="当前栽苗用夹爪" Datatype="Array[0..11] of Bool" />
+    <Member Name="夹爪_all_off" Datatype="Array[0..11] of Bool" />
+    <Member Name="末端夹爪序号" Datatype="Int" />
+    <Member Name="栽苗盘穴孔序号" Datatype="Int" />
+    <Member Name="供苗盘总穴数" Datatype="Int" />
+    <Member Name="栽苗盘总穴数" Datatype="Int" />
+    <Member Name="First_Start_Hold" Datatype="Bool" />
+    <Member Name="末端夹爪激活数" Datatype="Int" />
+    <Member Name="当前末端持苗数" Datatype="Int" />
+    <Member Name="取苗结束_RotOK" Datatype="Bool" />
+    <Member Name="栽苗结束_RotOK" Datatype="Bool" />
+  </Section>
+</Sections></Interface>
+      <Name>01_01_补苗计算_DB</Name>
+      <Namespace />
+      <Number>1103</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.InstanceDB>
+</Document>

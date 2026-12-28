@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T13:00:21.0104415Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="Q0.0_绿灯" Datatype="Bool" />
+    <Member Name="Q0.1_黄灯" Datatype="Bool" />
+    <Member Name="Q0.2_红灯" Datatype="Bool" />
+    <Member Name="Q0.3_蜂鸣器" Datatype="Bool" />
+    <Member Name="Q0.4_供苗线吹气" Datatype="Bool" />
+    <Member Name="Q0.5_栽苗线吹气" Datatype="Bool" />
+    <Member Name="Q0.6_机器人安全停止" Datatype="Bool" />
+    <Member Name="Q0.7_机器人安全复位" Datatype="Bool" />
+    <Member Name="Q1.0" Datatype="Bool" />
+    <Member Name="Q1.1" Datatype="Bool" />
+    <Member Name="Q1.2" Datatype="Bool" />
+    <Member Name="Q1.3" Datatype="Bool" />
+    <Member Name="Q1.4" Datatype="Bool" />
+    <Member Name="Q1.5" Datatype="Bool" />
+    <Member Name="Q1.6" Datatype="Bool" />
+    <Member Name="Q1.7" Datatype="Bool" />
+    <Member Name="Q2.0_夹爪01_伸出" Datatype="Bool" />
+    <Member Name="Q2.1_夹爪02_伸出" Datatype="Bool" />
+    <Member Name="Q2.2_夹爪03_伸出" Datatype="Bool" />
+    <Member Name="Q2.3_夹爪04_伸出" Datatype="Bool" />
+    <Member Name="Q2.4_夹爪05_伸出" Datatype="Bool" />
+    <Member Name="Q2.5_夹爪06_伸出" Datatype="Bool" />
+    <Member Name="Q2.6_夹爪07_伸出" Datatype="Bool" />
+    <Member Name="Q2.7_夹爪08_伸出" Datatype="Bool" />
+    <Member Name="Q3.0_夹爪09_伸出" Datatype="Bool" />
+    <Member Name="Q3.1_夹爪10_伸出" Datatype="Bool" />
+    <Member Name="Q3.2_夹爪01_顶压" Datatype="Bool" />
+    <Member Name="Q3.3_夹爪02_顶压" Datatype="Bool" />
+    <Member Name="Q3.4_夹爪03_顶压" Datatype="Bool" />
+    <Member Name="Q3.5_夹爪04_顶压" Datatype="Bool" />
+    <Member Name="Q3.6_夹爪05_顶压" Datatype="Bool" />
+    <Member Name="Q3.7_夹爪06_顶压" Datatype="Bool" />
+    <Member Name="Q4.0_夹爪07_顶压" Datatype="Bool" />
+    <Member Name="Q4.1_夹爪08_顶压" Datatype="Bool" />
+    <Member Name="Q4.2_夹爪09_顶压" Datatype="Bool" />
+    <Member Name="Q4.3_夹爪10_顶压" Datatype="Bool" />
+    <Member Name="Q4.4_供苗线入口阻挡" Datatype="Bool" />
+    <Member Name="Q4.5_供苗线识别阻挡" Datatype="Bool" />
+    <Member Name="Q4.6_供苗线缓存阻挡" Datatype="Bool" />
+    <Member Name="Q4.7_供苗线取苗出口阻挡" Datatype="Bool" />
+    <Member Name="Q5.0_栽苗线入口阻挡" Datatype="Bool" />
+    <Member Name="Q5.1_栽苗线识别阻挡" Datatype="Bool" />
+    <Member Name="Q5.2_栽苗线缓存阻挡" Datatype="Bool" />
+    <Member Name="Q5.3_栽苗线栽苗出口阻挡" Datatype="Bool" />
+    <Member Name="Q5.4_供苗线识别位固定" Datatype="Bool" />
+    <Member Name="Q5.5_供苗线取苗位固定" Datatype="Bool" />
+    <Member Name="Q5.6_栽苗线识别位固定" Datatype="Bool" />
+    <Member Name="Q5.7_栽苗线栽苗位固定" Datatype="Bool" />
+  </Section>
+</Sections></Interface>
+      <MemoryLayout>Standard</MemoryLayout>
+      <Name>102_OUTPUT</Name>
+      <Namespace />
+      <Number>102</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

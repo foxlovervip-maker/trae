@@ -1,0 +1,757 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V19" />
+  <DocumentInfo>
+    <Created>2026-12-26T12:48:27.6355529Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V19</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="Plus" Datatype="Array[0..63] of Bool">
+      <Subelement Path="0">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="1">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="2">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="3">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="4">
+        <StartValue>TRUE</StartValue>
+      </Subelement>
+      <Subelement Path="5">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="6">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="7">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="8">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="9">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="10">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="11">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="12">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="13">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="14">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="15">
+        <StartValue>TRUE</StartValue>
+      </Subelement>
+      <Subelement Path="16">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="17">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="18">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="19">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="20">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="21">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="22">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="23">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="24">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="25">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="26">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="27">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="28">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="29">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="30">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="31">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="32">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="33">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="34">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="35">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="36">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="37">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="38">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="39">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="40">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="41">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="42">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="43">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="44">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="45">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="46">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="47">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="48">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="49">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="50">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="51">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="52">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="53">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="54">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="55">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="56">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="57">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="58">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="59">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="60">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="61">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="62">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+      <Subelement Path="63">
+        <StartValue>FALSE</StartValue>
+      </Subelement>
+    </Member>
+    <Member Name="Timer" Datatype="Array[0..15] of IEC_TIMER" Version="1.0">
+      <Sections>
+        <Section Name="None">
+          <Member Name="PT" Datatype="Time">
+            <Subelement Path="0">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="1">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>T#100MS</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>T#100MS</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>T#30S</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="11">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="12">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="13">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="14">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+            <Subelement Path="15">
+              <StartValue>T#0MS</StartValue>
+            </Subelement>
+          </Member>
+          <Member Name="IN" Datatype="Bool">
+            <Subelement Path="0">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="1">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="2">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="3">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="4">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="5">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="6">
+              <StartValue>TRUE</StartValue>
+            </Subelement>
+            <Subelement Path="7">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="8">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="9">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="10">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="11">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="12">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="13">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="14">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+            <Subelement Path="15">
+              <StartValue>FALSE</StartValue>
+            </Subelement>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="index1" Datatype="Int">
+      <StartValue>0</StartValue>
+    </Member>
+    <Member Name="index2" Datatype="Int">
+      <StartValue>11</StartValue>
+    </Member>
+    <Member Name="index3" Datatype="Int">
+      <StartValue>11</StartValue>
+    </Member>
+    <Member Name="WorkMode" Datatype="Int" Remanence="Retain">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Comment>
+        <MultiLanguageText Lang="zh-CN">1；离线手动  2：在线自动</MultiLanguageText>
+      </Comment>
+      <StartValue>1</StartValue>
+    </Member>
+    <Member Name="BTN_ST" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="BTN_CFM_ON" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="AUTO_ReadyOn" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="AUTO_Start" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="AUTO_Running" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="AUTO_Stop" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="AUTO_洗碗机门open" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="系统暂停ing" Datatype="Bool">
+      <StartValue>FALSE</StartValue>
+    </Member>
+    <Member Name="AUTO_STEPS" Datatype="Int">
+      <StartValue>0</StartValue>
+    </Member>
+    <Member Name="机器人姿态反馈" Datatype="Int">
+      <StartValue>0</StartValue>
+    </Member>
+    <Member Name="模组位置RBT_CMD" Datatype="Int">
+      <StartValue>0</StartValue>
+    </Member>
+    <Member Name="模组位置AUTO_CMD" Datatype="Int">
+      <StartValue>0</StartValue>
+    </Member>
+    <Member Name="直线模组" Datatype="Struct" Remanence="Retain">
+      <Member Name="CMDtoPLC" Datatype="Int">
+        <StartValue>0</StartValue>
+      </Member>
+      <Member Name="目标编号" Datatype="Int">
+        <StartValue>0</StartValue>
+      </Member>
+      <Member Name="位置编号反馈" Datatype="Int">
+        <StartValue>1</StartValue>
+      </Member>
+      <Member Name="伸出_POS_mm" Datatype="Array[0..99] of DInt">
+        <Subelement Path="0">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="1">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="2">
+          <StartValue>165</StartValue>
+        </Subelement>
+        <Subelement Path="3">
+          <StartValue>50</StartValue>
+        </Subelement>
+        <Subelement Path="4">
+          <StartValue>50</StartValue>
+        </Subelement>
+        <Subelement Path="5">
+          <StartValue>50</StartValue>
+        </Subelement>
+        <Subelement Path="6">
+          <StartValue>50</StartValue>
+        </Subelement>
+        <Subelement Path="7">
+          <StartValue>93</StartValue>
+        </Subelement>
+        <Subelement Path="8">
+          <StartValue>187</StartValue>
+        </Subelement>
+        <Subelement Path="9">
+          <StartValue>284</StartValue>
+        </Subelement>
+        <Subelement Path="10">
+          <StartValue>383</StartValue>
+        </Subelement>
+        <Subelement Path="11">
+          <StartValue>478</StartValue>
+        </Subelement>
+        <Subelement Path="12">
+          <StartValue>513</StartValue>
+        </Subelement>
+        <Subelement Path="13">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="14">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="15">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="16">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="17">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="18">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="19">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="20">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="21">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="22">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="23">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="24">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="25">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="26">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="27">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="28">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="29">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="30">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="31">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="32">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="33">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="34">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="35">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="36">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="37">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="38">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="39">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="40">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="41">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="42">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="43">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="44">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="45">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="46">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="47">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="48">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="49">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="50">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="51">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="52">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="53">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="54">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="55">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="56">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="57">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="58">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="59">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="60">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="61">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="62">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="63">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="64">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="65">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="66">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="67">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="68">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="69">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="70">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="71">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="72">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="73">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="74">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="75">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="76">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="77">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="78">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="79">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="80">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="81">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="82">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="83">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="84">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="85">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="86">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="87">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="88">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="89">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="90">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="91">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="92">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="93">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="94">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="95">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="96">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="97">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="98">
+          <StartValue>0</StartValue>
+        </Subelement>
+        <Subelement Path="99">
+          <StartValue>0</StartValue>
+        </Subelement>
+      </Member>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>01_00_AutoRun_Public_DB</Name>
+      <Namespace />
+      <Number>1100</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

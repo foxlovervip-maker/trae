@@ -1,0 +1,838 @@
+########## 01_00_AutoRun_Public_DB [1100] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  WorkMode : Int
+  PRE1_agvSation_Auto : Int
+  PRE1_rotPlan_Auto : Int
+  ACT_agvSation_Auto : Int
+  ACT_rotPlan_Auto : Int
+  PRE2_agvSation_Auto : Int
+  PRE2_rotPlan_Auto : Int
+  部署计算 : Struct
+    Now_ActNum : Int
+    ActNum_1 : Int
+    NextNum_1 : Int
+    ActNum_2 : Int
+    NextNum_2 : Int
+    Now_Step : Int
+    ACT_agvSation_部署1_i : Int
+    ACT_rotPlan_部署1_i : Int
+    ACT_agvSation_部署2_i : Int
+    ACT_rotPlan_部署2_i : Int
+  自动部署_ON : Bool
+  autoCycle_ST_on : Bool
+
+########## 01_10_CALL_Robot_AGV_autoRun_DB [1101] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+[Output]
+[InOut]
+[Static]
+  robot_agv_AutoRun_001 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_002 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_003 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_004 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_005 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_006 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_007 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_008 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_009 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_010 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_011 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_012 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_013 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_014 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_015 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_016 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_017 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_018 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_019 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_020 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_021 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_022 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_023 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_024 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_025 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_026 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_027 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_028 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_029 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_030 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_031 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_032 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_033 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_034 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_035 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_036 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_037 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_038 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_039 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_040 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_041 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_042 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_043 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_044 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_045 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_046 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_047 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_048 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_049 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_050 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_051 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_052 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_053 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_054 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_055 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_056 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_057 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_058 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_059 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_060 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_061 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_062 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_063 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_064 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_065 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_066 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_067 : "01_10_robot_agv_AutoRun"
+  robot_agv_AutoRun_068 : "01_10_robot_agv_AutoRun"
+
+########## 01_10_Rot_AGV_AutoRun [1110] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  001 : "Rot_AGV_AutoRun"
+
+########## 02_00_Robot_Public_DB [2200] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  脉冲计数_10ms : Array[0..31] of Int
+  MBUS_Start : Bool
+  Auto_ROT_Prog_Done : Bool
+  ROT_connected_o : Bool
+  ROT_sts_errorCode : Word
+  ROT_ERR_Pause : Bool
+
+########## 02_10_FxRobot_MbusTcp_DB [2210] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  targetAddr1 : Byte
+  targetAddr2 : Byte
+  targetAddr3 : Byte
+  targetAddr4 : Byte
+  connectId : CONN_OUC
+[Output]
+  connected_o : Bool
+  error_o : Bool
+[InOut]
+[Static]
+  MB_CLIENT_Instance : MB_CLIENT
+  connectIp : TCON_IP_v4
+  req : Struct
+    byte1 : Byte
+    byte2 : Byte
+    byte3 : Byte
+    byte4 : Byte
+    byte5 : Byte
+    byte6 : Byte
+    byte7 : Byte
+    byte8 : Byte
+    status1 : Word
+    status2 : Word
+    status3 : Word
+    status4 : Word
+    status5 : Word
+    status6 : Word
+    status7 : Word
+    status8 : Word
+  up : Array[0..9] of Bool
+  index : Int
+  index2 : Int
+  index3 : Int
+
+########## 02_11_PLC_RoT_Mbus交互_DB [2211] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  FX_MBUS_TCP : "FX_MBUS_TCP_v2"
+
+########## 02_20_Robot_Control_v2_DB [2220] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  急停_toPLC_BIT0 : Bool
+  远程运行_toPLC_BIT1 : Bool
+  程序请求_toPLC_BIT2 : Bool
+  程序运行_toPLC_BIT3 : Bool
+  错误状态_toPLC_BIT4 : Bool
+  电机打开状态_toPLC_BIT5 : Bool
+  机器人已暂停_toPLC_BIT6 : Bool
+  机器人可停止_toPLC_BIT7 : Bool
+  需要人工清_toPLC_BIT13 : Bool
+  方案ID状态 : DInt
+  工作方案ID_REQ : DInt
+  人工拖拽_方案ID : DInt
+  一键启动_方案ID : DInt
+  EMG_Btn : Bool
+  STOP_Btn : Bool
+  Start_Btn : Bool
+  Pause_Btn : Bool
+  人工拖拽_Btn : Bool
+  一键启动_Btn : Bool
+  安全信号_机器人启动 : Bool
+  Online_Start : Bool
+  Online_CL_Stop : Bool
+  Online_Stop : Bool
+  Online_Pause : Bool
+  Online_Continue : Bool
+  OP_Mode : Int
+[Output]
+  启动程序_toRBT_BIT0 : Bool
+  停止程序_toRBT_BIT1 : Bool
+  允许运动_toRBT_BIT2 : Bool
+  确认程序_toRBT_BIT3 : Bool
+  清除错误_toRBT_BIT4 : Bool
+  打开电机_toRBT_BIT5 : Bool
+  程序暂停_toRBT_BIT6 : Bool
+  预停止toRBT_BIT8 : Bool
+  请求拖拽_toRBT_BIT15 : Bool
+  方案ID_toRBT : DInt
+  程序倍率_toRBT : DInt
+  ROT_Prog_Done : Bool
+  o_errorCode : Word
+[InOut]
+[Static]
+  预停止toRBT_HOLD : Bool
+  PTMP_上电自启动 : Bool
+  Ptmp_机器人倍率缓存 : DInt
+  Ptmp_人工拖拽Start : Bool
+  Ptmp_人工拖拽St_PreStop : Bool
+  Ptmp_人工拖拽Stop : Bool
+  使能on : Bool
+  SKIP_EMG_BTN : Bool
+  Ptmp_循环启动_PLC_ctrl : Bool
+  PLCtemp循环停止_on : Bool
+  PLCtemp循环启动_on : Bool
+  Ptemp_立即停止_ON : Bool
+  循环启动 : Bool
+  程序启动ing : Bool
+  程序启动脉冲_on : Bool
+  PLC_running_flag : Bool
+  Ptemp_机器人暂停_ST : Bool
+  Ptemp_机器人继续 : Bool
+  清错PLC_TEMP : Bool
+  Ptmp_一键启动_HOLD : Bool
+  program_start_step : Int
+  状态 : Array[0..10] of Int
+  时间 : Array[0..10] of DTL
+
+########## 04_00_ARM_Public_DB [1400] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  client : Struct
+    req : Bool
+    disconnect : Bool
+    mb_mode : USInt
+    mb_data_addr : UDInt
+    mb_data_len : UInt
+    mb_data_ptr : Bool
+    connect : TCON_IP_v4
+    done : Bool
+    busy : Bool
+    error : Bool
+    status : Word
+  agvData : Struct
+    input_1x000 : Array[1..80] of Bool
+    input_3x000 : Array[1..100] of Int
+    input_3x101 : Array[1..40] of Int
+    output_0x000 : Array[1..75] of Bool
+    output_4x000 : Array[1..86] of Int
+    unTr_FloatToPlc : DWord
+    input_3x135_136 : DWord
+    电池次数 : Real
+    自动重定位 : Struct
+      ON : Bool
+      STEP : Int
+      地图编号_接口 : Int
+      Step_1 : Bool
+    地图编号backup : Int
+    地图编号auto : Int
+    置信度CheckFlag : Bool
+  navi : Struct
+    allowMobile : Bool
+    targetStation : Int
+    startNavi : Bool
+    pauseNavi : Bool
+    ContinueNavi : Bool
+    cancelNavi : Bool
+    crtStation : Int
+    pauseDone : Bool
+    naviMoving : Bool
+    naviDone : Bool
+    cancelNaviDone : Bool
+    error : Word
+    任务链激活 : Bool
+    reset : Bool
+  Timer : Array[0..63] of IEC_TIMER
+  Plus : Array[0..255] of Bool
+  agv_在充电位置 : Bool
+  agv_重新充电ON : Bool
+  agv_导航到充电位 : Bool
+  AMR_重定位ON_UPC : Bool
+  AMR_at重定位点 : Bool
+
+########## 04_03_navigationFB_DB [1420] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  i_locationConfirmSts : Int
+  i_currentStation : Int
+  i_navi_sts : Int
+  i_allowMobile : Bool
+  i_targetStation : Int
+  i_startNavi : Bool
+  i_pauseNavi : Bool
+  i_continueNavi : Bool
+  i_cancelNavi : Bool
+  i_任务链激活 : Bool
+  i_reset : Bool
+[Output]
+  o_targetStation : Int
+  o_target任务链号 : Int
+  o_locationConfirm : Bool
+  o_pauseNavi : Bool
+  o_continueNavi : Bool
+  o_cancelNavi : Bool
+  o_currentStation : Int
+  o_naviMoving : Bool
+  o_naviDone : Bool
+  o_pauseNaviDone : Bool
+  o_cancelNaviDone : Bool
+  o_errorCode : Word
+[InOut]
+[Static]
+  step : Int
+  navi_pro : Bool
+  time1 : TON_TIME
+  time2 : TON_TIME
+  time3 : TON_TIME
+  up : Array[0..7] of Bool
+  time4 : TON_TIME
+  time5 : TON_TIME
+
+########## 04_10_ARM_MbusTcp_V1_DB [1410] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  targetAddr1 : Byte
+  targetAddr2 : Byte
+  targetAddr3 : Byte
+  targetAddr4 : Byte
+  connectId : CONN_OUC
+[Output]
+  connected_o : Bool
+  error_o : Bool
+[InOut]
+[Static]
+  connectIp : TCON_IP_v4
+  req : Struct
+    byte1 : Byte
+    byte2 : Byte
+    byte3 : Byte
+    byte4 : Byte
+    byte5 : Byte
+    byte6 : Byte
+    byte7 : Byte
+    byte8 : Byte
+    status1 : Word
+    status2 : Word
+    status3 : Word
+    status4 : Word
+    status5 : Word
+    status6 : Word
+    status7 : Word
+    status8 : Word
+  Timer : Array[0..63] of IEC_TIMER
+  up : Array[0..9] of Bool
+  MB_CLENT_INF : MB_CLIENT
+  connectIp_1 : TCON_IP_v4
+  connectIp_2 : TCON_IP_v4
+  connectIp_3 : TCON_IP_v4
+  connectIp_4 : TCON_IP_v4
+  connectIp_5 : TCON_IP_v4
+  connectIp_6 : TCON_IP_v4
+  connectIp_7 : TCON_IP_v4
+  connectIp_8 : TCON_IP_v4
+
+########## 06_00_UPC_PLC_Public_DB [2600] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Plus : Array[0..255] of Bool
+  Timer : Array[0..63] of IEC_TIMER
+  readyToWork : Bool
+  PTMP_指令接口上电初始化 : Bool
+  CMD_Checked : Bool
+  CMD_PLCtoROT : UInt
+  当前指令反馈_toPLC : UInt
+  PTMP_指令滤波_ing : Array[0..20] of UInt
+  PTMP_指令滤波_end : UInt
+  PTMP_指令滤波_IDX : Int
+  CMD_P1P2 : Int
+  CMD_P1 : Int
+  CMD_P2 : Int
+  CMD_P3 : Int
+  CMD_P4 : Int
+  CMD_P5 : Int
+  CMDtoPLC_接口 : UInt
+  CMD_P3P4P5 : Int
+  UPC_立即停止_on : Bool
+  index1 : Int
+  自动任务_ActNum : Array[0..5] of Int
+
+########## 06_10_PLC_MbusServ_DB [2610] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+[Output]
+[InOut]
+[Static]
+  MB_SERVER_Instance : MB_SERVER
+  connectIp : TCON_IP_v4
+  MbusServ_NDR : Bool
+  MbusServ_DR : Bool
+  MbusServ_ERROR : Bool
+  MbusServ_STATUS : Word
+
+########## 06_11_PLC_UPC_交互_DB [2611] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  to_FxPLC : Struct
+    上位机指令 : UInt
+    上位机指令2_预留 : Int
+    复位报警信息 : Int
+    地图编号 : Int
+    重定位 : Int
+    循环启动 : Int
+    循环停止 : Int
+    立即停止 : Int
+    暂停 : Int
+    继续 : Int
+    AD_40011 : Int
+    AD_40012 : Int
+    AD_40013 : Int
+    AD_40014 : Int
+    AD_40015 : Int
+    AD_40016 : Int
+    AD_40017 : Int
+    AD_40018 : Int
+    AD_40019 : Int
+    AD_40020 : Int
+    AD_40021 : Int
+    AD_40022 : Int
+    AD_40023 : Int
+    AD_40024 : Int
+    AD_40025 : Int
+    AD_40026 : Int
+    AD_40027 : Int
+    AD_40028 : Int
+    AD_40029 : Int
+    AD_40030 : Int
+    AD_40031 : Int
+    AD_40032 : Int
+    AD_40033 : Int
+    AD_40034 : Int
+    AD_40035 : Int
+    AD_40036 : Int
+    AD_40037 : Int
+    AD_40038 : Int
+    AD_40039 : Int
+    AD_40040 : Int
+    AD_40041 : Int
+    AD_40042 : Int
+    AD_40043 : Int
+    AD_40044 : Int
+    AD_40045 : Int
+    AD_40046 : Int
+    AD_40047 : Int
+    AD_40048 : Int
+    AD_40049 : Int
+    AD_40050 : Int
+    AD_40051 : Int
+    AD_40052 : Int
+    AD_40053 : Int
+    AD_40054 : Int
+    AD_40055 : Int
+    AD_40056 : Int
+    AD_40057 : Int
+    AD_40058 : Int
+    AD_40059 : Int
+    AD_40060 : Int
+    AD_40061 : Int
+    AD_40062 : Int
+    AD_40063 : Int
+    AD_40064 : Int
+    AD_40065 : Int
+    AD_40066 : Int
+    AD_40067 : Int
+    AD_40068 : Int
+    AD_40069 : Int
+    AD_40070 : Int
+    AD_40071 : Int
+    AD_40072 : Int
+    AD_40073 : Int
+    AD_40074 : Int
+    AD_40075 : Int
+    AD_40076 : Int
+    AD_40077 : Int
+    AD_40078 : Int
+    AD_40079 : Int
+    AD_40080 : Int
+    AD_40081 : Int
+    AD_40082 : Int
+    AD_40083 : Int
+    AD_40084 : Int
+    AD_40085 : Int
+    AD_40086 : Int
+    AD_40087 : Int
+    AD_40088 : Int
+    AD_40089 : Int
+    AD_40090 : Int
+    AD_40091 : Int
+    AD_40092 : Int
+    AD_40093 : Int
+    AD_40094 : Int
+    AD_40095 : Int
+    AD_40096 : Int
+    AD_40097 : Int
+    AD_40098 : Int
+    AD_40099 : Int
+    AD_40100 : Int
+  to_UPC : Struct
+    Er_Code_40101 : Int
+    Op_Mode_40102 : Int
+    AD_40103 : Int
+    机器人状态_40104 : Int
+    指令反馈_40105 : UInt
+    AMR.batteryInfo.elecQuantity : Int
+    AGV当前站点号 : Int
+    电池循环次数40108 : Int
+    电池循环次数40109 : Int
+    电池充电状态40110 : Int
+    地图编号反馈40111 : Int
+    agv定位状态40112 : Int
+    AD_40113 : Int
+    AD_40114 : Int
+    AD_40115 : Int
+    AD_40116 : Int
+    AD_40117 : Int
+    AD_40118 : Int
+    AD_40119 : Int
+    AD_40120 : Int
+    AD_40121 : Int
+    AD_40122 : Int
+    AD_40123 : Int
+    AD_40124 : Int
+    AD_40125 : Int
+    AD_40126 : Int
+    AD_40127 : Int
+    AD_40128 : Int
+    AD_40129 : Int
+    AD_40130 : Int
+    AD_40131 : Int
+    AD_40132 : Int
+
+########## 09_00_AI_TEST_Public_DB [1902] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  iEnable : Bool
+  iReset : Bool
+  iForce : Bool
+  qRun : Bool
+  qLamp : Bool
+
+########## 09_10_AI_TEST_DB [1901] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  iEnable : Bool
+  iReset : Bool
+  iForce : Bool
+[Output]
+  qRun : Bool
+  qLamp : Bool
+[InOut]
+[Static]
+  statNormal : Bool
+
+########## 101_INPUT [101] SW.Blocks.GlobalDB MemoryLayout=Standard
+[Static]
+  i0.0_急停_BTN : Bool
+  i0.1_循环启动_BTN : Bool
+  i0.2_循环停止_BTN : Bool
+  i0.3_复位_BTN : Bool
+  i0.4_ : Bool
+  i0.5_ : Bool
+  i0.6_ : Bool
+  i0.7_ : Bool
+  i1.0_ : Bool
+  i1.1_ : Bool
+  i1.2_ : Bool
+  i1.3_ : Bool
+  i1.4 : Bool
+  i1.5 : Bool
+
+########## 108_Fx_HMI_DB [108] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  联机模式_HMI_btn : Bool
+  离线模式_HMI_btn : Bool
+  循环启动HMI_btn : Bool
+  循环停止HMI_btn : Bool
+  停止程序HMI : Bool
+  暂停_HMI_btn : Bool
+  清除错误HMI : Bool
+  软急停_HMI_btn : Bool
+  RESET_HMI_btn : Bool
+  关门确认_HMI_btn : Bool
+  人工拖拽ON_HMI_btn : Bool
+  浮动使能_HMI_btn : Bool
+  一键回原_HMI_btn : Bool
+  安全确认HMI : Bool
+  清除报警信息HMI : Bool
+  机器人倍率_HMI : DInt
+  机器人倍率_jog+ : Bool
+  机器人倍率_jog- : Bool
+  autoWork_PLAN_ID : DInt
+  人工拖拽_PLAN_ID : DInt
+  一键启动_PLAN_ID : DInt
+  OffLine_CMDtoPLC : UInt
+  Charge_ReST_HMI_i : Int
+  置信度判断阈值_HMI_i : Real
+  ARM_STOP_HMI : Bool
+  ARM_PUSH_HMI : Bool
+  ARM_continue_HMI : Bool
+  AMR_offline_地图编号 : Int
+  HMI_变量 : Struct
+    移栽开始BTN_条件 : Int
+  SIM_ON : Bool
+
+########## 111_SMC_Remot [111] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  DI : Array[0..7] of Bool
+  DO : Array[0..7] of Bool
+
+########## 116_SMC_EXW1_RDM_1 [116] SW.Blocks.InstanceDB MemoryLayout=
+[Input]
+  DO_PLC : Array[0..7] of Bool
+  DI_Byte_SMC : Byte
+[Output]
+  DO_Byte_SMC : Byte
+  DI_bit_PLC : Array[0..7] of Bool
+[InOut]
+[Static]
+
+########## cmdSku [200] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  PRE1_agvSation : Array[0..512] of Int
+  PRE1_rotPlan : Array[0..64] of Int
+  ACT_agvSation : Array[0..512] of Int
+  ACT_rotPlan : Array[0..64] of Int
+  PRE2_agvSation : Array[0..512] of Int
+  PRE2_rotPlan : Array[0..64] of Int
+  ACT_agvSt_IDX : Int
+  ACT_rotPl_IDX : Int
+  agvStation_部署 : Array[0..512] of Int
+  ACT_rotPlan_部署 : Array[0..64] of Int
+  部署坐标 : Array[0..512] of Int
+  ACT_agvSt_IDX1_部署 : Int
+  ACT_rotPl_IDX1_部署 : Int
+  ACT_agvSt_IDX2_部署 : Int
+  ACT_rotPl_IDX2_部署 : Int
+
+########## public [38] SW.Blocks.GlobalDB MemoryLayout=Optimized
+[Static]
+  Timer : Array[0..7] of IEC_TIMER
+  ini : Struct
+    iniPro : Bool
+    iniDone : Bool
+    step : Int
+    up : Array[0..5] of Bool
+    time : Array[0..5] of IEC_TIMER
+  status : Struct
+    busy : Bool
+  auto : Struct
+    1#取料过程中 : Bool
+    1#取料step : Int
+    让agv到1#位置 : Bool
+    agv到1#位置 : Bool
+    1#robot抓取物料 : Bool
+    robot_plan_id : Int
+    1#robot抓取物料完成 : Bool
+    up : Bool
+    agv : Struct
+      agvError : Bool
+      robotHomePos : Bool
+      targetPos : Int
+      startNavigation : Bool
+      stopNavigation : Bool
+      busy : Bool
+      navi_done : Bool
+      stop_Navi_done : Bool
+      errorCode : Word
+    agv_robot : Struct
+      Navi_command : Bool
+      Navi_station : Int
+      robot_plan_id_in : Int
+      robot_done_in : Bool
+      agv_target_pos : Int
+      robot_plan_id_out : Int
+      start_Navi_ : Bool
+      busy : Bool
+      done_out : Bool
+  alarm : Array[0..7] of Word
+  hmi : Struct
+    主页 : Struct
+      机器人状态 : Bool
+    AMR : Struct
+      basicInfo : Struct
+        heartBeat : Bool
+        emStop : Bool
+        locationCredibilityDint : DWord
+        locationCredibility : Real
+        positioningConfirmSts : Int
+        posXDWord : DWord
+        posX : Real
+        posYDword : DWord
+        posY : Real
+        posRZDword : DWord
+        posRZ : Real
+        ip : Struct
+          ip1 : Int
+          ip2 : Int
+          ip3 : Int
+          ip4 : Int
+          ip1Str : String
+          ip2Str : String
+          ip3Str : String
+          ip4Str : String
+          pointStr : String
+        ipAddr : String
+        btn_reset : Bool
+      batteryInfo : Struct
+        voltageDword : DWord
+        voltage : Real
+        currentDword : DWord
+        current : Real
+        elecQuantity : DInt
+        chargingSts : Bool
+        chargeBtn : Bool
+      operation : Struct
+        reLocationBtn : Bool
+        confirmLocation : Bool
+        confirmLocation_auto : Bool
+        occupyCtrolBtn : Bool
+        releaseCtrolBtn : Bool
+        navigationBtn : Bool
+        navigationStation : Int
+      io : Struct
+        inputSts : Struct
+          DI_0 : Bool
+          DI_1 : Bool
+          DI_2 : Bool
+          DI_3 : Bool
+          DI_4 : Bool
+          DI_5 : Bool
+          DI_6 : Bool
+          DI_7 : Bool
+        outputSts : Struct
+          DO_0 : Bool
+          DO_1 : Bool
+          DO_2 : Bool
+          DO_3 : Bool
+          DO_4 : Bool
+          DO_5 : Bool
+          DO_6 : Bool
+          DO_7 : Bool
+        outputSwitch : Struct
+          DO_0_true : Bool
+          DO_1_true : Bool
+          DO_2_true : Bool
+          DO_3_true : Bool
+          DO_4_true : Bool
+          DO_5_true : Bool
+          DO_6_true : Bool
+          DO_7_true : Bool
+    Robot : Struct
+      basicInfo : Struct
+        heartBeat : Bool
+        emStop : Bool
+        reset_btn : Bool
+        jointAngle0_DWORD : DWord
+        jointAngle0_real : Real
+        pos_x : Real
+        pos_y : Real
+        pos_z : Real
+        pos_rx : Real
+        pos_ry : Real
+        pos_rz : Real
+        plan_id : DInt
+        speed : DInt
+        running : Bool
+        paused : Bool
+        remote : Bool
+        programReq : Bool
+        motorOn : Bool
+        fault : Bool
+        ip : String
+      operation : Struct
+        plan_id : DInt
+        speed : DInt
+        start : Bool
+        enable : Bool
+        pause : Bool
+        validate : Bool
+        stop : Bool
+        reset : Bool
+        motor_on : Bool
+      cam : Struct
+        heartBeat : Bool
+        camResult : Bool
+        data_x : Real
+        data_y : Real
+        data_z : Real
+        data_rx : Real
+        data_ry : Real
+        data_rz : Real
+        pro_id : Int
+        light_btn : Real
+      io : Struct
+        input : Struct
+          DI_0 : Bool
+          DI_1 : Bool
+          DI_2 : Bool
+          DI_3 : Bool
+          DI_4 : Bool
+          DI_5 : Bool
+          DI_6 : Bool
+          DI_7 : Bool
+        output : Struct
+          DO_0 : Bool
+          DO_1 : Bool
+          DO_2 : Bool
+          DO_3 : Bool
+          DO_4 : Bool
+          DO_5 : Bool
+          DO_6 : Bool
+          DO_7 : Bool
+        outputSwitch : Struct
+          DO_0 : Bool
+          DO_1 : Bool
+          DO_2 : Bool
+          DO_3 : Bool
+          DO_4 : Bool
+          DO_5 : Bool
+          DO_6 : Bool
+          DO_7 : Bool
+  aDint : DInt
+  aDint_shl : DInt
+  bDint : DInt
+  cReal : Real
+  Plus : Array[0..31] of Bool
+  Now_ActNum : Int
+  Now_Step : Int
+  autoTest : Struct
+    autoPro : Bool
+    step : Int
+    start : Bool
+    stop : Bool
+    ini : Bool
+    up : Array[0..9] of Bool
+    agvStation : Array[0..512] of Int
+    robotPlan : Array[0..512] of Int
+    homePos : Bool
+  End_Check : Int
+  1_Cycle : Bool
+  CmdIDX : Int
+  CMD超时报警 : Bool
+  PLC_Ver : Real

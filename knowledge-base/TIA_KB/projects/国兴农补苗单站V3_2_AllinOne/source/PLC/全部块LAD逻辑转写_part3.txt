@@ -1,0 +1,924 @@
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_34_供苗线缓存阻挡_DB__InstanceDB_1534.xml ##########
+BLOCK 05_34_供苗线缓存阻挡_DB [1534] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_35_供苗线取苗固定_DB__InstanceDB_1535.xml ##########
+BLOCK 05_35_供苗线取苗固定_DB [1535] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_36_供苗线取苗阻挡_DB__InstanceDB_1536.xml ##########
+BLOCK 05_36_供苗线取苗阻挡_DB [1536] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_41_栽苗线入口阻挡_DB__InstanceDB_1541.xml ##########
+BLOCK 05_41_栽苗线入口阻挡_DB [1541] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_42_栽苗线识别固定_DB__InstanceDB_1542.xml ##########
+BLOCK 05_42_栽苗线识别固定_DB [1542] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_43_栽苗线识别阻挡_DB__InstanceDB_1543.xml ##########
+BLOCK 05_43_栽苗线识别阻挡_DB [1543] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_44_栽苗线缓存阻挡_DB__InstanceDB_1544.xml ##########
+BLOCK 05_44_栽苗线缓存阻挡_DB [1544] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_45_栽苗线栽苗固定_DB__InstanceDB_1545.xml ##########
+BLOCK 05_45_栽苗线栽苗固定_DB [1545] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_46_栽苗线栽苗阻挡_DB__InstanceDB_1546.xml ##########
+BLOCK 05_46_栽苗线栽苗阻挡_DB [1546] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_50_供苗线吹气清理_DB__InstanceDB_1550.xml ##########
+BLOCK 05_50_供苗线吹气清理_DB [1550] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 05_51_栽苗线吹气清理_DB__InstanceDB_1551.xml ##########
+BLOCK 05_51_栽苗线吹气清理_DB [1551] SW.Blocks.InstanceDB lang=DB
+  [Input] ManuMode : Bool; AutoMode : Bool; Auto_Home_i : Bool; Auto_Work_i : Bool; HMI_Home_i : Bool; HMI_Work_i : Bool; Home_Pos_OK_Delay0.1s : Int; Work_Pos_OK_Delay0.1s : Int; Mounted_Real_Home_SENS : Bool; Mounted_Real_Work_SENS : Bool; Home_iLockOK_i : Bool; Work_iLockOK_i : Bool; Reset_Alarm_i : Bool; Safety_iLockOK_i : Bool; Alarm_Delay0.1S : Int; Q_Hold : Bool
+  [Output] Home_OutPut : Bool; Work_OutPut : Bool; Home_Pos_OK : Bool; Work_Pos_OK : Bool; Alarm : Bool
+  [InOut] Home_Pos_i : Bool; Work_Pos_i : Bool
+  [Static] Plus : Array[0..7] of Bool; Home_doing : Bool; Work_doing : Bool; HomePos_DelayTimer : Int; WorkPos_DelayTimer : Int; Not_HomePos_DelayTimer : Int; Not_WorkPos_DelayTimer : Int; Sensor_ERR_DeleyTimer : Int; Alarm_Delay_temp : Int; Alarmed : Bool
+
+########## FILE: 06_00_UPC_FxPLC_交互_DB__GlobalDB_1601.xml ##########
+BLOCK 06_00_UPC_FxPLC_交互_DB [1601] SW.Blocks.GlobalDB lang=DB
+  [Static] UPC_to_非夕 : Struct; 非夕_to_UPC : Struct
+
+########## FILE: 06_00_UPC_PLC__FC_1600.xml ##########
+BLOCK 06_00_UPC_PLC [1600] SW.Blocks.FC lang=LAD
+  [Temp] TEST_调整角度 : DInt; TEST_调整扭矩 : Real; index : Int; index_1 : Int; index_2 : Int; index_3 : Int; MIN : DInt
+  [Return] Ret_Val : Void
+
+--- N1 [CMD_STEP 初始化] 
+  29 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->32.in1
+  30 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-0 | OUT: out->31.in
+  31 PBox | IN: in<-30.out bit<-06_00_UPC_PLC_Public_DB.Plus[3] | OUT: out->32.in2
+  32 O | IN: in1<-29.out in2<-31.out | OUT: out->33.en out->34.in
+  33 Move | IN: en<-32.out in<-0 | OUT: out1->06_00_UPC_PLC_Public_DB.UPC_CMD_Step out2->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈
+  34 RCoil | IN: in<-32.out operand<-06_00_UPC_PLC_Public_DB.识别流程_Working | OUT: 
+
+--- N2 [识别参数选择] 
+  39 Contact NEG | IN: in<-RAIL operand<-FirstScan | OUT: out->40.in
+  40 Contact NEG | IN: in<-39.out operand<-06_00_UPC_PLC_Public_DB.识别流程_Working | OUT: out->41.in
+  41 Contact NEG | IN: in<-40.out operand<-06_00_UPC_PLC_Public_DB.Timer[8].Q | OUT: out->42.pre out->44.en out->45.pre
+  42 Eq SrcType=Int | IN: pre<-41.out in1<-108_Fx_HMI_DB.识别盘_SEL_HMI in2<-1 | OUT: out->43.en
+  43 Move | IN: en<-42.out in<-1 | OUT: out1->06_00_UPC_PLC_Public_DB.识别参数_P1 out2->06_00_UPC_PLC_Public_DB.read_识别参数_P1
+  44 Move | IN: en<-41.out in<-108_Fx_HMI_DB.识别阈值_SEL_HMI | OUT: out1->06_00_UPC_PLC_Public_DB.识别参数_P2 out2->06_00_UPC_PLC_Public_DB.read_识别参数_P2
+  45 Eq SrcType=Int | IN: pre<-41.out in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.识别参数 in2<-06_00_UPC_FxPLC_交互_DB.UPC_to_非夕.识别参数反馈 | OUT: out->46.in
+  46 PBox | IN: in<-45.out bit<-06_00_UPC_PLC_Public_DB.Plus[6] | OUT: out->47.in
+  47 SCoil | IN: in<-46.out operand<-06_00_UPC_PLC_Public_DB.参数更改OK | OUT: 
+  48 Ne SrcType=Int | IN: pre<-RAIL in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.识别参数 in2<-06_00_UPC_FxPLC_交互_DB.UPC_to_非夕.识别参数反馈 | OUT: out->49.in
+  49 RCoil | IN: in<-48.out operand<-06_00_UPC_PLC_Public_DB.参数更改OK | OUT: 
+
+--- N3 [识别参数TO UPC] 
+  34 Ne SrcType=Int | IN: pre<-RAIL in1<-06_00_UPC_PLC_Public_DB.识别参数_P1 in2<-0 | OUT: out->35.pre
+  35 Ne SrcType=Int | IN: pre<-34.out in1<-06_00_UPC_PLC_Public_DB.识别参数_P2 in2<-0 | OUT: out->36.en out->37.en out->38.en
+  36 Mul | IN: en<-35.out in1<-06_00_UPC_PLC_Public_DB.识别参数_P1 in2<-1000 | OUT: out->06_00_UPC_PLC_Public_DB.识别参数_temp_P1
+  37 Mul | IN: en<-35.out in1<-06_00_UPC_PLC_Public_DB.识别参数_P2 in2<-100 | OUT: out->06_00_UPC_PLC_Public_DB.识别参数_temp_P2
+  38 Add | IN: en<-35.out in1<-06_00_UPC_PLC_Public_DB.识别参数_temp_P1 in2<-06_00_UPC_PLC_Public_DB.识别参数_temp_P2 | OUT: out->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.识别参数
+
+--- N4 [离线_在线 指令接口切换 ] 
+  35 Ne SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->36.en out->37.en
+  36 Move | IN: en<-35.out in<-108_Fx_HMI_DB.OffLine_CMDtoPLC | OUT: out1->01_00_AutoRun_Public_DB.相机模组.CMDtoPLC
+  37 Move | IN: en<-35.out in<-0 | OUT: out1->06_00_UPC_FxPLC_交互_DB.UPC_to_非夕.上位机指令
+  38 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->39.en out->40.in
+  39 Move | IN: en<-38.out in<-06_00_UPC_FxPLC_交互_DB.UPC_to_非夕.上位机指令 | OUT: out1->01_00_AutoRun_Public_DB.相机模组.CMDtoPLC out2->108_Fx_HMI_DB.OffLine_CMDtoPLC
+  40 PBox | IN: in<-38.out bit<-06_00_UPC_PLC_Public_DB.Plus[5] | OUT: out->41.en
+  41 Move | IN: en<-40.out in<-0 | OUT: out1->06_00_UPC_PLC_Public_DB.UPC_CMD_Step
+
+--- N5 [HMI识别盘更换操作] 
+  28 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.识别停止_HMI | OUT: out->29.in
+  29 PBox | IN: in<-28.out bit<-05_00_Public_DB.Plus[2] | OUT: out->30.en
+  30 Move | IN: en<-29.out in<-0 | OUT: out1->01_00_AutoRun_Public_DB.相机模组.CMDtoPLC out2->108_Fx_HMI_DB.OffLine_CMDtoPLC out3->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈 out4->06_00_UPC_PLC_Public_DB.UPC_CMD_Step
+
+--- N6 [识别开始 CMD102 开始识别] 通过识别盘，换盘完成触发
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.识别开始_HMI | OUT: out->43.in1
+  37 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->38.pre
+  38 Eq SrcType=Int | IN: pre<-37.out in1<-06_00_UPC_PLC_Public_DB.UPC_CMD_Step in2<-0 | OUT: out->39.in
+  39 Contact NEG | IN: in<-38.out operand<-06_00_UPC_PLC_Public_DB.识别流程_Working | OUT: out->40.in out->41.in
+  40 Contact | IN: in<-39.out operand<-01_00_AutoRun_Public_DB.供苗盘识别Start_Hold | OUT: out->43.in2
+  41 Contact | IN: in<-39.out operand<-01_00_AutoRun_Public_DB.栽苗盘识别Start_Hold | OUT: out->42.in
+  42 Contact NEG | IN: in<-41.out operand<-01_00_AutoRun_Public_DB.供苗盘识别Start_Hold | OUT: out->43.in3
+  43 O | IN: in1<-36.out in2<-40.out in3<-42.out | OUT: out->44.pre
+  44 Eq SrcType=Int | IN: pre<-43.out in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.识别参数 in2<-06_00_UPC_FxPLC_交互_DB.UPC_to_非夕.识别参数反馈 | OUT: out->45.en out->46.en
+  45 Move | IN: en<-44.out in<-102 | OUT: out1->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈
+  46 Move | IN: en<-44.out in<-1 | OUT: out1->06_00_UPC_PLC_Public_DB.UPC_CMD_Step
+
+--- N7 [模组控制指令CMD_Step=1 ] 
+  48 Eq SrcType=Int | IN: pre<-RAIL in1<-06_00_UPC_PLC_Public_DB.UPC_CMD_Step in2<-1 | OUT: out->49.IN out->61.in out->64.in
+  49 TON inst=06_00_UPC_PLC_Public_DB.Timer[4] | IN: IN<-48.out PT<-T#100ms | OUT: Q->51.in ET->OPEN
+  51 SCoil | IN: in<-49.Q operand<-06_00_UPC_PLC_Public_DB.识别流程_Working | OUT: out->52.pre
+  52 Ne SrcType=Int | IN: pre<-51.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈 | OUT: out->53.pre out->59.pre
+  53 Ge SrcType=Int | IN: pre<-52.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-1 | OUT: out->54.pre
+  54 Le SrcType=Int | IN: pre<-53.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-99 | OUT: out->55.IN out->58.en
+  55 TON inst=06_00_UPC_PLC_Public_DB.Timer[2] | IN: IN<-54.out PT<-T#10ms | OUT: Q->57.en ET->OPEN
+  57 Move | IN: en<-55.Q in<-10 | OUT: out1->06_00_UPC_PLC_Public_DB.UPC_CMD_Step
+  58 Move | IN: en<-54.out in<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC | OUT: out1->01_00_AutoRun_Public_DB.相机模组.X目标编号 out2->01_00_AutoRun_Public_DB.相机模组.Y目标编号
+  59 Eq SrcType=Int | IN: pre<-52.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-101 | OUT: out->60.en
+  60 Move | IN: en<-59.out in<-20 | OUT: out1->06_00_UPC_PLC_Public_DB.UPC_CMD_Step
+  61 Contact | IN: in<-48.out operand<-01_00_AutoRun_Public_DB.供苗盘识别Start_Hold | OUT: out->62.in
+  62 RCoil | IN: in<-61.out operand<-01_00_AutoRun_Public_DB.供苗盘识别结束 | OUT: out->63.in
+  63 RCoil | IN: in<-62.out operand<-01_00_AutoRun_Public_DB.供苗盘识别Start_Hold | OUT: 
+  64 Contact | IN: in<-48.out operand<-01_00_AutoRun_Public_DB.栽苗盘识别Start_Hold | OUT: out->65.in
+  65 Contact NEG | IN: in<-64.out operand<-01_00_AutoRun_Public_DB.供苗盘识别Start_Hold | OUT: out->66.in
+  66 RCoil | IN: in<-65.out operand<-01_00_AutoRun_Public_DB.栽苗盘识别结束 | OUT: out->67.in
+  67 RCoil | IN: in<-66.out operand<-01_00_AutoRun_Public_DB.栽苗盘识别Start_Hold | OUT: 
+
+--- N8 [模组控制指令反馈 CMD_Step=10] 
+  40 Eq SrcType=Int | IN: pre<-RAIL in1<-06_00_UPC_PLC_Public_DB.UPC_CMD_Step in2<-10 | OUT: out->41.IN
+  41 TON inst=06_00_UPC_PLC_Public_DB.Timer[1] | IN: IN<-40.out PT<-T#100ms | OUT: Q->43.pre ET->OPEN
+  43 Ne SrcType=Int | IN: pre<-41.Q in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-0 | OUT: out->44.pre out->48.pre out->49.pre
+  44 Eq SrcType=Int | IN: pre<-43.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-01_00_AutoRun_Public_DB.相机模组.X位置编号反馈 | OUT: out->45.pre
+  45 Eq SrcType=Int | IN: pre<-44.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-01_00_AutoRun_Public_DB.相机模组.Y位置编号反馈 | OUT: out->46.en out->47.en
+  46 Move | IN: en<-45.out in<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC | OUT: out1->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈
+  47 Move | IN: en<-45.out in<-1 | OUT: out1->06_00_UPC_PLC_Public_DB.UPC_CMD_Step
+  48 Ne SrcType=Int | IN: pre<-43.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-01_00_AutoRun_Public_DB.相机模组.X位置编号反馈 | OUT: out->50.in1
+  49 Ne SrcType=Int | IN: pre<-43.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-01_00_AutoRun_Public_DB.相机模组.Y位置编号反馈 | OUT: out->50.in2
+  50 O | IN: in1<-48.out in2<-49.out | OUT: out->51.en
+  51 Move | IN: en<-50.out in<-200 | OUT: out1->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈
+
+--- N9 [ CMD_Step=20 END 更换识别盘 识别结束。] 
+  39 Eq SrcType=Int | IN: pre<-RAIL in1<-06_00_UPC_PLC_Public_DB.UPC_CMD_Step in2<-20 | OUT: out->40.IN
+  40 TON inst=06_00_UPC_PLC_Public_DB.Timer[5] | IN: IN<-39.out PT<-T#1s | OUT: Q->42.in ET->OPEN
+  42 RCoil | IN: in<-40.Q operand<-06_00_UPC_PLC_Public_DB.识别流程_Working | OUT: out->43.pre out->47.pre
+  43 Eq SrcType=Int | IN: pre<-42.out in1<-01_00_AutoRun_Public_DB.相机模组.识别位标识 in2<-1 | OUT: out->44.in out->45.in
+  44 SCoil | IN: in<-43.out operand<-01_00_AutoRun_Public_DB.供苗盘识别结束 | OUT: 
+  45 Contact | IN: in<-43.out operand<-01_00_AutoRun_Public_DB.供苗盘识别结束 | OUT: out->46.en
+  46 Move | IN: en<-45.out in<-101 | OUT: out1->06_00_UPC_PLC_Public_DB.UPC_CMD_Step out2->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈
+  47 Eq SrcType=Int | IN: pre<-42.out in1<-01_00_AutoRun_Public_DB.相机模组.识别位标识 in2<-2 | OUT: out->48.in out->49.in
+  48 SCoil | IN: in<-47.out operand<-01_00_AutoRun_Public_DB.栽苗盘识别结束 | OUT: 
+  49 Contact | IN: in<-47.out operand<-01_00_AutoRun_Public_DB.栽苗盘识别结束 | OUT: out->50.en
+  50 Move | IN: en<-49.out in<-101 | OUT: out1->06_00_UPC_PLC_Public_DB.UPC_CMD_Step out2->06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈
+
+--- N10 [STEP101 WAITTING START] 
+  27 Eq SrcType=Int | IN: pre<-RAIL in1<-06_00_UPC_PLC_Public_DB.UPC_CMD_Step in2<-101 | OUT: out->28.pre
+  28 Eq SrcType=Int | IN: pre<-27.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-0 | OUT: out->29.en
+  29 Move | IN: en<-28.out in<-0 | OUT: out1->06_00_UPC_PLC_Public_DB.UPC_CMD_Step
+
+--- N11 [HMI CYCLE ON] 
+  25 Contact | IN: in<-RAIL operand<-06_00_UPC_PLC_Public_DB.CYCYE_ON | OUT: out->26.in
+  26 PBox | IN: in<-25.out bit<-06_00_UPC_PLC_Public_DB.Plus[1] | OUT: out->27.en
+  27 Move | IN: en<-26.out in<-1 | OUT: out1->108_Fx_HMI_DB.OffLine_CMDtoPLC
+
+--- N12 [auto CYCLE 识别位 切换1] 
+  35 Contact | IN: in<-RAIL operand<-06_00_UPC_PLC_Public_DB.模组到位显示FLAG_tmp | OUT: out->36.in
+  36 Contact | IN: in<-35.out operand<-06_00_UPC_PLC_Public_DB.CYCYE_ON | OUT: out->37.in
+  37 Contact NEG | IN: in<-36.out operand<-06_00_UPC_PLC_Public_DB.识别位切换FIN | OUT: out->38.pre
+  38 Gt SrcType=Int | IN: pre<-37.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-06_00_UPC_PLC_Public_DB.CYCLE_STEP_MAX | OUT: out->39.in
+  39 PBox | IN: in<-38.out bit<-06_00_UPC_PLC_Public_DB.Plus[2] | OUT: out->40.pre
+  40 Eq SrcType=Int | IN: pre<-39.out in1<-01_00_AutoRun_Public_DB.相机模组.识别位标识 in2<-2 | OUT: out->41.en
+  41 Move | IN: en<-40.out in<-1 | OUT: eno->42.en out1->108_Fx_HMI_DB.OffLine_CMDtoPLC
+  42 Move | IN: en<-41.eno in<-1 | OUT: eno->43.in out1->01_00_AutoRun_Public_DB.相机模组.识别位标识
+  43 SCoil | IN: in<-42.eno operand<-06_00_UPC_PLC_Public_DB.识别位切换FIN | OUT: out->44.in
+  44 RCoil | IN: in<-43.out operand<-06_00_UPC_PLC_Public_DB.模组到位显示FLAG_tmp | OUT: 
+
+--- N13 [auto CYCLE 识别位 切换2] 
+  35 Contact | IN: in<-RAIL operand<-06_00_UPC_PLC_Public_DB.模组到位显示FLAG_tmp | OUT: out->36.in
+  36 Contact | IN: in<-35.out operand<-06_00_UPC_PLC_Public_DB.CYCYE_ON | OUT: out->37.in
+  37 Contact NEG | IN: in<-36.out operand<-06_00_UPC_PLC_Public_DB.识别位切换FIN | OUT: out->38.pre
+  38 Gt SrcType=Int | IN: pre<-37.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-06_00_UPC_PLC_Public_DB.CYCLE_STEP_MAX | OUT: out->39.in
+  39 PBox | IN: in<-38.out bit<-06_00_UPC_PLC_Public_DB.Plus[4] | OUT: out->40.pre
+  40 Eq SrcType=Int | IN: pre<-39.out in1<-01_00_AutoRun_Public_DB.相机模组.识别位标识 in2<-1 | OUT: out->41.en
+  41 Move | IN: en<-40.out in<-1 | OUT: eno->42.en out1->108_Fx_HMI_DB.OffLine_CMDtoPLC
+  42 Move | IN: en<-41.eno in<-2 | OUT: eno->43.in out1->01_00_AutoRun_Public_DB.相机模组.识别位标识
+  43 SCoil | IN: in<-42.eno operand<-06_00_UPC_PLC_Public_DB.识别位切换FIN | OUT: out->44.in
+  44 RCoil | IN: in<-43.out operand<-06_00_UPC_PLC_Public_DB.模组到位显示FLAG_tmp | OUT: 
+
+--- N14 [auto CYCLE] 
+  32 Contact | IN: in<-RAIL operand<-06_00_UPC_PLC_Public_DB.CYCYE_ON | OUT: out->33.pre
+  33 Eq SrcType=Int | IN: pre<-32.out in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈 in2<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC | OUT: out->34.IN
+  34 TON inst=06_00_UPC_PLC_Public_DB.Timer[3] | IN: IN<-33.out PT<-T#2s | OUT: Q->36.in ET->OPEN
+  36 SCoil | IN: in<-34.Q operand<-06_00_UPC_PLC_Public_DB.模组到位显示FLAG_tmp | OUT: out->37.pre
+  37 Le SrcType=Int | IN: pre<-36.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-06_00_UPC_PLC_Public_DB.CYCLE_STEP_MAX | OUT: out->38.en
+  38 Add | IN: en<-37.out in1<-108_Fx_HMI_DB.OffLine_CMDtoPLC in2<-1 | OUT: eno->39.in out->108_Fx_HMI_DB.OffLine_CMDtoPLC
+  39 RCoil | IN: in<-38.eno operand<-06_00_UPC_PLC_Public_DB.识别位切换FIN | OUT: 
+
+--- N15 [模组到位显示FLAG] 
+  48 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->49.pre out->56.pre
+  49 Eq SrcType=Int | IN: pre<-48.out in1<-01_00_AutoRun_Public_DB.相机模组.识别位标识 in2<-1 | OUT: out->50.IN
+  50 TON inst=06_00_UPC_PLC_Public_DB.Timer[6] | IN: IN<-49.out PT<-T#100ms | OUT: Q->52.pre Q->54.pre ET->OPEN
+  52 Ne SrcType=Int | IN: pre<-50.Q in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈 in2<-200 | OUT: out->53.en
+  53 Add | IN: en<-52.out in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈 in2<-100 | OUT: out->06_00_UPC_PLC_Public_DB.模组到位显示FLAG
+  54 Eq SrcType=Int | IN: pre<-50.Q in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈 in2<-200 | OUT: out->55.en
+  55 Add | IN: en<-54.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-1000 | OUT: out->06_00_UPC_PLC_Public_DB.模组到位显示FLAG
+  56 Eq SrcType=Int | IN: pre<-48.out in1<-01_00_AutoRun_Public_DB.相机模组.识别位标识 in2<-2 | OUT: out->57.IN
+  57 TON inst=06_00_UPC_PLC_Public_DB.Timer[7] | IN: IN<-56.out PT<-T#100ms | OUT: Q->59.pre Q->61.pre ET->OPEN
+  59 Ne SrcType=Int | IN: pre<-57.Q in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈 in2<-200 | OUT: out->60.en
+  60 Add | IN: en<-59.out in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈 in2<-200 | OUT: out->06_00_UPC_PLC_Public_DB.模组到位显示FLAG
+  61 Eq SrcType=Int | IN: pre<-57.Q in1<-06_00_UPC_FxPLC_交互_DB.非夕_to_UPC.指令反馈 in2<-200 | OUT: out->62.en
+  62 Add | IN: en<-61.out in1<-01_00_AutoRun_Public_DB.相机模组.CMDtoPLC in2<-2000 | OUT: out->06_00_UPC_PLC_Public_DB.模组到位显示FLAG
+
+--- N16 [] 
+
+--- N17 [] 
+
+########## FILE: 06_00_UPC_PLC_Public_DB__GlobalDB_1600.xml ##########
+BLOCK 06_00_UPC_PLC_Public_DB [1600] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..63] of IEC_TIMER; UPC_CMD_Step : Int; CYCYE_ON : Bool; CYCLE_STEP_MAX : Int; 识别流程_Working : Bool; 识别位切换FIN : Bool; 模组到位显示FLAG : Int; 模组到位显示FLAG_tmp : Bool; 识别参数_P1 : Int; 识别参数_P2 : Int; 识别参数_P3 : Int; 识别参数_P4 : Int; 识别参数_temp_P1 : Int; 识别参数_temp_P2 : Int; read_识别参数_P1 : Int; read_识别参数_P1_x1000 : Int; read_识别参数_P2 : Int; read_识别参数_P2_x100 : Int; read_识别参数_P3_x10 : Int; read_识别参数_P4 : Int; 参数更改OK : Bool
+
+########## FILE: 100_Public_DB__GlobalDB_100.xml ##########
+BLOCK 100_Public_DB [100] SW.Blocks.GlobalDB lang=DB
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..20] of IEC_TIMER; IEC_Counter : Array[0..7] of IEC_COUNTER; 光栅安全_readyON : Bool; 急停安全_readyON : Bool; 其他安全_readyOn : Bool; ALL_安全_readyON : Bool; 浮动允许 : Bool; idx1 : Int; HMI_DwordNo : Int; HMI_BitNo : Int; lamp1 : Bool; lamp2 : Bool; ActAlarmNum : DInt; AlarmList : Array[0..255] of Bool; Alarm_index : Int; Alarm_index_2 : Int; OneAlarm_DelayOn : Bool; m13.0 : Bool
+
+########## FILE: 101_INPUT__GlobalDB_101.xml ##########
+BLOCK 101_INPUT [101] SW.Blocks.GlobalDB lang=DB
+  [Static] i0.0_急停_BTN : Bool; i0.1_循环启动_BTN : Bool; i0.2_循环停止_BTN : Bool; i0.3_暂停_BTN : Bool; i0.4_继续_BTN : Bool; i0.5_安全门_locked : Bool; i0.6_外部急停 : Bool; i0.7_按钮1 : Bool; i1.0_按钮2 : Bool; i1.1_按钮3 : Bool; i1.2_按钮4 : Bool; i1.3_按钮5 : Bool; i1.4_识别线缓存检测 : Bool; i1.5_识别位检测 : Bool; i1.6 : Bool; i1.7 : Bool; i2.0_供苗入口检测 : Bool; i2.1_供苗识别检测 : Bool; i2.2_供苗缓存检测 : Bool; i2.3_供苗位置检测 : Bool; i2.4_栽苗入口检测 : Bool; i2.5_栽苗识别检测 : Bool; i2.6_栽苗缓存检测 : Bool; i2.7_栽苗位置检测 : Bool; i3.0 : Bool; i3.1 : Bool; i3.2 : Bool; i3.3 : Bool; i3.4 : Bool; i3.5 : Bool; i3.6 : Bool; i3.7 : Bool
+
+########## FILE: 102_OUTPUT__GlobalDB_102.xml ##########
+BLOCK 102_OUTPUT [102] SW.Blocks.GlobalDB lang=DB
+  [Static] Q0.0_绿灯 : Bool; Q0.1_黄灯 : Bool; Q0.2_红灯 : Bool; Q0.3_蜂鸣器 : Bool; Q0.4_供苗线吹气 : Bool; Q0.5_栽苗线吹气 : Bool; Q0.6_机器人安全停止 : Bool; Q0.7_机器人安全复位 : Bool; Q1.0 : Bool; Q1.1 : Bool; Q1.2 : Bool; Q1.3 : Bool; Q1.4 : Bool; Q1.5 : Bool; Q1.6 : Bool; Q1.7 : Bool; Q2.0_夹爪01_伸出 : Bool; Q2.1_夹爪02_伸出 : Bool; Q2.2_夹爪03_伸出 : Bool; Q2.3_夹爪04_伸出 : Bool; Q2.4_夹爪05_伸出 : Bool; Q2.5_夹爪06_伸出 : Bool; Q2.6_夹爪07_伸出 : Bool; Q2.7_夹爪08_伸出 : Bool; Q3.0_夹爪09_伸出 : Bool; Q3.1_夹爪10_伸出 : Bool; Q3.2_夹爪01_顶压 : Bool; Q3.3_夹爪02_顶压 : Bool; Q3.4_夹爪03_顶压 : Bool; Q3.5_夹爪04_顶压 : Bool; Q3.6_夹爪05_顶压 : Bool; Q3.7_夹爪06_顶压 : Bool; Q4.0_夹爪07_顶压 : Bool; Q4.1_夹爪08_顶压 : Bool; Q4.2_夹爪09_顶压 : Bool; Q4.3_夹爪10_顶压 : Bool; Q4.4_供苗线入口阻挡 : Bool; Q4.5_供苗线识别阻挡 : Bool; Q4.6_供苗线缓存阻挡 : Bool; Q4.7_供苗线取苗出口阻挡 : Bool; Q5.0_栽苗线入口阻挡 : Bool; Q5.1_栽苗线识别阻挡 : Bool; Q5.2_栽苗线缓存阻挡 : Bool; Q5.3_栽苗线栽苗出口阻挡 : Bool; Q5.4_供苗线识别位固定 : Bool; Q5.5_供苗线取苗位固定 : Bool; Q5.6_栽苗线识别位固定 : Bool; Q5.7_栽苗线栽苗位固定 : Bool
+
+########## FILE: 103_ALARM__FC_103.xml ##########
+BLOCK 103_ALARM [103] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [ActiveAlarm Display(首页报警轮播)] 
+
+--- N2 [首页报警轮播延时] 
+  40 Le SrcType=Int | IN: pre<-RAIL in1<-100_Public_DB.Alarm_index in2<-255 | OUT: out->41.pre
+  41 Ne SrcType=Int | IN: pre<-40.out in1<-100_Public_DB.Alarm_index in2<-100_Public_DB.Alarm_index_2 | OUT: out->42.in
+  42 Contact NEG | IN: in<-41.out operand<-108_Fx_HMI_DB.报警确认HMI | OUT: out->43.in
+  43 Contact NEG | IN: in<-42.out operand<-FirstScan | OUT: out->44.in
+  44 PBox | IN: in<-43.out bit<-100_Public_DB.Plus[11] | OUT: out->45.IN
+  45 TOF inst=100_Public_DB.Timer[15] | IN: IN<-44.out PT<-T#3s | OUT: ET->OPEN
+  47 Contact | IN: in<-RAIL operand<-100_Public_DB.Timer[15].Q | OUT: out->48.en out->49.in
+  48 Move | IN: en<-47.out in<-100_Public_DB.Alarm_index | OUT: out1->100_Public_DB.Alarm_index_2
+  49 NBox | IN: in<-47.out bit<-100_Public_DB.Plus[12] | OUT: out->50.in
+  50 RCoil | IN: in<-49.out operand<-100_Public_DB.OneAlarm_DelayOn | OUT: 
+  51 Ge SrcType=Int | IN: pre<-RAIL in1<-100_Public_DB.Alarm_index in2<-255 | OUT: out->52.en
+  52 Move | IN: en<-51.out in<-99999 | OUT: eno->53.en out1->100_Public_DB.ActAlarmNum
+  53 Move | IN: en<-52.eno in<--1 | OUT: out1->100_Public_DB.Alarm_index_2
+
+--- N3 [ActiveAlarm Display 初始化] 
+  25 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->26.en
+  26 Move | IN: en<-25.out in<-99999 | OUT: eno->27.in out1->100_Public_DB.ActAlarmNum
+  27 RCoil | IN: in<-26.eno operand<-100_Public_DB.OneAlarm_DelayOn | OUT: 
+
+--- N4 [] 
+
+--- N5 [报警信息人工复位，如报警状态持续，则无法被复位] 
+  30 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.报警确认HMI | OUT: out->31.IN
+  31 TOF inst=100_Public_DB.Timer[8] | IN: IN<-30.out PT<-T#100ms | OUT: Q->33.en ET->OPEN
+  33 Move | IN: en<-31.Q in<-0 | OUT: out1->103_Alarm_DB.外部变量报警组01 out2->103_Alarm_DB.外部变量报警组02 out3->103_Alarm_DB.外部变量报警组03 out4->103_Alarm_DB.外部变量报警组04 out5->103_Alarm_DB.外部变量报警组05 out6->103_Alarm_DB.外部变量报警组06
+
+--- N6 [================系统 报警（信息保留，人工复位）====================] 
+
+--- N7 [ALARM_10000  安全门或光栅被触发（报警信息保留，人工复位）] 
+  25 Contact NEG | IN: in<-RAIL operand<-100_Public_DB.其他安全_readyOn | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-?Address | OUT: 
+  27 Contact | IN: in<-RAIL operand<-?Address | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-100_Public_DB.AlarmList[0] | OUT: 
+
+--- N8 [ALARM_10001 设备急停按钮被按下，请旋开后继续。（报警信息保留，人工复位）] 
+  26 Contact NEG | IN: in<-RAIL operand<-101_INPUT.i0.0_急停_BTN | OUT: out->27.in out->28.IN
+  27 SCoil | IN: in<-26.out operand<-?Address | OUT: 
+  28 TOF inst=100_Public_DB.Timer[16] | IN: IN<-26.out PT<-T#1s | OUT: ET->OPEN
+  30 Contact | IN: in<-RAIL operand<-?Address | OUT: out->31.in
+  31 Coil | IN: in<-30.out operand<-100_Public_DB.AlarmList[1] | OUT: 
+
+--- N9 [ALARM_10002 机器人 MTB急停按钮被按下，请旋开后继续。（报警信息保留，人工复位）] 
+  26 Contact NEG | IN: in<-RAIL operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[0] | OUT: out->27.in
+  27 Contact NEG | IN: in<-26.out operand<-100_Public_DB.Timer[16].Q | OUT: out->28.in
+  28 SCoil | IN: in<-27.out operand<-?Address | OUT: 
+  29 Contact | IN: in<-RAIL operand<-?Address | OUT: out->30.in
+  30 Coil | IN: in<-29.out operand<-100_Public_DB.AlarmList[2] | OUT: 
+
+--- N10 [ALARM_10003 机器人故障出错。（报警信息保留，人工复位）] 
+  25 Contact | IN: in<-RAIL operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[4] | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-?Address | OUT: 
+  27 Contact | IN: in<-RAIL operand<-?Address | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-100_Public_DB.AlarmList[3] | OUT: 
+
+--- N11 [ALARM_10004 机器人未连线。（报警信息保留，人工复位）] 
+  25 Contact NEG | IN: in<-RAIL operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[1] | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-?Address | OUT: 
+  27 Contact | IN: in<-RAIL operand<-?Address | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-100_Public_DB.AlarmList[4] | OUT: 
+
+--- N12 [================设备报警（信息保留，人工复位）====================] 
+
+--- N13 [ALARM  20000] 
+  25 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-?Address | OUT: 
+  27 Contact | IN: in<-RAIL operand<-?Address | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-100_Public_DB.AlarmList[20] | OUT: 
+
+--- N14 [ALARM  20001] 
+  25 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-?Address | OUT: 
+  27 Contact | IN: in<-RAIL operand<-?Address | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-100_Public_DB.AlarmList[21] | OUT: 
+
+--- N15 [ALARM  20002] 
+  23 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->24.in
+  24 SCoil | IN: in<-23.out operand<-?Address | OUT: 
+
+--- N16 [ALARM  20003] 
+  23 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->24.in
+  24 SCoil | IN: in<-23.out operand<-?Address | OUT: 
+
+--- N17 [ALARM  20004] 
+  23 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->24.in
+  24 SCoil | IN: in<-23.out operand<-?Address | OUT: 
+
+--- N18 [ALARM  20005] 
+  23 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->24.in
+  24 SCoil | IN: in<-23.out operand<-?Address | OUT: 
+
+--- N19 [ALARM  20006 供苗线体报警] 
+  25 Contact | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.供苗线卡料Alarm | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-?Address | OUT: 
+  27 Contact | IN: in<-RAIL operand<-?Address | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-100_Public_DB.AlarmList[26] | OUT: 
+
+--- N20 [ALARM  20007 栽苗线体报警] 
+  25 Contact | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.栽苗线卡料Alarm | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-?Address | OUT: 
+  27 Contact | IN: in<-RAIL operand<-?Address | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-100_Public_DB.AlarmList[27] | OUT: 
+
+--- N21 [] 
+
+--- N22 [] 
+
+--- N23 [] 
+
+--- N24 [===============报警提示（信息不保留，自动复位）====================] 
+
+--- N25 [ALARM 30000] 
+  25 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-?Address | OUT: 
+  27 Contact | IN: in<-RAIL operand<-?Address | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-100_Public_DB.AlarmList[30] | OUT: 
+
+--- N26 [ALARM 30001] 
+  25 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->26.in
+  26 SCoil | IN: in<-25.out operand<-?Address | OUT: 
+  27 Contact | IN: in<-RAIL operand<-?Address | OUT: out->28.in
+  28 Coil | IN: in<-27.out operand<-100_Public_DB.AlarmList[31] | OUT: 
+
+--- N27 [ALARM  30002 苗盘工作位数据为空] 
+  34 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->35.pre out->37.pre
+  35 Eq SrcType=Int | IN: pre<-34.out in1<-01_10_供苗线_DB.工作位状态 in2<-1 | OUT: out->36.pre
+  36 Eq SrcType=Variant | IN: pre<-35.out in1<-210_苗盘穴孔识别.供苗穴孔_Act in2<-01_00_AutoRun_Public_DB.Clear_识别数据 | OUT: out->39.in1
+  37 Eq SrcType=Int | IN: pre<-34.out in1<-01_20_栽苗线_DB.工作位状态 in2<-1 | OUT: out->38.pre
+  38 Eq SrcType=Variant | IN: pre<-37.out in1<-210_苗盘穴孔识别.载苗穴孔_Act in2<-01_00_AutoRun_Public_DB.Clear_识别数据 | OUT: out->39.in2
+  39 O | IN: in1<-36.out in2<-38.out | OUT: out->40.IN
+  40 TON inst=100_Public_DB.Timer[13] | IN: IN<-39.out PT<-T#5s | OUT: Q->42.in ET->OPEN
+  42 SCoil | IN: in<-40.Q operand<-?Address | OUT: 
+  43 Contact | IN: in<-RAIL operand<-?Address | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-100_Public_DB.AlarmList[42] | OUT: 
+
+--- N28 [ALARM  30003 苗盘缓存位数据为空] 
+  34 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->35.pre out->37.pre
+  35 Eq SrcType=Int | IN: pre<-34.out in1<-01_10_供苗线_DB.缓存位状态 in2<-1 | OUT: out->36.pre
+  36 Eq SrcType=Variant | IN: pre<-35.out in1<-210_苗盘穴孔识别.供苗穴孔_Pre in2<-01_00_AutoRun_Public_DB.Clear_识别数据 | OUT: out->39.in1
+  37 Eq SrcType=Int | IN: pre<-34.out in1<-01_20_栽苗线_DB.缓存位状态 in2<-1 | OUT: out->38.pre
+  38 Eq SrcType=Variant | IN: pre<-37.out in1<-210_苗盘穴孔识别.载苗穴孔_Pre in2<-01_00_AutoRun_Public_DB.Clear_识别数据 | OUT: out->39.in2
+  39 O | IN: in1<-36.out in2<-38.out | OUT: out->40.IN
+  40 TON inst=100_Public_DB.Timer[17] | IN: IN<-39.out PT<-T#5s | OUT: Q->42.in ET->OPEN
+  42 SCoil | IN: in<-40.Q operand<-?Address | OUT: 
+  43 Contact | IN: in<-RAIL operand<-?Address | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-100_Public_DB.AlarmList[43] | OUT: 
+
+--- N29 [] 
+
+--- N30 [] 
+
+--- N31 [] 
+
+--- N32 [] 
+
+--- N33 [] 
+
+--- N34 [] 
+
+--- N35 [] 
+
+--- N36 [] 
+
+--- N37 [] 
+
+########## FILE: 103_Alarm_DB__GlobalDB_103.xml ##########
+BLOCK 103_Alarm_DB [103] SW.Blocks.GlobalDB lang=DB
+  [Static] 外部变量报警组01 : Word; 外部变量报警组02 : Word; 外部变量报警组03 : Word; 外部变量报警组04 : Word; 外部变量报警组05 : Word; 外部变量报警组06 : Word
+
+########## FILE: 104_安全信号__FC_104.xml ##########
+BLOCK 104_安全信号 [104] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [安全门UNLOCK] 
+  24 Contact NEG | IN: in<-RAIL operand<-101_INPUT.i0.5_安全门_locked | OUT: out->25.in
+  25 PBox | IN: in<-24.out bit<-100_Public_DB.Plus[9] | OUT: out->26.in
+  26 RCoil | IN: in<-25.out operand<-100_Public_DB.其他安全_readyOn | OUT: 
+
+--- N2 [安全门LOCKED] 
+  26 Contact | IN: in<-RAIL operand<-101_INPUT.i0.5_安全门_locked | OUT: out->28.in1
+  27 Contact | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->28.in2
+  28 O | IN: in1<-26.out in2<-27.out | OUT: out->29.in
+  29 Contact | IN: in<-28.out operand<-108_Fx_HMI_DB.关门确认HMI | OUT: out->30.in out->31.in
+  30 SCoil | IN: in<-29.out operand<-100_Public_DB.其他安全_readyOn | OUT: 
+  31 RCoil | IN: in<-29.out operand<-?Address | OUT: 
+
+--- N3 [急停安全 ON] 
+  24 Contact | IN: in<-RAIL operand<-101_INPUT.i0.0_急停_BTN | OUT: out->25.in
+  25 Contact | IN: in<-24.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[0] | OUT: out->26.in
+  26 Coil | IN: in<-25.out operand<-100_Public_DB.急停安全_readyON | OUT: 
+
+--- N4 [ALL 安全READY] 
+  24 Contact | IN: in<-RAIL operand<-100_Public_DB.其他安全_readyOn | OUT: out->25.in
+  25 Contact | IN: in<-24.out operand<-100_Public_DB.急停安全_readyON | OUT: out->26.in
+  26 Coil | IN: in<-25.out operand<-100_Public_DB.ALL_安全_readyON | OUT: 
+
+--- N5 [] 
+
+--- N6 [] 
+
+########## FILE: 106_LAMP__FB_106.xml ##########
+BLOCK 106_LAMP [106] SW.Blocks.FB lang=LAD
+  [Output] Q_LED_GN : Bool; Q_LED_RD : Bool; Q_LED_YE : Bool; Q_LED_BU : Bool; Q_LED_WH : Bool; Q_PRE : Bool
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER
+
+--- N1 [] 
+
+--- N2 [LED GN] 
+  31 Eq SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->32.pre
+  32 Eq SrcType=Word | IN: pre<-31.out in1<-103_Alarm_DB.外部变量报警组02 in2<-0 | OUT: out->33.pre
+  33 Eq SrcType=Word | IN: pre<-32.out in1<-103_Alarm_DB.外部变量报警组03 in2<-0 | OUT: out->34.pre
+  34 Eq SrcType=Word | IN: pre<-33.out in1<-103_Alarm_DB.外部变量报警组04 in2<-0 | OUT: out->35.in
+  35 Contact | IN: in<-34.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[3] | OUT: out->36.in
+  36 Coil | IN: in<-35.out operand<-Q_LED_GN | OUT: 
+
+--- N3 [LED RD] 
+  31 Ne SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->37.in1
+  32 Ne SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组02 in2<-0 | OUT: out->37.in2
+  33 Ne SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组03 in2<-0 | OUT: out->35.in1
+  34 Ne SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组04 in2<-0 | OUT: out->35.in2
+  35 O | IN: in1<-33.out in2<-34.out | OUT: out->36.in
+  36 Contact | IN: in<-35.out operand<-Clock_1Hz | OUT: out->37.in3
+  37 O | IN: in1<-31.out in2<-32.out in3<-36.out | OUT: out->38.in
+  38 Coil | IN: in<-37.out operand<-Q_LED_RD | OUT: 
+
+--- N4 [LED YE] 
+  34 Eq SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->35.pre
+  35 Eq SrcType=Word | IN: pre<-34.out in1<-103_Alarm_DB.外部变量报警组02 in2<-0 | OUT: out->36.pre
+  36 Eq SrcType=Word | IN: pre<-35.out in1<-103_Alarm_DB.外部变量报警组03 in2<-0 | OUT: out->37.pre
+  37 Eq SrcType=Word | IN: pre<-36.out in1<-103_Alarm_DB.外部变量报警组04 in2<-0 | OUT: out->38.in out->40.in
+  38 Contact NEG | IN: in<-37.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[3] | OUT: out->39.in
+  39 Contact NEG | IN: in<-38.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[6] | OUT: out->42.in1
+  40 Contact | IN: in<-37.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[6] | OUT: out->41.in
+  41 Contact | IN: in<-40.out operand<-Clock_1Hz | OUT: out->42.in2
+  42 O | IN: in1<-39.out in2<-41.out | OUT: out->43.in
+  43 Coil | IN: in<-42.out operand<-Q_LED_YE | OUT: 
+
+--- N5 [LED BU] 
+  31 Eq SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->32.pre
+  32 Eq SrcType=Word | IN: pre<-31.out in1<-103_Alarm_DB.外部变量报警组02 in2<-0 | OUT: out->33.pre
+  33 Eq SrcType=Word | IN: pre<-32.out in1<-103_Alarm_DB.外部变量报警组03 in2<-0 | OUT: out->34.pre
+  34 Eq SrcType=Word | IN: pre<-33.out in1<-103_Alarm_DB.外部变量报警组04 in2<-0 | OUT: out->35.in
+  35 Contact | IN: in<-34.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[6] | OUT: out->36.in
+  36 Coil | IN: in<-35.out operand<-Q_LED_BU | OUT: 
+
+--- N6 [] 
+
+########## FILE: 106_LAMP_DB__InstanceDB_106.xml ##########
+BLOCK 106_LAMP_DB [106] SW.Blocks.InstanceDB lang=DB
+  [Output] Q_LED_GN : Bool; Q_LED_RD : Bool; Q_LED_YE : Bool; Q_LED_BU : Bool; Q_LED_WH : Bool; Q_PRE : Bool
+  [Static] Plus : Array[0..63] of Bool; Timer : Array[0..15] of IEC_TIMER
+
+########## FILE: 108_Fx_HMI__FC_108.xml ##########
+BLOCK 108_Fx_HMI [108] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [联机_离线模式切换] 
+  28 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.在线模式_HMI_btn | OUT: out->29.in out->31.in
+  29 PBox | IN: in<-28.out bit<-100_Public_DB.Plus[0] | OUT: out->30.en
+  30 Move | IN: en<-29.out in<-2 | OUT: out1->01_00_AutoRun_Public_DB.WorkMode
+  31 NBox | IN: in<-28.out bit<-100_Public_DB.Plus[1] | OUT: out->32.en
+  32 Move | IN: en<-31.out in<-1 | OUT: out1->01_00_AutoRun_Public_DB.WorkMode
+
+--- N2 [开始移栽BTN 条件] 
+  41 Contact NEG | IN: in<-RAIL operand<-FirstScan | OUT: out->42.pre out->43.in out->48.pre
+  42 Eq SrcType=Int | IN: pre<-41.out in1<-01_00_AutoRun_Public_DB.WorkMode in2<-1 | OUT: out->46.in1
+  43 Contact NEG | IN: in<-41.out operand<-100_Public_DB.ALL_安全_readyON | OUT: out->44.pre out->45.pre
+  44 Ne SrcType=Word | IN: pre<-43.out in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->46.in2
+  45 Ne SrcType=Word | IN: pre<-43.out in1<-103_Alarm_DB.外部变量报警组02 in2<-0 | OUT: out->46.in3
+  46 O | IN: in1<-42.out in2<-44.out in3<-45.out | OUT: out->47.en
+  47 Move | IN: en<-46.out in<-0 | OUT: out1->108_Fx_HMI_DB.HMI_变量.移栽开始BTN_条件
+  48 Eq SrcType=Int | IN: pre<-41.out in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->49.pre
+  49 Eq SrcType=Word | IN: pre<-48.out in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->50.pre
+  50 Eq SrcType=Word | IN: pre<-49.out in1<-103_Alarm_DB.外部变量报警组02 in2<-0 | OUT: out->51.in
+  51 Contact | IN: in<-50.out operand<-100_Public_DB.ALL_安全_readyON | OUT: out->52.in
+  52 PBox | IN: in<-51.out bit<-100_Public_DB.Plus[10] | OUT: out->53.en
+  53 Move | IN: en<-52.out in<-100 | OUT: out1->108_Fx_HMI_DB.HMI_变量.移栽开始BTN_条件
+
+--- N3 [按钮条件] 
+
+--- N4 [auroWork_SKU SELECT] 
+  29 Eq SrcType=Int | IN: pre<-RAIL in1<-108_Fx_HMI_DB.autoWork_SKU_SEL_HMI in2<-0 | OUT: out->30.en
+  30 Move | IN: en<-29.out in<-1 | OUT: out1->108_Fx_HMI_DB.autoWork_SKU_SEL_HMI
+  31 Gt SrcType=Int | IN: pre<-RAIL in1<-108_Fx_HMI_DB.autoWork_SKU_SEL_HMI in2<-0 | OUT: out->32.en
+  32 Move | IN: en<-31.out in<-108_Fx_HMI_DB.autoWork_SKU_SEL_HMI | OUT: out1->01_00_AutoRun_Public_DB.SKU_SEL
+
+--- N5 [SKU Read To PLC] 
+  24 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.SKU_ReadtoPLC | OUT: out->25.IN
+  25 TOF inst=100_Public_DB.Timer[11] | IN: IN<-24.out PT<-T#1S | OUT: Q->27.in ET->OPEN
+  27 Coil | IN: in<-25.Q operand<-01_00_AutoRun_Public_DB.SKU_Read to PLC | OUT: 
+
+--- N6 [穴盘数据管理 SEL] 选择新的穴盘序号后，从穴盘数据DB中将穴盘数据读取到HMI接口中
+  42 Ne SrcType=Int | IN: pre<-RAIL in1<-108_Fx_HMI_DB.穴盘种类_SEL_HMI in2<-108_Fx_HMI_DB.ACT_穴盘种类_SEL | OUT: out->43.in
+  43 PBox | IN: in<-42.out bit<-100_Public_DB.Plus[3] | OUT: out->45.in1
+  44 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->45.in2
+  45 O | IN: in1<-43.out in2<-44.out | OUT: out->46.en out->47.in
+  46 Move | IN: en<-45.out in<-108_Fx_HMI_DB.穴盘种类_SEL_HMI | OUT: out1->108_Fx_HMI_DB.ACT_穴盘种类_SEL
+  47 SCoil | IN: in<-45.out operand<-108_Fx_HMI_DB.temp_穴盘数据_readToINF | OUT: 
+  48 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.temp_穴盘数据_readToINF | OUT: out->49.en out->50.IN
+  49 Move | IN: en<-48.out in<-201_SKU_DB.穴盘数据[108_Fx_HMI_DB.穴盘种类_SEL_HMI] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI
+  50 TON inst=100_Public_DB.Timer[0] | IN: IN<-48.out PT<-T#300ms | OUT: Q->52.in ET->OPEN
+  52 RCoil | IN: in<-50.Q operand<-108_Fx_HMI_DB.temp_穴盘数据_readToINF | OUT: 
+  53 Eq SrcType=Int | IN: pre<-RAIL in1<-108_Fx_HMI_DB.穴盘种类_SEL_HMI in2<-108_Fx_HMI_DB.ACT_穴盘种类_SEL | OUT: out->54.in
+  54 Contact NEG | IN: in<-53.out operand<-108_Fx_HMI_DB.temp_穴盘数据_readToINF | OUT: out->55.in
+  55 Contact NEG | IN: in<-54.out operand<-108_Fx_HMI_DB.temp_穴盘标定A_TcpToINF | OUT: out->56.in
+  56 Contact NEG | IN: in<-55.out operand<-108_Fx_HMI_DB.temp_穴盘标定B_TcpToINF | OUT: out->57.in
+  57 Contact NEG | IN: in<-56.out operand<-108_Fx_HMI_DB.temp_穴盘标定C_TcpToINF | OUT: out->58.in
+  58 Contact NEG | IN: in<-57.out operand<-108_Fx_HMI_DB.temp_穴盘标定D_TcpToINF | OUT: out->59.en
+  59 Move | IN: en<-58.out in<-108_Fx_HMI_DB.穴盘数据_INF_HMI | OUT: out1->201_SKU_DB.穴盘数据[108_Fx_HMI_DB.ACT_穴盘种类_SEL]
+
+--- N7 [穴盘标记点A_SET] 
+  34 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.穴盘标记点A_SET_HMI | OUT: out->35.in
+  35 SCoil | IN: in<-34.out operand<-108_Fx_HMI_DB.temp_穴盘标定A_TcpToINF | OUT: 
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.temp_穴盘标定A_TcpToINF | OUT: out->37.in
+  37 Contact NEG | IN: in<-36.out operand<-108_Fx_HMI_DB.temp_穴盘数据_readToINF | OUT: out->38.in out->42.IN
+  38 PBox | IN: in<-37.out bit<-100_Public_DB.Plus[4] | OUT: out->39.en out->40.en out->41.en
+  39 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[0] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位A_m.X
+  40 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[1] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位A_m.Y
+  41 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[2] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位A_m.Z
+  42 TON inst=100_Public_DB.Timer[1] | IN: IN<-37.out PT<-T#50ms | OUT: Q->44.in ET->OPEN
+  44 RCoil | IN: in<-42.Q operand<-108_Fx_HMI_DB.temp_穴盘标定A_TcpToINF | OUT: 
+
+--- N8 [穴盘标记点B_SET] 
+  34 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.穴盘标记点B_SET_HMI | OUT: out->35.in
+  35 SCoil | IN: in<-34.out operand<-108_Fx_HMI_DB.temp_穴盘标定B_TcpToINF | OUT: 
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.temp_穴盘标定B_TcpToINF | OUT: out->37.in
+  37 Contact NEG | IN: in<-36.out operand<-108_Fx_HMI_DB.temp_穴盘数据_readToINF | OUT: out->38.in out->42.IN
+  38 PBox | IN: in<-37.out bit<-100_Public_DB.Plus[5] | OUT: out->39.en out->40.en out->41.en
+  39 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[0] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位B_m.X
+  40 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[1] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位B_m.Y
+  41 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[2] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位B_m.Z
+  42 TON inst=100_Public_DB.Timer[2] | IN: IN<-37.out PT<-T#50ms | OUT: Q->44.in ET->OPEN
+  44 RCoil | IN: in<-42.Q operand<-108_Fx_HMI_DB.temp_穴盘标定B_TcpToINF | OUT: 
+
+--- N9 [穴盘标记点C_SET] 
+  34 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.穴盘标记点C_SET_HMI | OUT: out->35.in
+  35 SCoil | IN: in<-34.out operand<-108_Fx_HMI_DB.temp_穴盘标定C_TcpToINF | OUT: 
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.temp_穴盘标定C_TcpToINF | OUT: out->37.in
+  37 Contact NEG | IN: in<-36.out operand<-108_Fx_HMI_DB.temp_穴盘数据_readToINF | OUT: out->38.in out->42.IN
+  38 PBox | IN: in<-37.out bit<-100_Public_DB.Plus[6] | OUT: out->39.en out->40.en out->41.en
+  39 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[0] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位C_m.X
+  40 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[1] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位C_m.Y
+  41 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[2] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位C_m.Z
+  42 TON inst=100_Public_DB.Timer[3] | IN: IN<-37.out PT<-T#50ms | OUT: Q->44.in ET->OPEN
+  44 RCoil | IN: in<-42.Q operand<-108_Fx_HMI_DB.temp_穴盘标定C_TcpToINF | OUT: 
+
+--- N10 [穴盘标记点D_SET] 
+  34 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.穴盘标记点D_SET_HMI | OUT: out->35.in
+  35 SCoil | IN: in<-34.out operand<-108_Fx_HMI_DB.temp_穴盘标定D_TcpToINF | OUT: 
+  36 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.temp_穴盘标定D_TcpToINF | OUT: out->37.in
+  37 Contact NEG | IN: in<-36.out operand<-108_Fx_HMI_DB.temp_穴盘数据_readToINF | OUT: out->38.in out->42.IN
+  38 PBox | IN: in<-37.out bit<-100_Public_DB.Plus[7] | OUT: out->39.en out->40.en out->41.en
+  39 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[0] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位D_m.X
+  40 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[1] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位D_m.Y
+  41 Move | IN: en<-38.out in<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.Float_读写.TcpToPlc[2] | OUT: out1->108_Fx_HMI_DB.穴盘数据_INF_HMI.穴盘标定位D_m.Z
+  42 TON inst=100_Public_DB.Timer[4] | IN: IN<-37.out PT<-T#50ms | OUT: Q->44.in ET->OPEN
+  44 RCoil | IN: in<-42.Q operand<-108_Fx_HMI_DB.temp_穴盘标定D_TcpToINF | OUT: 
+
+--- N11 [SKU管理_SKU_SEL] 
+  57 Ne SrcType=Int | IN: pre<-RAIL in1<-108_Fx_HMI_DB.SKU管理_SEL_HMI in2<-108_Fx_HMI_DB.ACT_SKU管理_SEL | OUT: out->58.in
+  58 PBox | IN: in<-57.out bit<-100_Public_DB.Plus[8] | OUT: out->59.en out->60.in
+  59 Move | IN: en<-58.out in<-108_Fx_HMI_DB.SKU管理_SEL_HMI | OUT: out1->108_Fx_HMI_DB.ACT_SKU管理_SEL
+  60 SCoil | IN: in<-58.out operand<-108_Fx_HMI_DB.temp_SKU_DB_readToINF | OUT: 
+  61 Contact | IN: in<-RAIL operand<-108_Fx_HMI_DB.temp_SKU_DB_readToINF | OUT: out->62.en out->63.pre out->65.pre out->67.IN
+  62 Move | IN: en<-61.out in<-201_SKU_DB.SKU[108_Fx_HMI_DB.SKU管理_SEL_HMI] | OUT: out1->108_Fx_HMI_DB.SUK管理_INF_HMI
+  63 Eq SrcType=Variant | IN: pre<-61.out in1<-108_Fx_HMI_DB.SUK管理_INF_HMI.夹爪激活选择 in2<-201_SKU_DB.夹爪数量激活预设.10_Act | OUT: out->64.en
+  64 Move | IN: en<-63.out in<-10 | OUT: out1->108_Fx_HMI_DB.SUK管理_夹爪激活数量_INF_HMI
+  65 Eq SrcType=Variant | IN: pre<-61.out in1<-108_Fx_HMI_DB.SUK管理_INF_HMI.夹爪激活选择 in2<-201_SKU_DB.夹爪数量激活预设.8_Act | OUT: out->66.en
+  66 Move | IN: en<-65.out in<-8 | OUT: out1->108_Fx_HMI_DB.SUK管理_夹爪激活数量_INF_HMI
+  67 TON inst=100_Public_DB.Timer[5] | IN: IN<-61.out PT<-T#50ms | OUT: Q->69.in ET->OPEN
+  69 RCoil | IN: in<-67.Q operand<-108_Fx_HMI_DB.temp_SKU_DB_readToINF | OUT: 
+  70 Eq SrcType=Int | IN: pre<-RAIL in1<-108_Fx_HMI_DB.SKU管理_SEL_HMI in2<-108_Fx_HMI_DB.ACT_SKU管理_SEL | OUT: out->71.in
+  71 Contact NEG | IN: in<-70.out operand<-108_Fx_HMI_DB.temp_SKU_DB_readToINF | OUT: out->72.en out->73.en out->74.en out->75.pre out->77.pre
+  72 Move | IN: en<-71.out in<-108_Fx_HMI_DB.SUK管理_INF_HMI | OUT: out1->201_SKU_DB.SKU[108_Fx_HMI_DB.ACT_SKU管理_SEL]
+  73 Move | IN: en<-71.out in<-201_SKU_DB.穴盘数据[108_Fx_HMI_DB.SUK管理_INF_HMI.供苗盘种类选择] | OUT: out1->108_Fx_HMI_DB.SUK管理_穴盘_readDB_HMI.供苗盘
+  74 Move | IN: en<-71.out in<-201_SKU_DB.穴盘数据[108_Fx_HMI_DB.SUK管理_INF_HMI.栽苗盘种类选择] | OUT: out1->108_Fx_HMI_DB.SUK管理_穴盘_readDB_HMI.栽苗盘
+  75 Eq SrcType=Int | IN: pre<-71.out in1<-108_Fx_HMI_DB.SUK管理_夹爪激活数量_INF_HMI in2<-10 | OUT: out->76.en
+  76 Move | IN: en<-75.out in<-201_SKU_DB.夹爪数量激活预设.10_Act | OUT: out1->108_Fx_HMI_DB.SUK管理_INF_HMI.夹爪激活选择
+  77 Eq SrcType=Int | IN: pre<-71.out in1<-108_Fx_HMI_DB.SUK管理_夹爪激活数量_INF_HMI in2<-8 | OUT: out->78.en
+  78 Move | IN: en<-77.out in<-201_SKU_DB.夹爪数量激活预设.8_Act | OUT: out1->108_Fx_HMI_DB.SUK管理_INF_HMI.夹爪激活选择
+
+--- N12 [换盘结束显示] 
+  37 Contact | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.栽苗工作位换盘结束 | OUT: out->39.in1
+  38 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->39.in2
+  39 O | IN: in1<-37.out in2<-38.out | OUT: out->40.in
+  40 Contact | IN: in<-39.out operand<-101_INPUT.i2.7_栽苗位置检测 | OUT: out->44.in1
+  41 Contact | IN: in<-RAIL operand<-101_INPUT.i2.7_栽苗位置检测 | OUT: out->42.IN
+  42 TON inst=100_Public_DB.Timer[6] | IN: IN<-41.out PT<-T#2s | OUT: Q->44.in2 ET->OPEN
+  44 O | IN: in1<-40.out in2<-42.Q | OUT: out->45.in
+  45 SCoil | IN: in<-44.out operand<-108_Fx_HMI_DB.栽苗盘换盘结束 | OUT: 
+  46 Contact NEG | IN: in<-RAIL operand<-101_INPUT.i2.7_栽苗位置检测 | OUT: out->47.in
+  47 RCoil | IN: in<-46.out operand<-108_Fx_HMI_DB.栽苗盘换盘结束 | OUT: 
+  48 Contact | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.供苗工作位换盘结束 | OUT: out->50.in1
+  49 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->50.in2
+  50 O | IN: in1<-48.out in2<-49.out | OUT: out->51.in
+  51 Contact | IN: in<-50.out operand<-101_INPUT.i2.3_供苗位置检测 | OUT: out->55.in1
+  52 Contact | IN: in<-RAIL operand<-101_INPUT.i2.3_供苗位置检测 | OUT: out->53.IN
+  53 TON inst=100_Public_DB.Timer[7] | IN: IN<-52.out PT<-T#2s | OUT: Q->55.in2 ET->OPEN
+  55 O | IN: in1<-51.out in2<-53.Q | OUT: out->56.in
+  56 SCoil | IN: in<-55.out operand<-108_Fx_HMI_DB.供苗盘换盘结束 | OUT: 
+  57 Contact NEG | IN: in<-RAIL operand<-101_INPUT.i2.3_供苗位置检测 | OUT: out->58.in
+  58 RCoil | IN: in<-57.out operand<-108_Fx_HMI_DB.供苗盘换盘结束 | OUT: 
+
+--- N13 [穴孔数据 TO HMI display    ONLY FOR 128穴苗盘 _NEW  DWORD] 
+
+--- N14 [剔苗显示ON] 
+  28 Ge SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-300 | OUT: out->29.pre
+  29 Le SrcType=Int | IN: pre<-28.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-320 | OUT: out->31.in1
+  30 Eq SrcType=Int | IN: pre<-RAIL in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-65 | OUT: out->31.in2
+  31 O | IN: in1<-29.out in2<-30.out | OUT: out->32.in
+  32 Coil | IN: in<-31.out operand<-108_Fx_HMI_DB.剔苗显示ON | OUT: 
+
+--- N15 [正在识别显示FLAGE] 
+  27 Contact | IN: in<-RAIL operand<-06_00_UPC_PLC_Public_DB.识别流程_Working | OUT: out->28.en
+  28 Move | IN: en<-27.out in<-01_00_AutoRun_Public_DB.相机模组.识别位标识 | OUT: out1->108_Fx_HMI_DB.正在识别显示FLAGE
+  29 Contact NEG | IN: in<-RAIL operand<-06_00_UPC_PLC_Public_DB.识别流程_Working | OUT: out->30.en
+  30 Move | IN: en<-29.out in<-0 | OUT: out1->108_Fx_HMI_DB.正在识别显示FLAGE
+
+--- N16 [设备状态显示FLAGE 上电初始化] 
+  49 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->50.en
+  50 Move | IN: en<-49.out in<-0 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  51 Eq SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->52.pre
+  52 Eq SrcType=Int | IN: pre<-51.out in1<-01_00_AutoRun_Public_DB.WorkMode in2<-1 | OUT: out->53.en
+  53 Move | IN: en<-52.out in<-101 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  54 Ne SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->55.en
+  55 Move | IN: en<-54.out in<-108 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  56 Eq SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->57.pre
+  57 Eq SrcType=Int | IN: pre<-56.out in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->58.in out->59.in out->60.in out->61.in out->62.in out->63.in out->64.in out->65.in
+  58 Contact NEG | IN: in<-57.out operand<-03_00_Public_DB.输送线.供苗线电机_INF.IN.Auto_Mode_ON | OUT: out->66.in1
+  59 Contact NEG | IN: in<-57.out operand<-03_00_Public_DB.输送线.栽苗线电机_INF.IN.Auto_Mode_ON | OUT: out->66.in2
+  60 Contact NEG | IN: in<-57.out operand<-03_00_Public_DB.栽苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: out->66.in3
+  61 Contact NEG | IN: in<-57.out operand<-03_00_Public_DB.供苗线提升.电机_INF.IN.Auto_Mode_ON | OUT: out->66.in4
+  62 Contact NEG | IN: in<-57.out operand<-108_Fx_HMI_DB.供苗阻挡电机_HMI.i_Auto_ON | OUT: out->66.in5
+  63 Contact NEG | IN: in<-57.out operand<-108_Fx_HMI_DB.末端变距电机_HMI.i_Auto_ON | OUT: out->66.in6
+  64 Contact NEG | IN: in<-57.out operand<-03_00_Public_DB.相机模组_X轴.电机_INF.IN.Auto_Mode_ON | OUT: out->66.in7
+  65 Contact NEG | IN: in<-57.out operand<-03_00_Public_DB.相机模组_Y轴.电机_INF.IN.Auto_Mode_ON | OUT: out->66.in8
+  66 O | IN: in1<-58.out in2<-59.out in3<-60.out in4<-61.out in5<-62.out in6<-63.out in7<-64.out in8<-65.out | OUT: out->67.en out->68.in
+  67 Move | IN: en<-66.out in<-103 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  68 Coil | IN: in<-66.out operand<-108_Fx_HMI_DB.V90_NotAll_AutoMode | OUT: 
+
+--- N17 [设备状态显示FLAGE  移栽未开始] 
+  62 Eq SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->63.pre
+  63 Eq SrcType=Int | IN: pre<-62.out in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->64.in
+  64 Contact NEG | IN: in<-63.out operand<-108_Fx_HMI_DB.V90_NotAll_AutoMode | OUT: out->65.pre
+  65 Eq SrcType=Int | IN: pre<-64.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-0 | OUT: out->66.in out->90.pre out->91.pre
+  66 Contact NEG | IN: in<-65.out operand<-100_Public_DB.Timer[14].Q | OUT: out->67.in out->68.in out->80.in out->84.in
+  67 Contact NEG | IN: in<-66.out operand<-108_Fx_HMI_DB.供苗盘换盘结束 | OUT: out->69.in1
+  68 Contact NEG | IN: in<-66.out operand<-108_Fx_HMI_DB.栽苗盘换盘结束 | OUT: out->69.in2
+  69 O | IN: in1<-67.out in2<-68.out | OUT: out->70.in out->72.in
+  70 Contact | IN: in<-69.out operand<-06_00_UPC_PLC_Public_DB.识别流程_Working | OUT: out->71.en
+  71 Move | IN: en<-70.out in<-1 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  72 Contact NEG | IN: in<-69.out operand<-06_00_UPC_PLC_Public_DB.识别流程_Working | OUT: out->73.in out->76.in out->77.in
+  73 Contact NEG | IN: in<-72.out operand<-108_Fx_HMI_DB.更换供苗盘_HMI_ON | OUT: out->74.in
+  74 Contact NEG | IN: in<-73.out operand<-108_Fx_HMI_DB.更换栽别盘_HMI_ON | OUT: out->75.en
+  75 Move | IN: en<-74.out in<-0 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  76 Contact | IN: in<-72.out operand<-108_Fx_HMI_DB.更换供苗盘_HMI_ON | OUT: out->78.in1
+  77 Contact | IN: in<-72.out operand<-108_Fx_HMI_DB.更换栽别盘_HMI_ON | OUT: out->78.in2
+  78 O | IN: in1<-76.out in2<-77.out | OUT: out->79.en
+  79 Move | IN: en<-78.out in<-9 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  80 Contact NEG | IN: in<-66.out operand<-01_01_补苗_剔苗计算_DB.First_Start_Hold | OUT: out->81.in
+  81 Contact | IN: in<-80.out operand<-108_Fx_HMI_DB.供苗盘换盘结束 | OUT: out->82.in
+  82 Contact | IN: in<-81.out operand<-108_Fx_HMI_DB.栽苗盘换盘结束 | OUT: out->83.en
+  83 Move | IN: en<-82.out in<-2 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  84 Contact | IN: in<-66.out operand<-01_01_补苗_剔苗计算_DB.First_Start_Hold | OUT: out->85.in
+  85 Contact | IN: in<-84.out operand<-108_Fx_HMI_DB.供苗盘换盘结束 | OUT: out->86.in
+  86 Contact | IN: in<-85.out operand<-108_Fx_HMI_DB.栽苗盘换盘结束 | OUT: out->87.IN
+  87 TON inst=100_Public_DB.Timer[12] | IN: IN<-86.out PT<-T#2s | OUT: Q->89.en ET->OPEN
+  89 Move | IN: en<-87.Q in<-100 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  90 Ne SrcType=Word | IN: pre<-65.out in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->92.in1
+  91 Ne SrcType=Word | IN: pre<-65.out in1<-103_Alarm_DB.外部变量报警组02 in2<-0 | OUT: out->92.in2
+  92 O | IN: in1<-90.out in2<-91.out | OUT: out->93.in
+  93 Contact | IN: in<-92.out operand<-108_Fx_HMI_DB.移栽开始_HMI | OUT: out->94.IN
+  94 TOF inst=100_Public_DB.Timer[14] | IN: IN<-93.out PT<-T#3s | OUT: Q->96.en ET->OPEN
+  96 Move | IN: en<-94.Q in<-107 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+
+--- N18 [工作流程显示FLAGE  移栽开始后] 
+  80 Eq SrcType=Word | IN: pre<-RAIL in1<-103_Alarm_DB.外部变量报警组01 in2<-0 | OUT: out->81.pre
+  81 Eq SrcType=Int | IN: pre<-80.out in1<-01_00_AutoRun_Public_DB.WorkMode in2<-2 | OUT: out->82.in
+  82 Contact NEG | IN: in<-81.out operand<-108_Fx_HMI_DB.V90_NotAll_AutoMode | OUT: out->83.pre
+  83 Ge SrcType=Int | IN: pre<-82.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-110 | OUT: out->84.in out->87.in out->89.in
+  84 Contact NEG | IN: in<-83.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[3] | OUT: out->85.in
+  85 Contact NEG | IN: in<-84.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[6] | OUT: out->86.en
+  86 Move | IN: en<-85.out in<-102 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  87 Contact | IN: in<-83.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[6] | OUT: out->88.en
+  88 Move | IN: en<-87.out in<-106 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  89 Contact | IN: in<-83.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[3] | OUT: out->90.pre out->95.pre out->109.pre out->111.pre
+  90 Ne SrcType=DInt | IN: pre<-89.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[2] | OUT: out->91.in out->93.in
+  91 Contact NEG | IN: in<-90.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[8] | OUT: out->92.en
+  92 Move | IN: en<-91.out in<-3 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  93 Contact | IN: in<-90.out operand<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.BitToPlc[8] | OUT: out->94.en
+  94 Move | IN: en<-93.out in<-4 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  95 Eq SrcType=DInt | IN: pre<-89.out in1<-1 in2<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[0] | OUT: out->96.pre
+  96 Eq SrcType=DInt | IN: pre<-95.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[2] | OUT: out->97.pre
+  97 Ne SrcType=DInt | IN: pre<-96.out in1<-01_00_AutoRun_Public_DB.机器人已完成指令 in2<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.PlcToRot.DintToRot[2] | OUT: out->98.pre out->101.pre out->104.pre out->107.pre
+  98 Ge SrcType=Int | IN: pre<-97.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-311 | OUT: out->99.pre
+  99 Le SrcType=Int | IN: pre<-98.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-320 | OUT: out->100.en
+  100 Move | IN: en<-99.out in<-5 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  101 Ge SrcType=Int | IN: pre<-97.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-110 | OUT: out->102.pre
+  102 Le SrcType=Int | IN: pre<-101.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-120 | OUT: out->103.en
+  103 Move | IN: en<-102.out in<-6 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  104 Ge SrcType=Int | IN: pre<-97.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-131 | OUT: out->105.pre
+  105 Le SrcType=Int | IN: pre<-104.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-140 | OUT: out->106.en
+  106 Move | IN: en<-105.out in<-7 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  107 Eq SrcType=Int | IN: pre<-97.out in1<-01_00_AutoRun_Public_DB.机器人移栽STEP in2<-300 | OUT: out->108.en
+  108 Move | IN: en<-107.out in<-8 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  109 Eq SrcType=DInt | IN: pre<-89.out in1<-2 in2<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[0] | OUT: out->110.en
+  110 Move | IN: en<-109.out in<-104 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+  111 Eq SrcType=DInt | IN: pre<-89.out in1<-5 in2<-02_11_PLC_RoT_Mbus交互_DB.FX_MBUS_TCP.RotToPlc.DintToPlc[0] | OUT: out->112.en
+  112 Move | IN: en<-111.out in<-105 | OUT: out1->108_Fx_HMI_DB.设备状态提示FLAGE
+
+--- N19 [] 
+
+--- N20 [] 
+
+--- N21 [] 
+
+--- N22 [] 
+
+--- N23 [] 
+
+--- N24 [] 
+
+########## FILE: 108_Fx_HMI_DB__GlobalDB_108.xml ##########
+BLOCK 108_Fx_HMI_DB [108] SW.Blocks.GlobalDB lang=DB
+  [Static] 在线模式_HMI_btn : Bool; 离线模式_HMI_btn : Bool; 循环启动HMI_btn : Bool; 循环停止HMI_btn : Bool; 停止程序HMI : Bool; 暂停_HMI_btn : Bool; 清除错误HMI : Bool; 软急停_HMI_btn : Bool; RESET_HMI_btn : Bool; 关门确认_HMI_btn : Bool; 人工拖拽ON_HMI_btn : Bool; 浮动使能_HMI_btn : Bool; 一键回原_HMI_btn : Bool; 报警确认HMI : Bool; 关门确认HMI : Bool; 机器人倍率_HMI : DInt; 机器人倍率_jog+ : Bool; 机器人倍率_jog- : Bool; OffLine_CMDtoPLC : Int; 夹爪手动 : Struct; 供苗线阻挡Open_HMI : Struct; 栽苗线阻挡Open_HMI : Struct; 吹气清理HMI : Struct; 吹气设置HMI : Struct; 供苗输送电机_HMI : "V90_HMI_INF"; 供苗提升电机_HMI : "V90_HMI_INF"; 供苗阻挡电机_HMI : "V90_HMI_INF"; 栽苗输送电机_HMI : "V90_HMI_INF"; 栽苗提升电机_HMI : "V90_HMI_INF"; 末端变距电机_HMI : "V90_HMI_INF"; 模组X轴电机_HMI : "V90_HMI_INF"; 模组Y轴电机_HMI : "V90_HMI_INF"; 移栽开始_HMI : Bool; 移栽停止_HMI : Bool; 移栽暂停_HMI : Bool; 更换供苗盘_HMI : Bool; 更换栽苗盘_HMI : Bool; 更换供苗盘_HMI_ON : Bool; 更换栽别盘_HMI_ON : Bool; 识别开始_HMI : Bool; 识别停止_HMI : Bool; SIM_STEP_HMI : Bool; SIM_AI_upc_HMI : Bool; 末端夹爪伸出ACT_HMI : Bool; 末端夹爪顶压ACT_HMI : Bool; autoWork_SKU_SEL_HMI : Int; 穴盘种类_SEL_HMI : Int; ACT_穴盘种类_SEL : Int; SKU管理_SEL_HMI : Int; SKU_ReadtoPLC : Bool; ACT_SKU管理_SEL : Int; 识别盘_SEL_HMI : Int; 识别阈值_SEL_HMI : Int; SUK管理_夹爪激活数量_INF_HMI : Int; 穴盘数据_INF_HMI : "穴盘数据"; SUK管理_INF_HMI : "移栽_SKU"; SUK管理_穴盘_readDB_HMI : Struct; temp_穴盘数据_readToINF : Bool; temp_穴盘标定A_TcpToINF : Bool; temp_穴盘标定B_TcpToINF : Bool; temp_穴盘标定C_TcpToINF : Bool; temp_穴盘标定D_TcpToINF : Bool; temp_SKU_DB_readToINF : Bool; 穴盘标记点A_SET_HMI : Bool; 穴盘标记点B_SET_HMI : Bool; 穴盘标记点C_SET_HMI : Bool; 穴盘标记点D_SET_HMI : Bool; HMI_变量 : Struct; 供苗穴孔_STA_32p_HMI : Array[1..10] of DWord; 供苗穴孔_Pre_32p_HMI : Array[1..10] of DWord; 供苗穴孔_Act_32p_HMI : Array[1..10] of DWord; 载苗穴孔_STA_32p_HMI : Array[1..10] of DWord; 载苗穴孔_Pre_32p_HMI : Array[1..10] of DWord; 载苗穴孔_Act_32p_HMI : Array[1..10] of DWord; 载苗剔苗穴孔_Act_32p_HMI : Array[1..10] of DWord; 栽苗盘换盘结束 : Bool; 供苗盘换盘结束 : Bool; 剔苗显示ON : Bool; 正在识别显示FLAGE : Int; 设备状态提示FLAGE : Int; V90_NotAll_AutoMode : Bool
+
+########## FILE: 119_Factory_IO__FC_199.xml ##########
+BLOCK 119_Factory_IO [199] SW.Blocks.FC lang=LAD
+  [Return] Ret_Val : Void
+
+--- N1 [sim input] 
+  37 Contact | IN: in<-RAIL operand<-Tag_24 | OUT: out->38.in
+  38 Coil | IN: in<-37.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.供苗入口信号 | OUT: 
+  39 Contact | IN: in<-RAIL operand<-Tag_25 | OUT: out->40.in
+  40 Coil | IN: in<-39.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.供苗识别信号 | OUT: 
+  41 Contact | IN: in<-RAIL operand<-Tag_26 | OUT: out->42.in
+  42 Coil | IN: in<-41.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.供苗缓存信号 | OUT: 
+  43 Contact | IN: in<-RAIL operand<-Tag_27 | OUT: out->44.in
+  44 Coil | IN: in<-43.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.供苗工作位信号 | OUT: 
+  45 Contact | IN: in<-RAIL operand<-Tag_38 | OUT: out->46.in
+  46 Coil | IN: in<-45.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.栽苗入口信号 | OUT: 
+  47 Contact | IN: in<-RAIL operand<-Tag_39 | OUT: out->48.in
+  48 Coil | IN: in<-47.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.栽苗识别信号 | OUT: 
+  49 Contact | IN: in<-RAIL operand<-Tag_40 | OUT: out->50.in
+  50 Coil | IN: in<-49.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.栽苗缓存信号 | OUT: 
+  51 Contact | IN: in<-RAIL operand<-Tag_41 | OUT: out->52.in
+  52 Coil | IN: in<-51.out operand<-01_00_AutoRun_Public_DB.SIM_INPUT.栽苗工作位信号 | OUT: 
+
+--- N2 [sim output] 
+  34 Contact | IN: in<-RAIL operand<-03_00_Public_DB.输送线.供苗线输送_auto_+ | OUT: out->35.in
+  35 Coil | IN: in<-34.out operand<-Tag_28 | OUT: 
+  36 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.入口位_Auto_i | OUT: out->37.in
+  37 Coil | IN: in<-36.out operand<-Tag_32 | OUT: 
+  38 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.识别位_Auto_i | OUT: out->39.in
+  39 Coil | IN: in<-38.out operand<-Tag_33 | OUT: 
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.缓存位_Auto_i | OUT: out->41.in
+  41 Coil | IN: in<-40.out operand<-Tag_34 | OUT: 
+  42 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.供苗线阻挡_Open.取苗位_Auto_i | OUT: out->43.in
+  43 Coil | IN: in<-42.out operand<-Tag_35 | OUT: 
+  44 Contact NEG | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.SIM_INPUT.供苗入口信号 | OUT: out->45.IN
+  45 TON inst=100_Public_DB.Timer[9] | IN: IN<-44.out PT<-T#1s | OUT: Q->47.in ET->OPEN
+  47 Coil | IN: in<-45.Q operand<-Tag_37 | OUT: 
+
+--- N3 [sim output] 
+  34 Contact | IN: in<-RAIL operand<-03_00_Public_DB.输送线.栽苗线输送_auto_+ | OUT: out->35.in
+  35 Coil | IN: in<-34.out operand<-Tag_42 | OUT: 
+  36 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.入口位_Auto_i | OUT: out->37.in
+  37 Coil | IN: in<-36.out operand<-Tag_43 | OUT: 
+  38 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.识别位_Auto_i | OUT: out->39.in
+  39 Coil | IN: in<-38.out operand<-Tag_44 | OUT: 
+  40 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.缓存位_Auto_i | OUT: out->41.in
+  41 Coil | IN: in<-40.out operand<-Tag_45 | OUT: 
+  42 Contact NEG | IN: in<-RAIL operand<-05_00_Public_DB.栽苗线阻挡_Open.栽苗位_Auto_i | OUT: out->43.in
+  43 Coil | IN: in<-42.out operand<-Tag_46 | OUT: 
+  44 Contact NEG | IN: in<-RAIL operand<-01_00_AutoRun_Public_DB.SIM_INPUT.栽苗入口信号 | OUT: out->45.IN
+  45 TON inst=100_Public_DB.Timer[10] | IN: IN<-44.out PT<-T#1s | OUT: Q->47.in ET->OPEN
+  47 Coil | IN: in<-45.Q operand<-Tag_47 | OUT: 
+
+--- N4 [] 
+
+--- N5 [] 
+
+--- N6 [] 
+
+--- N7 [] 
+
+########## FILE: 201_SKU_DB__GlobalDB_201.xml ##########
+BLOCK 201_SKU_DB [201] SW.Blocks.GlobalDB lang=DB
+  [Static] SKU : Array[0..99] of "移栽_SKU"; 穴盘数据 : Array[0..50] of "穴盘数据"; 夹爪数量激活预设 : Struct
+
+########## FILE: 210_苗盘穴孔识别__GlobalDB_210.xml ##########
+BLOCK 210_苗盘穴孔识别 [210] SW.Blocks.GlobalDB lang=DB
+  [Static] From_AI : Array[1..256] of Bool; 供苗穴孔_Pre : Array[1..256] of Bool; 供苗穴孔_Act : Array[1..256] of Bool; 载苗穴孔_Pre : Array[1..256] of Bool; 载苗穴孔_Act : Array[1..256] of Bool; 供苗穴孔_Start : Array[1..256] of Bool; 载苗穴孔_Start : Array[1..256] of Bool; 剔苗穴孔_Act : Array[1..256] of Bool
+
+########## FILE: Main__OB_1.xml ##########
+BLOCK Main [1] SW.Blocks.OB lang=LAD
+  [Input] Initial_Call : Bool; Remanence : Bool
+
+--- N1 [初始化] 
+  27 Contact | IN: in<-RAIL operand<-FirstScan | OUT: out->28.in
+  28 RCoil | IN: in<-27.out operand<-108_Fx_HMI_DB.temp_穴盘数据_readToINF | OUT: out->29.in
+  29 RCoil | IN: in<-28.out operand<-108_Fx_HMI_DB.temp_穴盘标定A_TcpToINF | OUT: out->30.in
+  30 RCoil | IN: in<-29.out operand<-108_Fx_HMI_DB.temp_穴盘标定B_TcpToINF | OUT: out->31.in
+  31 RCoil | IN: in<-30.out operand<-108_Fx_HMI_DB.temp_穴盘标定C_TcpToINF | OUT: out->32.in
+  32 RCoil | IN: in<-31.out operand<-108_Fx_HMI_DB.temp_穴盘标定D_TcpToINF | OUT: 
+
+--- N2 [PLC  INPUT TO DB101 32BIT ] 
+  23 Move | IN: en<-RAIL in<-PLC_ID0 | OUT: out1->?Address
+
+--- N3 [ DB102 TO PLC OUTPUT 32BIT+16BIT] 
+  25 Move | IN: en<-RAIL in<-?Address | OUT: out1->PLC_QD0
+  26 Move | IN: en<-RAIL in<-?Address | OUT: out1->PLC_QW4
+
+--- N4 [CALL V90] 
+  21 CALL FC 03_00_V90_CALL inst= | IN: en<-RAIL | OUT: 
+
+--- N5 [CALL AUTORUN] 
+  21 CALL FC 01_00_AutoRun inst= | IN: en<-RAIL | OUT: 
+
+--- N6 [CALL ROBOT] 
+  21 CALL FC 02_00_ROBOT inst= | IN: en<-RAIL | OUT: 
+
+--- N7 [CALL FX_HMI] 
+  21 CALL FC 108_Fx_HMI inst= | IN: en<-RAIL | OUT: 
+
+--- N8 [CALL Valve_Control] 
+  21 CALL FC 05_00_Valve_Control inst= | IN: en<-RAIL | OUT: 
+
+--- N9 [CALL UPC] 
+  21 CALL FC 06_00_UPC_PLC inst= | IN: en<-RAIL | OUT: 
+
+--- N10 [CALL ALARM] 
+  21 CALL FC 103_ALARM inst= | IN: en<-RAIL | OUT: 
+
+--- N11 [CALL 安全信号] 
+  21 CALL FC 104_安全信号 inst= | IN: en<-RAIL | OUT: 
+
+--- N12 [CALL LAMP] 
+  24 CALL FB 106_LAMP inst=106_LAMP_DB | IN: en<-RAIL | OUT: Q_LED_GN->102_OUTPUT.Q0.0_绿灯 Q_LED_RD->102_OUTPUT.Q0.2_红灯 Q_LED_YE->102_OUTPUT.Q0.1_黄灯 Q_LED_BU->OPEN Q_LED_WH->OPEN Q_PRE->OPEN
+
+--- N13 [FACTORY_IO] 
+  22 Contact NEG | IN: in<-RAIL operand<-AlwaysTRUE | OUT: out->23.en
+  23 CALL FC 119_Factory_IO inst= | IN: en<-22.out | OUT: 
+
+--- N14 [] 
+
+--- N15 [] 
+
+--- N16 [] 
+
+--- N17 [] 
