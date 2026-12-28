@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电气图设计知识库 · 04 装配标识规范</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#5b6675;
+    --line:#dfe4ea; --brand:#0b5cad; --brand-soft:#e8f1fb;
+    --ok:#0d7a45; --warn:#a35b00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font:14.5px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",Segoe UI,sans-serif}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .layout{display:flex;min-height:100vh}
+  aside{width:264px;flex:0 0 264px;background:var(--panel);border-right:1px solid var(--line);
+    padding:20px 16px 30px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{font-weight:700;font-size:16px;letter-spacing:.5px;color:var(--brand);
+    padding-bottom:12px;border-bottom:2px solid var(--brand);margin-bottom:10px}
+  .brand small{display:block;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .chaps{display:flex;flex-direction:column;gap:4px;margin:8px 0 12px}
+  .chaps a{font-size:12.5px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+  .chaps a.on{background:var(--brand-soft);border-color:#bcd6f2;color:var(--brand);font-weight:600}
+  .chaps a:hover{text-decoration:none;background:var(--brand-soft)}
+  .toc{list-style:none;margin:0;padding:0;font-size:13.5px}
+  .toc a{display:block;color:var(--ink);padding:5px 8px;border-radius:6px}
+  .toc a:hover{background:var(--brand-soft);text-decoration:none}
+  .toc .lvl{font-size:11px;color:#8a93a0;letter-spacing:1px;margin:14px 8px 4px}
+  .meta{margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--muted);line-height:1.8}
+  main{flex:1;min-width:0;padding:28px 40px 60px;max-width:1180px}
+  h1{font-size:25px;margin:0 0 4px;letter-spacing:.3px}
+  .crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  h2{font-size:19px;margin:38px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+  h3{font-size:15.5px;margin:22px 0 8px}
+  p{margin:8px 0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:6px 22px 20px;margin-top:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+  th{background:#f0f4f9;font-weight:600;white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbfd}
+  code{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;
+    background:#eef1f5;border-radius:4px;padding:1px 5px}
+  .badge{display:inline-block;font-size:11px;line-height:1;padding:4px 7px;border-radius:999px;
+    vertical-align:1px;white-space:nowrap;font-weight:600}
+  .b-ok{background:#e3f5ec;color:var(--ok);border:1px solid #b6e0c9}
+  .b-warn{background:#fdf0dd;color:var(--warn);border:1px solid #f0cf9b}
+  .b-info{background:var(--brand-soft);color:var(--brand);border:1px solid #bcd6f2}
+  .callout{border-left:4px solid var(--brand);background:var(--brand-soft);
+    border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:13.5px}
+  .callout.warn{border-color:var(--warn);background:#fdf6e9}
+  .callout.ok{border-color:var(--ok);background:#edf8f2}
+  .formula{font-family:Consolas,"Cascadia Mono",monospace;font-size:14px;background:#eef1f5;
+    border-radius:8px;padding:12px 14px;margin:10px 0;line-height:1.9;overflow:auto}
+  .formula b{color:var(--brand)}
+  .formula i{font-style:normal;color:var(--muted)}
+  .rule{display:grid;grid-template-columns:52px 1fr;gap:8px;margin:8px 0;
+    border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbfcfe}
+  .rule .rid{font-family:Consolas,monospace;font-weight:700;color:var(--brand)}
+  ul,ol{margin:6px 0;padding-left:22px}
+  li{margin:3px 0}
+  footer{color:var(--muted);font-size:12px;margin-top:30px;text-align:center}
+  @media print{ aside{display:none} main{padding:0;max-width:none} section{box-shadow:none;break-inside:avoid} }
+  @media (max-width:920px){
+    .layout{display:block} aside{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+    main{padding:18px 16px 40px}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">电气图设计知识库</a><small>离线 HTML · 通用电气制图 / EPLAN 规范</small></div>
+    <div class="chaps">
+      <a href="index.html">知识库总览</a>
+      <a href="01-端子定义标准.html">第 1 章 端子设计标准</a>
+      <a href="02-通用设计规范.html">第 2 章 通用设计规范</a>
+      <a href="03-参考项目拆解.html">第 3 章 参考框架与标准</a>
+      <a href="04-装配标识规范.html">第 4 章 装配标识规范</a>
+      <a class="on" href="05-安全继电器应用.html">第 5 章 安全继电器应用</a>
+      <a href="06-项目配套表与接口约定.html">第 6 章 项目配套表与接口约定</a>
+    </div>
+    <ul class="toc">
+      <li class="lvl">第 5 章 安全继电器应用</li>
+      <li><a href="#scope">5.1 范围与术语</a></li>
+      <li><a href="#s4">5.2 Pilz PNOZ s4（750104）</a></li>
+      <li><a href="#x1">5.3 Pilz PNOZ X1（774300）</a></li>
+      <li><a href="#compare">5.4 s4 与 X1 对照与选型</a></li>
+      <li><a href="#rules">5.5 安全回路设计规则 S1–S7</a></li>
+      <li><a href="#eplan">5.6 EPLAN 设计与图纸表达</a></li>
+      <li><a href="#example">5.7 应用实例与来源</a></li>
+    </ul>
+    <div class="meta">
+      来源：Pilz PNOZ s4 手册 21396-EN-20<br>Pilz PNOZ X1 手册 19045-EN-12<br>提纯日期：2026-12-28
+    </div>
+  </aside>
+
+  <main>
+    <div class="crumb">电气图设计知识库 / 第 5 章 / 安全继电器应用</div>
+    <h1>05 安全继电器应用（Pilz PNOZ s4 / PNOZ X1）</h1>
+    <p style="margin-top:2px;color:var(--muted)">把安全继电器的手册要点提纯为可直接用于原理图与装配的规则：端子定义、供电与输入参数、启动模式、输出用途与接线禁忌、图纸标注方法。型号数据来自 Pilz 官方手册，回路实例来自 PG_粘度测试图纸。</p>
+
+    <section id="scope">
+      <h2 style="margin-top:16px">5.1 范围与术语</h2>
+      <ul>
+        <li><b>对象</b>：急停、安全门、光栅等安全输入 → 安全继电器强制断开回路 → 危险能量切断（伺服 STO、接触器线圈、安全电源）；以及状态反馈到 PLC。</li>
+        <li><b>为什么不用普通继电器</b>：安全继电器内部为双通道冗余结构＋自监控（上电/每次通断自动检测继电器触点正确吸合释放），安全功能不依赖 PLC 软件。</li>
+        <li><b>术语</b>：单通道 / 双通道输入；短路检测（检测触点间短路）；自动启动（闭合即运行）／手动启动（需按启动按钮）／监视启动（上升沿、下降沿）；反馈回路（监控外部接触器是否粘连）；静态安全输出（半导体）Y32 仅状态指示。</li>
+      </ul>
+    </section>
+
+    <section id="s4">
+      <h2 style="margin-top:16px">5.2 Pilz PNOZ s4（订货号 750104，24 VDC）</h2>
+      <p>PNOZsigma 系列安全继电器，3 路瞬时安全触点（常开）＋1 路瞬时辅助触点（常闭），支持单/双通道及多种启动方式；插拔式端子，正面有模式选择开关 <code>mode</code>、LED 指示（POWER / Start / Output safe / Output aux）。</p>
+      <table>
+        <thead><tr><th>端子</th><th>功能（手册定义）</th><th>项目接线示例</th></tr></thead>
+        <tbody>
+          <tr><td><code>A1</code> / <code>A2</code></td><td>供电 L+ / L−（24 VDC；48–240 VAC/DC 型为 L / N 或 L+ / L−）</td><td>经 <code>A0-01X21</code> 24V / 0V</td></tr>
+          <tr><td><code>S11</code> / <code>S12</code></td><td>输入回路通道 1</td><td>急停按钮 S51 第一路常闭；门锁开关第一路串接</td></tr>
+          <tr><td><code>S21</code> / <code>S22</code></td><td>输入回路通道 2（与 S12 配合实现触点间短路检测）</td><td>急停按钮 S51 第二路常闭；门锁开关第二路串接</td></tr>
+          <tr><td><code>S34</code></td><td>启动回路 / 反馈回路输入（外接触器 13-14/23-24 等返回到 S34 形成反馈监控；启动按钮接 S34-S12 等，按 mode 判定）</td><td>复位按钮 S11 关门复位 / S21 急停复位、接触器反馈</td></tr>
+          <tr><td><code>Y32</code></td><td>辅助静态输出 24 V / 20 mA（残余 0.1 mA），<b>不得用于安全回路</b>，仅作状态指示/PLC 输入</td><td>—（图上可接到指示/诊断）</td></tr>
+          <tr><td><code>13-14</code>、<code>23-24</code>、<code>33-34</code></td><td>3 路安全触点（N/O 瞬时）；输出用途为切断危险能量</td><td>13-14→<code>C1-10.3</code>（伺服 STO）；23-24→<code>A0-04.5</code>（安全 24 V）；另一路→柜内安全分配</td></tr>
+          <tr><td><code>41-42</code></td><td>辅助触点（N/C 瞬时），用于显示/诊断/PLC 反馈，<b>不得用于安全回路</b></td><td>→ <code>H3-02.x</code> 反馈（PLC DI / 复位状态）</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>项目（750104）</th><th>数值</th></tr></thead>
+        <tbody>
+          <tr><td>供电电压</td><td>24 VDC，容差 −15 % / +10 %，残余纹波 20 %，输入功率 2.5 W，合闸冲击 0.5 A / 5 ms，100 % 负载率</td></tr>
+          <tr><td>输入回路 / 启动 / 反馈</td><td>DC 24 V，电流各 50 mA；上电最小输入电阻 110 Ω</td></tr>
+          <tr><td>最大电缆电阻 R<sub>lmax</sub></td><td>单通道 30 Ω；双通道（不带短路检测）60 Ω；双通道（带短路检测）30 Ω</td></tr>
+          <tr><td>安全触点 / 辅助触点</td><td>3 N/O / 1 N/C（瞬时）；<code>13-14、23-24、33-34</code> 安全，<code>41-42</code> 辅助</td></tr>
+          <tr><td>Y32 静态输出</td><td>24 V，20 mA，DC-12，最短工作电流 0 mA，内部压降最大 5 V</td></tr>
+          <tr><td>接线材料与认证</td><td>铜线 ≥75 °C；认证 CCC / CE / EAC / KOSHA / TÜV / UKCA / cULus Listed</td></tr>
+          <tr><td>启动模式（mode 开关）</td><td>自动启动；手动启动；受控启动（上升沿）；受控启动（下降沿）；带启动测试（首次上电需安全门闭合→打开→闭合）</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>手册硬性要求</b>：① 输出触点前加熔断器防止触点粘连；② 输入/启动/反馈等控制回路与其他电缆或动力线分开走线，必要时屏蔽（EN 60204-1 抗 EMC 措施）；③ 输出接容性/感性负载须另加保护；④ 24 V 电源须符合 VDE 0100-410 的 SELV/PELV；⑤ 单通道接线会降低整机安全等级（单通道无冗余）。</div>
+    </section>
+
+    <section id="x1">
+      <h2 style="margin-top:16px">5.3 Pilz PNOZ X1（订货号 774300，24 VAC/DC）</h2>
+      <p>经典导轨式安全继电器，螺钉端子，正面 LED：POWER / CH1 / CH2。内部双通道冗余、自监控、正导向继电器输出；输入回路为<b>单通道</b>（非冗余，但可检测启动与输入回路的接地故障）。</p>
+      <table>
+        <thead><tr><th>端子</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td><code>A1</code> / <code>A2</code></td><td>供电（24 VAC：L1 / N；24 VDC：L+ / L−）</td></tr>
+          <tr><td><code>Y1</code> / <code>Y2</code></td><td>启动回路（常开按钮/开关；自动启动时短接 Y1-Y2，手动启动时串启动按钮；无 S11/S12/S21/S22 端子，无 Y32 静态输出）</td></tr>
+          <tr><td><code>13-14</code>、<code>23-24</code>、<code>33-34</code></td><td>3 路安全触点（N/O）</td></tr>
+          <tr><td><code>41-42</code></td><td>辅助触点（N/C），不得用于安全回路</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>项目（774300）</th><th>数值</th></tr></thead>
+        <tbody>
+          <tr><td>供电</td><td>24 V AC/DC，容差 −15 % / +10 %；AC 侧外供 4 VA、DC 侧 2 W；残余纹波 DC 160 %；合闸冲击 2.5 A / 5 ms；100 % 负载率</td></tr>
+          <tr><td>输入 / 启动电流</td><td>输入回路 70 mA（DC 24 V）；启动回路 40 mA；反馈 40 mA；最大电缆电阻 30 Ω（单通道）</td></tr>
+          <tr><td>输出</td><td>3 安全触点 N/O + 1 辅助 N/C；最大短路电流 1 kA；类别 EN 60947-4-1</td></tr>
+          <tr><td>工作模式</td><td>自动启动（输入闭合即运行）；手动启动（输入与 Y1-Y2 启动回路均闭合）</td></tr>
+          <tr><td>接线材料与认证</td><td>铜线 60/75 °C；CQC/CCC、CE、EAC、TÜV、UKCA、cULus Listed</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>手册硬性要求</b>：输出前加熔断器；控制回路分开走线（EN 60204-1）；容性/感性负载加保护；SELV/PELV 供电；不得用已通过大电流的触点去切换小电流；辅助触点 41-42 不进安全回路。</div>
+    </section>
+
+    <section id="compare">
+      <h2 style="margin-top:16px">5.4 s4 与 X1 对照与选型</h2>
+      <table>
+        <thead><tr><th>维度</th><th>PNOZ s4（750104）</th><th>PNOZ X1（774300）</th></tr></thead>
+        <tbody>
+          <tr><td>输入通道</td><td>单通道 / 双通道（可选短路检测）</td><td>仅单通道</td></tr>
+          <tr><td>输入端子</td><td>S11/S12、S21/S22、S34</td><td>输入 1 组；启动 Y1/Y2</td></tr>
+          <tr><td>启动模式</td><td>自动 / 手动 / 监视上升沿 / 监视下降沿 / 带启动测试（mode 拨码）</td><td>自动 / 手动（Y1-Y2 接线决定）</td></tr>
+          <tr><td>状态输出</td><td>Y32 静态 24 V 20 mA + LED POWER/Start/Output safe/Output aux</td><td>无静态输出；LED POWER/CH1/CH2</td></tr>
+          <tr><td>供电</td><td>24 VDC（另有 48–240 VAC/DC 型 750134）</td><td>24 VAC/DC</td></tr>
+          <tr><td>安装/端子</td><td>35 mm 导轨，插拔式端子</td><td>35 mm 导轨，螺钉端子</td></tr>
+          <tr><td>典型用途</td><td>安全门＋急停组合、需要反馈回路/多路安全触点/多种启动模式</td><td>简单急停或单门限位、成本敏感、仅需 3 路安全触点</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="rules">
+      <h2 style="margin-top:16px">5.5 安全回路设计规则 S1–S7</h2>
+      <div class="rule"><div class="rid">S1</div><div><b>双通道输入</b>：急停按钮两组常闭触点分别进 <code>S11-S12</code> 与 <code>S21-S22</code>（带短路检测）；多个安全门开关双通道各自串成一链（1 通道：KB11-12→…；2 通道：KB21-22→…）。单通道只用于安全等级要求较低场合。</div></div>
+      <div class="rule"><div class="rid">S2</div><div><b>输出分工</b>：<code>13-14 / 23-24 / 33-34</code> 安全触点用于切断危险能量（伺服 STO、接触器线圈、安全 24V 轨）；<code>41-42</code> 与 <code>Y32</code> 只用于状态显示/PLC 反馈，<b>不得串入安全回路</b>。</div></div>
+      <div class="rule"><div class="rid">S3</div><div><b>安全电源电位</b>：经安全触点输出的 24 V 轨用功能前缀命名 <code>2/Safety_DC+/24V</code>（源号 2＋Safety 前缀）；本库决议规范写法为 <b>Safety</b>（旧图误写 <code>2/Sfaty_DC+/24V</code>，见 2.14 记录）。</div></div>
+      <div class="rule"><div class="rid">S4</div><div><b>复位与反馈</b>：急停复位、安全门复位用独立按钮（接安全继电器启动/复位端子与 S34 反馈回路）；安全继电器状态（41-42 辅助触点 / Y32）进 PLC DI，PLC 只作监视与复位请求，不代替硬件安全回路。</div></div>
+      <div class="rule"><div class="rid">S5</div><div><b>保护与走线</b>：安全触点输出前加熔断器防粘连；感性/容性负载加抑制；输入、启动、反馈回路与动力电缆分开走线或屏蔽（EN 60204-1）；动力线用 75 °C 铜线。</div></div>
+      <div class="rule"><div class="rid">S6</div><div><b>供电</b>：安全继电器 A1/A2 的 24 V 电源须来自 SELV/PELV 电源；急停/门锁输入回路符号与接线必须与图纸/端子表一一对应。</div></div>
+      <div class="rule"><div class="rid">S7</div><div><b>安全门锁反馈</b>：每个门锁开关的解锁/闭合状态用独立辅助触点反馈至 PLC（或安全继电器级联），并在图纸标注对应关系（如门锁 1…6 → DI）；门解锁/急停恢复用小型中间继电器隔离驱动。</div></div>
+    </section>
+
+    <section id="eplan">
+      <h2 style="margin-top:16px">5.6 EPLAN 设计与图纸表达</h2>
+      <ul>
+        <li><b>设备标识</b>：安全继电器用页码前缀＋K 字母码＋序号，如 <code>H1-01K51</code>（急停回路）、<code>H3-01K21</code>（门锁回路），功能文本写「安全门锁 / 急停安全继电器」；与 2.3 五段式一致（无前导 <code>-</code>）。</li>
+        <li><b>符号与型号</b>：符号旁标注型号/订货号 <code>PNOZ s4 24VDC 3 n/o 1 n/c</code>、<code>PILZ.750104</code>；端子号按实物（A1、A2、S11…、13-14…）标注，输出触点旁注「→页码.列」（如 <code>13 14 / C1-10.3</code>）。</li>
+        <li><b>图纸页分配</b>：安全门锁页 <code>H3-01</code>、安全信号页 <code>H3-02</code>、门锁信号反馈页 <code>H3-03</code>；急停按钮和安全继电器放在操作面板页 <code>H1-01</code>；相关伺服 STO 接 <code>C1-10</code>。</li>
+        <li><b>T4 部件清单</b>：安全继电器按设备标识逐只列出，类型号/订货号/制造商取手册（如 <code>PNOZ s4 24VDC 3 n/o 1 n/c</code>、<code>PILZ.750104</code>、Pilz）。</li>
+        <li><b>接线列</b>：T2/T3 连接列表需覆盖安全回路每一芯；安全回路线径 0,5 mm²（24V 回路）为主，标注法遵循 2.5/第 4 章。</li>
+      </ul>
+    </section>
+
+    <section id="example">
+      <h2 style="margin-top:16px">5.7 应用实例与来源</h2>
+      <table>
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>应用图纸</td><td>《PG_粘度测试-01f.pdf》（38 页 A4，F20250325-01f）：<code>H1-01K51</code>（急停安全继电器 PNOZ s4）与 <code>H3-01K21</code>（安全门锁安全继电器 PNOZ s4），详见第 2 章 <a href="02-通用设计规范.html#sample4">2.14 样本四</a></td></tr>
+          <tr><td>回路要点</td><td>急停按钮 <code>H1-01S51</code> 双通道（11-12 / 21-22）＋复位按钮 <code>H1-01S11</code>（关门复位）/ <code>H1-01S21</code>（急停复位）接 K51；6 个门锁开关 <code>H3-01B51…B73</code> 双通道串接进 <code>H3-01K21</code>；输出 <code>13-14</code> 去伺服 STO（<code>C1-10.3</code>）、<code>23-24</code> 去安全 24 V（<code>A0-04.5</code>）、<code>33-34/41-42</code> 反馈；<code>H3-02K21/K41</code>（RSL1PRBU）做门解锁与 CAT2 急停恢复隔离驱动。</td></tr>
+          <tr><td>手册 PNOZ s4</td><td>《PNOZ_s4_Operat_Man_21396-EN-20.pdf》44 页：订货 750104/751104/751184（24 VDC）、750134/751134（48–240 VAC/DC）；章节：单元特性 p8、接线 p12、连接 p14、应用例 p16、技术数据 p22、端子 p9</td></tr>
+          <tr><td>手册 PNOZ X1</td><td>《PNOZ_X1_Operating_Manual_19045-EN-12.pdf》20 页：订货 774300（螺钉端子）；端子 p7、工作模式 p8、技术数据 p13、订货参考 p19</td></tr>
+          <tr><td>核实提示</td><td>手册仅作器件级规则提纯，最终回路安全等级（PL/Cat）以 Pilz 官方安全特性数据与整机风险评估为准；具体项目安全回路设计须经安全工程师评审。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>使用提示：</b>本章规则与第 2 章 2.14 的样本四配套使用；凡图纸与本章冲突处（如 <code>Sfaty</code> 拼写）以本章/知识库为准，原图不改。</div>
+    </section>
+
+<footer>电气图设计知识库 · 第 5 章 安全继电器应用 · 提纯日期 2026-12-28 · 本地离线文件</footer>
+  </main>
+</div>
+</body>
+</html>

@@ -85,6 +85,8 @@
       <a class="on" href="02-通用设计规范.html">第 2 章 通用设计规范</a>
       <a href="03-参考项目拆解.html">第 3 章 参考框架与标准</a>
       <a href="04-装配标识规范.html">第 4 章 装配标识规范</a>
+      <a href="05-安全继电器应用.html">第 5 章 安全继电器应用</a>
+      <a href="06-项目配套表与接口约定.html">第 6 章 项目配套表与接口约定</a>
     </div>
     <ul class="toc">
       <li class="lvl">第 2 章 通用设计规范</li>
@@ -102,6 +104,8 @@
       <li><a href="#ref">2.11 参照来源</a></li>
       <li><a href="#demo2">2.12 样本二：博西Demo v2</a></li>
       <li><a href="#sample3">2.13 样本三：昆岭薄膜项目</a></li>
+      <li><a href="#sample4">2.14 样本四：PG 粘度测试</a></li>
+      <li><a href="#more">2.15 其余样本与版本对照</a></li>
     </ul>
     <div class="meta">
       提炼来源：《国兴农补苗项目1c.pdf》《博西Demov2.pdf》<br>
@@ -430,6 +434,131 @@
         </tbody>
       </table>
       <div class="callout"><b>处理原则：</b>样本三全部核查项仅记录与对照，设计规范以本知识库为准；<b>原图与 xls 不改</b>，保留作历史样本。</div>
+    </section>
+
+    <section id="sample4">
+      <h2 style="margin-top:16px">2.14 样本四：PG 粘度测试（38 页，2025-03~07）</h2>
+      <p>非夕科技内部项目，A4 横向 38 页，图号 F20250325-01f（子版本 01f）。特点：S7-200 SMART 平台、3 台步进驱动器、PNOZ s4 双重安全继电器、电爪 RS485、跨网段耦合器，并出现「续页 <code>.a</code>」与「目录置于 EAA」两种版式变化。</p>
+      <table>
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>文档</td><td>《PG_粘度测试-01f.pdf》38 页 A4 横向；图号 F20250325-01f；创建 2025/3/25，编辑 2025/7/9；图纸设计 冯樊篱 / 项目负责人 Feng.Fanli</td></tr>
+          <tr><td>页架构</td><td>EAA（AA-00 标题页/封页、AA-01 目录、AA-01.a 目录续页、AA-02 标识说明）→ EFS（22 页原理图，EC）→ EPA（T4-01、T4-01.a 柜内主要部件清单）→ ETB（T1-01/02 端子图表、T1-10 端子排布局-3D、T2-01~03 单线连接列表、T3-01/02 电缆连接列表、T6-01 配电盘布局-3D、T6-02 电气盘布局-前视图）＝38 页</td></tr>
+          <tr><td>目录</td><td>未用 EAB/AB-01，目录放 EAA 下并分两页（AA-01 ＋ AA-01.a），表头范围 <code>目录 : =EAA/AA-00 - =EPA+EC/T4-01.a</code> 与 <code>目录 : =ETB+EC/T1-01 - =ETB+EC/T6-02</code></td></tr>
+        </tbody>
+      </table>
+      <h3>页清单（38 页）</h3>
+      <table>
+        <thead><tr><th>页号</th><th>页名</th><th>要点</th></tr></thead>
+        <tbody>
+          <tr><td>AA-00 / AA-01 / AA-01.a / AA-02</td><td>标题页/封页、目录（2 页）、标识说明</td><td>封页字段同 2.12/2.13；目录跨页用续页 <code>.a</code></td></tr>
+          <tr><td>A0-00 / A0-01</td><td>外部供电、主电源及内部供电</td><td>主开关 <code>A0-00S41</code> → <code>A0-00W31</code>；<code>A0-01F11</code>（5SY6216-8CC D16 2P）＋ 变径跳线 <code>TS 2,5-4(1,5)</code>；插座 <code>A0-01X41</code>（通用 220V）、<code>A0-01X71</code>（机器人 220V）；支路 <code>F71</code>（D10 2P）、<code>F81</code>（D6 1P）；接地系统同 2.13（G1–G5，接地盘/门板/框架）</td></tr>
+          <tr><td>A0-04</td><td>DC 控制电压</td><td><code>A0-04T21</code> 开关电源 EDR-480-24（AC220V / 480W）→ <code>A0-01X21</code> 24V/0V；安全 24V 引自 <code>A0-04.5</code>（<code>2/Sfaty_DC+/24V</code>）</td></tr>
+          <tr><td>A0-06</td><td>机器人上电控制</td><td>接触器 <code>A0-06K21</code>（3RT6018-1BB41，线圈 DC24V 由 Q0.5 驱动）；主触点通机器人 220V 插座 X71；辅助 13-14 → PLC DI「机器人已通电」</td></tr>
+          <tr><td>A2-01</td><td>网络拓扑</td><td>交换机 <code>A2-01A21</code>（千兆 8 口 TP-LINK SG2008）＋<b>跨网段网络耦合器</b> <code>A2-01A22</code>（WTU-NET21，无界智能，NET1/NET2/NET3）隔离上位机 <code>PG_LAN</code> 与设备网；PLC <code>-X1 P1 IE</code>、V90 <code>X150 P1/P2</code>、机器人 LAN、HMI LAN；网线 W21/W31/W32/W51/W71/W81（BK/YE/BU）</td></tr>
+          <tr><td>A5-01</td><td>PLC总览</td><td>西门子 S7-200 SMART CPU ST60（6ES7288-1ST60-0AA0），I/O：DI a–e 分 8 位组（X10/X11）、DQ a–c（X12/X13）；扩展信号板 <code>SB CM01 RS485</code>（6ES7288-5CM01-0AA0）经 X20 接电爪（见 C3-10）</td></tr>
+          <tr><td>C1-01 / C2-01 / C3-01</td><td>剪纸步进控制、擦拭纸带步进控制、末端步进电机</td><td>驱动器 <code>DM542J</code>（雷赛）3 台，图面标注拨码 <code>SW1–SW8</code> 状态（如 OFF ON ON OFF OFF OFF ON ON）；PUL/DIR/ENA 差分接 PLC DQ，经「RJ45 转 8pin」（HL-RJ45-ST 奥延）转接；电机 4 线 B-/B+/A-/A+ 经 RJ 转接；限位/参考点 <code>B61/B71</code>（2×0,34 BN/BU）接 DI</td></tr>
+          <tr><td>C1-10</td><td>剪纸设备伺服控制</td><td>V90 伺服（<code>6SL3210-5FB10-1UF0</code>）＋电机；STO 由安全继电器 13-14 控制；伺服供电 200V 24V SUPPLY</td></tr>
+          <tr><td>C1-15</td><td>剪纸设备电磁阀</td><td>4 只电磁阀 <code>C1-15V21/V41/V61/V71</code>（气剪闭合/张开、夹纸气爪、吹气）由 PLC DQ Q1.4–Q1.7 直接驱动 24V，2 芯线「蓝 黑」，经端子 <code>C1-15X21</code></td></tr>
+          <tr><td>C1-20</td><td>剪纸设备纸带检测</td><td>纸带检测（收/放/供料/剪完成）接 DI</td></tr>
+          <tr><td>C3-10</td><td>末端电爪</td><td>EPR 电爪 <code>C3-10M21/M51</code> 共 2 只，24V 供电，RS485 经信号板 CM01（X20）通讯，4 芯线 BN/BU/WH/BK</td></tr>
+          <tr><td>C3-15 / C3-16</td><td>机器人IO信号_输出 / 输入</td><td>机器人 General IO：DO0–DO2 驱动吸盘吸气/释放/吹气 3 只阀（经 <code>15EDGRKM-3.81mm</code> 2-PIN 端子）；DI0–DI4 接高度传感器 <code>C3-16B51</code>（3×0,34 BN/BU/BK）</td></tr>
+          <tr><td>D1-05</td><td>气压传感器</td><td><code>D1-05B21</code>（E3Z-R86）经 M8 4 芯线 XS3F-M8PVC4S5M（棕 蓝 黑）接 DI「气压检测」</td></tr>
+          <tr><td>H1-01</td><td>操作面板</td><td>触摸屏 <code>H1-01K21</code>（12×0,5 多芯线）、按钮 <code>H1-01S11</code> 关门复位、<code>S21</code> 急停复位、<code>S31</code> 启动、<code>S41</code> 暂停、<code>S51</code> 急停（双通道 11-12/21-22）；<b>安全继电器 <code>H1-01K51</code>（PNOZ s4，PILZ.750104）</b></td></tr>
+          <tr><td>H2-01</td><td>报警灯</td><td>三色灯 <code>H2-01H51</code>，原厂线 W31（5×0,34 绿黄红黑）＋延长线 W32（4×0,34 棕白蓝灰），快接插头 <code>H2-01X53</code></td></tr>
+          <tr><td>H3-01</td><td>安全门锁</td><td>6 只安全门锁 <code>H3-01B51/B52/B53/B71/B72/B73</code>（双通道）＋ <b>安全继电器 <code>H3-01K21</code>（PNOZ s4，PILZ.750104）</b>，输出 13-14→H3-02.6、23-24→C1-10.3、33-34→A0-04.5、41-42→H3-02.4；详第 5 章</td></tr>
+          <tr><td>H3-02 / H3-03</td><td>安全信号、门锁信号反馈</td><td>中间继电器 <code>H3-02K21</code>（安全门解锁）、<code>H3-02K41</code>（CAT2 急停恢复）由 PLC Q0.4/Q0.6 驱动；6 路门锁反馈经 <code>H3-03X21/X22</code> 接 PLC DI（门锁 1–6 解锁）；<code>+EXT</code> 机器人 Safe_IO（<code>A2-01A51</code>）</td></tr>
+          <tr><td>H3-10</td><td>LED 供电</td><td>2 芯对插接头 <code>H3-10X31</code>，2×0,5 BU/BN</td></tr>
+          <tr><td>T4-01 / T4-01.a</td><td>柜内主要部件清单（138 项，跨页续 <code>.a</code>）</td><td>PNOZ s4 ×2（<code>PILZ.750104</code>）、DM542J 雷赛 ×3、HL-RJ45-ST 奥延 ×5、CPU 6ES7288-1ST60-0AA0、SB CM01、V90 6SL3210-5FB10-1UF0、TL-SG2005、WTU-NET21、3RT6018-1BB41、终端固定 H01–H05</td></tr>
+          <tr><td>T1-01 / T1-02 / T1-10</td><td>端子图表（2 页）、端子排布局-3D</td><td>端子排：<code>A0-01X21</code>、<code>A0-01X11</code>、<code>C1-15X21</code>、<code>H1-01X31</code>、<code>H3-02X61</code> 等；<b>端子排布局可选 3D 页</b>（T1-10，对比昆岭 T1-03 2D 报表）</td></tr>
+          <tr><td>T2-01~03 / T3-01~02</td><td>单线连接列表 3 页、电缆连接列表 2 页</td><td>同 2.12/2.13 报表格式</td></tr>
+          <tr><td>T6-01 / T6-02</td><td>配电盘布局-3D、电气盘布局-前视图</td><td>3D 与前视两页成套</td></tr>
+        </tbody>
+      </table>
+      <h3>增量规则与实证（兼容部分）</h3>
+      <table>
+        <thead><tr><th>编号</th><th>规则 / 实证</th></tr></thead>
+        <tbody>
+          <tr><td>M1 平台变化</td><td>PLC 由 S7-1200 换为 <b>S7-200 SMART</b>（CPU ST60 6ES7288-1ST60-0AA0），I/O 地址格式 I/Q 0.0–2.0；扩展板 SB CM01 RS485 接步进/电爪等；说明 2.x 的页库/标识规则与 PLC 品牌无关</td></tr>
+          <tr><td>M2 步进驱动</td><td>DM542J 3 台：图面在驱动器符号旁列出拨码 SW1–SW8 状态；控制信号 PUL/DIR/ENA 经 RJ45 转 8pin 转接（HL-RJ45-ST）；电机线 A+/A-/B+/B- 同经 RJ 转接；限位/参考点 2 芯 0,34 BN/BU</td></tr>
+          <tr><td>M3 电爪通讯</td><td>电爪走 RS485（SB CM01），4 芯线 BN/BU/WH/BK；机器人 IO 走 General IO DO/DI 模块（A2-01A51），常开常闭阀经 3.81 mm 2-PIN 端子</td></tr>
+          <tr><td>M4 网络隔离</td><td>新增设备类别「跨网段网络耦合器」<code>WTU-NET21</code>（NET1/NET2/NET3）：上位机 <code>PG_LAN</code> 与设备网物理隔离；交换机端口/网线颜色标注在拓扑页（BK/YE/BU）</td></tr>
+          <tr><td>M5 安全电位</td><td>安全 24V 轨命名 <code>2/Sfaty_DC+/24V</code>（源号 2＋功能前缀 Safety）；规范应写 <code>2/Safety_DC+/24V</code>（见 O21，第 5 章 S3）</td></tr>
+          <tr><td>M6 安全继电器图纸表达</td><td>PNOZ s4 符号标「PNOZ s4 24VDC 3 n/o 1 n/c」「PILZ.750104」＋端子名（A1/A2/S11/S12/S21/S22/S34/Y32/13-14/23-24/33-34/41-42）；输出触点注「页码.列」（<code>13 14/C1-10.3</code>），规则详见第 5 章</td></tr>
+          <tr><td>M7 3D 布局页</td><td>端子排布局用 3D 视图作为独立页 <code>T1-10 端子排布局-3D</code>；配电盘布局用 <code>T6-01 3D</code>＋<code>T6-02 前视</code>（可选项，不强制）</td></tr>
+          <tr><td>M8 名称/文字</td><td>电网耦合器「跨网段网络耦合器」、交换机「千兆 8 口交换机 TP-LINK SG2008」——设备功能文本应承诺表单；同一设备型号须在图面与 T4 一致（见 O18–O20）</td></tr>
+        </tbody>
+      </table>
+      <h3>对样本四的核查发现（记录，原图不改）</h3>
+      <table>
+        <thead><tr><th>编号</th><th>现象</th><th>冲突点</th><th>处理（以知识库为准）</th></tr></thead>
+        <tbody>
+          <tr><td>（同 O9 类）</td><td>仍有前导 <code>-</code>：<code>-A0-00W31</code>、<code>-A5-01K31</code>、<code>-H2-01H51</code>、<code>-X10</code> 等</td><td>O7 决议「统一无前导」</td><td>规范写法无前导；原图不改</td></tr>
+          <tr><td>（同 O11 类）</td><td>线缆芯色中英混用：阀线用「蓝 黑」、传感器线「棕 蓝」、尾部又用 BN/BU/WH/BK 缩写</td><td>2.5「成品缆芯用中文色名」</td><td>规范二选一固定中文色名；原图不改</td></tr>
+          <tr><td>（同 O10 类/格式）</td><td>导线标注紧凑写法 <code>BU0,5</code>、<code>BN0,5</code>、<code>BK0,5</code>（无空格），与 2.5 节示例 <code>BU 0,5</code> 不一致；小数逗号一致</td><td>2.5「缩写＋空格＋截面」</td><td>规范写法带空格；原图不改</td></tr>
+          <tr><td>O17</td><td>续页采用 <code>.a</code> 后缀：目录 <code>AA-01</code>＋<code>AA-01.a</code>、部件清单 <code>T4-01</code>＋<code>T4-01.a</code></td><td>与 O6 决议「永不启用变体后缀，同页多发另开新页号」冲突</td><td>规范：另开新页号（如 AA-02，后续页顺延）；原图不改</td></tr>
+          <tr><td>O18</td><td>CPU 型号页间不一致：A2-01 网络拓扑标注 <code>6ES7288-1ST40-0AA0 / CPU ST40</code>，而 A5-01 PLC 总览与 T4 写 <code>6ES7288-1ST60-0AA0 / CPU ST60</code></td><td>同一设备型号须全图一致（2.6/2.10 自检）</td><td><span class="badge b-warn">待核实</span> 记录；以 T4/PLC 总览（ST60）为准</td></tr>
+          <tr><td>O19</td><td>交换机型号不一致：A2-01 标注「千兆8口 TP-LINK SG2008」，T4 写 <code>TL-SG2005</code>（5 口）</td><td>同上</td><td><span class="badge b-warn">待核实</span> 记录</td></tr>
+          <tr><td>O20</td><td>元件型号与 T4 不一致：<code>A0-04T21</code> 图面 <code>EDR-480-24</code> vs T4 <code>NDR-480-24</code>；<code>A0-01F81</code> 图面 <code>5SY6106-8CC</code> vs T4 <code>5SY6106-7CC</code></td><td>同上</td><td><span class="badge b-warn">待核实</span> 记录</td></tr>
+          <tr><td>O21</td><td>安全电位拼写 <code>2/Sfaty_DC+/24V</code>（应 Safety）；另 <code>机器人Safty_IO</code>（同 O13）</td><td>拼写；安全电位规范名见第 5 章 S3</td><td>规范写法 <code>2/Safety_DC+/24V</code>、<code>Safe_IO</code>；原图不改</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>处理原则：</b>O17–O21 与同类复现项仅作记录；设计规范以本知识库为准，<b>原图不改</b>，保留作历史样本。</div>
+    </section>
+
+    <section id="more">
+      <h2 style="margin-top:16px">2.15 其余样本与版本对照</h2>
+      <p>把四个项目文件夹中剩余电气图纸统一浓缩：版本“旧→新”的演进、精简/线体项目的页库伸缩、以及跨版本页号管理教训（原文件不改）。</p>
+
+      <h3>2.15.1 版本演进对照</h3>
+      <table>
+        <thead><tr><th>项目</th><th>旧版</th><th>新版</th><th>变更内容与规则</th></tr></thead>
+        <tbody>
+          <tr><td>博西Demo</td><td>V1：20 页（F20250826-01a，2026-04）</td><td>V2：23 页（F20250826-02a，2026-05）</td><td>新增 3 页：EFS 末尾加 <code>H1-01 急停_洗碗机开门</code>、<code>H2-01 按钮_相机光源</code>；ETB 末尾加 <code>T6-04 配电盘_元件</code>；<b>旧页号与页名全部不变</b> → 规则：版本升级优先“追加页、旧页号不动”</td></tr>
+          <tr><td>国兴农补苗</td><td>《国兴农补苗项目.pdf》52 页（封面子版本 01b）</td><td>《国兴农补苗项目1c.pdf》52 页（01c；md5 不同）</td><td>页数、页序、目录完全一致，仅封面/页脚子版本不同（同 O4 类）；规则：交付文件名应带子版本号，避免同名不同版</td></tr>
+          <tr><td>国兴农六盘上下料</td><td>V1.0_a：20 页（F20240429-01a，2024-05）</td><td>V1.1：22 页（2025-12~2026-09）</td><td>新增 <code>C1-10 线体输送电机</code>、<code>D2-01 安全门锁</code>、<code>D2-03 投光器供电</code>；取消「上料位置传感器」；T4 由 1 页扩为 2 页；<b>原 D2-01（上料位置传感器）页号被复用为安全门锁</b> → 见 2.15.4；封面项目名两版都写 V1.0（记录 O22）；旧版 T4 用 <code>T4-01.a</code> 续页（同 O17 类）</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.15.2 精简机/子单元样本：国兴农AI识别单元（18 页）</h3>
+      <table>
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>文档</td><td>《国兴农AI识别单元.pdf》：18 页 A4，图号 F20250826-01a，项目号 S-CN-25-197（与补苗同项目号），2025-09~2026-03</td></tr>
+          <tr><td>页清单</td><td>AA-00 标题页/封页、AA-02 标识说明、AB-01 目录；A0-00 外部供电、A0-01 主电源及内部供电、A2-01 网络拓扑、A6-01 信号分配器、B1-01 传感器及气缸控制、C4-10 模组伺服电机_X、C4-20 模组伺服电机_Y、C4-30 输送线伺服电机；T4-01 柜内主要部件清单、T1-01 端子图表、T2-01 单线连接列表、T3-01 电缆连接列表、T6-01 电气盘布局3D、T6-02 电气盘布局-前视图、T6-03 配电盘_导轨</td></tr>
+          <tr><td>规则</td><td>子单元可裁剪 A5 PLC 页、D/E 阀岛/机器人页（由主项目承担）；伺服同主设备按十位分组（<code>C4-10/20/30</code>）；报表与布局页保持最小集（T4/T1/T2/T3/T6 各 1 页）</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.15.3 线体/大项目样本：国兴农穴盘移栽_01a（47 页）</h3>
+      <table>
+        <thead><tr><th>项</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>文档</td><td>《国兴农穴盘移栽_01a.pdf》：47 页 A4，图号 F20250826-01a，项目号 S-CN-24-152，2025-08~09</td></tr>
+          <tr><td>页库扩展</td><td>目录跨 2 页（<code>AB-01</code>＋<code>AB-02</code>）；<code>A5-01 PLC供电</code>＋<code>A5-02 PLC IO</code> 供电与 IO 分页；两个信号分配器：<code>A6-01 供苗线体信号分配器</code> / <code>A7-01 载苗线体信号分配器</code>；按线体成对编页：<code>B1-01/B1-05</code> 供苗线体传感器+入口光栅、<code>B2-01/B2-05</code> 栽苗线体传感器+入口光栅；<code>C1-10/20/30</code> 供苗线体输送/提升/阻挡电机、<code>C2-10/20</code> 栽苗线体输送/提升、<code>C3-10</code> 末端变距；<code>D1-01/D2-01/D3-01</code> 阀岛 01–03；<code>E1-01</code> 机器人控制；<code>H1-01</code> 操作面板、<code>H1-05</code> 按钮操作盒、<code>H2-01</code> 报警灯、<code>H3-01</code> 安全门锁、<code>H4-01</code> 风扇和照明</td></tr>
+          <tr><td>报表规模</td><td>T4 柜内主要部件清单 3 页、T1 端子图表 4 页、T2 单线连接列表 3 页、T3 电缆连接列表 2 页、T6 电气盘布局-前视图 / 配电盘_左右视角（另有配电盘_导轨 3 页）</td></tr>
+          <tr><td>规则</td><td>多线体项目用一个「线体前缀」区分：信号分配器用 A6/A7 编号区分线体；传感器页用 <code>B1/B2</code> 主号＋十位 <code>0/5</code> 区分成对内容（传感器→1，光栅→5）；同线体电机按功能十位顺排（10 输送/20 提升/30 阻挡）</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.15.4 跨版本页号管理教训</h3>
+      <ul>
+        <li><b>D2-01 页号复用</b>：六盘上下料 V1.0 的 <code>D2-01</code> 是「上料位置传感器」，V1.1 改为「安全门锁」——同一页号在不同版本含义不同，旧版图纸/接线引用会出错。规则：被取消的页号保留为“已删除/留空”，新功能另取新页号；确需重排，必须在变更对照表写明“旧页号→新页号”。</li>
+        <li><b>版本对照表</b>：每次版本升级附一页「版本/页数/新增页/删除页/改名页」对照；旧页号尽量不动（博西 V1→V2 是正面例子）。</li>
+        <li><b>子单元与主项目</b>：子单元图纸（AI识别单元）沿用主项目号但页号自成体系；引用主项目页号时写全 <code>项目+页号</code>。</li>
+      </ul>
+
+      <h3>对样本 2.15 的核查发现（记录，原文件不改）</h3>
+      <table>
+        <thead><tr><th>编号</th><th>现象</th><th>冲突点</th><th>处理（以知识库为准）</th></tr></thead>
+        <tbody>
+          <tr><td>O26</td><td>六盘上下料 <code>D2-01</code> 页号在 V1.0（上料位置传感器）与 V1.1（安全门锁）含义不同；且取消「上料位置传感器」页</td><td>版本升级页号复用，破坏旧版引用</td><td>记录；规范：删除页号不复用、变更出对照表；原图不改</td></tr>
+          <tr><td>（同 O17 类）</td><td>六盘上下料 V1.0 用 <code>T4-01.a</code> 续页；PG粘度 <code>AA-01.a</code>/<code>T4-01.a</code></td><td>O6 决议不启用变体后缀</td><td>规范另开新页号；原图不改</td></tr>
+          <tr><td>（同 O4 类）</td><td>补苗项目.pdf（01b）与 1c（01c）内容同构；六盘 V1.1 文件名与封面版本不符（另见 O22）</td><td>属性/版本刷新不一致</td><td>记录；交付文件名带子版本号</td></tr>
+          <tr><td>（同 O24 类）</td><td>《昆岭薄膜_网络拓扑A2-01.pdf》为 31 页旧版单页导出；终版 28 页</td><td>派生单页版本滞后</td><td>见第 6 章 O24；不入正式交付</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>处理原则：</b>2.15 各样本与版本差异仅记录对照，<b>原文件不改</b>；页号管理规则以 2.15.4 为准。</div>
     </section>
 
 <footer>电气图设计知识库 · 第 2 章 通用设计规范 · 生成日期 2026-12-28 · 本地离线文件</footer>

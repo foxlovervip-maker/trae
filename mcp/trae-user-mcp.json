@@ -5,14 +5,16 @@
       "headers": {
         "START_MCP_TIMEOUT_MS": "60000",
         "RUN_MCP_TIMEOUT_MS": "300000"
-      }
+      },
+      "disabled": true
     },
     "tiaV19-portal": {
       "url": "http://192.168.128.229:8000/mcp",
       "headers": {
         "START_MCP_TIMEOUT_MS": "60000",
         "RUN_MCP_TIMEOUT_MS": "600000"
-      }
+      },
+      "disabled": true
     },
     "eplan2022-vm": {
       "command": "D:\\TRAE CN\\Eplan_Work\\eplan-mcp\\bin\\eplan-mcp.exe",
@@ -20,7 +22,8 @@
       "env": {
         "START_MCP_TIMEOUT_MS": "60000",
         "RUN_MCP_TIMEOUT_MS": "1800000"
-      }
+      },
+      "disabled": true
     }
   }
 }
