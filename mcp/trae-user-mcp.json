@@ -22,8 +22,7 @@
       "env": {
         "START_MCP_TIMEOUT_MS": "60000",
         "RUN_MCP_TIMEOUT_MS": "1800000"
-      },
-      "disabled": true
+      }
     }
   }
 }
