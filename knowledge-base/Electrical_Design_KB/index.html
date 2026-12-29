@@ -136,7 +136,7 @@
         <a class="card" href="03-参考项目拆解.html">
           <div class="no">CHAPTER 03</div>
           <div class="t">第 3 章 参考框架与标准</div>
-          <div class="d">成熟参考框架拆解（DMG DMU 50 · Siemens 840D SL · 145 页）：页序与页号变体、BMK 标识、安装位置结构标识 <code>+M/+CP/+EC/+EXT</code>、导线颜色标准（DIN EN 60204-1 §13.2 ＋ DESINA 全表）、功能组体系、功能总览与 I/O 分配表、布局页与端子位置图、继承与裁剪对照、可借鉴清单。</div>
+          <div class="d">成熟参考框架拆解（参考样本一 · Siemens 840D SL · 145 页）：页序与页号变体、BMK 标识、安装位置结构标识 <code>+M/+CP/+EC/+EXT</code>、导线颜色标准（DIN EN 60204-1 §13.2 ＋ DESINA 全表）、功能组体系、功能总览与 I/O 分配表、布局页与端子位置图、继承与裁剪对照、可借鉴清单。</div>
         </a>
         <a class="card" href="04-装配标识规范.html">
           <div class="no">CHAPTER 04</div>
@@ -146,7 +146,7 @@
         <a class="card" href="05-安全继电器应用.html">
           <div class="no">CHAPTER 05</div>
           <div class="t">第 5 章 安全继电器应用</div>
-          <div class="d">Pilz PNOZ s4（750104）与 PNOZ X1（774300）器件提纯：端子定义（A1/A2、S11–S34、Y1/Y2、13-14/23-24/33-34、41-42、Y32）、供电与输入参数、启动模式、双通道急停/门锁回路规则 S1–S7、EPLAN 标注与 T4 写法；应用实例 PG_粘度测试（2.14）。</div>
+          <div class="d">Pilz PNOZ s4（750104）与 PNOZ X1（774300）器件提纯：端子定义（A1/A2、S11–S34、Y1/Y2、13-14/23-24/33-34、41-42、Y32）、供电与输入参数、启动模式、双通道急停/门锁回路规则 S1–S7、EPLAN 标注与 T4 写法；应用实例 样本四（2.14）。</div>
         </a>
         <a class="card" href="06-项目配套表与接口约定.html">
           <div class="no">CHAPTER 06</div>
@@ -208,25 +208,25 @@
           <tr><td>O3</td><td>用色固化</td><td>装配说明 v3 已明确：24V+＝<code>BN</code> 棕、0V/信号＝<code>BU</code> 蓝、PE＝<code>GNYE</code>（与参考标准 DIN EN 60204-1「DC=BU」有偏差）；230V 的 L=<code>RD</code>、N=<code>VT</code> 仅见于图纸未成文</td><td><span class="badge b-ok">已关闭</span> 回写第 2 章 2.5 与第 3 章 3.5：24V+＝<code>BN</code> 棕、0V/信号＝<code>BU</code> 蓝、PE＝<code>GNYE</code>；230V L＝<code>RD</code>、N＝<code>VT</code>；注明与 DIN EN 60204-1 的偏差</td><td><a href="02-通用设计规范.html#wire">2.5</a> · <a href="03-参考项目拆解.html#color">3.5</a></td></tr>
           <tr><td>O7</td><td>设备标识前导连字符</td><td>原：图纸/BMK 带 <code>-</code>，装配说明不带</td><td><span class="badge b-ok">已关闭</span> 统一去掉前导 <code>-</code>，全库标识写作 <code>A0-01Q21</code></td><td><a href="04-装配标识规范.html#conflict">4.8 C1</a></td></tr>
           <tr><td>O8</td><td>端子排标签示例笔误</td><td>原示例 <code>H-01X31</code> 少 1 位；项目实际为 4 位前缀 <code>H1-01X31</code></td><td><span class="badge b-ok">已关闭</span> 已订正为 <code>H1-01X31</code></td><td><a href="04-装配标识规范.html#conflict">4.8 C2</a></td></tr>
-          <tr><td>O9</td><td>前导 <code>-</code> 残留</td><td>博西Demo v2 仍有 <code>-A0-00W31</code>、<code>-A5-01K31</code>、<code>-A2-01A51</code></td><td><span class="badge b-info">记录</span> 规范为无前导；原图保留不改</td><td><a href="02-通用设计规范.html#demo2">2.12</a></td></tr>
+          <tr><td>O9</td><td>前导 <code>-</code> 残留</td><td>样本二 仍有 <code>-A0-00W31</code>、<code>-A5-01K31</code>、<code>-A2-01A51</code></td><td><span class="badge b-info">记录</span> 规范为无前导；原图保留不改</td><td><a href="02-通用设计规范.html#demo2">2.12</a></td></tr>
           <tr><td>O10</td><td>线径小数混用</td><td>T2 中 B1-01 行 <code>0.5</code>，其余 <code>0,5</code></td><td><span class="badge b-info">记录</span> 规范为逗号写法 <code>0,5</code>；原图保留不改</td><td><a href="02-通用设计规范.html#demo2">2.12</a></td></tr>
           <tr><td>O11</td><td>成品缆芯色中英混用</td><td>多数用中文色名（棕/蓝/黑等），H1-01W22、W42 用字母 BN/BK/BU/WH/GN</td><td><span class="badge b-info">记录</span> 规范：成品缆芯用中文色名；原图保留不改</td><td><a href="02-通用设计规范.html#demo2">2.12</a></td></tr>
           <tr><td>O12</td><td>传感器电源线色疑似反向</td><td>B1-01X11：101(0V)→棕 BN、211(+24V)→蓝 BU，与 O3 定稿相反</td><td><span class="badge b-info">记录</span> 规范：24V+＝BN、0V＝BU；原图保留不改</td><td><a href="02-通用设计规范.html#demo2">2.12</a></td></tr>
-          <tr><td>O13</td><td>文本拼写</td><td>E1-10 框注 <code>机器人Safty_IO</code>；国兴农为 <code>Safe_IO</code></td><td><span class="badge b-info">记录</span> 规范写法 <code>Safe_IO</code>；原图保留不改</td><td><a href="02-通用设计规范.html#demo2">2.12</a></td></tr>
-          <tr><td>O14</td><td>报表页脚残留模板串</td><td>昆岭 T2/T3 页脚出现 <code>MY_F27_004-V03_A3-sheet</code></td><td><span class="badge b-info">记录</span> 规范：清空模板串；原图不改</td><td><a href="02-通用设计规范.html#sample3">2.13</a></td></tr>
+          <tr><td>O13</td><td>文本拼写</td><td>E1-10 框注 <code>机器人Safty_IO</code>；样本一为 <code>Safe_IO</code></td><td><span class="badge b-info">记录</span> 规范写法 <code>Safe_IO</code>；原图保留不改</td><td><a href="02-通用设计规范.html#demo2">2.12</a></td></tr>
+          <tr><td>O14</td><td>报表页脚残留模板串</td><td>样本三 T2/T3 页脚出现 <code>REPORT-TPL-NAME</code></td><td><span class="badge b-info">记录</span> 规范：清空模板串；原图不改</td><td><a href="02-通用设计规范.html#sample3">2.13</a></td></tr>
           <tr><td>O15</td><td>采购清单与 T4 型号不一致</td><td>SDR-480-24 vs NDR-480-24；5SY6106-8CC vs -7CC；5SY5106-6CC vs -7CC；继电器 2900299×3 vs RSL1PRBU×2</td><td><span class="badge b-info">记录</span> 以原理图/T4 为准待核对；两表不改</td><td><a href="02-通用设计规范.html#sample3">2.13</a></td></tr>
           <tr><td>O16</td><td>采购清单有触摸屏、T4 未见</td><td>6AV2123-2MB03-0AX0（H1-01K21）见采购清单，T4 提取文本未见</td><td><span class="badge b-warn">待核实</span> 疑 T4 漏项；记录</td><td><a href="02-通用设计规范.html#sample3">2.13</a></td></tr>
-          <tr><td>O17</td><td>续页后缀 .a</td><td>PG 粘度测试：AA-01.a、T4-01.a 续页</td><td><span class="badge b-info">记录</span> 与 O6「永不启用变体后缀」冲突；规范另开新页号；原图不改</td><td><a href="02-通用设计规范.html#sample4">2.14</a></td></tr>
+          <tr><td>O17</td><td>续页后缀 .a</td><td>样本四：AA-01.a、T4-01.a 续页</td><td><span class="badge b-info">记录</span> 与 O6「永不启用变体后缀」冲突；规范另开新页号；原图不改</td><td><a href="02-通用设计规范.html#sample4">2.14</a></td></tr>
           <tr><td>O18</td><td>CPU 型号页间不一致</td><td>A2-01 标 CPU ST40(6ES7288-1ST40-0AA0)，A5-01/T4 为 CPU ST60(6ES7288-1ST60-0AA0)</td><td><span class="badge b-warn">待核实</span> 以 T4/总览为准</td><td><a href="02-通用设计规范.html#sample4">2.14</a></td></tr>
           <tr><td>O19</td><td>交换机型号不一致</td><td>A2-01 千兆 8 口 TP-LINK SG2008 vs T4 TL-SG2005</td><td><span class="badge b-warn">待核实</span></td><td><a href="02-通用设计规范.html#sample4">2.14</a></td></tr>
           <tr><td>O20</td><td>元件型号与 T4 不一致</td><td>A0-04T21 EDR-480-24 vs NDR-480-24；A0-01F81 5SY6106-8CC vs 5SY6106-7CC</td><td><span class="badge b-warn">待核实</span></td><td><a href="02-通用设计规范.html#sample4">2.14</a></td></tr>
           <tr><td>O21</td><td>安全电位拼写</td><td><code>2/Sfaty_DC+/24V</code>（应 Safety）；<code>机器人Safty_IO</code></td><td><span class="badge b-info">记录</span> 规范：<code>2/Safety_DC+/24V</code>、<code>Safe_IO</code>；原图不改</td><td><a href="02-通用设计规范.html#sample4">2.14</a></td></tr>
-          <tr><td>O22</td><td>文件名版本与图面不一致</td><td>六盘上下料 V1.1.pdf 封面/页眉仍写 V1.0</td><td><span class="badge b-info">记录</span> 规范：文件名/封面/页眉版本同步；原文件不改</td><td><a href="06-项目配套表与接口约定.html#record">6.7</a> · <a href="02-通用设计规范.html#more">2.15</a></td></tr>
-          <tr><td>O23</td><td>配套表版本不同步</td><td>昆岭交互地址表 V01 vs 指令交互逻辑表 V0.25</td><td><span class="badge b-info">记录</span> 两表同版本成对发布；原表不改</td><td><a href="06-项目配套表与接口约定.html#seq">6.4</a></td></tr>
-          <tr><td>O24</td><td>单页导出版本滞后</td><td>昆岭薄膜_网络拓扑A2-01.pdf 显示 9/31 页，终版为 28 页</td><td><span class="badge b-info">记录</span> 交流件注来源版本/页码；正式交付用完整图纸</td><td><a href="06-项目配套表与接口约定.html#record">6.7</a></td></tr>
-          <tr><td>O25</td><td>IP 表格式不统一</td><td>补苗 IP list（含 PN 名/设备标识符/类型列）vs 上下料 ip.txt（仅功能名+IP）</td><td><span class="badge b-info">记录</span> 统一采用 N1 标准列；原文件不改</td><td><a href="06-项目配套表与接口约定.html#ip">6.2</a></td></tr>
-          <tr><td>O26</td><td>跨版本页号复用</td><td>六盘上下料 D2-01：V1.0=上料位置传感器，V1.1=安全门锁；上料位置传感器页被取消</td><td><span class="badge b-info">记录</span> 规范：删除页号不复用、出变更对照表；原图不改</td><td><a href="02-通用设计规范.html#more">2.15</a></td></tr>
-          <tr><td>O4</td><td>封面图号与版本不一致</td><td>封面 <code>F20260714-01b</code>，其余页与文件名 <code>-01c</code>，子版本 1c</td><td><span class="badge b-ok">已关闭</span> 已固化为 2.10 自检清单第 7 条（封面/子版本/文件名/页脚四处一致）；图纸返工由项目侧重出封面</td><td><a href="02-通用设计规范.html#check">2.10</a></td></tr>
+          <tr><td>O22</td><td>文件名版本与图面不一致</td><td>样本七 V1.1.pdf 封面/页眉仍写 V1.0</td><td><span class="badge b-info">记录</span> 规范：文件名/封面/页眉版本同步；原文件不改</td><td><a href="06-项目配套表与接口约定.html#record">6.7</a> · <a href="02-通用设计规范.html#more">2.15</a></td></tr>
+          <tr><td>O23</td><td>配套表版本不同步</td><td>样本三交互地址表 V01 vs 指令交互逻辑表 V0.25</td><td><span class="badge b-info">记录</span> 两表同版本成对发布；原表不改</td><td><a href="06-项目配套表与接口约定.html#seq">6.4</a></td></tr>
+          <tr><td>O24</td><td>单页导出版本滞后</td><td>样本三 网络拓扑单页 显示 9/31 页，终版为 28 页</td><td><span class="badge b-info">记录</span> 交流件注来源版本/页码；正式交付用完整图纸</td><td><a href="06-项目配套表与接口约定.html#record">6.7</a></td></tr>
+          <tr><td>O25</td><td>IP 表格式不统一</td><td>样本一 IP list（含 PN 名/设备标识符/类型列）vs 样本七 ip.txt（仅功能名+IP）</td><td><span class="badge b-info">记录</span> 统一采用 N1 标准列；原文件不改</td><td><a href="06-项目配套表与接口约定.html#ip">6.2</a></td></tr>
+          <tr><td>O26</td><td>跨版本页号复用</td><td>样本七 D2-01：V1.0=上料位置传感器，V1.1=安全门锁；上料位置传感器页被取消</td><td><span class="badge b-info">记录</span> 规范：删除页号不复用、出变更对照表；原图不改</td><td><a href="02-通用设计规范.html#more">2.15</a></td></tr>
+          <tr><td>O4</td><td>封面图号与版本不一致</td><td>封面 <code>F20xxxxxx-01b</code>，其余页与文件名 <code>-01c</code>，子版本 1c</td><td><span class="badge b-ok">已关闭</span> 已固化为 2.10 自检清单第 7 条（封面/子版本/文件名/页脚四处一致）；图纸返工由项目侧重出封面</td><td><a href="02-通用设计规范.html#check">2.10</a></td></tr>
           <tr><td>O5</td><td>端子截面 / 型号</td><td>原：标准图仅以宽度区分规格，未标 mm² 与型号</td><td><span class="badge b-ok">已关闭</span> 定稿：型号/截面/附件由 T4 部件清单承载（见 2.6 F6、2.8）；端子位置图可不标</td><td><a href="02-通用设计规范.html#conn">2.6 F6</a></td></tr>
           <tr><td>O6</td><td>页号变体后缀</td><td>原：参考项目用 <code>A0-00/001</code>；项目图纸无变体</td><td><span class="badge b-ok">已关闭</span> 决议「永不启用」：同页需多发时另开新页号，不用 /001 后缀</td><td><a href="03-参考项目拆解.html#todo">3.10</a></td></tr>
         </tbody>
@@ -239,19 +239,19 @@
         <thead><tr><th>资料</th><th>类型</th><th>在知识库中的角色</th><th>入库位置</th></tr></thead>
         <tbody>
           <tr><td>《端子定义标准.jpg》</td><td>端子位置图（与参考项目 p125 <code>01-LU01/1</code> 同源）</td><td>端子分区 / 端号 / 图形标准的实证样本</td><td>第 1 章（原图存同目录）</td></tr>
-          <tr><td>《国兴农补苗项目1c.pdf》<br>S-CN-25-197 · F20260714-01c · 52 页</td><td>项目图纸（中文，EPLAN 导出）</td><td>通用规范的中文落地例证 + 差异对照</td><td>第 2 章</td></tr>
-          <tr><td>《9187_S18GI_en_A.pdf》<br>DMG DMU 50 · Siemens 840D SL · 145 页</td><td>外部参考项目（英文，EPLAN 导出）</td><td>成熟框架与标准依据（BMK、线色、安装位置、I/O 表）</td><td>第 3 章</td></tr>
+          <tr><td>《样本一 图纸》<br>S-XX-XXX · F20xxxxxx-01c · 52 页</td><td>项目图纸（中文，EPLAN 导出）</td><td>通用规范的中文落地例证 + 差异对照</td><td>第 2 章</td></tr>
+          <tr><td>《参考样本一 图纸》<br>参考样本一 · Siemens 840D SL · 145 页</td><td>外部参考项目（英文，EPLAN 导出）</td><td>成熟框架与标准依据（BMK、线色、安装位置、I/O 表）</td><td>第 3 章</td></tr>
           <tr><td>《电气装配通用说明v3.docx》</td><td>企业内部装配说明（图文）</td><td>标签/线号管/目标端子标记法/变径跳线</td><td>第 4 章（差异见 4.8）</td></tr>
-          <tr><td>《博西Demov2.pdf》<br>4-26-167 · F20250826-02a · 23 页</td><td>本人项目图纸（第二样本，2026-05）</td><td>验证规则可迁移性 + 端子排/A5/T6 页库实证</td><td>第 2 章 2.12（矛盾 O9–O13）</td></tr>
-          <tr><td>《9145_S8_eco32_EN.pdf》<br>FAMOT/DMG ecoMill 50 · 9145 · 131 页</td><td>外部参考项目（第二样本，2014）</td><td>交叉验证参考框架；差异 C8–C14</td><td>第 3 章 3.11</td></tr>
-          <tr><td>《昆岭薄膜.pdf》<br>F20250710-01a · 28 页 A4 · 2025-07~12</td><td>本人项目图纸（第三样本）＋《昆岭项目-EL_partlist v01.xls》采购清单</td><td>页库/端子布局 T1-03/报表列/T4 写法/采购清单分工/电位扩展；记录 O14–O16</td><td>第 2 章 2.13</td></tr>
-          <tr><td>《PG_粘度测试-01f.pdf》<br>F20250325-01f · 38 页 A4 · 2025-03~07</td><td>本人项目图纸（第四样本，S7-200 SMART＋PNOZ s4）</td><td>页库增量（目录置 EAA、续页 .a、3D 布局）、步进/电爪/安全继电器/网络耦合器表达；记录 O17–O21</td><td>第 2 章 2.14 · 第 5 章 5.7</td></tr>
+          <tr><td>《样本二 图纸》<br>X-XX-XXX · F20xxxxxx-02a · 23 页</td><td>本人项目图纸（第二样本，2026-05）</td><td>验证规则可迁移性 + 端子排/A5/T6 页库实证</td><td>第 2 章 2.12（矛盾 O9–O13）</td></tr>
+          <tr><td>《参考样本二 图纸》<br>参考厂商 参考机型 · 参考样本二 · 131 页</td><td>外部参考项目（第二样本，2014）</td><td>交叉验证参考框架；差异 C8–C14</td><td>第 3 章 3.11</td></tr>
+          <tr><td>《样本三 图纸》<br>F20xxxxxx-01a · 28 页 A4 · 2025-07~12</td><td>本人项目图纸（第三样本）＋《样本三 采购清单》采购清单</td><td>页库/端子布局 T1-03/报表列/T4 写法/采购清单分工/电位扩展；记录 O14–O16</td><td>第 2 章 2.13</td></tr>
+          <tr><td>《样本四 图纸》<br>F20xxxxxx-01f · 38 页 A4 · 2025-03~07</td><td>本人项目图纸（第四样本，S7-200 SMART＋PNOZ s4）</td><td>页库增量（目录置 EAA、续页 .a、3D 布局）、步进/电爪/安全继电器/网络耦合器表达；记录 O17–O21</td><td>第 2 章 2.14 · 第 5 章 5.7</td></tr>
           <tr><td>《PNOZ_s4_Operat_Man_21396-EN-20.pdf》<br>44 页 · PILZ</td><td>器件手册（PNOZ s4 24VDC 3 n/o 1 n/c）</td><td>端子、启动模式、24V 参数、接线硬性要求</td><td>第 5 章 5.2</td></tr>
           <tr><td>《PNOZ_X1_Operating_Manual_19045-EN-12.pdf》<br>20 页 · PILZ</td><td>器件手册（PNOZ X1 24VAC/DC）</td><td>端子、自动/手动启动、参数、与 s4 选型对照</td><td>第 5 章 5.3–5.4</td></tr>
-          <tr><td>《博西DemoV1.pdf》/《国兴农AI识别单元.pdf》/《国兴农穴盘移栽_01a.pdf》/《国兴农六盘上下料V1.0_a.pdf》/《V1.1.pdf》/《国兴农补苗项目.pdf》/《昆岭薄膜_网络拓扑A2-01.pdf》</td><td>其余图纸：版本旧版/子单元/线体项目/派生单页</td><td>版本演进对照、线体页库伸缩、跨版本页号管理（记录 O26）</td><td>第 2 章 2.15</td></tr>
-          <tr><td>《昆岭_非夕_交互地址表V01.xlsx》<br>《上位机与机器人PLC指令交互逻辑表 V0.25.xlsx》<br>《补苗_IP list.xlsx》/《ip.txt》<br>《上海展会…通讯报文（S7通讯)-反馈-v1.xlsx》<br>《国兴农上下料_El-partlist-ALL01.xlsx》</td><td>项目配套表（地址/逻辑/IP/报文/采购导入）</td><td>IP 规划、DB1601 地址表布局、握手状态机、S7 报文映射、采购模板规则（O22–O25）</td><td>第 6 章 6.2–6.6</td></tr>
-          <tr><td>《国兴农补苗项目 过线孔说明.xlsx》</td><td>电柜穿线板电缆分配表（4 块板＋孔位图）</td><td>穿线板孔位编号、夹型 KT/BKT、成对分配与左右分区</td><td>第 4 章 4.9</td></tr>
-          <tr><td>《国兴农上下料项目 过线孔说明.xlsx》</td><td>电柜穿线板电缆分配表（单板 10 孔）</td><td>单板满配实例，验证 P1–P4 与修订后 P5</td><td>第 4 章 4.9 实例二</td></tr>
+          <tr><td>《样本二 旧版》《样本五 图纸》《样本六 图纸》《样本七 旧版/新版》《样本一 旧版》《样本三 网络拓扑单页》</td><td>其余图纸：版本旧版/子单元/线体项目/派生单页</td><td>版本演进对照、线体页库伸缩、跨版本页号管理（记录 O26）</td><td>第 2 章 2.15</td></tr>
+          <tr><td>《交互地址表 V01》<br>《上位机与机器人 PLC 指令交互逻辑表 V0.25》<br>《样本一 IP list》/《样本七 ip.txt》<br>《S7 通讯报文表》<br>《样本七 采购导入模板》</td><td>项目配套表（地址/逻辑/IP/报文/采购导入）</td><td>IP 规划、DB1601 地址表布局、握手状态机、S7 报文映射、采购模板规则（O22–O25）</td><td>第 6 章 6.2–6.6</td></tr>
+          <tr><td>《样本一 过线孔说明表》</td><td>电柜穿线板电缆分配表（4 块板＋孔位图）</td><td>穿线板孔位编号、夹型 KT/BKT、成对分配与左右分区</td><td>第 4 章 4.9</td></tr>
+          <tr><td>《样本七 过线孔说明表》</td><td>电柜穿线板电缆分配表（单板 10 孔）</td><td>单板满配实例，验证 P1–P4 与修订后 P5</td><td>第 4 章 4.9 实例二</td></tr>
         </tbody>
       </table>
       <table>
@@ -261,14 +261,15 @@
           <tr><td>2026-12-28</td><td>新增第 4 章《装配标识规范》（来源《电气装配通用说明v3.docx》）：标签体系、目标端子标记法、打印排版、变径跳线；差异/矛盾登记 C1–C7，待确认清单新增 O7、O8 并更新 O3。</td></tr>
           <tr><td>2026-12-28</td><td>决议落地：全库设备标识统一去掉前导连字符（<code>-A0-01Q21</code> → <code>A0-01Q21</code>，涉及第 1–4 章与总览）；订正端子排标签笔误 <code>H-01X31</code> → <code>H1-01X31</code>；关闭 O7、O8。</td></tr>
           <tr><td>2026-12-28</td><td>O1–O6 全部关闭：O1 统一 24V 电位为 <code>1/DC-/0V</code>／<code>1/DC+/24V</code>；O2 端子排标识补全五段式；O3 企业用色回写第 2/3 章；O4 转自检清单第 7 条；O5 定稿由 T4 部件清单承载型号截面；O6 永不启用变体后缀。</td></tr>
-          <tr><td>2026-12-28</td><td>新增样本二《博西Demov2.pdf》（23 页，4-26-167，F20250826-02a）：提纯入第 2 章 2.12（页架构一致、A5-01/T6 页库增量、电位 3/L/230V 与 100/DC±/48V、端子排 A0-01X21 分段、T4 部件清单实证 F6）；登记与知识库矛盾 O9–O13（仅记录，规范以知识库为准，原图不改）。</td></tr>
-          <tr><td>2026-12-28</td><td>新增参考样本二《9145_S8_eco32_EN.pdf》（ecoMill 50，131 页，2014）：提纯入第 3 章 3.11（页架构/功能组页段/电位 L1–L3 与 PE 省电压/导线颜色-截面写法/电缆与部件清单列/ELU 布局页）；2.4 增补规则 D5（三相相别位 L1/L2/L3、PE 可省电压）；登记差异与矛盾 C8–C14（参考旧写法/参考做法，仅记录，规范以知识库为准）。</td></tr>
+          <tr><td>2026-12-28</td><td>新增样本二《样本二 图纸》（23 页，X-XX-XXX，F20xxxxxx-02a）：提纯入第 2 章 2.12（页架构一致、A5-01/T6 页库增量、电位 3/L/230V 与 100/DC±/48V、端子排 A0-01X21 分段、T4 部件清单实证 F6）；登记与知识库矛盾 O9–O13（仅记录，规范以知识库为准，原图不改）。</td></tr>
+          <tr><td>2026-12-28</td><td>新增参考样本二《参考样本二 图纸》（参考机型，131 页，2014）：提纯入第 3 章 3.11（页架构/功能组页段/电位 L1–L3 与 PE 省电压/导线颜色-截面写法/电缆与部件清单列/ELU 布局页）；2.4 增补规则 D5（三相相别位 L1/L2/L3、PE 可省电压）；登记差异与矛盾 C8–C14（参考旧写法/参考做法，仅记录，规范以知识库为准）。</td></tr>
           <tr><td>2026-12-28</td><td>C13 落地：2.8 节 T4 部件清单列建议增列「安装位置」与「页.列」，2.10 自检清单新增核对项；3.11 C13 状态改为已吸收。</td></tr>
           <tr><td>2026-12-28</td><td>新增《过线孔说明.xlsx》提纯入第 4 章 4.9：穿线板 10 孔 2×5 编号、分配表列、夹型 KT6/7/8/10/13 与预留 BKT、动力＋编码器成对、左右分区；记录样本表穿芯序号重复/缺漏与列名笔误（原表不改）。</td></tr>
-          <tr><td>2026-12-28</td><td>新增《国兴农上下料项目 过线孔说明.xlsx》为 4.9 实例二（单板 10 孔满配）；P5 修订为「多板分区、单板不强制分区」；夹型按外径选（同电机类 KT7/KT10 并存）。</td></tr>
-          <tr><td>2026-12-28</td><td>新增样本三《昆岭薄膜.pdf》（28 页 A4，F20250710-01a）＋采购清单《昆岭项目-EL_partlist v01.xls》：提纯入第 2 章 2.13（28 页清单可作小型单机模板、接地系统 G1–G5、电位扩展 DC/L/230V、PROFINET 端口写法、T1-03 端子排布局页、T2/T3 报表列、变径跳线 TS 2,5-4(1,5)、T4 附件简化标识、采购清单与 T4 分工）；登记 O14–O16（报表模板串残留、采购清单与 T4 型号/数量不一致、触摸屏 T4 缺项待核）及 O9/O10/O11/O13 同类复现，原图与原表不改。</td></tr>
-          <tr><td>2026-12-28</td><td>新增第 5 章《安全继电器应用》（提纯 Pilz PNOZ s4 手册 21396-EN-20、PNOZ X1 手册 19045-EN-12：端子定义、供电/输入参数、启动模式、s4/X1 选型对照、安全回路规则 S1–S7、EPLAN 与 T4 写法）；新增第 2 章 2.14 样本四《PG_粘度测试-01f.pdf》（38 页，S7-200 SMART、DM542J 步进、EPR 电爪 RS485、PNOZ s4 ×2、WTU-NET21 跨网段耦合器、3D 布局 T1-10/T6-01）；登记 O17（.a 续页与 O6 冲突）、O18–O20（CPU/交换机/电源/断路器图面与 T4 不一致待核）、O21（Sfaty 拼写）；原图不改。</td></tr>
-          <tr><td>2026-12-28</td><td>补全四个项目文件夹剩余电气资料：新增第 6 章《项目配套表与接口约定》（IP 规划表、上位机↔PLC 交互地址表 DB1601、交互逻辑表握手状态机、S7 通讯报文表、采购汇总/ALL01 导入模板、记录 O22–O25）；第 2 章新增 2.15《其余样本与版本对照》（博西 V1→V2、补苗 01b→01c、六盘上下料 V1.0→V1.1、AI 识别单元 18 页、穴盘移栽 47 页、跨版本页号管理，记录 O26）；非电气文件（发货单、钻孔图、3D、渲染、流程 html、JSY-P 气动目录、.国兴农扫描件）不入电气规范，原文件不改。</td></tr>
+          <tr><td>2026-12-28</td><td>新增《样本七 过线孔说明表》为 4.9 实例二（单板 10 孔满配）；P5 修订为「多板分区、单板不强制分区」；夹型按外径选（同电机类 KT7/KT10 并存）。</td></tr>
+          <tr><td>2026-12-28</td><td>新增样本三《样本三 图纸》（28 页 A4，F20xxxxxx-01a）＋采购清单《样本三 采购清单》：提纯入第 2 章 2.13（28 页清单可作小型单机模板、接地系统 G1–G5、电位扩展 DC/L/230V、PROFINET 端口写法、T1-03 端子排布局页、T2/T3 报表列、变径跳线 TS 2,5-4(1,5)、T4 附件简化标识、采购清单与 T4 分工）；登记 O14–O16（报表模板串残留、采购清单与 T4 型号/数量不一致、触摸屏 T4 缺项待核）及 O9/O10/O11/O13 同类复现，原图与原表不改。</td></tr>
+          <tr><td>2026-12-28</td><td>新增第 5 章《安全继电器应用》（提纯 Pilz PNOZ s4 手册 21396-EN-20、PNOZ X1 手册 19045-EN-12：端子定义、供电/输入参数、启动模式、s4/X1 选型对照、安全回路规则 S1–S7、EPLAN 与 T4 写法）；新增第 2 章 2.14 样本四《样本四 图纸》（38 页，S7-200 SMART、DM542J 步进、EPR 电爪 RS485、PNOZ s4 ×2、WTU-NET21 跨网段耦合器、3D 布局 T1-10/T6-01）；登记 O17（.a 续页与 O6 冲突）、O18–O20（CPU/交换机/电源/断路器图面与 T4 不一致待核）、O21（Sfaty 拼写）；原图不改。</td></tr>
+          <tr><td>2026-12-28</td><td>补全四个项目文件夹剩余电气资料：新增第 6 章《项目配套表与接口约定》（IP 规划表、上位机↔PLC 交互地址表 DB1601、交互逻辑表握手状态机、S7 通讯报文表、采购汇总/ALL01 导入模板、记录 O22–O25）；第 2 章新增 2.15《其余样本与版本对照》（样本二旧版→新版、样本一 01b→01c、样本七 V1.0→V1.1、样本五 18 页、样本六 47 页、跨版本页号管理，记录 O26）；非电气文件（发货单、钻孔图、3D、渲染、流程 html、JSY-P 气动目录、.样本一扫描件）不入电气规范，原文件不改。</td></tr>
+          <tr><td>2026-12-28</td><td>全库脱敏：去除全部具体项目名、客户名、单位名、人名与项目/图号编号；项目统一改为样本一～七、参考样本一/二，文件引用改为《样本N 图纸/清单/说明表》，图号统一掩为 F20xxxxxx-xx、项目号掩为 S-XX-XXX/X-XX-XXX；技术条款、数据与页库规则保持不变，原文件不改。</td></tr>
         </tbody>
       </table>
     </section>

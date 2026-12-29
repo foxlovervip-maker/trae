@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>电气图设计知识库 · 04 装配标识规范</title>
+<title>电气图设计知识库 · 05 安全继电器应用</title>
 <style>
   :root{
     --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#5b6675;
@@ -102,7 +102,7 @@
   <main>
     <div class="crumb">电气图设计知识库 / 第 5 章 / 安全继电器应用</div>
     <h1>05 安全继电器应用（Pilz PNOZ s4 / PNOZ X1）</h1>
-    <p style="margin-top:2px;color:var(--muted)">把安全继电器的手册要点提纯为可直接用于原理图与装配的规则：端子定义、供电与输入参数、启动模式、输出用途与接线禁忌、图纸标注方法。型号数据来自 Pilz 官方手册，回路实例来自 PG_粘度测试图纸。</p>
+    <p style="margin-top:2px;color:var(--muted)">把安全继电器的手册要点提纯为可直接用于原理图与装配的规则：端子定义、供电与输入参数、启动模式、输出用途与接线禁忌、图纸标注方法。型号数据来自 Pilz 官方手册，回路实例来自样本四图纸。</p>
 
     <section id="scope">
       <h2 style="margin-top:16px">5.1 范围与术语</h2>
@@ -211,7 +211,7 @@
       <table>
         <thead><tr><th>项</th><th>内容</th></tr></thead>
         <tbody>
-          <tr><td>应用图纸</td><td>《PG_粘度测试-01f.pdf》（38 页 A4，F20250325-01f）：<code>H1-01K51</code>（急停安全继电器 PNOZ s4）与 <code>H3-01K21</code>（安全门锁安全继电器 PNOZ s4），详见第 2 章 <a href="02-通用设计规范.html#sample4">2.14 样本四</a></td></tr>
+          <tr><td>应用图纸</td><td>《样本四 图纸》（38 页 A4，F20xxxxxx-01f）：<code>H1-01K51</code>（急停安全继电器 PNOZ s4）与 <code>H3-01K21</code>（安全门锁安全继电器 PNOZ s4），详见第 2 章 <a href="02-通用设计规范.html#sample4">2.14 样本四</a></td></tr>
           <tr><td>回路要点</td><td>急停按钮 <code>H1-01S51</code> 双通道（11-12 / 21-22）＋复位按钮 <code>H1-01S11</code>（关门复位）/ <code>H1-01S21</code>（急停复位）接 K51；6 个门锁开关 <code>H3-01B51…B73</code> 双通道串接进 <code>H3-01K21</code>；输出 <code>13-14</code> 去伺服 STO（<code>C1-10.3</code>）、<code>23-24</code> 去安全 24 V（<code>A0-04.5</code>）、<code>33-34/41-42</code> 反馈；<code>H3-02K21/K41</code>（RSL1PRBU）做门解锁与 CAT2 急停恢复隔离驱动。</td></tr>
           <tr><td>手册 PNOZ s4</td><td>《PNOZ_s4_Operat_Man_21396-EN-20.pdf》44 页：订货 750104/751104/751184（24 VDC）、750134/751134（48–240 VAC/DC）；章节：单元特性 p8、接线 p12、连接 p14、应用例 p16、技术数据 p22、端子 p9</td></tr>
           <tr><td>手册 PNOZ X1</td><td>《PNOZ_X1_Operating_Manual_19045-EN-12.pdf》20 页：订货 774300（螺钉端子）；端子 p7、工作模式 p8、技术数据 p13、订货参考 p19</td></tr>
