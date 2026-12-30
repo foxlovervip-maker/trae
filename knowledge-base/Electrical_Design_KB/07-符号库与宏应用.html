@@ -84,6 +84,7 @@
       <a href="05-安全继电器应用.html">第 5 章 安全继电器应用</a>
       <a href="06-项目配套表与接口约定.html">第 6 章 项目配套表与接口约定</a>
       <a class="on" href="07-符号库与宏应用.html">第 7 章 符号库与宏应用</a>
+      <a href="08-EPLAN实操技能.html">第 8 章 EPLAN 实操技能</a>
     </div>
     <ul class="toc">
       <li class="lvl">第 7 章 EPLAN 符号库与宏应用</li>
@@ -95,6 +96,8 @@
       <li><a href="#macros">7.6 宏使用清单（16 个/897 功能）</a></li>
       <li><a href="#howto">7.7 宏与符号落地步骤</a></li>
       <li><a href="#risks">7.8 实测坑与核查记录 O27–O29</a></li>
+      <li><a href="#sample4proj">7.9 样本四工程：符号/宏/图框/模板</a></li>
+      <li><a href="#frame-tpl-pg">7.10 样本四：图框与模板使用手册</a></li>
     </ul>
     <div class="meta">
       来源：样本一 EPLAN 工程（52 页）<br>API 只读探测（副本）· 2026-12-30<br>原工程与宏库未修改
@@ -199,6 +202,7 @@
           <tr><td>16</td><td><code>Siemens\Automation_Systems\S7-1200\6ES7214-1AG40-0XB0.EMA</code></td><td>窗口宏</td><td>2</td><td>A2-01</td><td>单个 PLC 盒子 <code>A5-01K31</code> + 总线端口（网络拓扑页示意）</td><td>在</td></tr>
         </tbody>
       </table>
+      <div class="callout"><b>规则 MAC-4 宏搜索范围（用户指示，扩大）：</b>宏不只在 <code>MY MACRO</code>/<code>Siemens</code>，而在<b>整棵宏库树 <code>Data\宏\CASC\**</code></b>（对应 EPLAN「插入中心 > 开始 > 窗口宏/符号宏」树）：顶层文件（如 <code>3dtest.ema</code>、<code>继电器模块-6pcs.ema</code> 等）＋全部目录（实测：<code>3D宏</code> 96、<code>A-B</code> 3313、<code>ABB</code> 4、<code>Demo</code> 6、<code>DIN EN 60715</code> 9、<code>ESS_Macro</code> 171、<code>HAR</code> 5、<code>INOVANCE</code> 2、<code>LAPP</code> 1、<code>Macros.mdb</code> 48、<code>MEAN WELL</code> 16、<code>meanwell</code> 6、<code>Mitsubishi</code> 61、<code>MURR</code> 16、<code>MWP</code> 8、<code>MY MACRO</code> 89、<code>OS_ESS</code> 22、<code>P8 Tutorial</code> 15、<code>PILZ</code> 1（仅 <code>PNOZ\710001.ema</code>）、<code>Puls</code> 122、<code>PXC</code> 86、<code>Rittal</code> 3128、<code>SCHUNK</code> 146、<code>SEW</code> 2、<code>SICK</code> 1、<code>Siemens</code> 2312、<code>WAGO</code> 5、<code>Weidmueller</code> 9、<code>原理图宏</code> 4、<code>常规</code> 25、<code>部件图形宏</code> 39）。判断「宏缺失」前必须递归搜索整棵 <code>Data\宏\CASC</code>（文件名关键字＋大小写/空格变体＋插入中心树核对），必要时扩大到 <code>Data\宏</code>、<code>Data\模板</code>、<code>C:\Users\Public\EPLAN</code>、<code>C:\ProgramData\EPLAN</code>；禁止只搜 <code>MY MACRO</code> 就下结论。</div>
       <div class="callout"><b>规则 MAC-1 计数口径：</b>按 <code>page.Functions</code> 统计 <code>FUNC_MACRO</code> 非空对象；同一功能同时在 <code>AllPlacements</code> 中可见（<code>P:FUNC_MACRO</code>）不要重复计数；<code>EmptyPropertyException</code> 的对象是非宏、必须忽略（33 页均有）。合计 897 个功能来自 16 个宏、分布 24 页。</div>
       <div class="callout"><b>规则 MAC-2 使用模式：</b>① <b>一页一组宏</b>：D1–D4 各 1 个阀岛宏；8 个伺服页各 1 个 V90 宏 + 1 个电机宏；H3-01 一个门锁宏出 8 只开关；分配器/Y 型接头同理。② <b>设备标识由所在页前缀生成</b>（同一宏在 D1→<code>D1-01Q11</code>、D4→<code>D4-01Q11</code>），放置后先核对结构前缀（<code>=EFS+EC</code> 或 <code>=EFS+EXT</code>）、页前缀与端口名。③ <b>PLC I/O 点不放进宏</b>：阀岛/电机/门锁页的 <code>PLC_in</code>/<code>PLC_OUT</code> 是单独的自定义符号对象（无 <code>FUNC_MACRO</code>），与 A5-01/A5-02 总览配对；改 I/O 按第 5 章 / PLC IO 规程走 GUI 复制。④ <b>网络页复用</b>：A2-01 由交换机宏 + IO点宏 + 5pin 接头宏 + S7-1214 宏（PLC 盒+总线口）+ V90 端口对象拼成，出现 <code>=EFS+EXT-A2-01A51</code> 结构。⑤ <code>.ema</code> 与 <code>.ems</code> 都是宏，都登记 <code>FUNC_MACRO</code>。</div>
     </section>
@@ -222,7 +226,7 @@
         <thead><tr><th>编号</th><th>现象</th><th>影响 / 规范</th></tr></thead>
         <tbody>
           <tr><td><b>O27</b></td><td>电机宏实例存在带 <code>?</code> 的脏设备名：<code>=EFS+EC-C2-20?M21-PW</code>、<code>C3-10?M21</code>、<code>C4-20?M21</code> 等</td><td>宏占位符/页前缀未清理；复用宏时<b>不要复制带 <code>?</code> 的实例</b>，从干净实例（如 <code>C1-10M21</code>）复制并检查功能名；原图不改</td></tr>
-          <tr><td><b>O28</b></td><td>工程引用的 <code>MY MACRO\阀岛.ema</code>、<code>MY MACRO\2PIN 对插接头.ema</code> 在宏目录中<b>文件缺失</b>（仅有不同名 <code>阀岛接口.ema</code>，无 2PIN 文件）</td><td>无法从库重插/更新两个宏；不要改名硬套；需找原文件或经确认的等价宏；已放置实例继续可用；原工程/宏库不改</td></tr>
+          <tr><td><b>O28</b></td><td>工程引用的 <code>MY MACRO\阀岛.ema</code>、<code>MY MACRO\2PIN 对插接头.ema</code> 在宏目录中<b>文件缺失</b>（整棵 <code>Data\宏\CASC</code> 递归仅见不同名 <code>阀岛接口.ema</code>；2PIN 在 <code>C:\Users\Public\EPLAN</code>、<code>C:\ProgramData\EPLAN</code> 全盘搜索均无同名文件）</td><td>无法从库重插/更新两个宏；不要改名硬套；需找原文件或经确认的等价宏；已放置实例继续可用；原工程/宏库不改</td></tr>
           <tr><td><b>O29</b></td><td><code>Position switch</code> 旧实例名带前导 <code>-</code>：<code>-B1-01B21</code>、<code>-B2-01B21</code> 等</td><td>与 O7 决议「设备标识不加前导 <code>-</code>」冲突；新增按规范写 <code>B1-01B21</code>，不沿用旧写法；原图不改</td></tr>
           <tr><td>（规则提示）</td><td><code>2PIN 对插接头.ema</code> 生成插头带 <code>=EFS+EXT.JB-H4-01X21</code></td><td>宏自带 <code>+EXT.JB</code> 结构；插到其它页/柜前先核对结构标识是否符合目标，不要盲改</td></tr>
           <tr><td>（规则提示）</td><td>宏路径大小写混用：<code>6ES7223-1BL32-0XB0.EMA</code>、<code>6ES7222-1HH32-0XB0.ema</code></td><td>API/脚本按 <code>FUNC_MACRO</code> 原值匹配，不要统一转小写比较</td></tr>
@@ -231,6 +235,171 @@
         </tbody>
       </table>
       <div class="callout"><b>处理原则：</b>O27–O29 与上述规则提示仅作记录；原工程、宏库与目录不改；新项目按 SYM-1～SYM-3 / MAC-1～MAC-2 执行。</div>
+    </section>
+
+    <section id="sample4proj">
+      <h2 style="margin-top:16px">7.9 样本四 EPLAN 工程（38 页）：符号、宏、图框与模板实测</h2>
+      <p>对样本四的 EPLAN 工程数据库做同类只读探测（复制副本，原工程与模板/宏库不改），补齐「图框、表格模板、项目模板」三类页面级资产的使用规则；与样本一（52 页）对照。</p>
+
+      <h3>7.9.1 工程基线</h3>
+      <table>
+        <thead><tr><th>项</th><th>实测值</th></tr></thead>
+        <tbody>
+          <tr><td>页面构成</td><td>38 页：TitlePage 1（AA-00）、Planning 1（AA-02）、TableOfContents 2（AB-01/02）、Circuit 24（多线原理图 22 + 端子图表 T1-01/02）、PanelLayoutCaption 2（T4-01/02）、ConnectionList 5（T2-01…03 单线＋T3-01/02 电缆）、PanelLayout 3（T1-10 端子排布局＋T6-01/02 布局）</td></tr>
+          <tr><td>符号库 / 表单存储</td><td>8 个内嵌符号库同样本一（<code>SPECIAL</code>/<code>IEC_symbol</code>/<code>IEC_single_symbol</code>/<code>GRAPHICS</code>/<code>MY_symbol</code>/<code>MY_symbol_00</code> 及 <code>_en_US</code>）；<code>.edb\Form.eod</code> 约 648 KB 保存已嵌入图框与表格</td></tr>
+          <tr><td>宏规模</td><td><b>14 个宏、273 个功能带 <code>FUNC_MACRO</code></b>，分布 16 页（对照样本一 16 宏/897 功能）</td></tr>
+          <tr><td>模板库位置</td><td>图框 <code>Data\图框\CASC\*.fn1</code>；表格 <code>Data\表格\CASC\*.f06/.f18/.f26/.f27</code>；模板 <code>Data\模板\CASC\*.zw9/.ept</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>7.9.2 图框（Plot Frame）</h3>
+      <table>
+        <thead><tr><th>图框名（<code>PAGE_FORMPLOT</code> / <code>PlotFrame.Name</code>）</th><th>API Size（mm）</th><th>页数</th><th>使用页</th></tr></thead>
+        <tbody>
+          <tr><td><code>A3_001（企业后缀略）</code></td><td>420.098555 × 297.4905698（A3 横向）</td><td>36</td><td>AA-00、AA-02、AB-01/02、22 张多线原理图、T4-01/02、T1-10、T2-01…03、T3-01/02、T6-01/02</td></tr>
+          <tr><td><code>A4_001（企业后缀略）</code></td><td>297.2 × 224.19896（A4 横向帧）</td><td>2</td><td>仅端子图表 <code>T1-01</code>、<code>T1-02</code></td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>API 读取：<code>page.PlotFrame.Name</code>、<code>page.PlotFrame.Size</code>；页面属性 <code>page.Properties.PAGE_FORMPLOT</code> 值等于图框名。</li>
+        <li>封面 AA-00 <b>不用</b> <code>_firstpage</code> 图框，而是普通 A3 图框 + 封面表格（见 7.9.3）；同目录还存在 <code>_firstpage</code>、<code>EN</code>、CNTY/NTX 等图框变体，按完整文件名精确匹配。</li>
+        <li>只有 T1-01/02 端子图表切 A4 图框，其余报表（T2/T3/T4）与布局/T1-10 端子排布局沿用 A3 图框（A3 ×36 / A4 ×2）。</li>
+      </ul>
+
+      <h3>7.9.3 表格模板（Form / <code>PAGE_FORMULAR</code>）</h3>
+      <table>
+        <thead><tr><th>表格名（<code>PAGE_FORMULAR</code>）</th><th>全局源文件（<code>Data\表格\CASC</code>）</th><th>页数</th><th>使用页 / 用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>MY_firstpage-A3（企业后缀略）</code></td><td><code>MY_firstpage-A3 -（后缀略）.f26</code>（约 1.5 MB）</td><td>1</td><td>AA-00 封面（项目/图号/版本信息块）</td></tr>
+          <tr><td><code>F06_002</code></td><td><code>F06_002.f06</code>（26 KB）</td><td>2</td><td>AB-01、AB-02 目录表格</td></tr>
+          <tr><td><code>MY_F18_A4-两列</code></td><td><code>MY_F18_A4-两列.f18</code>（39 KB）</td><td>2</td><td>T4-01、T4-02 箱柜清单（两列表格）</td></tr>
+          <tr><td><code>MY_F27_004-V03_A3-sheet</code></td><td><code>MY_F27_004-V03_A3-sheet.f27</code>（26 KB）</td><td>5</td><td>T2-01/02/03 单线连接列表、T3-01/02 电缆连接列表</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>原理图页（Circuit）、T1-10、T6 布局页只有 <code>PAGE_FORMPLOT</code>，<b>没有 <code>PAGE_FORMULAR</code></b>——原理图标题栏由图框承载，不套表格；封面/目录/报表页才套表格。</li>
+        <li><code>MY_F18_A4-两列</code> 名称含 “A4” 却套在 A3 图框的 T4 页上（页面 frame 仍是 A3）——不要按名字误判幅面（记录 O31）。</li>
+        <li>换表格只改页面属性 <code>PAGE_FORMULAR</code>；报表刷新只对既有页调 <code>Reports().Update(page)</code>，禁止 <code>GenerateProject</code>（会新增/重排页，与第 5 章/主技能规则一致）。</li>
+      </ul>
+
+      <h3>7.9.4 项目模板 / 页模板（<code>.zw9</code>/<code>.ept</code>）</h3>
+      <table>
+        <thead><tr><th>规则</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>TPL-1 三层资产</td><td>① 整项目模板 <code>Data\模板\CASC\*.zw9</code>（如样本四同名派生模板 <code>…_20250707.zw9</code>，约 43 MB）；② 页模板 <code>*.ept</code>（如 <code>IEC_tpl001.ept</code>、<code>my_template.ept</code>）；③ 图框 <code>.fn1</code> / 表格 <code>.f06/.f18/.f26/.f27</code>。页面通过 <code>PAGE_FORMPLOT</code>/<code>PAGE_FORMULAR</code> 引用 ③</td></tr>
+          <tr><td>TPL-2 内嵌 vs 全局</td><td>工程 <code>.edb</code> 内含 <code>Form.eod</code>（已嵌入副本）；<code>Data\图框/表格</code> 下同名文件是库源。修改库源是否自动同步到已有工程内副本需实测（改前后导出对比）；迁移/交付到其它机器时注意目标机需有同名全局模板以支持换模板/刷新报表</td></tr>
+          <tr><td>TPL-3 属性绑定</td><td>图框属性 <code>PAGE_FORMPLOT</code>（= <code>PlotFrame.Name</code>）；表格属性 <code>PAGE_FORMULAR</code>；页面属性表中<b>不存在</b> <code>PAGE_TEMPLATE</code> 类页模板属性（模板体现在 <code>.zw9/.ept</code> 文件与图框/表格绑定上）</td></tr>
+          <tr><td>TPL-4 新建/更换</td><td>① 备份 <code>.edb</code>、<code>Data\图框\CASC</code>、<code>Data\表格\CASC</code>、<code>Data\模板\CASC</code>；② 复制 <code>.zw9/.ept</code> 改模板名再用其新建项目；③ 打开后逐类核对 <code>PAGE_FORMPLOT</code>/<code>PAGE_FORMULAR</code> 与页面类型组合（封面 f26、目录 f06、箱柜清单 f18、连接列表 f27、端子图表 A4 图框），再改项目号/图号/版本；④ 导出 PDF 肉眼检查四边与标题栏</td></tr>
+        </tbody>
+      </table>
+
+      <h3>7.9.5 符号使用（与样本一对照）</h3>
+      <table>
+        <thead><tr><th>符号库 / 符号</th><th>次数</th><th>所在页 / 用法</th></tr></thead>
+        <tbody>
+          <tr><td><code>MY_symbol|PLC_in</code></td><td>18</td><td>A0-06、C1-01、C1-20、C2-01、C3-01、D1-05、H1-01、H3-02、H3-03；全部挂单一 CPU <code>A5-01K31:x</code>（如 <code>:3/:11/:12</code>）</td></tr>
+          <tr><td><code>MY_symbol|PLC_OUT</code></td><td>16</td><td>A0-06、C1-01、C1-15、C2-01、C3-01、H2-01、H3-02；如 <code>A5-01K31:8/:5/:6/:7</code></td></tr>
+          <tr><td><code>MY_symbol|Position switch</code></td><td>8</td><td>C1-01、C1-20、C2-01、C3-01、C3-16、D1-05；旧实例名带前导 <code>-</code>（<code>-C1-01B61</code>、<code>-C1-20B21</code>…<code>-D2-01B21</code>）</td></tr>
+          <tr><td><code>MY_symbol|Valves</code>（样本一未用）</td><td>7</td><td>C1-15、C3-15：<code>-C1-15V21/V41/V61/V71</code>、<code>-C3-15V51/V61/V81</code>，功能定义 阀, 常规, 可变</td></tr>
+          <tr><td><code>MY_symbol|明纬 SDR/EDR 开关电源 </code></td><td>1</td><td>A0-04：<code>A0-04T21</code></td></tr>
+          <tr><td><code>IEC_symbol</code> 主要项</td><td>—</td><td><code>XBS</code> v0 68 / v2 38 / v1 6（公母插针，用于驱动/PLC/信号接插件）；<code>XT3_2</code> v6 44、<code>X2_1</code> v2 39（带鞍形跳线端子）；<code>X1_B</code> 9、<code>XT4OL_2</code> 8、<code>S</code> 7（常开辅助触点）、<code>SSA</code> 4（按钮常开）、<code>K</code> 3（线圈）、<code>FA2_2</code> 2、<code>SL</code> 2、<code>XU_2</code> 2、<code>HLED</code> 2、<code>QLS2_2</code> 1（总开关 <code>A0-00S41</code>）、<code>G23</code> 1、<code>W2/W2_2/O/OMW</code> 各 1–2</td></tr>
+          <tr><td><code>SPECIAL</code>（系统自动）</td><td>—</td><td><code>CDP</code> 197、<code>CDPNG</code> 161、<code>DC</code> 72、<code>CABDL</code> 47、<code>PLCCP</code> 39/20/6、<code>DCPOL</code> 36/29/24/12/7/5、<code>DCP</code> 24/6、<code>DCP2</code> 10/8、<code>DCPNG</code> 8、<code>PLCBCP</code> 6、<code>PLCC</code> 4、<code>NWBCPP</code> 1 —— 不可手插</td></tr>
+          <tr><td><code>GRAPHICS</code>（仅 T1-01/02）</td><td>71</td><td><code>PXC-2pin-厚度5.2</code> 45、<code>PXC-4pin-厚度4.2</code> 20、<code>PXC-2pin…-N</code> 2、<code>PXC-4pin…-N</code> 2、<code>PXC-2pin…-PE</code> 1、<code>PXC-4pin…-PE</code> 1</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>对照结论（SYM-4）：</b>样本四仍只用 <code>MY_symbol</code> 的 5 个符号（比样本一多 <code>Valves</code>），<code>MY_symbol_00</code> 仍 0 次；PLC I/O 全部挂在单一 CPU <code>A5-01K31</code> 上（不像样本一分 K31/K51/K61）；新增点仍按主技能在 GUI 复制 <code>PLC_in/PLC_OUT</code> 并两侧校验。</div>
+
+      <h3>7.9.6 宏清单（14 个宏，273 个功能）</h3>
+      <table>
+        <thead><tr><th>#</th><th>宏文件（相对 <code>Data\宏\CASC</code>）</th><th>类型</th><th>功能数</th><th>使用页</th><th>生成内容 / 示例</th><th>在盘</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>MY MACRO\安全门锁.ems</code></td><td>符号宏</td><td>54</td><td>H3-01</td><td>门锁组 <code>H3-01B51:1/2/3/4/9/10</code> 等（双通道+辅助触点）</td><td>在</td></tr>
+          <tr><td>2</td><td><code>Siemens\Drive_Technology\SINAMICS\6SL3210-5FB10-xUFx_2D_.ema</code></td><td>窗口宏</td><td>38</td><td>A2-01、C1-10、C3-10、H1-01</td><td>V90 驱动 <code>K11</code>；网络端口 <code>X150 P1/P2</code>、<code>LAN/LAN1/NC</code> 被复用于网络/HMI 页</td><td>在</td></tr>
+          <tr><td>3</td><td><code>MY MACRO\恩爵MIL接口继电器模组16P.ems</code></td><td>符号宏</td><td>36</td><td>C1-01、C2-01、C3-01</td><td>16P 继电器模组接口：<code>K21:GND/VCC</code>、<code>K21-SIGNAL:DIR±/PUL±</code></td><td>在（2022）</td></tr>
+          <tr><td>4</td><td><code>MY MACRO\2PIN 对插接头.ema</code></td><td>窗口宏</td><td>30</td><td>C3-15、H3-03、H3-10</td><td>对插头 <code>C3-15X41</code>（1/2＋插头体）、<code>X51/X61</code> 成对</td><td><span class="badge b-warn">缺失</span>（同 O28）</td></tr>
+          <tr><td>5</td><td><code>Siemens\Automation_Systems\S7-200 SMART\6ES7288-1ST40-0AA0.ema</code></td><td>窗口宏</td><td>23</td><td>A2-01、A5-01</td><td>S7-200 SMART CPU ST40：<code>A5-01K31</code> 盒 + <code>:1…:20</code> 电源/I/O 端子</td><td>在</td></tr>
+          <tr><td>6</td><td><code>PILZ\PNOZ_SIGMA\750104.ema</code></td><td>窗口宏</td><td>18</td><td>H1-01、H3-01</td><td>PNOZ s4 安全继电器：<code>H1-01K51</code>（急停）、<code>H3-01K21</code>（门锁）</td><td><span class="badge b-warn">缺失</span>（记录 O30）</td></tr>
+          <tr><td>7</td><td><code>MY MACRO\15EDGRKM-3.81mm.ems</code></td><td>符号宏</td><td>18</td><td>H3-01</td><td>3.81 mm 插拔端子：<code>H3-01X81:1/2</code>、<code>X61/X62/X63</code> 每只 2 脚</td><td>在</td></tr>
+          <tr><td>8</td><td><code>MY MACRO\GUGAO 6 AXIS CONTROL.ems</code></td><td>符号宏</td><td>16</td><td>A2-01</td><td>交换机/控制盒 <code>A21-P1…P8</code> + <code>A22-NET1…</code></td><td>在</td></tr>
+          <tr><td>9</td><td><code>MY MACRO\EL-SPI.ems</code></td><td>符号宏</td><td>15</td><td>C1-01、C2-01、C3-01</td><td>驱动/电机接口 <code>=EFS+EXT.ACT-C1-01M31-Power:A+/A-/B+/B-</code>（每页 5 个功能，带 <code>+EXT.ACT</code> 结构）</td><td>在</td></tr>
+          <tr><td>10</td><td><code>MY MACRO\GUGAO 电机.ems</code></td><td>符号宏</td><td>7</td><td>C1-10</td><td>电机 <code>C1-10M21</code>：<code>M21-PW:1/2/3</code> 等</td><td>在</td></tr>
+          <tr><td>11</td><td><code>Siemens\Automation_Systems\S7-200 SMART\6ES7288-5CM01-0AA0.ema</code></td><td>窗口宏</td><td>7</td><td>C3-10</td><td>CM01 RS485 信号板：<code>A5-01K31:1/3/4/5/6</code></td><td>在</td></tr>
+          <tr><td>12</td><td><code>MY MACRO\UPS_AC220V.ema</code></td><td>窗口宏</td><td>6</td><td>C1-01、C2-01、C3-01</td><td><code>K21-High Voltage</code>、<code>K21-SIGNAL</code> 每页各 2 个</td><td>在</td></tr>
+          <tr><td>13</td><td><code>MY MACRO\5pin 对插接头.ems</code></td><td>符号宏</td><td>4</td><td>A2-01</td><td><code>A21/A22:V1+/V1-</code> 两路电源接入点</td><td>在</td></tr>
+          <tr><td>14</td><td><code>MY MACRO\IO点.ems</code></td><td>符号宏</td><td>1</td><td>A2-01</td><td>网络接入点 <code>C1-10K11</code></td><td>在</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>规则 MAC-3 宏与设备拼接：</b>同一设备页可由多个宏拼成（如 C3-10 同时放 V90 宏 <code>K11</code> + CM01 宏 <code>K31</code> RS485 板；C1-01/C2-01/C3-01 = 继电器模组宏 + <code>EL-SPI.ems</code> + <code>UPS_AC220V.ema</code>）；设备标识随页前缀生成（<code>=EFS+EC-C1-01K21</code>、<code>=EFS+EXT.ACT-C1-01M31</code>）。旧宏（2017–2018）与 2022 宏混用，改宏库前先备份；<code>FUNC_MACRO</code> 按原文精确匹配（含大小写 <code>.EMA/.ema</code>）。</div>
+
+      <h3>7.9.7 实测坑与核查记录（原工程不改，新增 O30–O32）</h3>
+      <table>
+        <thead><tr><th>编号</th><th>现象</th><th>处理 / 影响</th></tr></thead>
+        <tbody>
+          <tr><td><b>O30</b></td><td><code>PILZ\PNOZ_SIGMA\750104.ema</code> 被引用 18 个功能（H1-01/H3-01），但<b>整棵宏库树 <code>Data\宏\CASC</code> 递归 + EPLAN 数据目录全盘搜索</b>均找不到该文件（插入中心 <code>PILZ</code> 目录实测仅 <code>PNOZ\710001.ema</code>；全盘仅见 750104 的 jpg 图片，无同名宏）</td><td>同 O28 类：无法从库重插/更新 PNOZ s4 宏；需要补齐原 PILZ 宏库或确认迁移源；已放置实例保留在工程；原文件不改</td></tr>
+          <tr><td><b>O31</b></td><td>表单 <code>MY_F18_A4-两列</code> 名称含 “A4”，实际套在 T4-01/T4-02 的 A3 图框页上</td><td>不要按名称判幅面，换表单按实际图幅核对列宽；建议新模板命名统一；原工程不改</td></tr>
+          <tr><td><b>O32</b></td><td><code>Position switch</code> 实例 <code>-D2-01B21</code> 出现在页 <code>=EFS+EC/D1-05</code> 上（设备名前缀与所在页不一致）；且 <code>Position switch</code>/<code>Valves</code> 旧实例名全部带前导 <code>-</code>（<code>-C1-01B61</code>、<code>-C1-15V21</code> 等）</td><td>疑旧版复制/页号调整遗留；与前导 <code>-</code> 规范冲突；新增不要照抄，应改成与所在页一致的设备名且无前导 <code>-</code>；原工程不改</td></tr>
+          <tr><td>（O28 复现）</td><td><code>MY MACRO\2PIN 对插接头.ema</code> 在样本四同样被引用 30 个功能，整棵宏库树递归 + EPLAN 数据目录全盘搜索均无同名文件</td><td>跨两个工程复现，属宏库缺失；不要改名硬套，先补齐文件</td></tr>
+          <tr><td>（规则提示）</td><td>图框/封面表单名称带企业后缀（<code>A3_001 -…</code>、<code>MY_firstpage-A3 -…</code>），库内还有 EN/CNTY/NTX 等变体；工程 <code>Form.eod</code> 内嵌模板与全局 <code>Data\图框/表格</code> 源文件并存</td><td>按完整名称精确引用；换模板/改全局源前备份，并核对工程内副本与全局源一致性；跨机器交付确认目标机有同名模板</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>处理原则：</b>O30–O32 及 O28 复现仅记录，原工程、宏库、模板库不改；新项目按 TPL-1～TPL-4 / MAC-3 / SYM-4 执行。</div>
+    </section>
+
+    <section id="frame-tpl-pg">
+      <h2 style="margin-top:16px">7.10 样本四工程：图框与模板使用方法（API 实操与对照）</h2>
+      <p>面向「怎么读、怎么换、怎么复用」的实操小节；数据来自样本四 EPLAN 工程（38 页）副本只读探测，并与样本一（52 页）逐项对照。</p>
+
+      <h3>7.10.1 页面类型 → 图框 / 表格模板映射</h3>
+      <table>
+        <thead><tr><th>页面类型（PageType）</th><th>页名/页数</th><th>PlotFrame</th><th>PAGE_FORMULAR</th><th>PAGE_FORMPLOT 属性</th></tr></thead>
+        <tbody>
+          <tr><td>TitlePage</td><td>AA-00 ×1</td><td>A3_001（企业后缀略）</td><td><code>MY_firstpage-A3（后缀略）</code>（f26）</td><td>空（仍读 PlotFrame）</td></tr>
+          <tr><td>Planning</td><td>AA-02 ×1</td><td>A3_001</td><td>无</td><td>空</td></tr>
+          <tr><td>TableOfContents</td><td>AB-01、AB-02 ×2</td><td>A3_001</td><td><code>F06_002</code>（f06）</td><td>空</td></tr>
+          <tr><td>Circuit（多线原理图）</td><td>A0-00…H3-10 ×22</td><td>A3_001</td><td>无</td><td>A3_001（非空）</td></tr>
+          <tr><td>Circuit（端子图表）</td><td>T1-01、T1-02 ×2</td><td><b>A4_001</b></td><td>无</td><td>A4_001（非空）</td></tr>
+          <tr><td>PanelLayoutCaption</td><td>T4-01、T4-02 ×2</td><td>A3_001</td><td><code>MY_F18_A4-两列</code>（f18）</td><td>空</td></tr>
+          <tr><td>ConnectionList</td><td>T2-01…03、T3-01/02 ×5</td><td>A3_001</td><td><code>MY_F27_004-V03_A3-sheet</code>（f27）</td><td>空</td></tr>
+          <tr><td>PanelLayout</td><td>T1-10、T6-01/02 ×3</td><td>A3_001</td><td>无</td><td>A3_001（非空）</td></tr>
+        </tbody>
+      </table>
+      <p>统计：<code>PlotFrame.Name</code> 在全部 38 页有值（A3 ×36、A4 ×2）；<code>PAGE_FORMPLOT</code> 仅 27 页非空（25×A3 + 2×A4，即 Circuit 24 + PanelLayout 3）；<code>PAGE_FORMULAR</code> 仅 10 页非空（1+2+2+5）；其余页属性表为空不代表无图框。</p>
+
+      <h3>7.10.2 API 读取图框/表格的正确写法</h3>
+      <ol>
+        <li><b>图框名称/尺寸</b>：<code>page.PlotFrame.Name</code>、<code>page.PlotFrame.Size</code>（对所有页有效；样本四 A3=420.098555×297.4905698、A4=297.2×224.19896）。</li>
+        <li><b>页面属性</b>：<code>PAGE_FORMPLOT</code> / <code>PAGE_FORMULAR</code>。不要直接 <code>Properties.GetType().GetProperty("PAGE_FORMPLOT")</code>——本机属性表有重名项，实测在样本一会抛 <code>AmbiguousMatchException</code>；应遍历 <code>GetProperties(BindingFlags.Public|BindingFlags.Instance)</code>，按名称包含 <code>PAGE_FORMPLOT</code>/<code>PAGE_FORMULAR</code> 且值非空来取（样本四用遍历法成功取到 4 类表单）。</li>
+        <li><b>用页面类型分组统计</b>：先按 <code>PageType</code> 分组，再用 <code>PlotFrame.Name</code> 与属性值交叉核对，可快速发现「表单套错幅面」或「漏套表格」。</li>
+        <li>页面/工程属性表里均无 <code>PAGE_TEMPLATE</code> 类页模板字段；不要试图用 API 写模板名，模板走 <code>.zw9/.ept/.fn1/.f06/.f18/.f26/.f27</code> 文件与页面属性绑定。</li>
+      </ol>
+
+      <h3>7.10.3 图框/表格的替换与操作步骤</h3>
+      <table>
+        <thead><tr><th>操作</th><th>步骤</th></tr></thead>
+        <tbody>
+          <tr><td>换图框</td><td>① 备份工程 <code>.edb/.elk</code> 与 <code>Data\图框\CASC</code>；② 页属性修改「图框」为完整文件名（如原理图/报表用 <code>A3_001（企业后缀略）</code>，T1 端子图表用 <code>A4_001（企业后缀略）</code>）；③ A3↔A4 切换会导致幅面/坐标基准变化，需同步缩放/重排该页对象；④ 导出 PDF 核对四边与标题栏不越框。</td></tr>
+          <tr><td>换表格模板</td><td>① 仅在封面/目录/T4/T2/T3 页设置 <code>PAGE_FORMULAR</code>（f26/f06/f18/f27）；不要给原理图/T1/T6 套报表表格；② 对照表格列宽/图幅（注意 <code>MY_F18_A4-两列</code> 名字带 A4 但用在 A3 页，O31）；③ 只调用 <code>Reports().Update(page)</code> 逐页刷新，禁用 <code>Reports().GenerateProject</code>；④ 检查页数/页序/列不越框。</td></tr>
+          <tr><td>复用整项目模板</td><td>① 在 <code>Data\模板\CASC</code> 复制样本四同名派生模板 <code>…_20250707.zw9</code>（约 43 MB）或通用 <code>IEC_bas*.zw9</code>/<code>my_template.ept</code> 并改模板名；② 用模板新建项目；③ 打开后逐类核对 §7.10.1 映射表（封面 A3+f26、T1-01/02 为 A4、T4/T2/T3 表格）；④ 改项目号/图号/版本并输出 PDF 检查。</td></tr>
+          <tr><td>模板内嵌 vs 全局源</td><td>工程内嵌 <code>.edb\Form.eod</code>（648,500 B）；全局源在 <code>Data\图框\CASC</code>（<code>A3_001（后缀略）.fn1</code> 998,156 B、<code>A4_001（后缀略）.fn1</code> 1,017,615 B）与 <code>Data\表格\CASC</code>（<code>MY_firstpage-A3（后缀略）.f26</code> 1,538,363 B、<code>F06_002.f06</code> 26,174 B、<code>MY_F18_A4-两列.f18</code> 39,030 B、<code>MY_F27_004-V03_A3-sheet.f27</code> 26,447 B）。改全局源前先备份工程内副本，改后对比 PDF 与页面属性，确认是否需在工程内重新绑定/导入。</td></tr>
+          <tr><td>改模板后的验证</td><td>API 复查计数：A3 ×36 / A4 ×2；f26 ×1、F06_002 ×2、MY_F18_A4-两列 ×2、MY_F27_004-V03_A3-sheet ×5；抽查 <code>page.PlotFrame.Size</code> 与导出 PDF；确认页数仍为 38、页类型计数仍为 TitlePage 1/Planning 1/TOC 2/Circuit 24/PanelLayoutCaption 2/ConnectionList 5/PanelLayout 3。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>7.10.4 与样本一（52 页工程）对照</h3>
+      <table>
+        <thead><tr><th>项</th><th>样本四（38 页）</th><th>样本一（52 页）</th></tr></thead>
+        <tbody>
+          <tr><td>图框分布</td><td>A3_001 ×36、A4_001 ×2（T1-01/02）</td><td>A3_001 ×48、A4_001 ×4（T1-01…04）</td></tr>
+          <tr><td>封面</td><td>普通 A3 图框 + <code>MY_firstpage-A3（后缀略）</code>（f26）×1</td><td>普通 A3 图框 + 同款 f26 ×1（不用 <code>_firstpage</code> 图框）</td></tr>
+          <tr><td>目录 / 箱柜清单 / 连接列表</td><td>F06_002 ×2；MY_F18_A4-两列 ×2；MY_F27_004-V03_A3-sheet ×5</td><td>F06_002 ×2；MY_F18_A4-两列 ×3；MY_F27_004-V03_A3-sheet ×6</td></tr>
+          <tr><td>表格套错幅面记录</td><td><code>MY_F18_A4-两列</code> 套在 A3 页（O31）</td><td>同样套在 A3 页（与 O31 同款）</td></tr>
+          <tr><td>工程内嵌表单</td><td><code>Form.eod</code> 648,500 B + <code>Form.eox</code></td><td><code>Form.eod</code> 648,500 B + <code>Form.eox</code>（同一模板体系）</td></tr>
+          <tr><td>同名整项目模板</td><td>有：同名派生模板 <code>…_20250707.zw9</code>（约 43 MB，2025-07-07）</td><td>无同名整项目 <code>.zw9</code>；同系列子项目模板另行另存</td></tr>
+          <tr><td>API 取属性</td><td>遍历反射成功取到 27 个 FORMPLOT、10 个 FORMULAR 页</td><td><code>GetProperty("PAGE_FORMPLOT")</code> 抛 <code>AmbiguousMatchException</code>，必须遍历反射</td></tr>
+          <tr><td>页数组合</td><td>Circuit 24（22 原理 + T1 2）、PanelLayout 3（T1-10 + T6 2）、T4×2、连接列表×5</td><td>Circuit 33（29 原理 + T1 4）、PanelLayout 6（T6 6）、T4×3、连接列表×6</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>规则 TPL-5 图框/模板验收：</b>① 先读 <code>PlotFrame.Name/Size</code> 再读页面属性（遍历反射）；② 页码类型→图框/表格按本节映射表核对；③ 封面用普通 A3 图框 + f26 表单，不要误找 <code>_firstpage</code> 图框；④ 只逐页 <code>Reports().Update(page)</code> 刷报表；⑤ 改完核验图框/表格计数、38/52 页数与导出 PDF；⑥ 模板源文件（全局）与工程内嵌 <code>Form.eod</code> 都备份；⑦ 原工程不改，仅操作副本/新模板。</div>
     </section>
 
 <footer>电气图设计知识库 · 第 7 章 符号库与宏应用 · 提纯日期 2026-12-30 · 本地离线文件</footer>

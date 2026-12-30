@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电气图设计知识库 · 08 EPLAN 实操技能</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#5b6675;
+    --line:#dfe4ea; --brand:#0b5cad; --brand-soft:#e8f1fb;
+    --ok:#0d7a45; --warn:#a35b00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font:14.5px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",Segoe UI,sans-serif}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .layout{display:flex;min-height:100vh}
+  aside{width:264px;flex:0 0 264px;background:var(--panel);border-right:1px solid var(--line);
+    padding:20px 16px 30px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{font-weight:700;font-size:16px;letter-spacing:.5px;color:var(--brand);
+    padding-bottom:12px;border-bottom:2px solid var(--brand);margin-bottom:10px}
+  .brand small{display:block;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .chaps{display:flex;flex-direction:column;gap:4px;margin:8px 0 12px}
+  .chaps a{font-size:12.5px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+  .chaps a.on{background:var(--brand-soft);border-color:#bcd6f2;color:var(--brand);font-weight:600}
+  .chaps a:hover{text-decoration:none;background:var(--brand-soft)}
+  .toc{list-style:none;margin:0;padding:0;font-size:13.5px}
+  .toc a{display:block;color:var(--ink);padding:5px 8px;border-radius:6px}
+  .toc a:hover{background:var(--brand-soft);text-decoration:none}
+  .toc .lvl{font-size:11px;color:#8a93a0;letter-spacing:1px;margin:14px 8px 4px}
+  .meta{margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--muted);line-height:1.8}
+  main{flex:1;min-width:0;padding:28px 40px 60px;max-width:1180px}
+  h1{font-size:25px;margin:0 0 4px;letter-spacing:.3px}
+  .crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  h2{font-size:19px;margin:38px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+  h3{font-size:15.5px;margin:22px 0 8px}
+  p{margin:8px 0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:6px 22px 20px;margin-top:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+  th{background:#f0f4f9;font-weight:600;white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbfd}
+  code{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;
+    background:#eef1f5;border-radius:4px;padding:1px 5px}
+  .badge{display:inline-block;font-size:11px;line-height:1;padding:4px 7px;border-radius:999px;
+    vertical-align:1px;white-space:nowrap;font-weight:600}
+  .b-ok{background:#e3f5ec;color:var(--ok);border:1px solid #b6e0c9}
+  .b-warn{background:#fdf0dd;color:var(--warn);border:1px solid #f0cf9b}
+  .b-info{background:var(--brand-soft);color:var(--brand);border:1px solid #bcd6f2}
+  .callout{border-left:4px solid var(--brand);background:var(--brand-soft);
+    border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:13.5px}
+  .callout.warn{border-color:var(--warn);background:#fdf6e9}
+  .callout.ok{border-color:var(--ok);background:#edf8f2}
+  .formula{font-family:Consolas,"Cascadia Mono",monospace;font-size:14px;background:#eef1f5;
+    border-radius:8px;padding:12px 14px;margin:10px 0;line-height:1.9;overflow:auto}
+  .formula b{color:var(--brand)}
+  .formula i{font-style:normal;color:var(--muted)}
+  .rule{display:grid;grid-template-columns:52px 1fr;gap:8px;margin:8px 0;
+    border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbfcfe}
+  .rule .rid{font-family:Consolas,monospace;font-weight:700;color:var(--brand)}
+  ul,ol{margin:6px 0;padding-left:22px}
+  li{margin:3px 0}
+  footer{color:var(--muted);font-size:12px;margin-top:30px;text-align:center}
+  @media print{ aside{display:none} main{padding:0;max-width:none} section{box-shadow:none;break-inside:avoid} }
+  @media (max-width:920px){
+    .layout{display:block} aside{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+    main{padding:18px 16px 40px}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">电气图设计知识库</a><small>离线 HTML · 通用电气制图 / EPLAN 规范</small></div>
+    <div class="chaps">
+      <a href="index.html">知识库总览</a>
+      <a href="01-端子定义标准.html">第 1 章 端子设计标准</a>
+      <a href="02-通用设计规范.html">第 2 章 通用设计规范</a>
+      <a href="03-参考项目拆解.html">第 3 章 参考框架与标准</a>
+      <a href="04-装配标识规范.html">第 4 章 装配标识规范</a>
+      <a href="05-安全继电器应用.html">第 5 章 安全继电器应用</a>
+      <a href="06-项目配套表与接口约定.html">第 6 章 项目配套表与接口约定</a>
+      <a href="07-符号库与宏应用.html">第 7 章 符号库与宏应用</a>
+      <a class="on" href="08-EPLAN实操技能.html">第 8 章 EPLAN 实操技能</a>
+    </div>
+    <ul class="toc">
+      <li class="lvl">第 8 章 EPLAN 实操技能</li>
+      <li><a href="#rules">8.1 铁律与边界</a></li>
+      <li><a href="#workflowA">8.2 工作流 A：PLC I/O 新增/配对修复</a></li>
+      <li><a href="#workflowB">8.3 工作流 B：工程资产只读盘点与复用</a></li>
+      <li><a href="#trouble">8.4 故障与修复速查</a></li>
+      <li><a href="#refs">8.5 配套技能与参考导航</a></li>
+    </ul>
+    <div class="meta">
+      来源：fox-eplan-skill 同步提纯<br>
+      实测环境：EPLAN Electric P8 2022.0.3<br>
+      同步日期：2026-12-30 · 脱敏版
+    </div>
+  </aside>
+
+  <main>
+    <div class="crumb">电气图设计知识库 / 第 8 章 / EPLAN 实操技能</div>
+    <h1>08 EPLAN 实操技能：PLC I/O 与工程资产盘点</h1>
+    <p style="margin-top:2px;color:var(--muted)">从工作技能 <code>fox-eplan-skill</code> 同步提纯的 EPLAN 实操规则：工作流 A（PLC I/O 多线点新增/配对修复）与工作流 B（符号库、宏、图框、表格模板、项目模板的只读盘点与复用）。通用规则集中在本章；逐工程符号/宏清单见第 7 章；文中工程以「样本一（52 页）/样本四（38 页）」代称，原工程、宏库与模板库不改。</p>
+
+    <section id="rules">
+      <h2 style="margin-top:16px">8.1 铁律与边界</h2>
+      <table>
+        <thead><tr><th>条</th><th>规则</th><th>说明 / 禁区</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>PLC 多线点只能由 GUI 复制得到</b></td><td>在 EPLAN 界面复制同 PLC 上已配对的输入/输出端子，插入模式选「不改更」，再改地址/连接点/描述/功能文本。禁止 API <code>Placement.CopyTo</code>、手工新建独立 PLC 端子、直接写地址属性冒充二次表示（会丢失原生配对）。</td></tr>
+          <tr><td>2</td><td><b>区分修改任务与只读任务</b></td><td>修改类：直接改用户指定工程/交付目录（同名同目录，不另建副本）；临时副本只作冻结基线/试算。只读类（盘点、提纯知识库、分析）：复制到临时目录读取，原工程与原图/宏库/模板库一律不动。</td></tr>
+          <tr><td>3</td><td><b>不造符号、不挂无依据部件号</b></td><td>不用普通线条/方框替代 EPLAN 原生符号或宏；不挂没有依据的新部件号。</td></tr>
+          <tr><td>4</td><td><b>不降标准</b></td><td>不关闭、不放宽 Standard 检查项，不删除/绕过校验失败；客户工程有基线继承错误时按确认的基线阈值或新增 delta 断言，不能谎报 0。</td></tr>
+          <tr><td>5</td><td><b>API 写入统一运行环境</b></td><td>用 <code>EPLAN_CUSTOM_USER=EPLAN_DESIGNER</code> 运行器，避免写入本机 OS 用户名。</td></tr>
+          <tr><td>6</td><td><b>先证据后结论</b></td><td>配对、连接、校验均先输出实测字段/对象证据再下判断。</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted)">适用范围：EPLAN Electric P8 工程文件；非 EPLAN 图纸不适用。</p>
+    </section>
+
+    <section id="workflowA">
+      <h2 style="margin-top:16px">8.2 工作流 A：PLC I/O 点新增与配对修复</h2>
+
+      <h3>A1 准备与基线</h3>
+      <ul>
+        <li>冻结基线前把工程复制到临时目录（保留原名 <code>&lt;项目名&gt;.elk/.edb</code>，剔除 <code>.lck</code>）；不要用已污染工程做基线。</li>
+        <li>固化基线：Standard 校验明细（规则代码/对象/消息）＋连接清单。</li>
+        <li>目标＝总览上已存在、尚无多线表示的通道（例：<code>=EFS+EC/A5-01</code> 的 <code>K31:8</code>，地址 <code>I0.1</code>）；记录连接点描述、插头代号（如 <code>X10:8</code>）、通道代号。</li>
+        <li>在目标多线页选同 PLC 上已配对的输入/输出端子作复制源。配对存在的可靠判据（三者同时核对）：</li>
+      </ul>
+      <table>
+        <thead><tr><th>判据</th><th>期望</th></tr></thead>
+        <tbody>
+          <tr><td><code>FUNC_MAINCROSSREFERENCE</code></td><td>非空（如 <code>=EFS+EC/A5-01.3</code>）</td></tr>
+          <tr><td><code>FUNC_PLCPAIRCROSSREFERENCE</code></td><td>非空（指向总览页栏，如 <code>=EFS+EC/A5-01.4</code>）</td></tr>
+          <tr><td><code>FUNC_ISPLACEDIN_OVERVIEW</code> + 配对指向</td><td>外部配对标记/配对端，且 <code>FUNC_PLCPAIRCROSSREFERENCE</code> 指向本页（如 <code>=EFS+EC/H1-01.8</code>）</td></tr>
+        </tbody>
+      </table>
+
+      <h3>A2 在 EPLAN 界面复制并改地址（关键）</h3>
+      <table>
+        <thead><tr><th>步骤</th><th>操作</th><th>要点 / 禁区</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>打开待修改工程，进入目标多线页；单击选中已有已配对的 PLC 端子符号</td><td>不要框选到导线</td></tr>
+          <tr><td>2</td><td><code>Ctrl+C</code> → <code>Ctrl+V</code>，点击右侧空白临时放置</td><td>后续用 API 精确对齐</td></tr>
+          <tr><td>3</td><td>「插入模式」对话框选 <b>不改更</b>（保留原设备标识，如 <code>A5-01K31</code>）</td><td><b>禁用自动编号</b>（会生成 <code>...K81</code> 新设备名破坏配对）；<code>Up</code> 切换单选项，截图确认选中后确认</td></tr>
+          <tr><td>4</td><td>遇「相同符号上下叠加」提示：Enter 关闭，<code>Esc</code> 两次退出放置模式</td><td>仍在放置模式时点符号会报错</td></tr>
+          <tr><td>5</td><td>单击副本 → <code>Alt+Enter</code> 属性：<code>Alt+A</code> 地址（如 <code>I0.1</code>）；<code>Alt+C</code> 连接点代号（如 <code>8</code>）；<code>Alt+O</code> 连接点描述（如 <code>DI a.1</code>）；<code>Alt+U</code> 功能文本（如 <code>动作暂停</code>）</td><td>保持设备标识/插头与原设备一致（如 <code>X10</code>、<code>A5-01K31</code>）</td></tr>
+          <tr><td>6</td><td>「选择以使用现有设备」列表核对设备标识/连接点/功能文本</td><td>手工改地址后列表可能不自动刷新连接点，最终以提交后 API 读回为准</td></tr>
+          <tr><td>7</td><td>核对并补齐通道代号与数据类型：通道代号＝目标通道（如 <code>1</code>）；PLC 数据类型＝<code>BOOL</code></td><td>副本常继承源值（通道代号仍 <code>0</code>、类型空）；界面无快捷方式时由 API 写 <code>FUNC_PLCCHANNEL_DESIGNATION_MANUAL</code> / <code>FUNC_PLCDATATYPE</code></td></tr>
+          <tr><td>8</td><td>Enter 确认 → <code>Ctrl+S</code> 保存 → <code>Alt+F4</code> 退出 EPLAN</td><td>注意确认保存提示</td></tr>
+        </tbody>
+      </table>
+
+      <h3>A3 API 收尾（对齐 / 连接 / 字段）</h3>
+      <ol>
+        <li>按完整 Function <code>Name</code>（如 <code>=EFS+EC-A5-01K31:8</code>）定位副本，<code>Location = PointD</code> 对齐到目标坐标（如 <code>(368.0, 78.0)</code>）。只移动位置，不重新创建对象。</li>
+        <li>补齐可写字段（try/catch + 日志记录是否成功）：<code>FUNC_PLCCHANNEL_DESIGNATION_MANUAL = "1"</code>（目标通道）、<code>FUNC_PLCDATATYPE = "BOOL"</code>。禁止强写只读/派生属性（<code>FUNC_MANUALCROSSREFERENCE</code>、<code>FUNC_ISPLACEDIN_PAIRCROSSREFERENCE</code> 等，报 <code>EmptyPropertyException</code> / <code>SettingValueFailedException S063113</code>）。</li>
+        <li><code>new Generate().Connections(p)</code> 生成端子到 PLC 点的导线连接。</li>
+        <li><code>p.Close()</code> 保存并持久化（DataModel Project 没有 <code>Save()</code>；写完把 <code>p=null</code> 防止 finally 重复关闭）。</li>
+        <li>只读校验并断言：新多线点 <code>FUNC_PLCADDRESS=="I0.1"</code>、<code>PLUG=X10:8</code>、<code>FUNC_MAINCROSSREFERENCE</code> 非空、<code>FUNC_PLCPAIRCROSSREFERENCE</code> 指向总览、<code>FUNC_ISPLACEDIN_OVERVIEW</code> 配对标记建立；总览点交叉引用指向新多线页栏；总览页文本显示新交叉引用（如 <code>/H1-01.8 动作暂停</code>）；新连接存在（如 <code>S31:12 → H1-01K31:8:8</code>）；总连接数/页数/功能数未被意外改变。</li>
+      </ol>
+
+      <h3>A4 校验、报表与交付</h3>
+      <ul>
+        <li><b>Standard</b>：导出 TSV，与冻结基线按 <code>(category, code)</code> 计数与对象逐条比对；优先项目既有只读校验脚本，不用 GUI 弹窗口头判断。</li>
+        <li><b>报表</b>：只对既有报表页调用 <code>new Reports().Update(page)</code>（T1/T2/T3/T4 逐页）。<b>禁用 <code>Reports().GenerateProject(p)</code></b>——实测会新增/重排页（如 23→25 页，多出 T4-01/T4-02/T0-01）。刷新后页数/页序不变，并确认 T2 单线连接表包含新连接。</li>
+        <li><b>交付（若要求）</b>：使用与项目同名的同一个交付目录，不另建 <code>_终版</code>；备份自包含 <code>.zw1</code> → 全新空目录还原 → 重算连接并 Standard → 导出最终 PDF。</li>
+        <li><b>门禁</b>：从最终 PDF 提取标题栏页号与目录 Link 目标生成 observed JSON，与 page manifest expected JSON 对比，确认 <code>manifest_match</code>；<code>visual_qa_audit.py --forbid-env-user</code> 与基线 PDF 按「只保新增」记录继承问题。</li>
+        <li><b>证据表</b>：项目名/图号/页数/连接数、Standard 前后数字、规则代码计数差、配对字段值、还原校验、PDF/Zw1 SHA-256、样张目检结论、未验证范围。</li>
+      </ul>
+    </section>
+
+    <section id="workflowB">
+      <h2 style="margin-top:16px">8.3 工作流 B：工程资产只读盘点与复用</h2>
+
+      <h3>B1 读取方法（API，只读副本）</h3>
+      <table>
+        <thead><tr><th>对象</th><th>读取方式 / 规则</th></tr></thead>
+        <tbody>
+          <tr><td>打开工程</td><td>复制 <code>.edb/.elk</code> 到临时目录，<code>new ProjectManager().OpenProject(elk路径)</code> 读取；不直接打开原工程。</td></tr>
+          <tr><td>集合</td><td><code>project.Pages</code>、<code>page.Functions</code>、<code>page.AllPlacements</code> / <code>AllFirstLevelPlacements</code>、<code>project.SymbolLibraries</code>。</td></tr>
+          <tr><td>符号 / 功能定义</td><td><code>f.SymbolVariant.SymbolLibraryName / SymbolName / VariantNr</code>；<code>f.FunctionDefinition.Name</code>（<code>MultiLangString</code>，按 <code>;</code> 拆取 <code>zh_CN@</code>）。</td></tr>
+          <tr><td>宏</td><td><code>f.Properties.FUNC_MACRO</code>：非宏对象会抛 <code>EmptyPropertyException</code>，<b>必须 try/catch 当空忽略</b>；值为相对 <code>C:\Users\Public\EPLAN\Data\宏\CASC</code> 的路径。</td></tr>
+          <tr><td>图框</td><td><code>page.PlotFrame.Name</code> / <code>page.PlotFrame.Size</code>：对所有页面有效。</td></tr>
+          <tr><td>图框/表格绑定</td><td>页面属性 <code>PAGE_FORMPLOT</code>（图框）、<code>PAGE_FORMULAR</code>（表格）。<b>禁止 <code>Properties.GetType().GetProperty("PAGE_FORMPLOT")</code></b>（属性表有重名项，实测抛 <code>AmbiguousMatchException</code>）；遍历 <code>GetProperties(BindingFlags.Public|BindingFlags.Instance)</code>，按名称包含取值。</td></tr>
+          <tr><td>属性为空不代表无图框</td><td><code>PAGE_FORMPLOT</code> 只在 Circuit / PanelLayout 页非空；<code>PAGE_FORMULAR</code> 只在封面/目录/箱柜清单/连接列表页非空；TitlePage/TOC/T4/T2/T3 的图框请看 <code>PlotFrame</code>。页面/工程属性不存在 <code>PAGE_TEMPLATE</code> 类字段。</td></tr>
+          <tr><td>资产三层位置</td><td>工程内嵌：<code>project.SymbolLibraries</code>（<code>SPECIAL</code>/<code>IEC_symbol</code>/<code>IEC_single_symbol</code>/<code>GRAPHICS</code>/<code>MY_symbol</code>/<code>MY_symbol_00</code> 及 <code>_en_US</code>）、<code>.edb\Form.eod</code>；全局源：<code>Data\图框\CASC\*.fn1</code>、<code>Data\表格\CASC\*.f06/.f18/.f26/.f27</code>、<code>Data\模板\CASC\*.zw9/.ept</code>；宏库见 B2。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>B2 宏搜索范围与缺失判定（唯一规则）</h3>
+      <ul>
+        <li><b>搜索范围＝整棵 <code>C:\Users\Public\EPLAN\Data\宏\CASC\**</code></b>（对应 EPLAN「插入中心 > 开始 > 窗口宏/符号宏」树）：顶层宏文件＋全部厂商/类别子目录。禁止只搜 <code>MY MACRO</code> 或 <code>Siemens</code> 就下结论；完整目录清单与文件数见第 7 章 7.6 的 <b>MAC-4</b>。</li>
+        <li>判「宏缺失」前：整棵 <code>Data\宏\CASC</code> 递归搜索（文件名关键字、大小写/空格变体、插入中心树核对），必要时扩大到 <code>Data\宏</code>、<code>Data\模板</code>、<code>C:\Users\Public\EPLAN</code>、<code>C:\ProgramData\EPLAN</code>。</li>
+        <li><code>.ema</code>（窗口宏）与 <code>.ems</code>（符号宏）都是宏，均登记 <code>FUNC_MACRO</code>；路径按原文精确匹配（不归一化 <code>.EMA/.ema</code> 大小写）。</li>
+        <li>被引用宏文件缺失时：已放置实例保留可编辑，但<b>不能从库重插/更新</b>；不要改名硬套近似文件（如 <code>阀岛接口.ema</code> ≠ <code>阀岛.ema</code>）。</li>
+      </ul>
+
+      <h3>B3 符号规则</h3>
+      <ul>
+        <li><code>SPECIAL</code> 是系统自动生成的符号（连接点/黑盒/电缆定义/PLC 连接点等），<b>不可手工插入</b>；<code>GRAPHICS</code> 的 <code>PXC-*</code> 等是端子图表用图形符号，<b>不是逻辑端子</b>；统计用量时两者单列剔除。</li>
+        <li><code>MY_symbol</code> 等工程内嵌符号库随 <code>.edb</code> 走，跨工程未必同名；优先复制已有符号实例（原位粘贴改设备标识）；必须新插时从同库选同名符号并保持原生功能定义；符号名精确匹配（注意有的名称尾部带空格，如 <code>明纬 SDR/EDR 开关电源 </code>）；未用旧库（如 <code>MY_symbol_00</code>）不要误用。</li>
+        <li>新增 PLC I/O 点：输入/输出用工程在用的 <code>PLC_in</code>/<code>PLC_OUT</code> 等符号（以实测为准），仍按工作流 A 走 GUI 复制。部分工程符号侧 <code>FUNC_PLCADDRESS</code>/<code>FUNC_PLCPAIRCROSSREFERENCE</code> 为空，地址与配对信息在总览侧通道对象——验收必须<b>多线符号＋总览两侧都读</b>。</li>
+        <li>宏实例可能带脏设备名（占位符未填的 <code>?</code>、旧页前缀、历史前导 <code>-</code>）；新增不要照抄，按当前规范与所在页前缀生成。</li>
+      </ul>
+
+      <h3>B4 图框 / 表格模板 / 项目模板规则</h3>
+      <table>
+        <thead><tr><th>项</th><th>规则</th></tr></thead>
+        <tbody>
+          <tr><td>绑定属性</td><td><code>PAGE_FORMPLOT</code>＝图框（<code>.fn1</code>）；<code>PAGE_FORMULAR</code>＝表格（封面 <code>.f26</code>、目录 <code>.f06</code>、箱柜清单 <code>.f18</code>、连接列表 <code>.f27</code>）。Circuit 原理图/端子图表、PanelLayout 布局只绑图框，不套报表表格。</td></tr>
+          <tr><td>实测惯例</td><td>两工程一致：封面 <code>AA-00</code> 用普通 A3 图框＋封面表格 f26，<b>不是 <code>_firstpage</code> 图框</b>；T1 端子图表切 A4 图框，其余原理图/报表/布局用 A3；表单名可能带旧幅面字样（如 <code>MY_F18_A4-两列</code> 实际套 A3 页），以 <code>PlotFrame.Name</code> 与实际列宽为准，不要按名称判幅面。</td></tr>
+          <tr><td>名称匹配</td><td>图框/表格名称常带企业后缀与语言变体（如 <code>A3_001（企业后缀略）</code>、<code>… EN</code> 等），按完整名称精确匹配，不能只看 <code>A3_001</code> 前缀。</td></tr>
+          <tr><td>修改步骤</td><td>备份工程 <code>.edb/.elk</code> 与 <code>Data\图框/表格/模板\CASC</code> → 只改目标页属性绑定（或导入替换模板）→ 报表只逐页 <code>Reports().Update(page)</code> → 导出 PDF 核对四边/标题栏不越框、页数/页序不变。</td></tr>
+          <tr><td>模板复用</td><td><code>.zw9</code> 整项目模板、<code>.ept</code> 页模板；复制改模板名后新建项目，打开后逐类核对图框/表格绑定、页类型与页数。工程 <code>.edb\Form.eod</code> 是内嵌副本，与全局同名源可能不同步：改全局源前备份并对比导出/页面属性；跨机器交付确认目标机有同名全局模板；无同名 <code>.zw9</code> 时不要改 <code>.edb</code> 文件名「找模板」。</td></tr>
+          <tr><td>操作入口</td><td>详细页面类型→图框/表格映射、换图框/换表格步骤、API 实操见第 7 章 7.10。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>B5 已实测工程速查</h3>
+      <table>
+        <thead><tr><th>工程</th><th>页数</th><th>图框</th><th>表格（f26/f06/f18/f27）</th><th>整项目模板</th><th>关键坑</th></tr></thead>
+        <tbody>
+          <tr><td>样本一</td><td>52</td><td>A3×48，A4×4（T1-01…04）</td><td>1 / 2 / 3 / 6</td><td>无同名 <code>.zw9</code>（同系列模板另存）</td><td>A4 名表单套 A3 页；<code>GetProperty</code> 重名抛异常；缺失宏 <code>阀岛.ema</code>、<code>2PIN 对插接头.ema</code></td></tr>
+          <tr><td>样本四</td><td>38</td><td>A3×36，A4×2（T1-01/02）</td><td>1 / 2 / 2 / 5</td><td>有同名派生 <code>.zw9</code>（约 43 MB）</td><td>同款 A4 名表单套 A3 页；<code>PILZ\PNOZ_SIGMA\750104.ema</code> 全树缺失；旧实例页前缀不一致</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted)">各工程逐项符号/宏清单、分页与实测记录见第 7 章 7.1–7.10；本章不重复铺开。</p>
+    </section>
+
+    <section id="trouble">
+      <h2 style="margin-top:16px">8.4 故障与修复速查</h2>
+      <table>
+        <thead><tr><th>现象</th><th>根因</th><th>处理</th></tr></thead>
+        <tbody>
+          <tr><td>新 PLC 点不出现在总览交叉引用</td><td>API 新建/复制出独立端子，<code>MAINXF/PAIRXF</code> 空、<code>ISPLACEDOV=0</code></td><td>回退该点，按 8.2 A2 在 EPLAN 界面复制已配对端子并「不改更」改地址</td></tr>
+          <tr><td>复制后自动生成 <code>...K81</code></td><td>插入模式选了「编号」</td><td>重来，选「不改更(D)」保留原设备标识</td></tr>
+          <tr><td>改地址后报通道冲突 004-020</td><td>副本继承源通道代号（如 <code>0</code>）</td><td>设 <code>FUNC_PLCCHANNEL_DESIGNATION_MANUAL</code> 为目标通道号，确认配对仍在</td></tr>
+          <tr><td>新增 004-085 警告</td><td>副本 <code>FUNC_PLCDATATYPE</code> 空</td><td>设 <code>FUNC_PLCDATATYPE="BOOL"</code></td></tr>
+          <tr><td>004-021 重复地址 / 017-007 / 007-005</td><td>在 API 新建点强写 <code>FUNC_PLCADDRESS</code> 产生重复 PlcIO 或无原生配对</td><td>不在 API 新建点强写；走 GUI 复制，再用 <code>Generate.Connections</code></td></tr>
+          <tr><td>复制后点符号报「相同符号叠加不允许」</td><td>仍在放置模式</td><td>Enter 关提示，Esc 两次退出放置，再选中/按 <code>Alt+Enter</code></td></tr>
+          <tr><td><code>Reports.GenerateProject</code> 后页数变多</td><td>自动生成新报表页/模板页</td><td>回退；改用 <code>Reports.Update(page)</code> 逐页刷新既有报表</td></tr>
+          <tr><td>还原检查 0/0 断言失败但接受基线错误</td><td>客户工程有继承基线错误</td><td>按确认的基线阈值/新增 delta 断言，不放宽检查项，证据记录对象转移</td></tr>
+          <tr><td><code>GetProperty("PAGE_FORMPLOT")</code> 抛 <code>AmbiguousMatchException</code></td><td>属性表有重名项</td><td>遍历 <code>GetProperties()</code> 按名称包含取值；图框用 <code>PlotFrame.Name/Size</code></td></tr>
+          <tr><td>判宏缺失但只搜了 <code>MY MACRO</code></td><td>宏分散在整棵 <code>CASC</code> 厂商目录</td><td>按 8.3 B2 全树递归搜索并核对插入中心树后再定论</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="refs">
+      <h2 style="margin-top:16px">8.5 配套技能与参考导航</h2>
+      <p>本章内容同步自工作技能：<code>D:\TRAE CN\Eplan_Work\.trae\skills\fox-eplan-skill</code>（SKILL.md 为通用规则唯一来源；references 只保留各工程实测证据与案例）。</p>
+      <table>
+        <thead><tr><th>参考角色</th><th>内容（按需读取）</th></tr></thead>
+        <tbody>
+          <tr><td>流程 A 细节</td><td>GUI 自动化细节、API 属性名与脚本结构、Standard 比对、报表/发布检查</td></tr>
+          <tr><td>流程 A 回归案例</td><td>K31:7→K31:8/ I0.1 案例、S31 回路、校验与交付数字</td></tr>
+          <tr><td>样本一符号/宏实测</td><td>符号库与 4 个在用自定义符号、IEC/SPECIAL/GRAPHICS 边界、16 宏/897 功能分页清单、宏搜索范围完整目录清单、缺失宏与脏设备名</td></tr>
+          <tr><td>样本四符号/宏/图框/模板实测</td><td>8 库、5 个在用自定义符号、14 宏/273 功能、A3×36/A4×2、f26×1/f06×2/f18×2/f27×5、缺失宏 750104、模板 <code>.zw9</code></td></tr>
+          <tr><td>样本一图框/表格/模板实测</td><td>A3×48/A4×4、f26×1/f06×2/f18×3/f27×6、无同名 <code>.zw9</code> 与同系列模板、<code>Form.eod</code>、API 反射重名坑、FX 风险清单</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>同步与脱敏说明：</b>本章为 fox-eplan-skill 整理提纯后的脱敏同步版；工程名统一用「样本一/样本四」，企业后缀已掩码，原工程、宏库与模板库未改动；技术条款、API 属性名、操作步骤与实测数字保持原样。</div>
+    </section>
+
+<footer>电气图设计知识库 · 第 8 章 EPLAN 实操技能 · 同步日期 2026-12-30 · 本地离线文件</footer>
+  </main>
+</div>
+</body>
+</html>
