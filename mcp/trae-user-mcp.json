@@ -6,7 +6,7 @@
         "START_MCP_TIMEOUT_MS": "60000",
         "RUN_MCP_TIMEOUT_MS": "300000"
       },
-      "disabled": true
+      "disabled": false
     },
     "tiaV19-portal": {
       "url": "http://192.168.128.229:8000/mcp",
