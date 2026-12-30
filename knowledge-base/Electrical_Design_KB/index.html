@@ -81,6 +81,7 @@
       <a href="04-装配标识规范.html">第 4 章 装配标识规范</a>
       <a href="05-安全继电器应用.html">第 5 章 安全继电器应用</a>
       <a href="06-项目配套表与接口约定.html">第 6 章 项目配套表与接口约定</a>
+      <a href="07-符号库与宏应用.html">第 7 章 符号库与宏应用</a>
     </div>
     <ul class="toc">
       <li class="lvl">本页目录</li>
@@ -103,9 +104,9 @@
     <h1>电气图设计通用知识库</h1>
     <p style="margin-top:2px;color:var(--muted)">把标准图、项目图纸、外部参考里的做法提纯为<b>可迁移的通用规则</b>：编码规则、命名规则、图形约定、检查方法。具体项目的型号、工位名、页名只作例证，不写成通用条款。</p>
     <div class="stat">
-      <div><b>6 章</b>端子 / 通用规范 / 参考框架 / 装配标识 / 安全继电器 / 配套表接口</div>
-      <div><b>26 份</b>实证材料（图纸 13 ＋ 标准图 1 ＋ 装配 3 ＋ 手册 2 ＋ 配套表 7）</div>
-      <div><b>0 项</b>待确认（O9–O26 已记录，原图不改）</div>
+      <div><b>7 章</b>端子 / 通用规范 / 参考框架 / 装配标识 / 安全继电器 / 配套表接口 / 符号库与宏</div>
+      <div><b>27 份</b>实证材料（图纸 13 ＋ 标准图 1 ＋ 装配 3 ＋ 手册 2 ＋ 配套表 7 ＋ 工程数据库 1）</div>
+      <div><b>0 项</b>待确认（O9–O29 已记录，原图不改）</div>
       <div><b>通用</b>换项目、换设备仍成立</div>
     </div>
 
@@ -153,6 +154,11 @@
           <div class="t">第 6 章 项目配套表与接口约定</div>
           <div class="d">原理图之外的配套表规则：IP 规划表、上位机↔PLC 交互地址表（DB1601 布局/握手位/校验码）、交互逻辑表握手状态机、PLC 间 S7 通讯报文（DBW↔VW 映射/位定义/流程）、采购清单与采购导入模板（ALL01）、配套表记录 O22–O25。</div>
         </a>
+        <a class="card" href="07-符号库与宏应用.html">
+          <div class="no">CHAPTER 07</div>
+          <div class="t">第 7 章 符号库与宏应用</div>
+          <div class="d">样本一 EPLAN 工程（52 页）API 只读实测：8 个工程内嵌符号库、自定义 MY_symbol 4 个在用符号、IEC 符号用途、SPECIAL/GRAPHICS 边界、16 个宏/897 个功能的分页清单与使用模式（MAC-1/MAC-2/SYM-1～SYM-3）、缺失宏与带 ? 设备名等坑（O27–O29）。</div>
+        </a>
       </div>
     </section>
 
@@ -199,7 +205,7 @@
     </section>
 
     <section id="open">
-      <h2 style="margin-top:16px">决议与记录清单（全库汇总 · O1–O8 已关闭；O9–O26 已记录，原图不改）</h2>
+      <h2 style="margin-top:16px">决议与记录清单（全库汇总 · O1–O8 已关闭；O9–O29 已记录，原图不改）</h2>
       <table>
         <thead><tr><th>编号</th><th>事项</th><th>现状</th><th>建议动作</th><th>详见</th></tr></thead>
         <tbody>
@@ -226,6 +232,9 @@
           <tr><td>O24</td><td>单页导出版本滞后</td><td>样本三 网络拓扑单页 显示 9/31 页，终版为 28 页</td><td><span class="badge b-info">记录</span> 交流件注来源版本/页码；正式交付用完整图纸</td><td><a href="06-项目配套表与接口约定.html#record">6.7</a></td></tr>
           <tr><td>O25</td><td>IP 表格式不统一</td><td>样本一 IP list（含 PN 名/设备标识符/类型列）vs 样本七 ip.txt（仅功能名+IP）</td><td><span class="badge b-info">记录</span> 统一采用 N1 标准列；原文件不改</td><td><a href="06-项目配套表与接口约定.html#ip">6.2</a></td></tr>
           <tr><td>O26</td><td>跨版本页号复用</td><td>样本七 D2-01：V1.0=上料位置传感器，V1.1=安全门锁；上料位置传感器页被取消</td><td><span class="badge b-info">记录</span> 规范：删除页号不复用、出变更对照表；原图不改</td><td><a href="02-通用设计规范.html#more">2.15</a></td></tr>
+          <tr><td>O27</td><td>电机宏实例设备名带 ?</td><td><code>C2-20?M21</code>、<code>C3-10?M21</code>、<code>C4-20?M21</code> 等</td><td><span class="badge b-info">记录</span> 复用宏避开脏实例，从干净实例复制；原工程不改</td><td><a href="07-符号库与宏应用.html#risks">7.8</a></td></tr>
+          <tr><td>O28</td><td>宏文件引用缺失</td><td>工程引用 <code>阀岛.ema</code>、<code>2PIN 对插接头.ema</code>，宏目录无此文件（仅不同名 <code>阀岛接口.ema</code>）</td><td><span class="badge b-info">记录</span> 不要改名硬套；重插/更新需原文件或经确认的等价宏；原工程/宏库不改</td><td><a href="07-符号库与宏应用.html#risks">7.8</a></td></tr>
+          <tr><td>O29</td><td>Position switch 旧实例前导 -</td><td><code>-B1-01B21</code>、<code>-B2-01B21</code> 等</td><td><span class="badge b-info">记录</span> 同 O7 决议：新增不带前导；原图不改</td><td><a href="07-符号库与宏应用.html#risks">7.8</a></td></tr>
           <tr><td>O4</td><td>封面图号与版本不一致</td><td>封面 <code>F20xxxxxx-01b</code>，其余页与文件名 <code>-01c</code>，子版本 1c</td><td><span class="badge b-ok">已关闭</span> 已固化为 2.10 自检清单第 7 条（封面/子版本/文件名/页脚四处一致）；图纸返工由项目侧重出封面</td><td><a href="02-通用设计规范.html#check">2.10</a></td></tr>
           <tr><td>O5</td><td>端子截面 / 型号</td><td>原：标准图仅以宽度区分规格，未标 mm² 与型号</td><td><span class="badge b-ok">已关闭</span> 定稿：型号/截面/附件由 T4 部件清单承载（见 2.6 F6、2.8）；端子位置图可不标</td><td><a href="02-通用设计规范.html#conn">2.6 F6</a></td></tr>
           <tr><td>O6</td><td>页号变体后缀</td><td>原：参考项目用 <code>A0-00/001</code>；项目图纸无变体</td><td><span class="badge b-ok">已关闭</span> 决议「永不启用」：同页需多发时另开新页号，不用 /001 后缀</td><td><a href="03-参考项目拆解.html#todo">3.10</a></td></tr>
@@ -250,6 +259,7 @@
           <tr><td>《PNOZ_X1_Operating_Manual_19045-EN-12.pdf》<br>20 页 · PILZ</td><td>器件手册（PNOZ X1 24VAC/DC）</td><td>端子、自动/手动启动、参数、与 s4 选型对照</td><td>第 5 章 5.3–5.4</td></tr>
           <tr><td>《样本二 旧版》《样本五 图纸》《样本六 图纸》《样本七 旧版/新版》《样本一 旧版》《样本三 网络拓扑单页》</td><td>其余图纸：版本旧版/子单元/线体项目/派生单页</td><td>版本演进对照、线体页库伸缩、跨版本页号管理（记录 O26）</td><td>第 2 章 2.15</td></tr>
           <tr><td>《交互地址表 V01》<br>《上位机与机器人 PLC 指令交互逻辑表 V0.25》<br>《样本一 IP list》/《样本七 ip.txt》<br>《S7 通讯报文表》<br>《样本七 采购导入模板》</td><td>项目配套表（地址/逻辑/IP/报文/采购导入）</td><td>IP 规划、DB1601 地址表布局、握手状态机、S7 报文映射、采购模板规则（O22–O25）</td><td>第 6 章 6.2–6.6</td></tr>
+          <tr><td>样本一 EPLAN 工程数据库（.edb）<br>52 页 · 副本只读探测</td><td>工程数据库实测（符号库与宏）</td><td>8 个内嵌符号库、MY_symbol 4 个在用符号、16 个宏/897 个功能分页清单、复用步骤；记录 O27–O29</td><td>第 7 章 7.1–7.8</td></tr>
           <tr><td>《样本一 过线孔说明表》</td><td>电柜穿线板电缆分配表（4 块板＋孔位图）</td><td>穿线板孔位编号、夹型 KT/BKT、成对分配与左右分区</td><td>第 4 章 4.9</td></tr>
           <tr><td>《样本七 过线孔说明表》</td><td>电柜穿线板电缆分配表（单板 10 孔）</td><td>单板满配实例，验证 P1–P4 与修订后 P5</td><td>第 4 章 4.9 实例二</td></tr>
         </tbody>
@@ -270,6 +280,7 @@
           <tr><td>2026-12-28</td><td>新增第 5 章《安全继电器应用》（提纯 Pilz PNOZ s4 手册 21396-EN-20、PNOZ X1 手册 19045-EN-12：端子定义、供电/输入参数、启动模式、s4/X1 选型对照、安全回路规则 S1–S7、EPLAN 与 T4 写法）；新增第 2 章 2.14 样本四《样本四 图纸》（38 页，S7-200 SMART、DM542J 步进、EPR 电爪 RS485、PNOZ s4 ×2、WTU-NET21 跨网段耦合器、3D 布局 T1-10/T6-01）；登记 O17（.a 续页与 O6 冲突）、O18–O20（CPU/交换机/电源/断路器图面与 T4 不一致待核）、O21（Sfaty 拼写）；原图不改。</td></tr>
           <tr><td>2026-12-28</td><td>补全四个项目文件夹剩余电气资料：新增第 6 章《项目配套表与接口约定》（IP 规划表、上位机↔PLC 交互地址表 DB1601、交互逻辑表握手状态机、S7 通讯报文表、采购汇总/ALL01 导入模板、记录 O22–O25）；第 2 章新增 2.15《其余样本与版本对照》（样本二旧版→新版、样本一 01b→01c、样本七 V1.0→V1.1、样本五 18 页、样本六 47 页、跨版本页号管理，记录 O26）；非电气文件（发货单、钻孔图、3D、渲染、流程 html、JSY-P 气动目录、.样本一扫描件）不入电气规范，原文件不改。</td></tr>
           <tr><td>2026-12-28</td><td>全库脱敏：去除全部具体项目名、客户名、单位名、人名与项目/图号编号；项目统一改为样本一～七、参考样本一/二，文件引用改为《样本N 图纸/清单/说明表》，图号统一掩为 F20xxxxxx-xx、项目号掩为 S-XX-XXX/X-XX-XXX；技术条款、数据与页库规则保持不变，原文件不改。</td></tr>
+          <tr><td>2026-12-30</td><td>新增第 7 章《符号库与宏应用》（提纯自样本一 EPLAN 工程 .edb 的 API 只读探测）：8 个工程内嵌符号库、MY_symbol 4 个在用符号与 24 个未用/旧库、IEC 符号用途、SPECIAL/GRAPHICS 边界、16 个宏/897 个功能分页清单与使用模式（MAC-1/2、SYM-1~3）、宏/符号复用步骤、缺失宏与带 ? 设备名等记录 O27–O29；原工程、宏库不改。</td></tr>
         </tbody>
       </table>
     </section>
@@ -277,8 +288,8 @@
     <section id="howto">
       <h2 style="margin-top:16px">使用说明</h2>
       <ul>
-        <li>离线使用：浏览器直接打开本目录的 <code>index.html</code>，左侧栏六章互跳；页内 <code>Ctrl+F</code> 检索。</li>
-        <li>文件清单：<code>index.html</code>（总览）｜<code>01-端子定义标准.html</code>｜<code>02-通用设计规范.html</code>｜<code>03-参考项目拆解.html</code>｜<code>04-装配标识规范.html</code>｜<code>05-安全继电器应用.html</code>｜<code>06-项目配套表与接口约定.html</code>｜<code>端子定义标准.jpg</code>（原图）。</li>
+        <li>离线使用：浏览器直接打开本目录的 <code>index.html</code>，左侧栏七章互跳；页内 <code>Ctrl+F</code> 检索。</li>
+        <li>文件清单：<code>index.html</code>（总览）｜<code>01-端子定义标准.html</code>｜<code>02-通用设计规范.html</code>｜<code>03-参考项目拆解.html</code>｜<code>04-装配标识规范.html</code>｜<code>05-安全继电器应用.html</code>｜<code>06-项目配套表与接口约定.html</code>｜<code>07-符号库与宏应用.html</code>｜<code>端子定义标准.jpg</code>（原图）。</li>
         <li>复用方式：新项目先照第 2 章第 2.2–2.7 节的编码/命名规则搭模板，端子部分照第 1 章，标准依据与线色表查第 3 章；项目特有的型号、页名、工位只替换例证部分，不动条款。</li>
       </ul>
     </section>
