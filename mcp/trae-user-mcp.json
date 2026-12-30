@@ -17,6 +17,7 @@
       "disabled": true
     },
     "eplan2022-vm": {
+      "disabled": false,
       "command": "D:\\TRAE CN\\Eplan_Work\\eplan-mcp\\bin\\eplan-mcp.exe",
       "args": ["serve"],
       "env": {

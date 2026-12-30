@@ -104,7 +104,7 @@
   <main>
     <div class="crumb">电气图设计知识库 / 第 8 章 / EPLAN 实操技能</div>
     <h1>08 EPLAN 实操技能：PLC I/O 与工程资产盘点</h1>
-    <p style="margin-top:2px;color:var(--muted)">从工作技能 <code>fox-eplan-skill</code> 同步提纯的 EPLAN 实操规则：工作流 A（PLC I/O 多线点新增/配对修复）与工作流 B（符号库、宏、图框、表格模板、项目模板的只读盘点与复用）。通用规则集中在本章；逐工程符号/宏清单见第 7 章；文中工程以「样本一（52 页）/样本四（38 页）」代称，原工程、宏库与模板库不改。</p>
+    <p style="margin-top:2px;color:var(--muted)">从工作技能 <code>fox-eplan-skill</code> 同步提纯的 EPLAN 实操规则：工作流 A（PLC I/O 多线点新增/配对修复）与工作流 B（符号库、宏、图框、表格模板、项目模板的只读盘点与复用）。通用规则集中在本章；逐工程符号/宏清单见第 7 章；文中工程以「样本一（52 页）/样本四（38 页）/样本五（阀岛输出案例，47→48 页）」代称，原工程、宏库与模板库不改。</p>
 
     <section id="rules">
       <h2 style="margin-top:16px">8.1 铁律与边界</h2>
@@ -117,6 +117,7 @@
           <tr><td>4</td><td><b>不降标准</b></td><td>不关闭、不放宽 Standard 检查项，不删除/绕过校验失败；客户工程有基线继承错误时按确认的基线阈值或新增 delta 断言，不能谎报 0。</td></tr>
           <tr><td>5</td><td><b>API 写入统一运行环境</b></td><td>用 <code>EPLAN_CUSTOM_USER=EPLAN_DESIGNER</code> 运行器，避免写入本机 OS 用户名。</td></tr>
           <tr><td>6</td><td><b>先证据后结论</b></td><td>配对、连接、校验均先输出实测字段/对象证据再下判断。</td></tr>
+          <tr><td>7</td><td><b>参考项目默认来源</b></td><td>需参考/克隆既有工程时，默认先到客机 <code>C:\Users\Public\EPLAN\Data\项目\</code> 按客户子目录取 <code>.edb/.elk</code>；用户给出具体路径时以用户路径为准，不再到其它路径另找参考。参考工程只读，产物另建新名字工程（如 <code>&lt;原名&gt;V1_x</code>），不覆盖原件。</td></tr>
         </tbody>
       </table>
       <p style="color:var(--muted)">适用范围：EPLAN Electric P8 工程文件；非 EPLAN 图纸不适用。</p>
@@ -145,6 +146,7 @@
       <table>
         <thead><tr><th>步骤</th><th>操作</th><th>要点 / 禁区</th></tr></thead>
         <tbody>
+          <tr><td>0</td><td><b>先找同型参照原型</b>：同页/同工程其它气缸、阀岛输出的既有列（阀岛输出链：<code>PLC_OUT</code> 多线点 → CDP → 中间端子 <code>X21</code> → CDP/DCPNG → 阀岛引脚 <code>-Q11-X:7</code>）</td><td>对齐前只读 dump 同页同型对象坐标/连接点/缆芯颜色，照搬列间距与高低交替；阀体/阀片/缆芯已在基线时不新增黑盒、不挂新部件号、不重复建缆</td></tr>
           <tr><td>1</td><td>打开待修改工程，进入目标多线页；单击选中已有已配对的 PLC 端子符号</td><td>不要框选到导线</td></tr>
           <tr><td>2</td><td><code>Ctrl+C</code> → <code>Ctrl+V</code>，点击右侧空白临时放置</td><td>后续用 API 精确对齐</td></tr>
           <tr><td>3</td><td>「插入模式」对话框选 <b>不改更</b>（保留原设备标识，如 <code>A5-01K31</code>）</td><td><b>禁用自动编号</b>（会生成 <code>...K81</code> 新设备名破坏配对）；<code>Up</code> 切换单选项，截图确认选中后确认</td></tr>
@@ -161,6 +163,7 @@
         <li>按完整 Function <code>Name</code>（如 <code>=EFS+EC-A5-01K31:8</code>）定位副本，<code>Location = PointD</code> 对齐到目标坐标（如 <code>(368.0, 78.0)</code>）。只移动位置，不重新创建对象。</li>
         <li>补齐可写字段（try/catch + 日志记录是否成功）：<code>FUNC_PLCCHANNEL_DESIGNATION_MANUAL = "1"</code>（目标通道）、<code>FUNC_PLCDATATYPE = "BOOL"</code>。禁止强写只读/派生属性（<code>FUNC_MANUALCROSSREFERENCE</code>、<code>FUNC_ISPLACEDIN_PAIRCROSSREFERENCE</code> 等，报 <code>EmptyPropertyException</code> / <code>SettingValueFailedException S063113</code>）。</li>
         <li><code>new Generate().Connections(p)</code> 生成端子到 PLC 点的导线连接。</li>
+        <li><b>CDP 线号/截面别强写</b>：CDP 专属属性只在 <code>ConnectionDefinitionPoint</code> 类（<code>cdp.Properties.CDP_CON_*</code>），<code>Function.Properties</code> 上没有；直接赋 <code>CDP_CON_TYPE/DT/WIRENUMBER/WIRECROSSSECTION/UNIT</code> 实测抛 <code>SettingValueFailedException S063113</code>（只读）。保留 try/catch，<code>Generate.Connections</code> 后由 EPLAN 按网络上下文自动补齐（实测 <code>BU / 0.5 / =+ / mm²</code>）；验收读回 CDP 属性，不以写入成功为准。</li>
         <li><code>p.Close()</code> 保存并持久化（DataModel Project 没有 <code>Save()</code>；写完把 <code>p=null</code> 防止 finally 重复关闭）。</li>
         <li>只读校验并断言：新多线点 <code>FUNC_PLCADDRESS=="I0.1"</code>、<code>PLUG=X10:8</code>、<code>FUNC_MAINCROSSREFERENCE</code> 非空、<code>FUNC_PLCPAIRCROSSREFERENCE</code> 指向总览、<code>FUNC_ISPLACEDIN_OVERVIEW</code> 配对标记建立；总览点交叉引用指向新多线页栏；总览页文本显示新交叉引用（如 <code>/H1-01.8 动作暂停</code>）；新连接存在（如 <code>S31:12 → H1-01K31:8:8</code>）；总连接数/页数/功能数未被意外改变。</li>
       </ol>
@@ -168,9 +171,9 @@
       <h3>A4 校验、报表与交付</h3>
       <ul>
         <li><b>Standard</b>：导出 TSV，与冻结基线按 <code>(category, code)</code> 计数与对象逐条比对；优先项目既有只读校验脚本，不用 GUI 弹窗口头判断。</li>
-        <li><b>报表</b>：只对既有报表页调用 <code>new Reports().Update(page)</code>（T1/T2/T3/T4 逐页）。<b>禁用 <code>Reports().GenerateProject(p)</code></b>——实测会新增/重排页（如 23→25 页，多出 T4-01/T4-02/T0-01）。刷新后页数/页序不变，并确认 T2 单线连接表包含新连接。</li>
-        <li><b>交付（若要求）</b>：使用与项目同名的同一个交付目录，不另建 <code>_终版</code>；备份自包含 <code>.zw1</code> → 全新空目录还原 → 重算连接并 Standard → 导出最终 PDF。</li>
-        <li><b>门禁</b>：从最终 PDF 提取标题栏页号与目录 Link 目标生成 observed JSON，与 page manifest expected JSON 对比，确认 <code>manifest_match</code>；<code>visual_qa_audit.py --forbid-env-user</code> 与基线 PDF 按「只保新增」记录继承问题。</li>
+        <li><b>报表（安全顺序）</b>：只对既有报表页调用 <code>new Reports().Update(page)</code>；<b>禁用 <code>Reports().GenerateProject(p)</code></b>（会新增/重排页，如 23→25 页）。安全顺序：① 刷新前备份工程（如 <code>dev_bak3</code>）；② 一次只刷一页 → 保存 → <b>关闭重开</b>核对页清单（同会话页数可能小于重开后：实测刷 T2-01 后同会话 47 页、重开 48 页且 T3 自动多出续页）；③ 每刷一页核对页类型全表（T1/T2/T3/T4/T6 与原理图齐全、无丢页错序）；④ <b>禁止刷新 T4 箱柜设备清单</b>——实测在报表陈旧/句柄失效工程上单刷 T4-01 抛 <code>InvalidHandleException S063175</code> 并把 T2/T4 报表页全部清掉（47→45 页），T4 内容未变时保持原样并在证据表注明「未刷新（原件保留）」；⑤ 目录页（如 <code>AB-01</code>）可安全刷新，刷新后目录才含新增续页与最新更改日期；⑥ 陈旧报表刷新会真实增删行、可能增页（如电缆表含已删页旧行 41 行、缺现行 118 行 → 2 页变 3 页）：用 base/final PDF 行集合比对写清增删，证据表说明页数变化并请用户确认编号习惯；⑦ 最终页数以关闭重开后的清单为准，并用于发布断言。</li>
+        <li><b>交付（若要求）</b>：使用与项目同名的同一个交付目录，不另建 <code>_终版</code>；备份自包含 <code>.zw1</code> → 全新空目录还原 → 重算连接并 Standard → 导出最终 PDF；还原脚本同时断言页数、连接数、新增连接命中数，并拒绝覆盖已有交付文件。</li>
+        <li><b>门禁</b>：从最终 PDF 独立解析 observed JSON——每页页脚页号（A3 页为 <code>n/</code>+<code>N</code>，A4 页合并为 <code>n/N</code>，正则 <code>^(\d+)/(\d*)$</code>）与页符代码（<code>x0≈790–806, y≈570</code>，条目形如 <code>25|D3-01</code>）；expected 由基线 PDF 实测顺序 + 新页插入位重建，跑 <code>page_manifest_gate.py</code> 确认 <code>manifest_match</code>。混合 A3/A4 工程用 <code>visual_qa_audit.py --format ANY</code>，与基线逐页比对问题计数（插入新页使后继页号整体 +1），按「只保新增」记录继承问题（如 T6 布局页文字重叠、<code>Author=ADMINISTRATOR</code>），不谎报清零。</li>
         <li><b>证据表</b>：项目名/图号/页数/连接数、Standard 前后数字、规则代码计数差、配对字段值、还原校验、PDF/Zw1 SHA-256、样张目检结论、未验证范围。</li>
       </ul>
     </section>
@@ -245,6 +248,11 @@
           <tr><td>004-021 重复地址 / 017-007 / 007-005</td><td>在 API 新建点强写 <code>FUNC_PLCADDRESS</code> 产生重复 PlcIO 或无原生配对</td><td>不在 API 新建点强写；走 GUI 复制，再用 <code>Generate.Connections</code></td></tr>
           <tr><td>复制后点符号报「相同符号叠加不允许」</td><td>仍在放置模式</td><td>Enter 关提示，Esc 两次退出放置，再选中/按 <code>Alt+Enter</code></td></tr>
           <tr><td><code>Reports.GenerateProject</code> 后页数变多</td><td>自动生成新报表页/模板页</td><td>回退；改用 <code>Reports.Update(page)</code> 逐页刷新既有报表</td></tr>
+          <tr><td>单刷 T4 报表后 T2/T4 页全丢或抛 <code>InvalidHandleException S063175</code></td><td>报表陈旧/句柄失效，刷新 T4 连带删掉连接/清单报表页</td><td>用备份整目录回滚；<b>不刷 T4</b>（内容未变保持原样并在证据表说明）；只按安全顺序刷 T2/T3/目录</td></tr>
+          <tr><td>刷 T2 后同会话页数不变、重开多 1 页</td><td>刷新触发关联报表重排/增续页（电缆表 2→3 页）</td><td>以关闭重开后页清单为准；比对 PDF 行差异，证据表说明页数变化并请用户确认</td></tr>
+          <tr><td>目录页缺新页/日期仍旧</td><td>目录页同样是报表，需单独刷新</td><td>对 <code>AB-01</code> 等目录页执行 <code>Reports().Update(page)</code>，重开后核对</td></tr>
+          <tr><td>新 PLC 输出 CDP 线号/截面空，赋 <code>CDP_CON_*</code> 报 S063113</td><td>CDP 属性在 <code>ConnectionDefinitionPoint</code> 类且只读</td><td>保留 try/catch；<code>Generate.Connections</code> 后自动补齐（BU/0.5/=/mm²），回读 CDP 验收</td></tr>
+          <tr><td>参考工程找错路径/另找参考</td><td>未按默认来源查找</td><td>默认先到客机 <code>C:\Users\Public\EPLAN\Data\项目\&lt;客户&gt;\*.edb</code> 找；用户给定路径优先</td></tr>
           <tr><td>还原检查 0/0 断言失败但接受基线错误</td><td>客户工程有继承基线错误</td><td>按确认的基线阈值/新增 delta 断言，不放宽检查项，证据记录对象转移</td></tr>
           <tr><td><code>GetProperty("PAGE_FORMPLOT")</code> 抛 <code>AmbiguousMatchException</code></td><td>属性表有重名项</td><td>遍历 <code>GetProperties()</code> 按名称包含取值；图框用 <code>PlotFrame.Name/Size</code></td></tr>
           <tr><td>判宏缺失但只搜了 <code>MY MACRO</code></td><td>宏分散在整棵 <code>CASC</code> 厂商目录</td><td>按 8.3 B2 全树递归搜索并核对插入中心树后再定论</td></tr>
@@ -260,12 +268,13 @@
         <tbody>
           <tr><td>流程 A 细节</td><td>GUI 自动化细节、API 属性名与脚本结构、Standard 比对、报表/发布检查</td></tr>
           <tr><td>流程 A 回归案例</td><td>K31:7→K31:8/ I0.1 案例、S31 回路、校验与交付数字</td></tr>
+          <tr><td>流程 A 案例二（阀岛输出）</td><td>阀岛 7/8 号阀片新增两路输（<code>PLC_OUT</code>→CDP→<code>X21</code>→阀岛引脚）、同型画法复用、CDP 自动补齐、陈旧报表刷新（T2/T3/目录可刷、T4 禁刷）、页数 47→48 与还原交付数字</td></tr>
           <tr><td>样本一符号/宏实测</td><td>符号库与 4 个在用自定义符号、IEC/SPECIAL/GRAPHICS 边界、16 宏/897 功能分页清单、宏搜索范围完整目录清单、缺失宏与脏设备名</td></tr>
           <tr><td>样本四符号/宏/图框/模板实测</td><td>8 库、5 个在用自定义符号、14 宏/273 功能、A3×36/A4×2、f26×1/f06×2/f18×2/f27×5、缺失宏 750104、模板 <code>.zw9</code></td></tr>
           <tr><td>样本一图框/表格/模板实测</td><td>A3×48/A4×4、f26×1/f06×2/f18×3/f27×6、无同名 <code>.zw9</code> 与同系列模板、<code>Form.eod</code>、API 反射重名坑、FX 风险清单</td></tr>
         </tbody>
       </table>
-      <div class="callout"><b>同步与脱敏说明：</b>本章为 fox-eplan-skill 整理提纯后的脱敏同步版；工程名统一用「样本一/样本四」，企业后缀已掩码，原工程、宏库与模板库未改动；技术条款、API 属性名、操作步骤与实测数字保持原样。</div>
+      <div class="callout"><b>同步与脱敏说明：</b>本章为 fox-eplan-skill 整理提纯后的脱敏同步版；工程名统一用「样本一/样本四/样本五（阀岛输出案例）」，企业后缀已掩码，原工程、宏库与模板库未改动；技术条款、API 属性名、操作步骤与实测数字保持原样。</div>
     </section>
 
 <footer>电气图设计知识库 · 第 8 章 EPLAN 实操技能 · 同步日期 2026-12-30 · 本地离线文件</footer>
