@@ -7,19 +7,22 @@
 
 ## 成员
 
-| 角色 | 一句话职责 | 挂载能力 |
-| --- | --- | --- |
-| 项目需求推理专家 | 澄清需求、冻结验收标准、判断涉及角色 | 知识库 `TIA_KB` / `Electrical_Design_KB`；无专属技能 |
-| TIA_PLC 编程 | 写/改 PLC 块、DB、I/O 映射 | 技能 `tia-plc-programming`；MCP `tia-portal`；知识库 `TIA_KB` |
-| 触摸屏设计 | HMI 画面、变量、报警、交互 | 技能 `hmi-touchscreen-design`；知识库 `TIA_KB`（HMI DB） |
-| ELAN（EPLAN）绘图 | 电气原理图、端子、BOM、PDF | 技能 `eplan-electrical-schematic`；MCP `eplan2022-vm`；知识库 `Electrical_Design_KB` |
-| 验证测试 | PLCSIM 闭环验证、在线改监视值 | 技能 `s7-plcsim-verify`、`plc-watch-modify`；MCP `tia-portal` |
+| 角色 | 一句话职责 | 使用的智能体 | 挂载能力 |
+| --- | --- | --- | --- |
+| 项目需求推理专家 | 澄清需求、冻结验收标准、判断涉及角色 | 新建（role-05） | 知识库 `TIA_KB` / `Electrical_Design_KB`；无专属技能 |
+| TIA_PLC 编程 | 写/改 PLC 块、DB、I/O 映射 | **复用 `fox西门子PLC助手`**（追加团队模式边界） | 技能 `tia-plc-programming`；MCP `tia-portal`；知识库 `TIA_KB` |
+| 触摸屏设计 | HMI 画面、变量、报警、交互 | 新建（role-02） | 技能 `hmi-touchscreen-design`；知识库 `TIA_KB`（HMI DB） |
+| ELAN（EPLAN）绘图 | 电气原理图、端子、BOM、PDF | **复用 `foxd的EPLAN绘图助手`**（追加团队模式边界） | 技能 `eplan-electrical-schematic`；MCP `eplan2022-vm`；知识库 `Electrical_Design_KB` |
+| 验证测试 | PLCSIM 闭环验证、在线改监视值 | 新建（role-04） | 技能 `s7-plcsim-verify`、`plc-watch-modify`；MCP `tia-portal` |
 
 ## 在 TRAE 里怎么搭
 
 1. Agent 模式 → 切到「Agent Team」→ 新建团队「电气专家办公室」。
 2. 把下面「组队一句话」整段发给团队助理，让它生成五个角色。
 3. 逐个角色点「能力配置」，按上表挂技能 / MCP / 知识库，并把对应 `role-*.md` 的「固定提示词」粘进角色提示词。
+   - 角色 1 直接选现有自定义智能体 **`fox西门子PLC助手`**，在其提示词末尾追加 role-01 里的「团队模式边界」。
+   - 角色 3 直接选现有自定义智能体 **`foxd的EPLAN绘图助手`**，在其提示词末尾追加 role-03 里的「团队模式边界」。
+   - 角色 0 / 2 / 4 按 role-05 / role-02 / role-04 的固定提示词新建。
 4. 串行编排参照 `rules/electrical-office-workflow.md`（恢复到本地后即 `.trae/rules/electrical-office-workflow.md`）。
 
 ## 组队一句话（发给团队助理）
