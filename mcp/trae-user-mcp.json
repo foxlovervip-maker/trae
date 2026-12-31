@@ -23,6 +23,17 @@
         "START_MCP_TIMEOUT_MS": "60000",
         "RUN_MCP_TIMEOUT_MS": "1800000"
       }
+    },
+    "feishu-work-partner": {
+      "disabled": false,
+      "command": "D:\\TRAE CN\\Eplan_Work\\tools\\python312\\python.exe",
+      "args": ["D:\\TRAE CN\\aily_mcp_server.py"],
+      "env": {
+        "AILY_APP_ID": "cli_abbc81d4c6a15d28",
+        "AILY_AGENT_ID": "agent_4kmq4jskrk7fa2h",
+        "AILY_TIMEOUT": "300",
+        "AILY_INTERVAL": "3"
+      }
     }
   }
 }
