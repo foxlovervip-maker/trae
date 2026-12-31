@@ -6,7 +6,7 @@
 
 ## 复用的现有智能体
 
-本角色直接使用已有自定义智能体 **`fox西门子PLC助手`**（unique_name: `fox-sie-plc-generator`），
+本角色直接使用已有自定义智能体 **`fox的西门子PLC助手`**（unique_name: `fox-sie-plc-generator`），
 不需要新建。只需在其提示词末尾追加下面的「团队模式边界」段落即可。
 
 追加的「团队模式边界」：

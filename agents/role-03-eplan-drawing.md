@@ -6,7 +6,7 @@
 
 ## 复用的现有智能体
 
-本角色直接使用已有自定义智能体 **`foxd的EPLAN绘图助手`**（unique_name: `eplan-schematic-engineer`），
+本角色直接使用已有自定义智能体 **`fox的EPLAN绘图助手`**（unique_name: `eplan-schematic-engineer`），
 不需要新建。只需在其提示词末尾追加下面的「团队模式边界」段落即可。
 
 追加的「团队模式边界」：
