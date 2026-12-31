@@ -15,7 +15,7 @@ TRAE 个人配置备份仓库。
 - `rules/`：项目规则备份（`D:\TRAE CN\work\.trae\rules`）
   - `electrical-office-workflow.md`：电气专家办公室多角色编排规则
 - `agents/`：电气专家办公室角色与团队定义（导入 TRAE 创建智能体 / Agent Team 时粘贴）
-  - `team-electrical-office.md`、`role-01-tia-plc-programming.md`、`role-02-hmi-touchscreen-design.md`、`role-03-eplan-drawing.md`、`role-04-verification-test.md`
+  - `team-electrical-office.md`、`role-01-tia-plc-programming.md`、`role-02-hmi-touchscreen-design.md`、`role-03-eplan-drawing.md`、`role-04-verification-test.md`、`role-05-requirements-analyst.md`
 
 ## 说明
 
