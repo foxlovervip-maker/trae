@@ -7,6 +7,7 @@ TRAE 个人配置备份仓库。
 - `skills/`：TRAE 自定义技能备份
   - `eplan-electrical-schematic/`：EPLAN Electric P8 出图技能 v2.2.1（来自全局技能 `D:\TRAE CN\skills`）
   - `fox-eplan-skill/`：EPLAN 四项工作流技能（来自全局技能 `D:\TRAE CN\skills`）
+  - `tia-plc-programming/`：TIA Portal PLC 编程技能（来自全局技能 `D:\TRAE CN\skills`）
   - `plc-watch-modify/`：TIA Portal 在线修改 DB 监视值技能（来自 `D:\TRAE CN\work\.trae\skills`）
   - `s7-plcsim-verify/`：S7 协议 PLCSIM 程序验证技能（来自 `D:\TRAE CN\work\.trae\skills`）
 - `mcp/`：TRAE MCP 配置备份
