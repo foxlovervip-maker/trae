@@ -1,6 +1,6 @@
 ---
 name: fox-eplan-skill
-description: EPLAN Electric P8（实测 2022.0.3）四项工作流：A. PLC I/O 多线点新增/配对修复（GUI 复制已配对端子 + API 收尾 + 报表安全刷新 + Standard/还原/PDF 门禁）；B. 工程资产只读盘点与复用（符号库、宏、图框、表格模板、项目模板）；C. 部件库查询、新增与多语言补全（ESS_part001.adb + MDPartsManagement API 实测）；D. 按客户模板从零出整套图纸（同系列 .zw9 模板建工程 + FLEXIV 原生图框/表单 + 纯五段式设备标识 + 禁止自绘文本框 + 原生属性文本 + 标题栏图号写入 + PDF 文本断言）。参考项目默认优先客机 C:\Users\Public\EPLAN\Data\项目\ 下工程。含实测案例与故障速查。调用本技能时必须先联动加载 eplan-electrical-schematic。不适用于非 EPLAN 图纸。
+description: EPLAN Electric P8（实测 2022.0.3）四项工作流：A. PLC I/O 多线点新增/配对修复（GUI 复制已配对端子 + API 收尾 + 报表安全刷新 + Standard/还原/PDF 门禁）；B. 工程资产只读盘点与复用（符号库、宏、图框、表格模板、项目模板）；C. 部件库查询、新增与多语言补全（ESS_part001.adb + MDPartsManagement API 实测）；D. 按客户模板从零出整套图纸（图框/表格/模板一律以 references/user-frames-templates.md 登记表为准：同系列 .zw9 模板建工程 + 登记表规定图框/表单 + 纯五段式设备标识 + 禁止自绘文本框 + 原生属性文本 + 标题栏图号写入 + PDF 文本断言）。参考项目默认优先客机 C:\Users\Public\EPLAN\Data\项目\ 下工程。含实测案例与故障速查。调用本技能时必须先联动加载 eplan-electrical-schematic。不适用于非 EPLAN 图纸。
 ---
 
 # fox EPLAN 技能（PLC I/O + 工程资产盘点/复用 + 部件库维护 + 按客户模板出整套图纸）
@@ -18,7 +18,7 @@ description: EPLAN Electric P8（实测 2022.0.3）四项工作流：A. PLC I/O 
 - **流程 A（修改工程）**：新增/修复 PLC I/O 多线点，保留与 PLC 总览的原生配对。
 - **流程 B（只读盘点/知识提纯）**：查工程用了哪些符号/宏/图框/表格/模板、怎么复用或替换。**只读任务一律在临时副本上做，不修改原工程、原图、宏库、模板库。**
 - **流程 C（部件库新增/补全）**：往现有部件库查/加/补部件（含中文多语言字段与异常占位修复）。**写库前先整库备份，先搜后建，改后重开断言。**
-- **流程 D（按客户模板从零出整套图纸）**：按参考工程的图框/表单/命名标准新建整套原理图与报表。**图框/表单必须来自同系列 `.zw9` 模板工程，设备标识纯五段式，禁止自绘文本框/线条。** 详见 §7 与 `references/build-from-flexiv-template.md`。
+- **流程 D（按客户模板从零出整套图纸）**：按 `references/user-frames-templates.md` 登记表的图框/表单/模板新建整套原理图与报表。**图框/表单必须来自登记表指定的同系列 `.zw9` 模板工程，设备标识纯五段式，禁止自绘文本框/线条。** 详见 §7、`references/build-from-flexiv-template.md` 与登记表。
 
 ## 1. 铁律与边界
 
@@ -32,7 +32,7 @@ description: EPLAN Electric P8（实测 2022.0.3）四项工作流：A. PLC I/O 
 6. **先证据后结论**：配对、连接、校验均先输出实测字段/对象证据再下判断。
 7. **参考项目默认来源（用户 2026-12-30 指定）**：需要参考/克隆现成工程时，**默认优先到客机 `C:\Users\Public\EPLAN\Data\项目\` 下按客户子目录取 `.edb/.elk`**（如 `...\Data\项目\<客户>\<工程>.edb`）；用户给出具体路径时以用户路径为准；不要再到其它路径另找参考工程。参考工程只读：产物另建新名字工程（如 `<原名>V1_x`），不覆盖原件。
 8. **部件库写入门禁**：写部件库前必须把客机 `C:\Users\Public\EPLAN\Data\部件\CASC\ESS_part001.adb\` + `.alk` 整目录备份（部件库无 EPLAN Undo）；**先搜库再判缺失（原厂西门子件带 `SIE.` 前缀，命中时须让用户选“新建无前缀件/直接用/只补全现有件”）**；不改原厂单语技术字段的 `??_??` 语言标记，不动用户未指定的语言与字段；改后必须重开 `OpenDatabase` 做断言验收（中文落库用模块内字符串/UTF-8 字节断言，不靠日志肉眼判断）。
-9. **图框/表单来源铁律（2026-12-31 用户纠偏）**：客户/参考工程使用的私有图框与表单（如 FLEXIV 的 `A3_001 -FLEXIV`、`MY_firstpage-A3 - FLEXIV`、`F06_002`、`MY_F18_A4-两列`、`MY_F27_004-V03_A3-sheet`）只存在于该工程 `.edb\Form.eod` 内嵌副本，全局 `Data\表格\CASC` 没有 `MY_*` 表单。**新建整套图纸必须用同系列整项目模板 `.zw9`（`CreateProject(elk, zw9路径)`）起工程**；禁止在干净模板（`IEC_bas001`）建工程后写 `PAGE_FORMPLOT`/`PAGE_FORMULAR` 指向私有表单——写不进，PDF 会渲染成 EPLAN 默认图框（`EPLAN GmbH & Co. KG`、占位 `0 76 / 8 93 / 5`）。交付前 PDF 必须核验：出现客户标题栏字样、不出现 `EPLAN GmbH`。
+9. **图框/表单来源铁律（2026-12-31 用户纠偏；2027-01-01 登记表化）**：图框/表格/整项目模板的名称、路径、绑定关系**一律以 `references/user-frames-templates.md` 登记表为唯一来源**，本 SKILL.md 与其它 reference 不再硬编码资产名。铁律不变：私有表单（登记表 §2，如 `MY_*` 系列）只存在于参考工程 `.edb\Form.eod` 内嵌副本，全局 `Data\表格\CASC` 没有。**新建整套图纸必须用登记表指定的同系列整项目模板 `.zw9`（`CreateProject(elk, zw9路径)`）起工程**；禁止在干净模板（`IEC_bas001`）建工程后写 `PAGE_FORMPLOT`/`PAGE_FORMULAR` 指向私有表单——写不进，PDF 会渲染成 EPLAN 默认图框（`EPLAN GmbH & Co. KG`、占位 `0 76 / 8 93 / 5`）。动手前按登记表 §3 做资产存在性核验；交付前 PDF 按登记表 §4 断言清单核验：出现客户标题栏字样、不出现 `EPLAN GmbH`。
 10. **设备标识纯五段式（无前缀、无前导 `-`、无空结构）**：显示设备标识符只写五段式（如 `C1-10K11`、`A0-01Q21`），禁止写 `-C1-10K11`（旧 `SetTag` 拼 `"-"+tag` 的错误）；结构标识必须是 `=EFS+EC` 一类有效结构，禁止出现 `=+-` 空结构。API 内部 `Function.Name` 带结构前缀（`=EFS+EC-C1-10K11`）属正常，`VisibleName` 写纯五段式即可在 PDF 正确显示。PDF 断言：`=EFS+EC-`=0、`=+-`=0、`-C1-10K11`=0。
 11. **禁止自绘文本框/线条/边框**：不得用 `Page.DrawText/DrawLine/DrawRect` 自绘说明文字、表头、边框来补标题栏/图框/型号文字。型号、规格、描述、连接点代号一律用 EPLAN **原生属性文本**（`PropertyPlacement`）随符号显示；API 未验证前不得用自绘文本冒充，须如实标 fail 并写入 next_hint。
 12. **模板页不可随意删**：在模板工程上批量 `Page.Remove()` 删页会残留孤立派生连接（`005-017 目标和/或源不存在`，实测 52 页骨架删 49 页 → ×56；zw9 删 17 页 → Standard 13E/7W）；`Connection.Remove` 抛 `S063124`，`CompressProject(p,"")`+`Reorganize(p,false)` 不清，API 打开的工程不进 GUI、第二实例报 `CFG\install.xml doesn't exist`。少量样张可接受并记录；整套交付**不要删页**（改为保留模板页逐页改名+清空+重建），或按用户确认的基线 delta 口径出证据表。
@@ -150,12 +150,14 @@ description: EPLAN Electric P8（实测 2022.0.3）四项工作流：A. PLC I/O 
 
 ### B4 图框 / 表格模板 / 项目模板规则
 
-- 规格与绑定：`PAGE_FORMPLOT`=图框（`.fn1`）、`PAGE_FORMULAR`=表格（封面/目录/箱柜清单/连接列表用 `.f26/.f06/.f18/.f27`）；Circuit 原理图、端子图表、PanelLayout 布局只绑图框不套报表表格。
-- 实测惯例（两工程一致）：封面 `AA-00` 用普通 A3 图框 + 封面表格（f26），**不是 `_firstpage` 图框**；T1 端子图表切 A4 图框，其余原理图/报表/布局用 A3；表单名可能带旧幅面字样（如 `MY_F18_A4-两列` 实际套 A3 页），以 `PlotFrame.Name` 与实际列宽为准，不要按名称判幅面。
-- 图框/表格名称常带企业后缀与语言变体（如 `A3_001 -XXXX`、`-XXXX EN` 等），按完整名称精确匹配，不能只看 `A3_001` 前缀。
-- 修改步骤：备份工程 `.edb/.elk` 与 `Data\图框/表格/模板\CASC` → 只改目标页属性绑定（或导入替换模板）→ 报表只逐页 `Reports().Update(page)` → 导出 PDF 并核对四边/标题栏不越框、页数/页序不变。
-- 模板复用：`.zw9` 为整项目模板、`.ept` 页模板；复制并改模板名后新建项目，打开后逐类核对图框/表格绑定、页类型与页数。工程 `.edb\Form.eod` 是内嵌副本，与全局同名源文件可能不同步：改全局源前备份并对比导出/页面属性；跨机器交付需确认目标机有同名全局模板。无同名 `.zw9` 时不要修改 `.edb` 文件名来“找模板”。
-- **私有表单只能用同系列 `.zw9` 模板带入（2026-12-31 实测）**：FLEXIV 参考工程的 `MY_*` 表单在全局 `Data\表格\CASC` 不存在（只有通用 `F06_002`/`F18_001/002`/BRADY `.f27`），仅内嵌在参考工程 `.edb\Form.eod`；可用同系列模板 `C:\Users\Public\EPLAN\Data\模板\CASC\国兴农AI识别单元.zw9`（18 页，内嵌同款 FLEXIV 图框/表单）起工程，详见 `references/build-from-flexiv-template.md` 与 §7 流程 D。
+**用哪个图框/表格/模板：一律查 `references/user-frames-templates.md` 登记表**（页类型→图框→表格绑定表 §1.1、资产文件与路径 §1.2、.zw9 模板清单 §1.3、用前核验 §3、PDF 断言素材 §4）。本节只记通用机制，不再列具体资产名。
+
+- 规格与绑定：`PAGE_FORMPLOT`=图框（`.fn1`）、`PAGE_FORMULAR`=表格（封面/目录/箱柜清单/连接列表用 `.f26/.f06/.f18/.f27`）；Circuit 原理图、端子图表、PanelLayout 布局只绑图框不套报表表格（具体绑定以登记表 §1.1 为准）。
+- **用前核验**：动手前按登记表 §3 做资产存在性断言（客机 PS2 兼容命令逐项核对文件名/大小），缺失立即报告，不静默回退。
+- 表单名可能带与幅面不符的字样（登记表有标注的坑），以 `PlotFrame.Name` 与实际列宽为准，不要按名称判幅面；资产名称按完整名称精确匹配（含企业后缀与语言变体），不能只看前缀。
+- 修改步骤：备份工程 `.edb/.elk` 与 `Data\图框/表格/模板\CASC` → 只改目标页属性绑定（或导入替换模板）→ 报表只逐页 `Reports().Update(page)` → 导出 PDF 并按登记表 §4 断言清单核对（四边/标题栏不越框、页数/页序不变）。
+- 模板复用：`.zw9` 为整项目模板、`.ept` 页模板；首选模板见登记表 §1.3。工程 `.edb\Form.eod` 是内嵌副本，与全局同名源文件可能不同步：改全局源前备份并对比导出/页面属性；跨机器交付需确认目标机有同名全局模板。无同名 `.zw9` 时不要修改 `.edb` 文件名来“找模板”。
+- **私有表单只能用同系列 `.zw9` 模板带入（2026-12-31 实测，规则见登记表 §2）**：`MY_*` 类私有表单在全局 `Data\表格\CASC` 不存在，仅内嵌在参考工程 `.edb\Form.eod` 与登记表列出的同系列 `.zw9` 里；整套新建按登记表首选模板 `CreateProject` 起工程，详见 `references/build-from-flexiv-template.md` 与 §7 流程 D。
 
 ### B5 已实测工程速查（细节见对应参考文件）
 
@@ -170,6 +172,7 @@ description: EPLAN Electric P8（实测 2022.0.3）四项工作流：A. PLC I/O 
 
 | 文件 | 角色（只读它该管的内容） |
 | --- | --- |
+| `references/user-frames-templates.md` | **图框/表格/模板登记表（唯一来源）**：用户规定资产套的页类型→图框→表格绑定、全局库文件与路径、.zw9 模板清单与首选/备选/禁用、私有表单规则、用前核验命令、PDF 断言素材；换资产只改此表 |
 | `references/plc-io-workflow.md` | 流程 A 的 GUI 自动化细节、API 属性名与脚本结构、Standard 比对、报表/发布检查 |
 | `references/bosch-v2-case.md` | 流程 A 回归基准案例一（K31:7→K31:8/I0.1、S31 回路、校验交付数字） |
 | `references/xuepan-v11-case.md` | 流程 A 案例二（阀岛 7/8 号阀片新增 Q0.4/Q0.5 输出；报表陈旧刷新：T2/T3/目录可刷、T4 禁刷；页数 47→48 与还原交付核对） |
@@ -246,16 +249,16 @@ description: EPLAN Electric P8（实测 2022.0.3）四项工作流：A. PLC I/O 
 
 ### D1 先冻结「参考工程标准」，再选模板
 
-- 只读盘点参考工程（默认 `C:\Users\Public\EPLAN\Data\项目\<客户>\<工程>.edb`，如 FLEXIV `国兴农补苗项目.edb` 52 页）：记录每类页的图框 `PlotFrame.Name/Size`、表单 `PAGE_FORMULAR`、页名结构与设备名写法，写入证据表后再动手。
-- 检查全局库是否有同名图框/表单：`Data\图框\CASC` 有 `A3_001 -FLEXIV.fn1`/`A4_001 -FLEXIV.fn1`；`Data\表格\CASC` **没有** `MY_*` 表单（FLEXIV 表单只在参考工程 `Form.eod` 内嵌）。
-- **有私有表单需求 → 必须用同系列 `.zw9` 模板起工程**：`new ProjectManager().CreateProject(elk, @"C:\Users\Public\EPLAN\Data\模板\CASC\国兴农AI识别单元.zw9")`（18 页，内嵌同款 FLEXIV 图框/表单）。不得用 `IEC_bas001` 干净模板 + 写 `PAGE_FORMPLOT/PAGE_FORMULAR` 指向私有表单（写不进、退回 EPLAN 默认图框）。
+- **资产选型和路径一律取 `references/user-frames-templates.md` 登记表**：页类型→图框/表格绑定取登记表 §1.1，`.zw9` 模板取登记表 §1.3（首选/备选/禁用已标明），动手前按登记表 §3 做存在性核验。
+- 只读盘点参考工程（默认 `C:\Users\Public\EPLAN\Data\项目\<客户>\<工程>.edb`）：记录每类页的图框 `PlotFrame.Name/Size`、表单 `PAGE_FORMULAR`、页名结构与设备名写法，与登记表逐项比对，差异写入证据表后再动手（登记表未覆盖的新资产套按登记表 §5 流程先补登记）。
+- **有私有表单需求 → 必须用登记表指定的同系列 `.zw9` 模板起工程**：`new ProjectManager().CreateProject(elk, zw9路径)`。不得用 `IEC_bas001` 干净模板 + 写 `PAGE_FORMPLOT/PAGE_FORMULAR` 指向私有表单（写不进、退回 EPLAN 默认图框，判定见登记表 §2/§4）。
 
 ### D2 模板页与页名
 
 - 在模板工程上删页会残留孤立连接（`005-017`，API 不可清，见 §1 铁律 12）。样张可「留封面 + 删其余页」并记录残留；整套交付**不删页**：保留模板页逐页改名 + 清空 + 重建。
 - 新页命名：`Page.Create` 忽略 `PAGE_FULLNAME`，必须新建后反射写 `PAGE_FULLNAME`（`PropertyValue pv; pv.Set("=EFS+EC/C1-10"); pi.SetValue(pg.Properties, pv, null)`）；中文页名写 `PAGE_NOMINATIOMN`。
-- 在 zw9 工程中新建 Circuit 页：`PagePropertyList.PAGE_FORMPLOT = "A3_001 -FLEXIV"` → `Page.Create(project, DocumentType.Circuit, props)` → 再赋一次 `np.Properties.PAGE_FORMPLOT` → 改名。
-- 标题栏图号：封面页 `PAGE_DRAWINGID` 默认值 `??_??@F20250826-01a;`，反射写入本项目图号（`PropertyValue.Set("MF-EL-02")`）；工程属性同时写 `PROJ_DRAWINGNUMBER/PROJ_PROJECTNUMBER/PROJ_DOCUMENTNUMBER/PROJ_RESPONSIBLEFORPROJECT/PROJ_CREATOR`。
+- 在 zw9 工程中新建 Circuit 页：`PagePropertyList.PAGE_FORMPLOT = <登记表 §1.1 规定图框名>` → `Page.Create(project, DocumentType.Circuit, props)` → 再赋一次 `np.Properties.PAGE_FORMPLOT` → 改名。
+- 标题栏图号：封面页 `PAGE_DRAWINGID` 默认值如 `??_??@F20250826-01a;`（模板默认图号，见登记表 §4 禁串），反射写入本项目图号（`PropertyValue.Set(...)`）；工程属性同时写 `PROJ_DRAWINGNUMBER/PROJ_PROJECTNUMBER/PROJ_DOCUMENTNUMBER/PROJ_RESPONSIBLEFORPROJECT/PROJ_CREATOR`。
 
 ### D3 元件与设备标识
 
@@ -271,4 +274,4 @@ description: EPLAN Electric P8（实测 2022.0.3）四项工作流：A. PLC I/O 
 
 ### D5 验收（PDF 文本计数 + 元数据）
 
-用宿主机 python312 + pypdf 逐项计数断言：页数/幅面（A3 842×595pt）/无空页；`Author/Creator=EPLAN_DESIGNER`、`Title=<工程图号>`；五段式标识各 1；禁串 `=EFS+EC-`/`=+-`/`-C1-10K11`/`F20250826-01a`/`EPLAN GmbH` 均 0；客户标题栏字样（`非夕科技`/`Flexiv Robotics`）与图号出现；型号串出现；全文字符量无大段自绘说明。样张可接受删页残留（记录 Standard 数字、不作门槛），整套交付另行归零或按确认 delta。
+用宿主机 python312 + pypdf 逐项计数断言：页数/幅面（A3 842×595pt）/无空页；`Author/Creator=EPLAN_DESIGNER`、`Title=<工程图号>`；五段式标识各 1；**必须出现串与禁串一律取登记表 §4 断言清单**（客户标题栏字样、本项目图号、`EPLAN GmbH`=0、默认图框占位=0、模板默认图号=0、`=EFS+EC-`/`=+-`/前导 `-` 标识=0）；型号串出现；全文字符量无大段自绘说明。样张可接受删页残留（记录 Standard 数字、不作门槛），整套交付另行归零或按确认 delta。
