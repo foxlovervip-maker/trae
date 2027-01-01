@@ -6,11 +6,11 @@
 
 ## 一、五重不可妥协的交付验收门槛
 
-1. **门槛 ① · EPLAN `Standard` 校验 0 错 0 警**：代码运行 `Generate().Connections` + `Check().VerifyProject(p, "Standard")` 并导出 `eplan-check.tsv`，硬性要求 **`Errors == 0 && Warnings == 0`**。
+1. **门槛 ① · EPLAN `Standard` 校验**：代码运行 `Generate().Connections` + `Check().VerifyProject(p, "Standard")` 并导出 `eplan-check.tsv`。**新工程硬性要求 `Errors == 0 && Warnings == 0`**；**已有客户工程**若存在基线继承错误，按用户确认的“仅新增不引入”口径：冻结基线并逐条比对，要求**不新增规则代码、Errors 总数不超基线、Warnings 不增加**，继承项及对象转移逐条写入发版证据表并注明未清零，严禁关闭/放宽检查项或谎报 0（实测：博西DEMO v2 基线 125E/25W→还原 125E/23W；国兴农V1_1 基线 295E/155W→还原 295E/151W）。
 2. **门槛 ② · 网表与逻辑闭环复核（`wires.tsv`）**：核对每条回路的起点/终点、线号、线色、电位连通性，验证急停/安全链断开时受控线圈真正失电、无悬空未连引脚、无误短路。
 3. **门槛 ③ · PDF 几何、文本与元数据自动体检（`scripts/visual_qa_audit.py`）**：强制校验 A3/A1 毫米尺寸误差 `< 1.0 mm`、文本碰撞与出框扫描、以及正文 + PDF Info/XMP 元数据中的禁用残留词（`--forbid-env-user` 防本机用户名、`Administrator`、`ESS_Sample`、临时后缀泄露）全部清零。
 4. **门槛 ④ · 逐页高清渲染目检（AI 必须亲眼看 PNG！）**：180 DPI 渲染逐页查看——重点挑出断路器操作柄撞字、电缆杠压线号、跨页参考错位、封面表格溢格、局部拥挤等肉眼瑕疵，迭代微调 2~3 轮至出版级。
-5. **门槛 ⑤ · `.zw1` 备份 → 独立空目录还原 → 像素零差异终验（`scripts/ReleaseVerify.cs`）**：打包自包含 `.zw1` → 在全新空目录 `Restore().Project` → 对还原工程重跑 `Standard` 0 错 0 警 → 由**还原工程**导出最终交付 PDF → 可选 `--compare` 确认与原 PDF **0 像素差异**。
+5. **门槛 ⑤ · `.zw1` 备份 → 独立空目录还原 → 像素零差异终验（`scripts/ReleaseVerify.cs`）**：打包自包含 `.zw1` → 在全新空目录 `Restore().Project` → 对还原工程重跑 `Standard`（新工程 0 错 0 警；老客户工程按门槛①基线 delta 口径断言，可用等价项目差异断言脚本）→ 由**还原工程**导出最终交付 PDF → 可选 `--compare` 确认与原 PDF **0 像素差异**。
 
 ---
 

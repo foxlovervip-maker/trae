@@ -5,9 +5,11 @@ description: >-
 user-invocable: true
 disable-model-invocation: false
 ---
-# EPLAN Electric P8 电气图纸与自动化技能 (v2.2.0)
+# EPLAN Electric P8 电气图纸与自动化技能 (v2.2.1)
 
 **全面支持 EPLAN Electric P8 2.7–2.9 SP1 与 2022–2027 全版本。** **开工先读 [小模型也能照做](references/start-here.md)，改已有客户老图/优化端子排先读 [已有工程改图与端子排重构防返工手册](references/existing-project-rework.md)，发版前填写 [发版前证据表](references/release-evidence.md)。** 要求 PDF 精确跳到器件时，必须执行 [器件级 PDF 核验](references/pdf-object-verification.md)。只跳到正确页不能算通过。先冻结独立期望表，新模板、批量或高风险变更先做代表性样张；不要用“编译成功”替代接线、页号及还原复核。无匹配版本或缺工程依据时，只交规划/草稿，不猜型号、端子或安全逻辑。
+
+**通用规范与实测知识库（只读）：`D:\TRAE CN\Knowledge Bases\Electrical_Design_KB\index.html`**（8 章：01 端子定义标准、02 通用设计规范、03 参考项目拆解、04 装配标识规范、05 安全继电器应用、06 项目配套表与接口约定、07 符号库与宏应用、08 EPLAN 实操技能）。遇到项目通用规范、设备标识/页号/电位/线色、端子定义、装配标识、安全继电器、配套表、符号/宏盘点与实操案例问题时，先读 index.html 定位对应章节再作答；知识库为通用规范与实测沉淀，只读不改原图/原文档，与客户批准图纸或项目规范冲突时以客户批准资料为准并在证据表标注。
 
 ---
 
@@ -69,11 +71,11 @@ disable-model-invocation: false
    - 禁止空 `catch {}`；调用 Action 失败后直接读取 `acc.GetException()` 与 `acc.SysMessages`，**绝不盲目重跑破坏性操作**（如 `restore` 返回 `false` 时可能已覆盖文件！）。
 9. **图框与跨页参考正确**：国标 A3 为示例；批准的客户图框或其他幅面同样可用。核对实际网格、动态页名页码和引用定位。
 10. **不得以初稿代替已验的交付物——须完成适用的 5 类核验（可用等效工具）**：
-    - ① `Check().VerifyProject(p, "Standard")` 强制 **0 Errors / 0 Warnings**；
+    - ① `Check().VerifyProject(p, "Standard")`：新工程强制 **0 Errors / 0 Warnings**；已有客户工程存在基线继承错误时，按用户确认的“仅新增不引入”口径执行——先冻结基线（规则代码计数与对象），发版时断言不新增规则代码、Errors 总数不超基线、Warnings 不增加，继承项及对象转移逐条写入发版证据表，绝不关闭/放宽检查项来凑 0，也不谎报清零（见 `references/verification-and-pitfalls.md` 门槛①）；
     - ② 导出 `wires.tsv` 做电气网表与线号闭环复核；
     - ③ `scripts/visual_qa_audit.py --forbid-env-user` 自动扫描图幅尺寸、文字重叠、越框、正文+PDF Info/XMP 元数据中的本机用户名与模板残字，并渲染 180 DPI 高清 PNG；
     - ④ **AI 必须逐页视觉审查 PNG**，发现任何压线、拥挤、偏移立刻调坐标重跑（通常 2~3 轮精修）；
-    - ⑤ 运行 `scripts/ReleaseVerify.cs` 完成 `.zw1` 备份 → 全新空目录独立还原 → 还原后 `Standard` 0 错 0 警 → 导出最终交付 PDF（并可选像素级对比 0 差异）。
+    - ⑤ 运行 `scripts/ReleaseVerify.cs` 完成 `.zw1` 备份 → 全新空目录独立还原 → 还原后 `Standard` 通过（新工程 0 错 0 警；老工程按门槛①基线 delta 断言，可用等价项目差异断言脚本）→ 导出最终交付 PDF（并可选像素级对比 0 差异）。
 
 ---
 
@@ -90,11 +92,11 @@ disable-model-invocation: false
 4. **阶段 4 · 编写 C# 生成器并首轮建库**：
    - 以 [`examples/minimal_3page_blueprint.cs`](./examples/minimal_3page_blueprint.cs) 为骨架编写项目 `BuildProject.cs`，先过一页样张，再通过 `scripts/build.ps1` 批量编译执行，产出 `.elk/.edb`、`wires.tsv`、`eplan-check.tsv` 与初版彩色 PDF。
 5. **阶段 5 · 自动校验 + 逐页看图精修（核心分水岭）**：
-   - 依据 [`references/verification-and-pitfalls.md`](./references/verification-and-pitfalls.md) 将 `eplan-check.tsv` 归零至 **0 Errors / 0 Warnings**；
+   - 依据 [`references/verification-and-pitfalls.md`](./references/verification-and-pitfalls.md) 将新增问题归零：新工程达到 **0 Errors / 0 Warnings**；老工程按基线 delta 口径做到“不新增规则代码、Errors 不超基线、Warnings 不增加”，继承项登记证据表（不得关闭/放宽检查项，也不谎报 0）；
    - 运行 `python scripts/visual_qa_audit.py <draft.pdf> --out-dir qa_pngs --format A3`；
    - 逐页打开审阅 PNG，修掉每一处字线碰撞、操作柄撞字、电缆杠压线号、间距不匀问题后重跑。
 6. **阶段 6 · 独立还原终验与交付**：
-   - 运行 `scripts/build.ps1 -Module ReleaseVerify -JobArgs ...` 在两个全新、不嵌套的输出目录完成 `.zw1` 备份 → 独立还原 → 还原工程 0 错 0 警强断言 → 导出最终交付级彩色 PDF；
+   - 运行 `scripts/build.ps1 -Module ReleaseVerify -JobArgs ...` 在两个全新、不嵌套的输出目录完成 `.zw1` 备份 → 独立还原 → 还原工程校验断言（新工程 0 错 0 警；老工程按基线 delta 口径用项目差异断言脚本）→ 导出最终交付级彩色 PDF；
    - 汇报交付路径、页数、功能数、自动连线数、`Standard` 校验结果与逐页预览。
 
 ---
@@ -103,6 +105,7 @@ disable-model-invocation: false
 
 | 遇到的问题 / 任务阶段 | 查阅文件 |
 | :--- | :--- |
+| 通用规范、端子定义、设备标识/电位/线色、装配标识、安全继电器、配套表、符号宏与实操案例速查 | 知识库 `D:\TRAE CN\Knowledge Bases\Electrical_Design_KB\index.html`（8 章：01 端子定义标准 / 02 通用设计规范 / 03 参考项目拆解 / 04 装配标识规范 / 05 安全继电器应用 / 06 项目配套表与接口约定 / 07 符号库与宏应用 / 08 EPLAN 实操技能；只读，先读 index.html 定位章节） |
 | EPLAN 2.7–2.9 兼容规范、GitHub 2.9 生态取舍（`Suplanus`/`Canary-ECAD`）、2.9 vs 2022+ 破坏性 API 差异与双案实战踩坑全集 | [`references/eplan-29-compat.md`](./references/eplan-29-compat.md) |
 | **已有客户老图改造 / 双层端子排优化 / 跨接桥、报表页序与标题栏作者防写花铁律** | [`references/existing-project-rework.md`](./references/existing-project-rework.md) |
 | 离线原生 API 启动壳、EPLAN 2.7–2.9 & 2022–2027 (`.NET Framework` vs `.NET 8 *Netu`) 适配、无 API 许可脚本反射方案、DXF 底图、项目宏与报表 | [`references/architecture-and-api.md`](./references/architecture-and-api.md) |

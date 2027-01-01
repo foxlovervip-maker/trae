@@ -14,7 +14,8 @@ using Eplan.EplApi.HEServices;
 /// 阶段 6 黄金发布验收工具：
 ///   1) 对源 .elk 工程打包自包含 .zw1 备份（含主数据、图框、内嵌宏）；
 ///   2) 在全新空目录独立还原 .zw1；
-///   3) 对还原后的工程重算连接并运行 Standard 校验，强制断言 0 Errors / 0 Warnings；
+///   3) 对还原后的工程重算连接并运行 Standard 校验：新工程强制断言 0 Errors / 0 Warnings；
+///      已有客户工程存在基线继承错误时，本脚本不适用，按发版证据表的基线 delta 口径使用项目差异断言脚本；
 ///   4) 由还原后的工程导出交付级彩色 PDF（确保客户拿到 .zw1 与交付 PDF 100% 一致）。
 ///
 /// 用法：
@@ -86,7 +87,7 @@ class Job
         string restoredElk = Directory.GetFiles(restoreDir, "*.elk", SearchOption.AllDirectories).Single();
         Console.WriteLine("RESTORE OK: " + restoredElk);
 
-        // 3. 打开还原工程 -> 重算连接 -> 强校验 0 错 0 警 -> 导出交付级彩色 PDF
+        // 3. 打开还原工程 -> 重算连接 -> 强校验 0 错 0 警（仅新工程；老工程按证据表基线 delta 口径另用项目差异断言脚本）-> 导出交付级彩色 PDF
         var p = new ProjectManager().OpenProject(restoredElk);
         try
         {
