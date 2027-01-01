@@ -1,0 +1,49 @@
+{
+  "run_id": "<YYYYMMDD-HHMM-简短名>",
+  "steps": [
+    {
+      "id": "t1",
+      "role": "项目需求推理专家",
+      "agent": null,
+      "depends_on": [],
+      "output_dir": "t1_需求推理",
+      "acceptance": "目标、范围、验收标准已冻结"
+    },
+    {
+      "id": "t2",
+      "role": "ELAN（EPLAN）绘图",
+      "agent": "eplan-schematic-engineer",
+      "depends_on": ["t1"],
+      "output_dir": "t2_ELAN绘图",
+      "acceptance": "page_manifest_gate 与 pdf_object_gate 通过"
+    },
+    {
+      "id": "t3",
+      "role": "TIA_PLC 编程",
+      "agent": "fox-sie-plc-generator",
+      "depends_on": ["t1", "t2"],
+      "output_dir": "t3_PLC编程",
+      "acceptance": "编译通过；DB 地址与 ELAN I/O 清单一致"
+    },
+    {
+      "id": "t4",
+      "role": "触摸屏设计",
+      "agent": null,
+      "depends_on": ["t3"],
+      "output_dir": "t4_触摸屏设计",
+      "acceptance": "变量名/地址与 PLC 的 HMI DB 一致"
+    },
+    {
+      "id": "t5",
+      "role": "验证测试",
+      "agent": "plc-validation-tester",
+      "depends_on": ["t3"],
+      "output_dir": "t5_验证测试",
+      "acceptance": "用例全部通过且证据可复现",
+      "on_fail": {
+        "return_to": "t3",
+        "max_rounds": 2
+      }
+    }
+  ]
+}

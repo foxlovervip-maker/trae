@@ -1,0 +1,15 @@
+{
+  "run_id": "<YYYYMMDD-HHMM-简短名>",
+  "step_id": "t3",
+  "agent": "fox-sie-plc-generator",
+  "status": "pass",
+  "summary": "<一句话结论>",
+  "artifacts": [
+    { "path": "runs/<run_id>/t3_PLC编程/xxx.scl", "kind": "source" }
+  ],
+  "evidence": [
+    { "file": "xxx.scl", "line": 42, "note": "<判据依据>" }
+  ],
+  "next_hint": "",
+  "round": 1
+}

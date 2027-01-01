@@ -12,6 +12,9 @@ TRAE 个人配置备份仓库。
   - `trae-user-mcp.json`：用户全局 MCP 配置（`%APPDATA%\Trae CN\User\mcp.json`）
   - `work-project-mcp.json`：work 项目 MCP 配置（`D:\TRAE CN\work\.trae\mcp.json`）
 - `knowledge-base/`：电气设计与 TIA 知识库备份（`D:\TRAE CN\Knowledge Bases`）
+- `.trae/`：本项目编排规则（`rules/`）、项目技能（`skills/`）与 MCP 配置（`mcp.json`）
+- `agents/`：电气专家办公室角色卡与编排手册
+- `runs/`：任务目录与回执契约（模板在 `runs/_template/`）
 
 ## 说明
 
