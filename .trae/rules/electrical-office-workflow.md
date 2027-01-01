@@ -26,7 +26,7 @@ alwaysApply: true
 | 项目需求推理专家 | 主 Agent 兼任 | — |
 | ELAN（EPLAN）绘图 | fox的EPLAN绘图助手 | `eplan-schematic-engineer` |
 | TIA_PLC 编程 | fox的西门子PLC助手 | `fox-sie-plc-generator` |
-| 触摸屏设计 | 主 Agent 兼任（加载 `hmi-touchscreen-design` 技能） | — |
+| 触摸屏设计 | fox的触摸屏设计助手 | `hmi-touchscreen-designer` |
 | 验证测试 | fox的PLC验证测试专家 | `plc-validation-tester` |
 
 派发约定：

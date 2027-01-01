@@ -1,8 +1,9 @@
 # 角色卡 · 触摸屏设计
 
-- 承担者：主 Agent 兼任
-- 调用标识：—（不派发）
-- 绑定技能：`hmi-touchscreen-design`
+- 承担者：fox的触摸屏设计助手（自定义智能体）
+- 调用标识：`hmi-touchscreen-designer`
+- 绑定技能：`hmi-touchscreen-design`（已安装到全局 `D:\TRAE CN\skills\hmi-touchscreen-design`）
+- 提示词原文：`agents/prompt-hmi-touchscreen-designer.md`
 
 ## 职责
 
@@ -25,3 +26,4 @@ WinCC/HMI 画面、变量、报警、按钮指示灯交互。
 ## 边界
 
 - 不写 PLC 控制逻辑，只消费 PLC 提供的 HMI DB
+- 禁止自动下载到真机；写工程前必须人工确认；只改工程副本

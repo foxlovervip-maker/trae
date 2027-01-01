@@ -9,7 +9,7 @@
 | 项目需求推理专家 | 主 Agent 兼任 | — | `role-requirement-analyst.md` |
 | ELAN（EPLAN）绘图 | fox的EPLAN绘图助手 | `eplan-schematic-engineer` | `role-eplan-engineer.md` |
 | TIA_PLC 编程 | fox的西门子PLC助手 | `fox-sie-plc-generator` | `role-plc-programmer.md` |
-| 触摸屏设计 | 主 Agent 兼任 | — | `role-hmi-designer.md` |
+| 触摸屏设计 | fox的触摸屏设计助手 | `hmi-touchscreen-designer` | `role-hmi-designer.md` |
 | 验证测试 | fox的PLC验证测试专家 | `plc-validation-tester` | `role-validation-tester.md` |
 
 ## 编排流程
@@ -19,7 +19,7 @@
 3. 按 `plan.json` 依赖顺序派发：
    - 涉及图纸：`eplan-schematic-engineer` 先出 I/O 清单与端子；
    - `fox-sie-plc-generator` 对齐地址，出块源码 + DB 结构 + HMI 接口变量；
-   - 触摸屏设计（主 Agent）基于 PLC 的 HMI DB 出画面与变量表；
+   - `hmi-touchscreen-designer` 基于 PLC 的 HMI DB 出画面与变量表；
    - `plc-validation-tester` 闭环验证。
 4. 读每步 `result.json` 的 `status`：`pass` 进入下游；`fail` 带 `next_hint` 回流；`blocked` 停下交人工。
 5. 交付汇总：写 `final.md`，列出全部 `artifacts`。
