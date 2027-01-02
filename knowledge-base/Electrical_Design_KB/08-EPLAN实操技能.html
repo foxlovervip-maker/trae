@@ -92,12 +92,13 @@
       <li><a href="#workflowA">8.2 工作流 A：PLC I/O 新增/配对修复</a></li>
       <li><a href="#workflowB">8.3 工作流 B：工程资产只读盘点与复用</a></li>
       <li><a href="#trouble">8.4 故障与修复速查</a></li>
-      <li><a href="#refs">8.5 配套技能与参考导航</a></li>
+      <li><a href="#workflowD">8.5 工作流 D：按客户模板从零出整套图纸</a></li>
+      <li><a href="#refs">8.6 配套技能与参考导航</a></li>
     </ul>
     <div class="meta">
       来源：fox-eplan-skill 同步提纯<br>
       实测环境：EPLAN Electric P8 2022.0.3<br>
-      同步日期：2026-12-30 · 脱敏版
+      同步日期：2026-12-30 · 更新 2026-12-31（增流程 D）· 脱敏版
     </div>
   </aside>
 
@@ -221,7 +222,8 @@
           <tr><td>名称匹配</td><td>图框/表格名称常带企业后缀与语言变体（如 <code>A3_001（企业后缀略）</code>、<code>… EN</code> 等），按完整名称精确匹配，不能只看 <code>A3_001</code> 前缀。</td></tr>
           <tr><td>修改步骤</td><td>备份工程 <code>.edb/.elk</code> 与 <code>Data\图框/表格/模板\CASC</code> → 只改目标页属性绑定（或导入替换模板）→ 报表只逐页 <code>Reports().Update(page)</code> → 导出 PDF 核对四边/标题栏不越框、页数/页序不变。</td></tr>
           <tr><td>模板复用</td><td><code>.zw9</code> 整项目模板、<code>.ept</code> 页模板；复制改模板名后新建项目，打开后逐类核对图框/表格绑定、页类型与页数。工程 <code>.edb\Form.eod</code> 是内嵌副本，与全局同名源可能不同步：改全局源前备份并对比导出/页面属性；跨机器交付确认目标机有同名全局模板；无同名 <code>.zw9</code> 时不要改 <code>.edb</code> 文件名「找模板」。</td></tr>
-          <tr><td>操作入口</td><td>详细页面类型→图框/表格映射、换图框/换表格步骤、API 实操见第 7 章 7.10。</td></tr>
+          <tr><td>私有表单来源（2026-12-31 实测）</td><td>参考工程的 <code>MY_*</code> 系列表单（封面 <code>MY_firstpage-A3 - FLEXIV</code>、目录 <code>F06_002</code>、箱柜清单 <code>MY_F18_A4-两列</code>、连接列表 <code>MY_F27_004-V03_A3-sheet</code>）只存在于该工程 <code>.edb\Form.eod</code> 内嵌副本，全局 <code>Data\表格\CASC</code> <b>没有 <code>MY_*</code> 表单</b>（只有通用表）；<code>Data\图框\CASC</code> 有 <code>A3_001 -FLEXIV.fn1</code>/<code>A4_001 -FLEXIV.fn1</code>。需原生表单时必须用同系列整项目模板 <code>.zw9</code>（<code>Data\模板\CASC\国兴农AI识别单元.zw9</code>，18 页，内嵌同款图框/表单）起工程；在干净模板（<code>IEC_bas001</code>）工程里给新页写 <code>PAGE_FORMPLOT</code>/<code>PAGE_FORMULAR</code> 指向这些表单<b>不生效</b>，PDF 退回 EPLAN 默认图框（<code>EPLAN GmbH &amp; Co. KG</code>、占位 <code>0 76 / 8 93 / 5</code>）。</td></tr>
+          <tr><td>操作入口</td><td>详细页面类型→图框/表格映射、换图框/换表格步骤、API 实操见第 7 章 7.10；从零出整套图纸见本章 8.5 工作流 D。</td></tr>
         </tbody>
       </table>
 
@@ -256,13 +258,68 @@
           <tr><td>还原检查 0/0 断言失败但接受基线错误</td><td>客户工程有继承基线错误</td><td>按确认的基线阈值/新增 delta 断言，不放宽检查项，证据记录对象转移</td></tr>
           <tr><td><code>GetProperty("PAGE_FORMPLOT")</code> 抛 <code>AmbiguousMatchException</code></td><td>属性表有重名项</td><td>遍历 <code>GetProperties()</code> 按名称包含取值；图框用 <code>PlotFrame.Name/Size</code></td></tr>
           <tr><td>判宏缺失但只搜了 <code>MY MACRO</code></td><td>宏分散在整棵 <code>CASC</code> 厂商目录</td><td>按 8.3 B2 全树递归搜索并核对插入中心树后再定论</td></tr>
+          <tr><td>新页写了 <code>PAGE_FORMPLOT</code>/<code>PAGE_FORMULAR</code> 却不生效，PDF 图框变 <code>EPLAN GmbH &amp; Co. KG</code>、占位 <code>0 76 / 8 93 / 5</code></td><td>干净模板（<code>IEC_bas001</code>）工程里引用了参考工程的私有 FLEXIV 表单（全局无 <code>MY_*</code> 表单，写不进；构建日志 <code>NEWPAGE … form= frame=</code> 为空）</td><td>改用同系列 <code>.zw9</code> 模板 <code>CreateProject(elk, zw9)</code> 起工程（8.5 D1）；PDF 断言 <code>EPLAN GmbH</code>=0、客户标题栏字样 &gt;0</td></tr>
+          <tr><td>删模板页后 Standard 大量 <code>005-017 目标和/或源不存在</code>，<code>Connection.Remove</code> 抛 <code>S063124</code>，<code>CompressProject(p,"")</code>+<code>Reorganize(p,false)</code> 也不清</td><td>删页遗留孤立派生连接；API 打开工程不进 GUI、第二实例报 <code>CFG\install.xml doesn't exist</code>，GUI 压缩通道不可用</td><td>整套交付不删页（保留模板页逐页改名+清空+重建）；少量样张接受并在证据表记录残留、不作门槛</td></tr>
+          <tr><td>设备标识在 PDF 显示成 <code>-C1-10K11</code> 或 <code>=+-A0-01F11</code></td><td>写标识时拼了前导 <code>"-"+tag</code>；结构标识为空 <code>=+-</code></td><td>纯五段式写 <code>f.Name = tag</code>、<code>f.VisibleName = tag</code>；结构用 <code>=EFS+EC</code>；PDF 断言 <code>-C1-10K11</code>=0、<code>=+-</code>=0</td></tr>
+          <tr><td>封面标题栏图号仍是模板默认 <code>F20250826-01a</code></td><td>只改了工程属性，没改封面页 <code>PAGE_DRAWINGID</code>（旧值 <code>??_??@F20250826-01a;</code>）</td><td>反射取封面页 <code>PAGE_DRAWINGID</code>，<code>PropertyValue.Set(图号)</code> 写入；PDF 断言旧图号=0、新图号&gt;0</td></tr>
+          <tr><td>图面文字靠自绘文本框/边框堆出来，被判「不要自己添加文本框」</td><td>用 <code>Page.DrawText/DrawLine/DrawRect</code> 自绘</td><td>自绘函数直接禁用；文字只用 EPLAN 原生符号、图框/表单字段、属性文本（8.5 D4）</td></tr>
+          <tr><td>型号/规格文字（<code>3RT2015</code>/<code>LRD10C</code>/<code>YE3-90L</code>）在 PDF 计数为 0</td><td>未给符号建部件属性 <code>PropertyPlacement</code>；或建了但 <code>AnyPropertyId.Index=0</code>（部件属性 1 基，<code>Index=0</code> 时 <code>Contents</code> 为空、不渲染）</td><td><code>aid=(AnyPropertyId)20919</code>（<code>FUNC_ARTICLE_ORDERNR</code>）；<code>aid.Index=1</code>；<code>new PropertyPlacement().Create(f, aid)</code>；描述用 <code>20193</code>（<code>FUNC_ARTICLE_DESCR1</code>）；<code>AddArticleReference</code> 需主功能（非主功能抛 <code>S063074</code>，样张可把该功能置 <code>IsMainFunction=true</code>）</td></tr>
         </tbody>
       </table>
     </section>
 
+    <section id="workflowD">
+      <h2 style="margin-top:16px">8.5 工作流 D：按客户模板从零出整套图纸（2026-12-31 实测）</h2>
+      <p>来源：2026-12-31 ~ 2027-01-01「三相异步电机正反转」项目（图号 <code>MF-EL-02</code>，共 24 轮，样张 2 页 = 封面 <code>=EAA/AA-00</code> + 电机主回路 <code>=EFS+EC/C1-10</code>）。前 16 轮用干净模板 <code>IEC_bas001</code> + 文本表出的 13 页被用户判「图框和元件命名与知识库不匹配」，本节把错误做法与实测正确做法固化为规则。</p>
+      <table>
+        <thead><tr><th>#</th><th>项</th><th>错误做法（判不通过）</th><th>正确做法（实测通过）</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>图框/表单来源</td><td><code>IEC_bas001</code> 建工程 + 新页写 <code>PAGE_FORMPLOT="A3_001 -FLEXIV"</code>/<code>PAGE_FORMULAR="MY_…"</code>；属性未生效，PDF 渲染为 EPLAN 默认图框（<code>EPLAN GmbH &amp; Co. KG</code>、占位 <code>0 76 / 8 93 / 5</code>）</td><td><code>new ProjectManager().CreateProject(elk, @"C:\Users\Public\EPLAN\Data\模板\CASC\国兴农AI识别单元.zw9")</code>（18 页，内嵌同款 FLEXIV 图框/表单）；在 zw9 工程里新建 Circuit 页写 <code>PagePropertyList.PAGE_FORMPLOT="A3_001 -FLEXIV"</code> → <code>Page.Create(project, DocumentType.Circuit, props)</code> → 再赋一次 <code>np.Properties.PAGE_FORMPLOT</code> 才生效</td></tr>
+          <tr><td>2</td><td>模板页处理</td><td>在模板工程批量 <code>Page.Remove()</code> 删页：残留孤立连接（52 页骨架删 49 页 → 56×<code>005-017</code>；zw9 样张删 17 页 → <code>13E/7W</code>）；<code>Connection.Remove</code> 抛 <code>S063124</code>；<code>CompressProject(p,"")</code>+<code>Reorganize(p,false)</code> 不清</td><td>少量样张：留封面页（含 <code>MY_firstpage</code> 表单）+ 删其余页可出图，删页残留写入证据表、不作门槛；整套交付<b>不删页</b>：保留模板页逐页改名 + 清空 + 重建</td></tr>
+          <tr><td>3</td><td>页名</td><td>指望 <code>Page.Create</code> 时带 <code>PAGE_FULLNAME</code>（被忽略，新页只得 <code>/n</code>）</td><td>新建后反射写 <code>PAGE_FULLNAME</code>（<code>PropertyValue pv; pv.Set("=EFS+EC/C1-10"); pi.SetValue(pg.Properties, pv, null)</code>）；中文页名 <code>PAGE_NOMINATIOMN = Zh("电机主回路（正反转）")</code></td></tr>
+          <tr><td>4</td><td>标题栏图号</td><td>封面图号残留模板默认 <code>F20250826-01a</code>（<code>PAGE_DRAWINGID</code> 旧值 <code>??_??@F20250826-01a;</code>）</td><td>对封面页 <code>=EAA/AA-00</code> 反射取 <code>PAGE_DRAWINGID</code>（无参属性），<code>PropertyValue.Set("MF-EL-02")</code> 写入；同时写 <code>PROJ_DRAWINGNUMBER/PROJ_PROJECTNUMBER/PROJ_DOCUMENTNUMBER/PROJ_RESPONSIBLEFORPROJECT/PROJ_CREATOR</code>；PDF 断言旧图号=0、新图号=7</td></tr>
+          <tr><td>5</td><td>设备标识</td><td>写 <code>f.Name = "-" + tag</code> → PDF 出现 <code>-C1-10K11</code>；结构空 <code>=+-</code> → <code>=+-A0-01F11</code></td><td>纯五段式：<code>f.Name = tag</code>（内部全名 <code>=EFS+EC-C1-10K11</code> 属正常）、<code>f.VisibleName = tag</code>；结构必须 <code>=EFS+EC</code>；PDF 断言 <code>=EFS+EC-</code>=0、<code>=+-</code>=0、<code>-C1-10K11</code>=0</td></tr>
+          <tr><td>6</td><td>说明文字/边框</td><td>用 <code>Page.DrawText/DrawLine/DrawRect</code> 自绘文本框、表头、边框补标题栏/型号（文字量 2089 字符）</td><td><b>禁止自绘</b>：<code>DrawText</code>/<code>DrawLine</code> 直接 <code>return</code> 禁用（文字量降至 874 字符）；只留原生符号、连线、图框/表单字段、属性文本</td></tr>
+          <tr><td>7</td><td>型号/规格文字</td><td>自绘文本或不显示</td><td>原生属性文本随符号显示；部件先挂好（<code>Article.Create(project, "MF-"+partNr, "1")</code> + <code>ARTICLE_MANUFACTURER/TYPENR/ORDERNR/DESCR1/CHARACTERISTICS</code> + <code>f.AddArticleReference(pn, "1", qty)</code>）；<b>未跑通前不得自绘冒充</b>，如实标 fail</td></tr>
+          <tr><td>8</td><td>写入者</td><td>OS 用户名进 PDF/标题栏</td><td><code>EPLAN_CUSTOM_USER=EPLAN_DESIGNER</code>；PDF <code>Author/Creator=EPLAN_DESIGNER</code>、<code>Title=MF-EL-02</code></td></tr>
+        </tbody>
+      </table>
+      <h3>D4 原生属性文本 API（已验证）</h3>
+      <ul>
+        <li><code>NoLabels(sr)</code>：<code>if (!sr.UseLocalPropertyPlacements) sr.SwitchLocalPropertyPlacements(true); foreach (var t in sr.PropertyPlacements) t.IsVisible = false;</code></li>
+        <li><code>ShowProp(sr, propId, dx, dy, h, align, color)</code>：<code>var t = sr.PropertyPlacements.FirstOrDefault(k =&gt; k.DisplayedProperty == propId); if (t == null) { t = new PropertyPlacement(); t.Create(sr, propId); } if (t.IsDocked) t.UndockText(); t.IsVisible = true; t.Rotation = 0; t.Height = h; t.Justification = align; t.Location = P(dx, dy); t.TextColorId = color;</code></li>
+        <li>实测属性 ID：<code>20010</code> = 设备标识（标签，<code>labelDx=-6, labelDy=1.4, Height=2.75, MiddleRight</code>）；<code>20028</code> = 连接点代号（<code>Height=1.5</code>）。</li>
+        <li><b>部件属性文本（2027-01-01 第 25 轮探针确认，ProbePPArt 1~5）</b>：
+          <ul>
+            <li><code>AnyPropertyId</code> 由 <code>int</code> 隐式转换即可：<code>(AnyPropertyId)20919</code>（另有 <code>AnyPropertyId()</code>、<code>AnyPropertyId(Project, string)</code>）；<code>AsInt</code>/<code>Index</code>(Int16) 可读写。<code>Properties.Article.ARTICLE_TYPENR</code> 等静态常量<b>不存在</b>（反射全扫 0 命中）。</li>
+            <li><code>PropertyPlacement.Create</code> 重载：<code>Create(SymbolReference, AnyPropertyId)</code>、<code>(SymbolReference, AnyPropertyId, Boolean bFromDevice)</code>、<code>(SymbolReference, AnyPropertyId, RelationType, Int32 iRelIndex)</code>。</li>
+            <li>Function 属性表实测 ID：<code>20919=FUNC_ARTICLE_ORDERNR</code>（型号/订货号）、<code>20193=FUNC_ARTICLE_DESCR1</code>（描述1）、<code>20194=FUNC_ARTICLE_DESCR2</code>、<code>20100=FUNC_ARTICLE_PARTNR</code>、<code>20921=FUNC_ARTICLE_MANUFACTURER</code>；<code>ARTICLE_CHARACTERISTICS</code>（规格）在 Function 属性表<b>无对应 ID</b>，需显示规格可写入 <code>ARTICLE_DESCR2</code> 并显示 <code>20194</code>。</li>
+            <li><b>关键坑：部件属性是 1 基索引</b> —— <code>f.Properties[(AnyPropertyId)20919, 1]</code> 读出 <code>3RT2015-2KB42</code>，<code>Index=0</code> 抛 <code>S063172</code>；属性文本 <code>aid.Index=0</code> 时 <code>Contents</code> 为空且 PDF 不渲染，必须 <code>aid.Index=1</code>（此时 <code>Contents=??_??@3RT2015-2KB42;</code>）。</li>
+            <li>不可强写：<code>f.Properties[(AnyPropertyId)20919, 0] = pv</code> 抛 <code>SettingValueFailedException S063113</code>（只读派生）。</li>
+            <li>挂件前提：<code>AddArticleReference</code> 需 <code>FUNC_CANHAVEARTICLEDATA=1</code>（主功能）；非主功能抛 <code>CannotAddArticleException S063074</code>（样张把 C1-10 的 K11/K21 置 <code>IsMainFunction=true</code> 后成功；整套时应在 H2-01 线圈主功能侧显示）。</li>
+            <li>落地：<code>var aid=(AnyPropertyId)propId; aid.Index=1; var t=new PropertyPlacement(); t.Create(f, aid); if (t.IsDocked) t.UndockText(); t.IsVisible=true; t.Rotation=0; t.Height=h; t.Justification=align; t.Location=P(dx,dy); t.TextColorId=0;</code>（型号行 + 描述行偏移 <code>dy-2.8</code>）。</li>
+          </ul>
+        </li>
+      </ul>
+      <h3>D5 PDF 文本断言清单（pypdf，2 页样张实测）</h3>
+      <table>
+        <thead><tr><th>检查项</th><th>期望</th></tr></thead>
+        <tbody>
+          <tr><td>页数 / 尺寸 / 空页</td><td>2 页、842×595 pt（A3 横向）、无空页；<code>Author/Creator=EPLAN_DESIGNER</code>、<code>Title=MotorFwdRev_MF-EL-02</code></td></tr>
+          <tr><td>五段式标识</td><td><code>C1-10K11</code>=1、<code>C1-10K21</code>=1、<code>C1-10F21</code>=1、<code>C1-10M11</code>=1、<code>C1-10X11</code>=1</td></tr>
+          <tr><td>禁串</td><td><code>=EFS+EC-</code>=0、<code>=+-</code>=0、<code>-C1-10K11</code>=0、<code>F20250826-01a</code>=0、<code>EPLAN GmbH</code>=0</td></tr>
+          <tr><td>客户图框/表单</td><td>标题栏客户字样（<code>非夕科技</code>×4、<code>Flexiv Robotics</code>×4）、图号 <code>MF-EL-02</code>×7</td></tr>
+          <tr><td>型号/规格属性文本</td><td>第 25 轮实测：<code>3RT2015-2KB42</code>=2、<code>LRD10C</code>=1、<code>YE3-90L-4</code>=1、<code>交流接触器</code>=2、<code>热过载继电器</code>=1、<code>三相异步电机</code>=1（24 轮全为 0）</td></tr>
+          <tr><td>自绘文字</td><td>全文约 946 字符（874 + 8 段型号/描述属性文本），无大段说明</td></tr>
+          <tr><td>Standard</td><td>样张（删 17 页模板页）口径 <code>Pages=2 Functions=8 Conns=21 Errors=11 Warnings=7 Others=15</code>（K11/K21 变主功能后较 24 轮少 2 错），不作门槛；整套交付须另行归零或按确认 delta 记录</td></tr>
+        </tbody>
+      </table>
+      <div class="callout ok"><b>样张状态（第 25 轮）：</b>2 页样张 <code>status=pass</code>——型号/描述属性文本已由原生 <code>PropertyPlacement</code> 显示（零自绘文字），r24 达标项全部不回归。<b>遗留：</b>13 页整套（AA-00/AA-02/AB-01/A0-01/A0-04/A5-01/A5-02/C1-10/H1-01/H2-01/T4-01/T1-01/T2-01）尚未按新路线重建，旧 <code>deliver_v2</code>（路线 A 文本表）不得作为交付版；整套时 K11/K21 型号文字应在 H2-01 线圈主功能侧显示（未验证）。</div>
+    </section>
+
     <section id="refs">
-      <h2 style="margin-top:16px">8.5 配套技能与参考导航</h2>
-      <p>本章内容同步自工作技能：<code>D:\TRAE CN\Eplan_Work\.trae\skills\fox-eplan-skill</code>（SKILL.md 为通用规则唯一来源；references 只保留各工程实测证据与案例）。</p>
+      <h2 style="margin-top:16px">8.6 配套技能与参考导航</h2>
+      <p>本章内容同步自工作技能：<code>C:\Users\fanli.feng\.trae-cn\skills\fox-eplan-skill</code>（SKILL.md 为通用规则唯一来源；references 只保留各工程实测证据与案例）。</p>
       <table>
         <thead><tr><th>参考角色</th><th>内容（按需读取）</th></tr></thead>
         <tbody>
@@ -272,12 +329,13 @@
           <tr><td>样本一符号/宏实测</td><td>符号库与 4 个在用自定义符号、IEC/SPECIAL/GRAPHICS 边界、16 宏/897 功能分页清单、宏搜索范围完整目录清单、缺失宏与脏设备名</td></tr>
           <tr><td>样本四符号/宏/图框/模板实测</td><td>8 库、5 个在用自定义符号、14 宏/273 功能、A3×36/A4×2、f26×1/f06×2/f18×2/f27×5、缺失宏 750104、模板 <code>.zw9</code></td></tr>
           <tr><td>样本一图框/表格/模板实测</td><td>A3×48/A4×4、f26×1/f06×2/f18×3/f27×6、无同名 <code>.zw9</code> 与同系列模板、<code>Form.eod</code>、API 反射重名坑、FX 风险清单</td></tr>
+          <tr><td>流程 D：按客户模板从零出整套图纸</td><td><code>references/build-from-flexiv-template.md</code>：zw9 模板建工程、图框/表单来源错误→正确、删页残留 005-017、页名/图号写入、纯五段式标识、禁止自绘文本、<code>PropertyPlacement</code> 属性文本 API 片段、PDF 文本断言清单、未完成项</td></tr>
         </tbody>
       </table>
-      <div class="callout"><b>同步与脱敏说明：</b>本章为 fox-eplan-skill 整理提纯后的脱敏同步版；工程名统一用「样本一/样本四/样本五（阀岛输出案例）」，企业后缀已掩码，原工程、宏库与模板库未改动；技术条款、API 属性名、操作步骤与实测数字保持原样。</div>
+      <div class="callout"><b>同步与脱敏说明：</b>本章为 fox-eplan-skill 整理提纯后的脱敏同步版；工程名统一用「样本一/样本四/样本五（阀岛输出案例）」，企业后缀已掩码，原工程、宏库与模板库未改动；技术条款、API 属性名、操作步骤与实测数字保持原样。2026-12-31 增补流程 D 时，图框/表单/模板名（<code>A3_001 -FLEXIV</code>、<code>MY_firstpage-A3 - FLEXIV</code>、<code>国兴农AI识别单元.zw9</code> 等）按原样保留，因为它们是可直接定位的资产名与命名标准。</div>
     </section>
 
-<footer>电气图设计知识库 · 第 8 章 EPLAN 实操技能 · 同步日期 2026-12-30 · 本地离线文件</footer>
+<footer>电气图设计知识库 · 第 8 章 EPLAN 实操技能 · 同步日期 2026-12-30 · 更新 2026-12-31（增 8.5 工作流 D） · 本地离线文件</footer>
   </main>
 </div>
 </body>

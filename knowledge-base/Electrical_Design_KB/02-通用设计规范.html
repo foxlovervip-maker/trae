@@ -128,7 +128,7 @@
       <table>
         <thead><tr><th>项</th><th>内容</th></tr></thead>
         <tbody>
-          <tr><td>样本</td><td>《样本一 图纸》：52 页，A4 横向，EPLAN 导出（含目录、原理图、清单、端子图表、连接列表、盘布局）；作为中文落地例证</td></tr>
+          <tr><td>样本</td><td>《样本一 图纸》：52 页，A3 横向（48 页 A3 + 4 页 A4 端子图表 T1-01…04），EPLAN 导出（含目录、原理图、清单、端子图表、连接列表、盘布局）；作为中文落地例证（2026-12-31 按工程实测订正：原记「A4 横向」有误，见 2.7）</td></tr>
           <tr><td>参照</td><td>《参考样本一 图纸》：某五轴机床电柜文档（Siemens 840D SL），145 页，A3 横向；用于对照规则来源与裁剪差异，见 2.11 节</td></tr>
           <tr><td>方法</td><td>逐页读取图面文字 + 目视核对版式，提取<b>跨页重复出现的规则</b>；单页的个别取值、型号、数量不作为规范</td></tr>
           <tr><td>标注约定</td><td><span class="badge b-ok">图纸明示</span> 图面直接写出的规则；<span class="badge b-warn">推断</span> 从多个样例归纳；<span class="badge b-info">建议</span> 提纯时补充的工程约定</td></tr>
@@ -198,6 +198,8 @@
       <div class="rule"><div class="rid">C1</div><div>设备标识<b>不加前导连字符</b>（统一写法 <code>A0-01Q21</code>）；<b>标识前 4 位 = 所在页号</b>，即「设备归属页」可从标识直接读出，反向也可由页号推出器件前缀。</div></div>
       <div class="rule"><div class="rid">C2</div><div>同页元件的标识前 4 位相同，靠「字母码 + Rung + Counting」区分；跨页引用直接写对方标识（如 <code>/H1-01.5</code>、<code>D2-01X21:13:B</code>）。</div></div>
       <div class="rule"><div class="rid">C3</div><div>电缆同样按所在页前缀命名：<code>A0-00W31</code>（进线）、<code>A2-01W41</code>（网线）、<code>A6-01W21</code>（M8 传感器电缆）、<code>H1-01W31</code>（操作面板 10×0.34 电缆）。</div></div>
+      <div class="rule"><div class="rid">C4</div><div><b>EPLAN 落地写法（2026-12-31 补充，原「不加前导连字符」的明确化）</b>：符号的<b>显示设备标识符</b>只写纯五段式（如 <code>C1-10K11</code>、<code>A0-01Q21</code>），<b>不加前导 <code>-</code></b>（<code>-C1-10K11</code> 为错），<b>不加任何前缀</b>；所在结构标识必须是有效结构（如 <code>=EFS+EC</code>），<b>禁止空结构 <code>=+-</code></b>（<code>=+-A0-01F11</code> 为错）。EPLAN API 内部全名带结构前缀（<code>=EFS+EC-C1-10K11</code>）属正常，PDF 以显示标识符为准。PDF 自检：<code>-C1-10K11</code>=0、<code>=+-</code>=0、<code>=EFS+EC-</code>=0。</div></div>
+      <div class="rule"><div class="rid">C5</div><div><b>型号/规格文字随符号显示（2026-12-31 补充）</b>：符号下方的型号、规格、描述（如 <code>3RT2015-2KB42</code>、<code>LRD10C</code>、<code>YE3-90L-4</code>、<code>NDR-480-24</code>、<code>C4</code>）必须是 <b>EPLAN 原生属性文本</b>（部件属性随符号显示，由符号挂接的部件 <code>ARTICLE_TYPENR/ORDERNR/DESCR1/CHARACTERISTICS</code> 提供），<b>严禁用自绘文本框/直线/方框手写冒充</b>；未挂部件或未建属性文本时图面就没有型号文字，不能靠补文字框掩盖。<br><b>EPLAN 落地（2027-01-01 实测）</b>：Function 上建属性文本 <code>new PropertyPlacement().Create(f, aid)</code>，<code>aid=(AnyPropertyId)20919</code>（<code>FUNC_ARTICLE_ORDERNR</code>，型号）或 <code>20193</code>（<code>FUNC_ARTICLE_DESCR1</code>，描述），<b><code>aid.Index=1</code>（部件属性为 1 基索引，<code>Index=0</code> 时内容为空、PDF 不渲染）</b>；部件需挂在主功能上（<code>AddArticleReference</code>，非主功能抛 <code>S063074</code>）。</div></div>
       <table>
         <thead><tr><th>IEC 字母码</th><th>对象</th><th>图纸实例</th></tr></thead>
         <tbody>
@@ -272,11 +274,14 @@
     <section id="frame">
       <h2 style="margin-top:16px">2.7 图框与标题栏</h2>
       <ul>
-        <li><b>图幅与分区</b>：A4 横向；图框上/下边 1–8 列、左边 A–D 行，供跨页引用「页.列」定位；每页左侧竖排固定的公司/标准/保密声明（（脱敏）、DIN ISO 16016、版权声明）。</li>
-        <li><b>标题栏字段</b>：项目名称（样本一）、项目编号（S-XX-XXX）、图号（F20xxxxxx-01c）、页（x/52）、工厂代号与位置代号（EAA/EAB/EFS/EPA/ETB、EC）、页名（中文功能标题）、页号（A0-00/AB-01/T1-01…）、日期、图纸设计/校核/批准、最后编辑日期、子版本。</li>
+        <li><b>图幅与分区（2026-12-31 订正）</b>：图幅按项目所选客户图框定，<b>不是固定 A4</b>——样本一为 <b>A3 横向</b>（420×297，48 页；仅 T1 端子图表 4 页用 A4 图框），样本二～四为 A4 横向；分区列/行以所选图框实际网格为准（图框上/下边列号、左侧行号供跨页引用「页.列」定位）；每页左侧竖排固定的公司/标准/保密声明（（脱敏）、DIN ISO 16016、版权声明）。</li>
+        <li><b>图框/表单实测清单（样本一）</b>：图框 <code>A3_001 -FLEXIV</code>（48 页，含封面/目录/原理图/报表/布局）＋<code>A4_001 -FLEXIV</code>（T1-01…04）；表单 <code>MY_firstpage-A3 - FLEXIV</code>（f26，封面 AA-00）、<code>F06_002</code>（f06，目录 AB-01/02）、<code>MY_F18_A4-两列</code>（f18，T4-01…03）、<code>MY_F27_004-V03_A3-sheet</code>（f27，T2/T3）。封面用普通 A3 图框＋封面表单，不用 <code>_firstpage</code> 图框；表单名带 <code>A4</code> 字样不等于实际幅面（<code>MY_F18_A4-两列</code> 套在 A3 页上）。</li>
+        <li><b>图框/表单来源（2026-12-31 补充，新建图纸必读）</b>：<code>MY_*</code> 系列表单只存在于样本一工程 <code>.edb\Form.eod</code> 内嵌副本，全局 <code>Data\表格\CASC</code> 只有通用表（<code>F06_002</code>/<code>F18_001/002</code> 等），<b>没有 <code>MY_*</code> 表单</b>；全局 <code>Data\图框\CASC</code> 有 <code>A3_001 -FLEXIV.fn1</code>/<code>A4_001 -FLEXIV.fn1</code>。因此<b>新建整套图纸必须用同系列整项目模板 <code>.zw9</code> 起工程</b>（样本一同系列模板 <code>Data\模板\CASC\国兴农AI识别单元.zw9</code>，18 页，内嵌同款图框/表单）；在干净模板（<code>IEC_bas001</code>）工程里给新页写 <code>PAGE_FORMPLOT</code>/<code>PAGE_FORMULAR</code> 指向这些私有表单不生效，PDF 会退回 EPLAN 默认图框（<code>EPLAN GmbH &amp; Co. KG</code>、占位 <code>0 76 / 8 93 / 5</code>）。出图自检：PDF 出现客户标题栏字样、不出现 <code>EPLAN GmbH</code>。</li>
+        <li><b>标题栏字段</b>：项目名称（样本一）、项目编号（S-XX-XXX）、图号（F20xxxxxx-01c）、页（x/52）、工厂代号与位置代号（EAA/EAB/EFS/EPA/ETB、EC）、页名（中文功能标题）、页号（A0-00/AB-01/T1-01…）、日期、图纸设计/校核/批准、最后编辑日期、子版本。<b>图号来源（2026-12-31 补充）</b>：模板工程的封面页 <code>PAGE_DRAWINGID</code> 带模板默认图号（实测旧值 <code>??_??@F20250826-01a;</code>），必须用页属性改写为本项目图号（<code>PropertyValue</code> 写入），并同步工程属性 <code>PROJ_DRAWINGNUMBER/PROJ_PROJECTNUMBER/PROJ_DOCUMENTNUMBER</code>；PDF 自检旧图号=0、新图号出现。</li>
         <li><b>状态区</b>：修改、日期、修订者、项目编号、图号、页、页数等，标注「最后编辑」与「批准人」。</li>
         <li><b>目录页（AB-01/AB-02）列</b>：工厂代号（较高层级）｜位置代号｜页｜页描述｜增补页字段｜日期｜编辑者；按工厂代号分组，EAA→EAB→EFS→EPA→ETB。</li>
         <li><b>表格页</b>：右上角带表格模板代码（如 F06_002、T2-01 等），表头列固定、每页带页码；报表类页的“页号”列与原理图页号一致，可反向追溯。</li>
+        <li><b>图面文字一律原生（2026-12-31 补充）</b>：图框字段、标题栏、型号/规格、连接点代号、电位/线号等只用 EPLAN 原生对象（图框/表单字段、符号属性文本、连接点代号），<b>禁止用自绘文本框/直线/方框补标题栏、表头或型号文字</b>。</li>
       </ul>
     </section>
 
@@ -296,6 +301,7 @@
           <tr><td>布局（T6）</td><td>3D 视图、前视图、尺寸标注、分层导轨图（配电盘_导轨 1/2/3）分开成页；尺寸以 mm 标注安装孔/导轨间距。</td></tr>
         </tbody>
       </table>
+      <p style="font-size:12.5px;color:var(--muted)">2026-12-31 补充：上表各页的型号、规格、描述文字（如 <code>NDR-480-24</code>、<code>5SY5104-7CC</code>、<code>C4</code>、<code>3RT2015-2KB42</code>）一律为 EPLAN 原生属性文本随符号显示（见 2.3 C5），不得用自绘文本框代替。</p>
     </section>
 
     <section id="diff">
@@ -323,6 +329,9 @@
         <li><b>报表</b>：T4 清单包含端子/端板/附件；T4 每条带安装位置与页.列（C13）；T1 端子图表页数与端子排数一致；T2/T3 连接列表能反查到原理图页号。</li>
         <li><b>版本</b>：封面图号、子版本、文件名、其余页页脚四处一致（本项目封面为 -01b、其余为 -01c，已发现不一致）。</li>
         <li><b>目录</b>：AB-01/AB-02 覆盖全部 52 页，工厂代号分组正确、日期/编辑者已填。</li>
+        <li><b>图框/表单（2026-12-31 新增）</b>：PDF 图框/表单与参考工程一致（客户标题栏字样出现、无 <code>EPLAN GmbH</code> 默认图框、无模板默认图号 <code>F20250826-01a</code> 残留）；新建工程用同系列 <code>.zw9</code> 模板，不靠写属性指向私有表单（见 2.7）。</li>
+        <li><b>设备标识（2026-12-31 新增）</b>：PDF 中标识为纯五段式，<code>-C1-10K11</code>、<code>=+-</code>、<code>=EFS+EC-</code> 计数均为 0（见 2.3 C4）。</li>
+        <li><b>图面文字（2026-12-31 新增）</b>：无自绘文本框/线条；型号/规格/描述以原生属性文本随符号显示，全文无大段说明文字（见 2.3 C5、2.7）。</li>
       </ol>
     </section>
 
@@ -563,7 +572,7 @@
       <div class="callout"><b>处理原则：</b>2.15 各样本与版本差异仅记录对照，<b>原文件不改</b>；页号管理规则以 2.15.4 为准。</div>
     </section>
 
-<footer>电气图设计知识库 · 第 2 章 通用设计规范 · 生成日期 2026-12-28 · 本地离线文件</footer>
+<footer>电气图设计知识库 · 第 2 章 通用设计规范 · 生成日期 2026-12-28 · 订正 2026-12-31（图幅/图框表单来源/标识与属性文本落地写法） · 本地离线文件</footer>
   </main>
 </div>
 </body>

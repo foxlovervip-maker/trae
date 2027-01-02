@@ -163,7 +163,7 @@
         <a class="card" href="08-EPLAN实操技能.html">
           <div class="no">CHAPTER 08</div>
           <div class="t">第 8 章 EPLAN 实操技能</div>
-          <div class="d">同步自 fox-eplan-skill 的 EPLAN 实操规则：工作流 A（PLC I/O 多线点新增/配对修复：GUI 复制已配对端子＋API 收尾＋Standard/还原/PDF 门禁）、工作流 B（符号库/宏/图框/表格模板/项目模板只读盘点与复用）、API 取值规则与坑、故障修复速查、参考导航。</div>
+          <div class="d">同步自 fox-eplan-skill 的 EPLAN 实操规则：工作流 A（PLC I/O 多线点新增/配对修复：GUI 复制已配对端子＋API 收尾＋Standard/还原/PDF 门禁）、工作流 B（符号库/宏/图框/表格模板/项目模板只读盘点与复用）、工作流 D（按客户模板从零出整套图纸：同系列 .zw9 模板起工程、原生图框/表单、纯五段式设备标识、禁止自绘文本框、原生属性文本、标题栏图号写入、PDF 文本断言）、API 取值规则与坑、故障修复速查、参考导航。</div>
         </a>
       </div>
     </section>
@@ -181,7 +181,7 @@
           <tr><td>线色 / 截面</td><td>柜内导线 <code>颜色缩写 截面</code>（<code>RD 2,5</code>、<code>GNYE 2,5</code>、<code>BU 0,5</code>，小数用逗号）；成品电缆芯线用中文色名；多芯 <code>10x0,34</code>；线色依据 IEC 60757 缩写、DIN EN 60204-1 §13.2 ＋ DESINA</td><td><a href="02-通用设计规范.html#wire">2.5</a> · <a href="03-参考项目拆解.html#color">3.5</a></td></tr>
           <tr><td>连接点</td><td><code>设备:连接点:列</code>，例 <code>A5-01K51:X11:1</code>、<code>A0-01X11:2:A</code>、<code>C1-10K11:M</code></td><td><a href="02-通用设计规范.html#conn">2.6</a></td></tr>
           <tr><td>线号管<br>标签</td><td><b>目标端子标记法</b>：导线两端打对侧 <code>设备ID:端子号</code>（英文冒号、大写），两头内容不同；多芯电缆每根芯线两端独立套管（不打电缆代号），电缆本体另贴电缆标签；套管长 控制线 20–25mm / 动力大截面 30–40mm；字号 ≥1.5mm² 用 4 号、&lt;1.5mm² 用 3 号；竖直导线的文字自下向上读</td><td><a href="04-装配标识规范.html#method">4.4</a> · <a href="04-装配标识规范.html#print">4.5</a></td></tr>
-          <tr><td>图框标题栏</td><td>A4 横向，1–8 列 / A–D 行；标题栏：项目名称｜项目编号｜图号(带版本)｜页 x/总页｜工厂代号·位置代号｜页名｜页号｜设计/校核/批准｜日期</td><td><a href="02-通用设计规范.html#frame">2.7</a></td></tr>
+          <tr><td>图框标题栏</td><td>图幅按客户图框定（样本一 A3 横向 48 页 + T1 端子图表 A4×4；样本二～四 A4 横向）；分区列/行按所选图框网格；标题栏：项目名称｜项目编号｜图号(带版本)｜页 x/总页｜工厂代号·位置代号｜页名｜页号｜设计/校核/批准｜日期；新建图纸用同系列 <code>.zw9</code> 模板（私有 <code>MY_*</code> 表单只内嵌在参考工程，写属性不生效）</td><td><a href="02-通用设计规范.html#frame">2.7</a></td></tr>
           <tr><td>端子排分区</td><td>左→右按电位从强电到弱电：PE → N → 3L1 → 3L2 → 3L3 → 24V L- → 24V L+ 各组 → 备用；示例 <code>A0-02X1</code>：PE 1–14｜N 20–24｜3L1 30–32｜3L2 35–36｜3L3 40–41｜100+101–116｜210–214｜220–228｜230–232｜240–244｜250–251｜260–274 RESERVE</td><td><a href="01-端子定义标准.html#potentials">1.3</a></td></tr>
         </tbody>
       </table>
@@ -296,6 +296,8 @@
           <tr><td>2026-12-30</td><td>第 7 章新增 7.10《样本四：图框与模板使用手册》（API 实操）：页面类型→图框/表格映射表（TitlePage/Planning/TOC/Circuit 22 原理+T1×2/PanelLayoutCaption T4×2/ConnectionList×5/PanelLayout T1-10+T6×2）、PlotFrame 与 PAGE_FORMPLOT/PAGE_FORMULAR 取值规则（仅 27 页 FORMPLOT、10 页 FORMULAR 非空）、GetProperty 重名抛 AmbiguousMatchException 须遍历反射、换图框/换表格/复用模板/验证步骤、与样本一（52 页）对照；修正样本四页类型统计（Circuit 24、原理图 22）与 7.9 明细；原工程不改。</td></tr>
           <tr><td>2026-12-30</td><td>新增第 8 章《EPLAN 实操技能》（同步自整理后的 fox-eplan-skill，脱敏）：铁律与边界、工作流 A（PLC I/O 新增/配对修复：A1 基线/配对判据、A2 GUI 复制改地址、A3 API 收尾、A4 校验/报表/交付）、工作流 B（B1 API 读取与重名坑、B2 宏全树搜索规则、B3 符号规则、B4 图框/表格/模板规则、B5 样本一/样本四速查）、故障与修复速查 10 条、配套参考导航；全库侧栏/文件清单/卡片同步加入第 8 章。</td></tr>
           <tr><td>2026-12-30</td><td>第 8 章同步更新（fox-eplan-skill 案例二提纯，脱敏）：8.1 新增「参考项目默认优先客机 <code>Data\项目</code> 下工程」铁律；8.2 新增同型参照原型（阀岛/气缸输出链）与 CDP 只读属性自动补齐；A4 报表改为安全顺序（逐页刷 + 关闭重开核对、T4 禁刷、目录页可刷、陈旧报表增页说明）；8.4 速查 +5 条；参考导航增流程 A 案例二（样本五：阀岛两路输出、47→48 页）。</td></tr>
+          <tr><td>2026-12-31</td><td><b>按「三相电机正反转」项目（图号 MF-EL-02，24 轮）经验纠偏并同步 fox-eplan-skill 流程 D</b>：① 第 2 章订正样本一图幅（A4 横向 → <b>A3 横向 48 页 + A4 端子图表 4 页</b>，2.0/2.7）；2.3 新增 C4（显示设备标识符纯五段式、无前导 <code>-</code>、无空结构 <code>=+-</code>，EPLAN 内部全名带结构前缀属正常）与 C5（型号/规格文字必须为原生属性文本随符号显示，禁止自绘文本框/线条）；2.7 新增图框/表单实测清单（<code>A3_001 -FLEXIV</code>/<code>A4_001 -FLEXIV</code>、<code>MY_firstpage-A3 - FLEXIV</code>、<code>F06_002</code>、<code>MY_F18_A4-两列</code>、<code>MY_F27_004-V03_A3-sheet</code>）、来源规则（私有 <code>MY_*</code> 表单只在参考工程 <code>Form.eod</code>，新建图纸必须用同系列 <code>.zw9</code> 模板；干净模板写 <code>PAGE_FORMPLOT/PAGE_FORMULAR</code> 不生效，PDF 退回 <code>EPLAN GmbH</code> 默认图框）、标题栏图号来源（封面页 <code>PAGE_DRAWINGID</code> 旧值 <code>F20250826-01a</code> 须改写）、图面文字一律原生；2.8 与 2.10 增补相应自检项。② 第 8 章新增 8.5 工作流 D（8 条错误→正确对照、<code>PropertyPlacement</code> 属性文本 API、PDF 文本断言清单、遗留项），B4 增私有表单来源规则，8.4 速查 +7 条，8.6 参考导航增流程 D，原 8.5 顺延为 8.6。③ 总览一页纸速查与第 8 章卡片同步更新。</td></tr>
+          <tr><td>2027-01-01</td><td><b>型号/规格属性文本补齐（第 25 轮探针实测，样张 status=pass）</b>：第 8 章 8.5 D4 把「部件属性文本」由未验证改为已确认——<code>AnyPropertyId</code> 由 <code>int</code> 隐式转换（<code>(AnyPropertyId)20919</code>）、<code>PropertyPlacement.Create(SymbolReference, AnyPropertyId)</code> 可用、Function 属性表 ID <code>20919=FUNC_ARTICLE_ORDERNR</code>／<code>20193=FUNC_ARTICLE_DESCR1</code>／<code>20194=DESCR2</code>／<code>20100=PARTNR</code>／<code>20921=MANUFACTURER</code>（<code>ARTICLE_CHARACTERISTICS</code> 无对应 ID）、<b>部件属性 1 基索引（<code>Index=1</code>，0 时内容为空不渲染）</b>、<code>AddArticleReference</code> 需主功能；D5 断言与 8.4 速查同步更新（PDF <code>3RT2015-2KB42</code>=2／<code>LRD10C</code>=1／<code>YE3-90L-4</code>=1）；第 2 章 2.3 C5 补 EPLAN 落地写法。</td></tr>
         </tbody>
       </table>
     </section>
