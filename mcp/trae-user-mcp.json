@@ -34,6 +34,15 @@
         "AILY_TIMEOUT": "300",
         "AILY_INTERVAL": "3"
       }
+    },
+    "open-computer-use": {
+      "disabled": false,
+      "command": "C:\\Users\\fanli.feng\\.trae-cn\\binaries\\node\\versions\\26.15.1\\node_modules\\open-computer-use\\dist\\windows\\amd64\\open-computer-use.exe",
+      "args": ["mcp"],
+      "env": {
+        "START_MCP_TIMEOUT_MS": "60000",
+        "RUN_MCP_TIMEOUT_MS": "300000"
+      }
     }
   }
 }
